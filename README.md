@@ -98,6 +98,8 @@ The first `npm start` installs dependencies and builds the app, which takes a mi
 
 Because there is no login, Mentiq only listens on `127.0.0.1` (this computer). It also refuses requests whose `Host` isn't localhost and writes that come from another website, so a web page you visit can't read or change your Mentiq data. If you deliberately serve it to other devices with `HOST=0.0.0.0`, anyone on that network can use it; add the address you'll use to `MENTIQ_ALLOWED_HOSTS`.
 
+Opened on any other host, such as a public deployment, Mentiq shows a static page about the app and how to run it, and serves none of the app, its API or its data.
+
 ### Settings (all optional)
 
 Copy `.env.example` to `.env` to change any of these.
