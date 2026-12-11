@@ -3,20 +3,28 @@ import { route } from "@/lib/http";
 import { saveOnboarding } from "@/services/students";
 
 const optionalNumber = (min, max) => z.preprocess((v) => (v === "" || v === null || v === undefined ? undefined : Number(v)), z.number().int().min(min).max(max).optional());
+const optionalText = (max) => z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? undefined : v), z.string().trim().max(max).optional());
 
 const schema = z.object({
-  grade: z.coerce.number().int().min(6).max(12).default(10),
-  exam: z.string().trim().min(2, "tell us which exam you're preparing for").max(80),
-  confidence: z.coerce.number().int().min(1).max(5),
+  name: z.string().trim().min(1, "tell Mentiq what to call you").max(80),
+  studyLevel: z.enum(["school", "college", "other"]).default("school"),
+  board: optionalText(60),
+  grade: optionalNumber(1, 12),
+  course: optionalText(60),
+  branch: optionalText(60),
+  year: optionalNumber(1, 8),
+  packs: z.array(z.string().regex(/^[a-z0-9][a-z0-9-]{1,58}$/)).min(1, "pick at least one study pack").max(10),
+  exam: optionalText(80),
+  confidence: z.coerce.number().int().min(1).max(5).default(3),
   goals: z.array(z.string().trim().max(80)).max(6).default([]),
-  pace: z.enum(["relaxed", "steady", "intensive"]),
-  dailyMinutes: z.coerce.number().int().min(10).max(240),
+  pace: z.enum(["relaxed", "steady", "intensive"]).default("steady"),
+  dailyMinutes: z.coerce.number().int().min(10).max(240).default(45),
   targetScore: optionalNumber(1, 100),
   weeklyGoal: z.coerce.number().int().min(5).max(200).default(30),
   joinCode: z.string().trim().max(24).optional(),
 });
 
-export const POST = route(async ({ session, body }) => {
-  await saveOnboarding(session.id, schema.parse(body));
-  return { redirect: "/diagnostic" };
-}, { roles: ["student"] });
+export const POST = route(async ({ user, body }) => {
+  const { diagnosticDone } = await saveOnboarding(user.id, schema.parse(body));
+  return { redirect: diagnosticDone ? "/dashboard" : "/diagnostic" };
+});

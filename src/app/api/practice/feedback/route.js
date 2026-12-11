@@ -3,6 +3,7 @@ import { GROUNDING_RULES, sanitizeAiText } from "@/lib/ai/guardrails";
 import { generateText } from "@/lib/ai/provider";
 import { route } from "@/lib/http";
 import { getSyllabus } from "@/services/syllabus";
+import { assertNotInOpenExam } from "@/services/learning";
 
 const schema = z.object({
   questionId: z.number().int(), answer: z.string().max(500), reasoning: z.string().max(1500).optional(),
@@ -10,8 +11,9 @@ const schema = z.object({
 });
 
 /** Optional asynchronous AI note — the deterministic explanation is already on screen, so the UI never waits on this. */
-export const POST = route(async ({ body }) => {
+export const POST = route(async ({ user, body }) => {
   const input = schema.parse(body);
+  await assertNotInOpenExam(user.id, [input.questionId]);
   const syllabus = await getSyllabus();
   const question = syllabus.questionById[input.questionId];
   if (!question) return { text: null };
@@ -28,4 +30,4 @@ export const POST = route(async ({ body }) => {
     maxTokens: 220,
   });
   return { text: sanitizeAiText(text) };
-}, { roles: ["student"], limit: { name: "feedback", max: 30, windowMs: 60_000 } });
+});

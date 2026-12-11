@@ -105,6 +105,7 @@ export function ConceptExplorer({ chapters, concepts, initial }) {
           </div>
 
           <Link href={`/practice?concept=${selected.slug}`} className="inline-flex rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">Practise {selected.name}</Link>
+          <Link href={`/topics/${selected.slug}`} className="ml-2 inline-flex rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50">Notes and links</Link>
         </Card>
       </div>
     </div>

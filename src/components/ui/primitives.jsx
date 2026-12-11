@@ -90,7 +90,7 @@ export function ErrorState({ title = "Something went wrong", body, onRetry }) {
   return (
     <div role="alert" className="mx-auto max-w-lg rounded-2xl border border-rose-200 bg-rose-50 px-6 py-10 text-center">
       <h2 className="font-display text-xl font-semibold text-rose-900">{title}</h2>
-      <p className="mt-2 text-sm text-rose-800">{body ?? "Try again in a moment. If the problem continues, refresh the page or sign in again."}</p>
+      <p className="mt-2 text-sm text-rose-800">{body ?? "Try again in a moment. If the problem continues, refresh the page or restart Mentiq."}</p>
       {onRetry && <Button variant="danger" className="mt-5" onClick={onRetry}>Try again</Button>}
     </div>
   );

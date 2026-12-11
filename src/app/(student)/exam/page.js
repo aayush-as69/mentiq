@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ExamStart } from "@/components/student/ExamStart";
 import { Badge, Card, EmptyState, PageHeader, SectionTitle } from "@/components/ui/primitives";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { DIFFICULTY_LABELS, pct, relativeDay } from "@/lib/format";
 import { getExamDefinition, listExamAttempts } from "@/services/exam";
 import { getStudentProfile } from "@/services/students";
@@ -9,9 +9,10 @@ import { getStudentProfile } from "@/services/students";
 export const metadata = { title: "Exam mode" };
 
 export default async function ExamPage() {
-  const session = await requireRole(["student"]);
-  const [exam, attempts, profile] = await Promise.all([getExamDefinition(), listExamAttempts(session.id), getStudentProfile(session.id)]);
-  if (!exam) return <EmptyState title="No exam available" body="An administrator hasn't published a mock exam yet." />;
+  const user = await getLocalUser();
+  const profile = await getStudentProfile(user.id);
+  const [exam, attempts] = await Promise.all([getExamDefinition(profile?.subjectId), listExamAttempts(user.id)]);
+  if (!exam) return <EmptyState title="No exam available" body="The subject you have open doesn't include a mock exam." />;
   const open = attempts.find((a) => a.status === "in_progress");
   const past = attempts.filter((a) => a.status === "submitted");
 

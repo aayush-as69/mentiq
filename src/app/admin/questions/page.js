@@ -1,13 +1,13 @@
 import { QuestionForm, ValidateToggle } from "@/components/admin/AdminControls";
 import { Badge, Card, PageHeader, SectionTitle } from "@/components/ui/primitives";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { DIFFICULTY_LABELS, TYPE_LABELS } from "@/lib/format";
 import { getSyllabus } from "@/services/syllabus";
 
 export const metadata = { title: "Question bank" };
 
 export default async function AdminQuestionsPage() {
-  await requireRole(["admin"]);
+  await getLocalUser();
   const syllabus = await getSyllabus();
   return (
     <>

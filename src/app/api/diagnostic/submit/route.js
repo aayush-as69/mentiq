@@ -9,6 +9,4 @@ const schema = z.object({
   })).min(1).max(60),
 });
 
-export const POST = route(async ({ session, body }) => submitDiagnostic(session.id, schema.parse(body).answers), {
-  roles: ["student"], limit: { name: "diagnostic", max: 5, windowMs: 60_000 },
-});
+export const POST = route(async ({ user, body }) => submitDiagnostic(user.id, schema.parse(body).answers));

@@ -1,7 +1,7 @@
 import { ConceptMasteryTree } from "@/components/student/ConceptMasteryTree";
 import { DiagnosticFlow } from "@/components/student/DiagnosticFlow";
 import { ButtonLink, Card, Notice, PageHeader } from "@/components/ui/primitives";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { getDiagnosticQuestions } from "@/services/diagnostic";
 import { getLearnerSnapshot } from "@/services/learner";
 import { getSyllabus } from "@/services/syllabus";
@@ -9,12 +9,12 @@ import { getSyllabus } from "@/services/syllabus";
 export const metadata = { title: "Diagnostic" };
 
 export default async function DiagnosticPage({ searchParams }) {
-  const session = await requireRole(["student"]);
+  const user = await getLocalUser();
   const params = await searchParams;
-  const snapshot = await getLearnerSnapshot(session.id);
+  const snapshot = await getLearnerSnapshot(user.id);
 
   if (snapshot.profile?.diagnosticCompletedAt && !params.retake) {
-    const syllabus = await getSyllabus();
+    const syllabus = await getSyllabus(snapshot.subject.id);
     const tested = snapshot.concepts.filter((c) => c.attempts > 0);
     const weak = [...tested].sort((a, b) => a.mastery - b.mastery).slice(0, 3);
     const strong = [...tested].sort((a, b) => b.mastery - a.mastery).slice(0, 3);
@@ -32,10 +32,10 @@ export default async function DiagnosticPage({ searchParams }) {
     );
   }
 
-  const questions = await getDiagnosticQuestions();
+  const questions = await getDiagnosticQuestions(snapshot.subject.id);
   return (
     <>
-      <PageHeader eyebrow="Step 2 of 2" title="Physics diagnostic" description="Different concepts, difficulty levels and question types. Explain your thinking where you can — Mentiq reads it to find misconceptions." />
+      <PageHeader eyebrow={snapshot.subject.name} title="Check-up" description="Different concepts, difficulty levels and question types. Explain your thinking where you can — Mentiq reads it to find misconceptions." />
       <DiagnosticFlow questions={questions} />
     </>
   );

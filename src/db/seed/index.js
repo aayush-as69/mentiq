@@ -1,13 +1,9 @@
-import { count, sql } from "drizzle-orm";
+import { count, eq } from "drizzle-orm";
 import { db } from "../index.js";
 import * as t from "../schema.js";
-import { hashPassword } from "../../lib/password.js";
-import { subject, chapters, concepts, misconceptions, questions, exam, estimateSeconds } from "../../content/class10-physics/index.js";
 import { clamp, emptyRecord, statusFor } from "../../engine/mastery.js";
 import { summarizeModel } from "../../engine/learnerModel.js";
 import { buildStudentHistory, mulberry32 } from "./students.js";
-
-export const DEMO_PASSWORD = "mentiq-demo";
 
 const FIRST = ["Aarav", "Diya", "Kabir", "Ananya", "Rohan", "Ishita", "Vihaan", "Meera", "Arjun", "Saanvi", "Aditya", "Riya", "Kartik", "Nisha", "Reyansh", "Tara", "Dev", "Pooja", "Yash", "Kavya", "Neel"];
 const LAST = ["Mehta", "Iyer", "Singh", "Nair", "Gupta", "Reddy", "Kapoor", "Das"];
@@ -38,39 +34,7 @@ const chunked = async (tx, table, rows, size = 400) => {
   for (let i = 0; i < rows.length; i += size) await tx.insert(table).values(rows.slice(i, i + size));
 };
 
-async function seedSyllabus(tx) {
-  const [subjectRow] = await tx.insert(t.subjects).values(subject).returning();
-  const chapterRows = await tx.insert(t.chapters).values(chapters.map((c, i) => ({ ...c, subjectId: subjectRow.id, position: i }))).returning();
-  const chapterBySlug = Object.fromEntries(chapterRows.map((c) => [c.slug, c]));
-  const conceptRows = await tx.insert(t.concepts).values(concepts.map((c, i) => ({
-    chapterId: chapterBySlug[c.chapter].id, slug: c.slug, name: c.name, topic: c.topic, difficulty: c.d, position: i, summary: c.summary,
-    keyIdeas: c.ideas, formulas: c.formulas, intuition: c.intuition, subconcepts: c.subs, keywords: c.kw,
-  }))).returning();
-  const conceptBySlug = Object.fromEntries(conceptRows.map((c) => [c.slug, c]));
-
-  await tx.insert(t.conceptDependencies).values(concepts.flatMap((c) => [
-    ...c.prereq.map((p) => ({ conceptId: conceptBySlug[c.slug].id, relatedConceptId: conceptBySlug[p].id, kind: "prerequisite" })),
-    ...c.related.map((r) => ({ conceptId: conceptBySlug[c.slug].id, relatedConceptId: conceptBySlug[r].id, kind: "related" })),
-  ]));
-
-  const staticBySlug = Object.fromEntries(concepts.map((c) => [c.slug, c]));
-  const questionRows = await tx.insert(t.questions).values(questions.map((q) => ({
-    code: q.code, conceptId: conceptBySlug[q.concept].id, subconcept: q.sub ?? null, difficulty: q.d, type: q.type, prompt: q.prompt, options: q.options ?? null,
-    correctAnswer: q.answer, tolerance: q.tol ?? null, unit: q.unit ?? null, keywords: q.keywords ?? null, explanation: q.explanation, hints: q.hints ?? [],
-    prerequisiteSlugs: staticBySlug[q.concept].prereq, misconceptionCodes: q.mis ?? [], distractorMap: q.dm ?? {}, wrongPatterns: q.wp ?? [],
-    learningObjective: q.obj, estimatedSeconds: q.secs ?? estimateSeconds(q.type, q.d), requiresReasoning: Boolean(q.reason), isDiagnostic: Boolean(q.diag),
-  }))).returning();
-
-  const misconceptionRows = await tx.insert(t.misconceptions).values(misconceptions.map((m) => ({
-    code: m.code, conceptId: conceptBySlug[m.concept].id, name: m.name, description: m.description, triggerPatterns: m.triggers, severity: m.severity,
-    baseConfidence: m.base, correctModel: m.correct, intervention: m.steps, relatedQuestionCodes: m.related,
-  }))).returning();
-
-  await tx.insert(t.exams).values({ title: exam.title, subjectId: subjectRow.id, durationMinutes: exam.durationMinutes, questionCount: exam.questionCount, distribution: exam.distribution });
-  return { subjectRow, conceptRows, conceptBySlug, questionRows, misconceptionRows };
-}
-
-async function insertStudentHistory(tx, userId, history, misconceptionEntries, conceptRows, syllabusRows) {
+async function insertStudentHistory(tx, userId, history, misconceptionEntries, conceptRows, syllabusRows, concepts) {
   await chunked(tx, t.questionAttempts, history.attempts);
   await chunked(tx, t.masteryRecords, history.records);
   await chunked(tx, t.masterySnapshots, history.snapshots);
@@ -95,10 +59,17 @@ async function insertStudentHistory(tx, userId, history, misconceptionEntries, c
   await tx.insert(t.learnerModels).values({ userId, ...summary, updatedAt: history.lastActiveAt });
 }
 
-async function seedDemo(tx, syllabusRows) {
+/** The sample class is built for the Class 10 Physics pack: its classmates' mastery is tuned to that pack's concepts. */
+export const SAMPLE_CLASS_PACK = "class10-physics";
+
+/**
+ * A sample classroom of synthetic classmates, so the class view has something to show on a single computer.
+ * Runs inside the transaction that installs the Class 10 Physics pack.
+ */
+export async function seedSampleClass(tx, pack, syllabusRows, localUserId) {
+  const { concepts, misconceptions } = pack;
   const now = new Date();
   const rng = mulberry32(20240601);
-  const passwordHash = hashPassword(DEMO_PASSWORD);
   const { conceptRows, questionRows, misconceptionRows, subjectRow } = syllabusRows;
   const miscByCode = Object.fromEntries(misconceptionRows.map((m) => [m.code, m]));
   const miscConceptSlug = Object.fromEntries(misconceptions.map((m) => [m.code, m.concept]));
@@ -106,27 +77,25 @@ async function seedDemo(tx, syllabusRows) {
   const questionsBySlug = {};
   for (const q of questionRows) (questionsBySlug[conceptSlugById[q.conceptId]] ??= []).push(q);
 
-  const [teacher, admin] = await tx.insert(t.users).values([
-    { email: "teacher@mentiq.demo", name: "Ms. Priya Sharma", passwordHash, role: "teacher" },
-    { email: "admin@mentiq.demo", name: "Admin Rao", passwordHash, role: "admin" },
-  ]).returning();
-  await tx.insert(t.teacherProfiles).values({ userId: teacher.id, department: "Science" });
-  const [classroom] = await tx.insert(t.classrooms).values({ name: "Class 10-A", grade: 10, joinCode: "10A-PHY", teacherId: teacher.id }).returning();
+  // The local user "teaches" the sample class, which is what unlocks the class view for them.
+  const [classroom] = await tx.insert(t.classrooms).values({ name: "Class 10-A (sample)", grade: 10, joinCode: SAMPLE_JOIN_CODE, subjectId: subjectRow.id, teacherId: localUserId }).returning();
 
   const studentUsers = await tx.insert(t.users).values(Array.from({ length: 42 }, (_, i) => ({
-    email: i === 0 ? "student@mentiq.demo" : `student${i}@mentiq.demo`,
     name: i === 0 ? "Aarav Mehta" : `${FIRST[i % 21]} ${LAST[(i * 3 + Math.floor(i / 21) + 1) % 8]}`,
-    passwordHash, role: "student", createdAt: new Date(now.getTime() - (30 + Math.floor(rng() * 30)) * 86400000),
+    isSample: true, createdAt: new Date(now.getTime() - (30 + Math.floor(rng() * 30)) * 86400000),
   }))).returning();
 
   await tx.insert(t.studentProfiles).values(studentUsers.map((u, i) => ({
     userId: u.id, classroomId: classroom.id, subjectId: subjectRow.id, grade: 10, exam: "CBSE Class 10 Board Exam", confidence: i === 0 ? 3 : 1 + Math.floor(rng() * 5),
     goals: i === 0 ? ["Score 80%+ in boards", "Fix weak numericals"] : ["Improve my score"], pace: ["relaxed", "steady", "intensive"][Math.floor(rng() * 3)],
     dailyMinutes: i === 0 ? 45 : 30 + Math.floor(rng() * 4) * 15, targetScore: i === 0 ? 80 : 70 + Math.floor(rng() * 4) * 5,
-    onboardedAt: new Date(now.getTime() - 35 * 86400000), diagnosticCompletedAt: new Date(now.getTime() - 28 * 86400000),
+    onboardedAt: new Date(now.getTime() - 35 * 86400000),
+  })));
+  await tx.insert(t.enrolments).values(studentUsers.map((u) => ({
+    userId: u.id, subjectId: subjectRow.id, addedAt: new Date(now.getTime() - 35 * 86400000), diagnosticCompletedAt: new Date(now.getTime() - 28 * 86400000),
   })));
 
-  // Demo student: mixed mastery, several misconceptions, history, upcoming reviews, 9-day streak.
+  // First sample student: mixed mastery, several misconceptions, history, upcoming reviews, 9-day streak.
   const demoLive = new Set(["lens-formula", "power-of-lens", "lenses"]);
   const demoHistory = buildStudentHistory({ rng, userId: studentUsers[0].id, targets: DEMO_TARGETS, conceptRows, questionsBySlug, liveMisconceptionConcepts: demoLive, attemptsRange: [5, 9], daysSpan: 28, streakDays: 9, now });
   const demoMis = [
@@ -135,7 +104,7 @@ async function seedDemo(tx, syllabusRows) {
     userId: studentUsers[0].id, misconceptionId: miscByCode[code].id, occurrences, correctAfter, status, lastConfidence: 0.85,
     firstDetectedAt: new Date(now.getTime() - 20 * 86400000), lastDetectedAt: new Date(now.getTime() - (status === "active" ? 2 : 6) * 86400000), resolvedAt: status === "resolved" ? new Date(now.getTime() - 5 * 86400000) : null,
   }));
-  await insertStudentHistory(tx, studentUsers[0].id, demoHistory, demoMis, conceptRows, syllabusRows);
+  await insertStudentHistory(tx, studentUsers[0].id, demoHistory, demoMis, conceptRows, syllabusRows, concepts);
 
   // Classmates: assign misconceptions with exact class-level counts, then derive mastery from them.
   const classmates = studentUsers.slice(1);
@@ -162,23 +131,33 @@ async function seedDemo(tx, syllabusRows) {
       status, lastConfidence: 0.7 + rng() * 0.25, firstDetectedAt: new Date(now.getTime() - 14 * 86400000), lastDetectedAt: new Date(now.getTime() - Math.floor(rng() * 10) * 86400000),
       resolvedAt: status === "resolved" ? new Date(now.getTime() - 3 * 86400000) : null,
     }));
-    await insertStudentHistory(tx, classmates[i].id, history, entries, conceptRows, syllabusRows);
+    await insertStudentHistory(tx, classmates[i].id, history, entries, conceptRows, syllabusRows, concepts);
   }
 }
 
+export const SAMPLE_JOIN_CODE = "10A-PHY";
+
+/** MENTIQ_SAMPLE_CLASS=false skips the synthetic classmates (the class view then stays empty). */
+export const sampleClassEnabled = () => process.env.MENTIQ_SAMPLE_CLASS !== "false";
+
 let running = null;
 
-/** Idempotent: seeds the syllabus and the demo classroom the first time the app is used. */
+/**
+ * Idempotent. Creates the one local learner on the first run. Subjects come from study packs, which the
+ * learner picks while setting up, so a fresh copy of Mentiq starts with no subjects installed.
+ * A database created before packs existed already holds Class 10 Physics; it is recorded as that pack here.
+ */
 export function ensureSeeded() {
   if (!running) {
-    running = db.transaction(async (tx) => {
-      await tx.execute(sql`select pg_advisory_xact_lock(7731)`);
-      const [{ n }] = await tx.select({ n: count() }).from(t.subjects);
-      if (n > 0) return false;
-      const rows = await seedSyllabus(tx);
-      await seedDemo(tx, rows);
+    running = (async () => {
+      await db.transaction(async (tx) => {
+        const [{ n }] = await tx.select({ n: count() }).from(t.users).where(eq(t.users.isSample, false));
+        if (n === 0) await tx.insert(t.users).values({ name: "Learner", isSample: false });
+      });
+      const { adoptLegacySubjects } = await import("../../packs/install.js");
+      await adoptLegacySubjects();
       return true;
-    }).catch((error) => {
+    })().catch((error) => {
       running = null;
       throw error;
     });

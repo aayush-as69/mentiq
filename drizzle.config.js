@@ -1,11 +1,9 @@
-import "dotenv/config";
-
+// Used only by `npm run db:generate` to write SQL migrations into ./drizzle after a schema change.
+// The app applies those migrations itself on start-up, so end users never run drizzle-kit.
 const config = {
   dialect: "postgresql",
   schema: "./src/db/schema.js",
-  dbCredentials: {
-    url: process.env.DATABASE_URL ?? "postgresql://postgres:postgres@127.0.0.1:5432/mentiq",
-  },
+  out: "./drizzle",
 };
 
 export default config;

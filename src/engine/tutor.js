@@ -33,7 +33,7 @@ function focusReply(concepts, recentAttempts) {
   return { text: `${lines.join(" ")}\n\nThe fastest next step is a short targeted practice set — Mentiq will pick the difficulty from your recent answers.`, conceptSlug: c.slug, suggestion: { href: `/practice?concept=${c.slug}`, label: `Practice ${c.name}` } };
 }
 
-export function composeTutorReply({ query, concepts, recentAttempts, previousConceptSlugs = [] }) {
+export function composeTutorReply({ query, concepts, recentAttempts, previousConceptSlugs = [], subjectName = "this subject" }) {
   const q = query.toLowerCase();
   if (/^(hi|hello|hey)\b/.test(q.trim()) || /(what should i|what next|study today|my plan|where do i start|focus on)/.test(q)) {
     const focus = focusReply(concepts, recentAttempts);
@@ -49,7 +49,7 @@ export function composeTutorReply({ query, concepts, recentAttempts, previousCon
       .map((x) => x.c.name);
     return {
       uncertain: true, grounded: false, conceptSlug: null, suggestion: null,
-      text: `I'm not certain how to answer that from the Class 10 Physics syllabus, so I won't guess.\n\nTry naming a concept — for example: ${near.join(", ")}. Or ask “what should I study today?” and I'll use your learner model.`,
+      text: `I'm not certain how to answer that from the ${subjectName} pack, so I won't guess.\n\nTry naming a concept — for example: ${near.join(", ")}. Or ask “what should I study today?” and I'll use your learner model.`,
     };
   }
 

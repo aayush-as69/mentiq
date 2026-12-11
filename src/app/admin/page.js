@@ -1,40 +1,28 @@
-import { RoleSelect } from "@/components/admin/AdminControls";
-import { Badge, Card, PageHeader, SectionTitle, Stat } from "@/components/ui/primitives";
-import { requireRole } from "@/lib/auth";
-import { shortDate } from "@/lib/format";
-import { getAdminOverview, listUsers } from "@/services/admin";
+import Link from "next/link";
+import { Card, PageHeader, SectionTitle, Stat } from "@/components/ui/primitives";
+import { getLocalUser } from "@/lib/localUser";
+import { getAdminOverview } from "@/services/admin";
 
-export const metadata = { title: "Admin" };
+export const metadata = { title: "Content" };
 
 export default async function AdminPage() {
-  const session = await requireRole(["admin"]);
-  const [overview, users] = await Promise.all([getAdminOverview(), listUsers()]);
+  await getLocalUser();
+  const overview = await getAdminOverview();
   return (
     <>
-      <PageHeader eyebrow="Administration" title="Platform overview" description="Syllabus, question bank, users and platform analytics." />
+      <PageHeader eyebrow="Content" title="Syllabus and question bank" description="Everything Mentiq teaches lives in this computer's local database. Add questions or take one out of circulation here." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Students" value={overview.users.student ?? 0} />
-        <Stat label="Teachers" value={overview.users.teacher ?? 0} />
-        <Stat label="Questions answered" value={overview.attempts} sub={`${overview.reasoningAnalyses} reasoning analyses`} tone="indigo" />
         <Stat label="Validated questions" value={`${overview.questions.validated} / ${overview.questions.total}`} tone="emerald" />
+        <Stat label="Concepts" value={overview.concepts} sub={`${overview.chapters} chapters · ${overview.misconceptions} misconceptions`} />
+        <Stat label="Questions answered" value={overview.attempts} sub={`${overview.reasoningAnalyses} reasoning analyses`} tone="indigo" />
+        <Stat label="Sample classmates" value={overview.sampleStudents} sub="synthetic, for the class view" />
       </div>
-      <Card className="mt-6 overflow-hidden p-0">
-        <div className="p-5 pb-3"><SectionTitle>Users (latest 100)</SectionTitle></div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[620px] text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500"><tr>{["Name", "Email", "Role", "Joined"].map((h) => <th key={h} scope="col" className="px-4 py-2.5 font-semibold">{h}</th>)}</tr></thead>
-            <tbody className="divide-y divide-slate-100">
-              {users.map((u) => (
-                <tr key={u.id}>
-                  <td className="px-4 py-2.5 font-medium text-slate-900">{u.name} {u.id === session.id && <Badge tone="indigo">you</Badge>}</td>
-                  <td className="px-4 py-2.5 text-slate-600">{u.email}</td>
-                  <td className="px-4 py-2.5"><RoleSelect userId={u.id} role={u.role} disabled={u.id === session.id} /></td>
-                  <td className="px-4 py-2.5 text-slate-600">{shortDate(u.createdAt)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      <Card className="mt-6">
+        <SectionTitle>Manage</SectionTitle>
+        <ul className="space-y-2 text-sm">
+          <li><Link href="/admin/questions" className="font-semibold text-indigo-600 hover:underline">Question bank</Link> <span className="text-slate-600">· add questions and validate or unpublish existing ones</span></li>
+          <li><Link href="/admin/syllabus" className="font-semibold text-indigo-600 hover:underline">Syllabus</Link> <span className="text-slate-600">· read-only view of chapters, concepts and misconceptions</span></li>
+        </ul>
       </Card>
     </>
   );

@@ -1,6 +1,6 @@
 import { TutorChat } from "@/components/student/TutorChat";
 import { Badge, Card, PageHeader, SectionTitle } from "@/components/ui/primitives";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { getLearnerSnapshot } from "@/services/learner";
 import { getTodayPlan } from "@/services/plan";
 import { getTutorHistory } from "@/services/tutor";
@@ -8,9 +8,9 @@ import { getTutorHistory } from "@/services/tutor";
 export const metadata = { title: "AI tutor" };
 
 export default async function TutorPage({ searchParams }) {
-  const session = await requireRole(["student"]);
+  const user = await getLocalUser();
   const params = await searchParams;
-  const [history, snapshot, plan] = await Promise.all([getTutorHistory(session.id), getLearnerSnapshot(session.id), getTodayPlan(session.id)]);
+  const [history, snapshot, plan] = await Promise.all([getTutorHistory(user.id), getLearnerSnapshot(user.id), getTodayPlan(user.id)]);
   const started = snapshot.concepts.filter((c) => c.attempts > 0);
   const weak = [...started].sort((a, b) => a.mastery - b.mastery).slice(0, 3);
   const live = snapshot.misconceptions.filter((m) => m.status !== "resolved").slice(0, 3);
@@ -33,7 +33,7 @@ export default async function TutorPage({ searchParams }) {
               </dl>
             )}
           </Card>
-          <Card className="text-sm text-slate-600"><p className="font-semibold text-slate-800">Guardrails</p><p className="mt-1">Answers are grounded in the Class 10 Physics syllabus. If Mentiq isn't sure, it says so instead of guessing.</p></Card>
+          <Card className="text-sm text-slate-600"><p className="font-semibold text-slate-800">Guardrails</p><p className="mt-1">Answers are grounded in the study pack you have open. If Mentiq isn't sure, it says so instead of guessing.</p></Card>
         </aside>
       </div>
     </>

@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { PlanList } from "@/components/student/PlanList";
 import { Badge, ButtonLink, Card, PageHeader, SectionTitle } from "@/components/ui/primitives";
 import { MasteryBar, MasteryRing } from "@/components/ui/Mastery";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { ApiError } from "@/lib/http";
 import { ERROR_TYPES, pct } from "@/lib/format";
 import { getExamResult } from "@/services/exam";
@@ -11,18 +11,18 @@ import { getTodayPlan } from "@/services/plan";
 export const metadata = { title: "Exam results" };
 
 export default async function ExamResultPage({ params }) {
-  const session = await requireRole(["student"]);
+  const user = await getLocalUser();
   const { id } = await params;
   let result;
   try {
-    result = await getExamResult(session.id, Number(id));
+    result = await getExamResult(user.id, Number(id));
   } catch (error) {
     if (error instanceof ApiError) notFound();
     throw error;
   }
   if (!result) redirect(`/exam/${id}`);
   const { attempt } = result;
-  const plan = await getTodayPlan(session.id);
+  const plan = await getTodayPlan(user.id);
   const breakdown = attempt.conceptBreakdown ?? [];
   const { errorCounts = {}, mistakes = [] } = attempt.mistakeAnalysis ?? {};
 

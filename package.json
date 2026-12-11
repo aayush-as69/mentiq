@@ -1,26 +1,29 @@
 {
   "name": "mentiq",
   "version": "0.1.0",
-  "description": "Adaptive exam-prep tutor with a living learner model (Class 10 Physics).",
+  "description": "Local study app: install study packs for your course, keep your own notes and files, and practise with an adaptive tutor. No login.",
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.9"
   },
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "start": "node scripts/start.mjs",
+    "dev": "next dev -H 127.0.0.1",
     "build": "next build",
-    "start": "next start",
+    "serve": "next start -H 127.0.0.1",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "db:push": "drizzle-kit push",
-    "db:seed": "node scripts/seed.mjs"
+    "test": "node --test",
+    "reset": "node scripts/reset.mjs",
+    "db:generate": "drizzle-kit generate",
+    "smoke": "node scripts/smoke.mjs",
+    "packs": "node scripts/packs.mjs"
   },
   "dependencies": {
-    "dotenv": "17.3.1",
+    "@electric-sql/pglite": "0.6.3",
     "drizzle-orm": "0.45.2",
     "next": "16.4.6",
-    "pg": "8.20.0",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "zod": "^4.6.7"
@@ -28,7 +31,6 @@
   "devDependencies": {
     "@tailwindcss/postcss": "4.1.17",
     "@types/node": "22.19.15",
-    "@types/pg": "8.18.0",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "drizzle-kit": "0.31.10",
@@ -37,5 +39,6 @@
     "postcss": "8.5.23",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3"
-  }
+  },
+  "type": "module"
 }

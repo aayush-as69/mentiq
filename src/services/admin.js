@@ -1,33 +1,24 @@
-import { count, desc, eq } from "drizzle-orm";
+import { count, eq } from "drizzle-orm";
 import { db } from "@/db";
 import * as t from "@/db/schema";
 import { ApiError } from "@/lib/http";
-import { estimateSeconds } from "@/content/class10-physics";
+import { estimateSeconds } from "@/packs/schema";
 import { getSyllabus, invalidateSyllabus } from "@/services/syllabus";
 
 export async function getAdminOverview() {
   const [users, questions, attempts, misconceptions] = await Promise.all([
-    db.select({ role: t.users.role, n: count() }).from(t.users).groupBy(t.users.role),
+    db.select({ isSample: t.users.isSample, n: count() }).from(t.users).groupBy(t.users.isSample),
     db.select({ validated: t.questions.validated, n: count() }).from(t.questions).groupBy(t.questions.validated),
     db.select({ n: count() }).from(t.questionAttempts),
     db.select({ n: count() }).from(t.reasoningAttempts),
   ]);
   const syllabus = await getSyllabus();
   return {
-    users: Object.fromEntries(users.map((u) => [u.role, u.n])),
+    sampleStudents: users.find((u) => u.isSample)?.n ?? 0,
     questions: { total: questions.reduce((s, q) => s + q.n, 0), validated: questions.find((q) => q.validated)?.n ?? 0 },
     attempts: attempts[0].n, reasoningAnalyses: misconceptions[0].n,
     concepts: syllabus.concepts.length, chapters: syllabus.chapters.length, misconceptions: syllabus.misconceptions.length,
   };
-}
-
-export const listUsers = () =>
-  db.select({ id: t.users.id, name: t.users.name, email: t.users.email, role: t.users.role, createdAt: t.users.createdAt }).from(t.users).orderBy(desc(t.users.createdAt)).limit(100);
-
-export async function setUserRole(actorId, userId, role) {
-  if (actorId === userId) throw new ApiError(400, "You can't change your own role.");
-  const [row] = await db.update(t.users).set({ role }).where(eq(t.users.id, userId)).returning({ id: t.users.id });
-  if (!row) throw new ApiError(404, "User not found.");
 }
 
 /** Guardrail: a question only becomes learner-facing when its metadata is internally consistent. */

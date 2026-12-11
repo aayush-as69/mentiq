@@ -32,7 +32,6 @@ export function TutorChat({ initialMessages, prefill }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const endRef = useRef(null);
-  const sent = useRef(false);
 
   const send = async (text) => {
     const message = text.trim();
@@ -51,10 +50,6 @@ export function TutorChat({ initialMessages, prefill }) {
     }
   };
 
-  useEffect(() => {
-    if (prefill && !sent.current) { sent.current = true; send(prefill); }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, busy]);
 
   return (
