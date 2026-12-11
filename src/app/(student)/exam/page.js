@@ -10,8 +10,9 @@ export const metadata = { title: "Exam mode" };
 
 export default async function ExamPage() {
   const user = await getLocalUser();
-  const [exam, attempts, profile] = await Promise.all([getExamDefinition(), listExamAttempts(user.id), getStudentProfile(user.id)]);
-  if (!exam) return <EmptyState title="No exam available" body="An administrator hasn't published a mock exam yet." />;
+  const profile = await getStudentProfile(user.id);
+  const [exam, attempts] = await Promise.all([getExamDefinition(profile?.subjectId), listExamAttempts(user.id)]);
+  if (!exam) return <EmptyState title="No exam available" body="The subject you have open doesn't include a mock exam." />;
   const open = attempts.find((a) => a.status === "in_progress");
   const past = attempts.filter((a) => a.status === "submitted");
 

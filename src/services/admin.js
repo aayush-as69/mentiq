@@ -2,7 +2,7 @@ import { count, eq } from "drizzle-orm";
 import { db } from "@/db";
 import * as t from "@/db/schema";
 import { ApiError } from "@/lib/http";
-import { estimateSeconds } from "@/content/class10-physics";
+import { estimateSeconds } from "@/packs/schema";
 import { getSyllabus, invalidateSyllabus } from "@/services/syllabus";
 
 export async function getAdminOverview() {

@@ -1,8 +1,8 @@
 // Mentiq runs on the learner's own computer, so these headers mainly stop other websites from
 // framing it or sniffing its responses.
+const PAGE_CSP = "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
-  { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "same-origin" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
@@ -16,8 +16,14 @@ const nextConfig = {
   reactStrictMode: true,
   // PGlite loads its WebAssembly and data files from its own package folder at run time.
   serverExternalPackages: ["@electric-sql/pglite"],
+  // Files added to My notes can be up to 25 MB; the request check in src/proxy.js reads bodies up to this size.
+  experimental: { proxyClientMaxBodySize: "26mb" },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Files from My notes set a stricter policy of their own (see src/app/api/notes/[id]/file/route.js).
+      { source: "/((?!api/notes/[^/]+/file).*)", headers: [{ key: "Content-Security-Policy", value: PAGE_CSP }] },
+    ];
   },
 };
 

@@ -1,0 +1,4261 @@
+{
+ "format": 1,
+ "id": "class10-physics",
+ "version": "1.0.0",
+ "name": "Class 10 Physics",
+ "description": "CBSE / NCERT Class 10 Physics: light, the human eye, electricity and magnetic effects of current. Comes with an optional sample class for the class view.",
+ "audience": {
+  "level": "school",
+  "board": "CBSE",
+  "grade": 10,
+  "course": null,
+  "branch": null,
+  "year": null
+ },
+ "author": "Mentiq contributors",
+ "licence": "MIT",
+ "subject": {
+  "slug": "physics-10",
+  "name": "Physics",
+  "grade": 10,
+  "curriculum": "CBSE / NCERT",
+  "description": "Class 10 Physics: Light, the Human Eye, Electricity and Magnetic Effects of Current."
+ },
+ "chapters": [
+  {
+   "slug": "light",
+   "name": "Light — Reflection & Refraction",
+   "description": "How light reflects from mirrors and bends through lenses."
+  },
+  {
+   "slug": "human-eye",
+   "name": "The Human Eye & Colourful World",
+   "description": "Vision, defects of vision and the optics of the sky."
+  },
+  {
+   "slug": "electricity",
+   "name": "Electricity",
+   "description": "Current, resistance, circuits, power and heating."
+  },
+  {
+   "slug": "magnetic-effects",
+   "name": "Magnetic Effects of Electric Current",
+   "description": "Fields, forces, motors, induction and safe domestic wiring."
+  }
+ ],
+ "concepts": [
+  {
+   "slug": "laws-of-reflection",
+   "chapter": "light",
+   "topic": "Reflection",
+   "name": "Laws of Reflection",
+   "d": 1,
+   "prereq": [],
+   "related": [
+    "laws-of-refraction"
+   ],
+   "summary": "When light bounces off a smooth surface, the angle of incidence equals the angle of reflection, and both are measured from the normal.",
+   "ideas": [
+    "Angles are measured from the normal, not from the surface.",
+    "The incident ray, reflected ray and normal lie in one plane.",
+    "A plane mirror forms a virtual, erect image the same size as the object."
+   ],
+   "formulas": [
+    "∠i = ∠r"
+   ],
+   "intuition": "Think of a ball bouncing off a wall: it leaves at the same angle it arrived, measured from the line perpendicular to the wall.",
+   "subs": [
+    "Angle of incidence",
+    "Normal",
+    "Plane mirror images"
+   ],
+   "kw": [
+    "reflection",
+    "plane mirror",
+    "angle of incidence",
+    "angle of reflection",
+    "normal"
+   ]
+  },
+  {
+   "slug": "spherical-mirrors",
+   "chapter": "light",
+   "topic": "Reflection",
+   "name": "Spherical Mirrors",
+   "d": 2,
+   "prereq": [
+    "laws-of-reflection"
+   ],
+   "related": [
+    "ray-diagrams"
+   ],
+   "summary": "Concave mirrors converge parallel rays at the focus; convex mirrors diverge them. Focal length is half the radius of curvature.",
+   "ideas": [
+    "Concave mirrors converge light; convex mirrors diverge it.",
+    "f = R/2.",
+    "Convex mirrors always give virtual, erect, diminished images (rear-view mirrors)."
+   ],
+   "formulas": [
+    "f = R/2"
+   ],
+   "intuition": "A concave mirror is like a bowl that gathers light to a point; a convex mirror is like the back of a spoon that spreads it out.",
+   "subs": [
+    "Pole, centre of curvature, focus",
+    "Concave vs convex",
+    "Uses of mirrors"
+   ],
+   "kw": [
+    "spherical mirror",
+    "concave mirror",
+    "convex mirror",
+    "radius of curvature",
+    "focus of mirror",
+    "rear view"
+   ]
+  },
+  {
+   "slug": "mirror-formula",
+   "chapter": "light",
+   "topic": "Reflection",
+   "name": "Mirror Formula",
+   "d": 3,
+   "prereq": [
+    "spherical-mirrors"
+   ],
+   "related": [
+    "lens-formula"
+   ],
+   "summary": "The mirror formula links object distance u, image distance v and focal length f, using the New Cartesian sign convention.",
+   "ideas": [
+    "1/v + 1/u = 1/f.",
+    "Distances are measured from the pole; those against the incident light are negative.",
+    "For a concave mirror, f is negative."
+   ],
+   "formulas": [
+    "1/v + 1/u = 1/f"
+   ],
+   "intuition": "The signs tell you which side of the mirror things are on — a negative v means a real image in front of the mirror.",
+   "subs": [
+    "Sign convention",
+    "Image distance",
+    "Numerical problems"
+   ],
+   "kw": [
+    "mirror formula",
+    "image distance mirror",
+    "sign convention",
+    "1/v + 1/u"
+   ]
+  },
+  {
+   "slug": "magnification",
+   "chapter": "light",
+   "topic": "Reflection",
+   "name": "Magnification",
+   "d": 3,
+   "prereq": [
+    "mirror-formula"
+   ],
+   "related": [
+    "lens-formula"
+   ],
+   "summary": "Magnification is image height over object height, and equals −v/u for mirrors. A negative value means an inverted (real) image.",
+   "ideas": [
+    "m = h′/h = −v/u (mirrors).",
+    "m > 1 means enlarged, m < 1 diminished.",
+    "Sign of m tells inverted (−) or erect (+)."
+   ],
+   "formulas": [
+    "m = h′/h = −v/u"
+   ],
+   "intuition": "Magnification is just a size ratio with a sign that records orientation.",
+   "subs": [
+    "Linear magnification",
+    "Sign of m"
+   ],
+   "kw": [
+    "magnification",
+    "magnified",
+    "image height",
+    "size of image"
+   ]
+  },
+  {
+   "slug": "laws-of-refraction",
+   "chapter": "light",
+   "topic": "Refraction",
+   "name": "Laws of Refraction",
+   "d": 2,
+   "prereq": [
+    "laws-of-reflection"
+   ],
+   "related": [
+    "laws-of-reflection"
+   ],
+   "summary": "Light changes speed when it moves between media. Entering a denser medium it bends towards the normal; entering a rarer one it bends away.",
+   "ideas": [
+    "Light slows down in an optically denser medium and bends towards the normal.",
+    "Light along the normal does not bend.",
+    "Snell's law: sin i / sin r is constant for a pair of media."
+   ],
+   "formulas": [
+    "sin i / sin r = constant"
+   ],
+   "intuition": "Imagine a car driving from road onto sand at an angle: the wheel that hits the sand first slows down, turning the car towards the normal.",
+   "subs": [
+    "Bending of light",
+    "Snell's law",
+    "Refraction through a glass slab"
+   ],
+   "kw": [
+    "refraction",
+    "bends",
+    "snell",
+    "glass slab",
+    "denser medium",
+    "rarer medium"
+   ]
+  },
+  {
+   "slug": "refractive-index",
+   "chapter": "light",
+   "topic": "Refraction",
+   "name": "Refractive Index",
+   "d": 2,
+   "prereq": [
+    "laws-of-refraction"
+   ],
+   "related": [
+    "dispersion-scattering"
+   ],
+   "summary": "The refractive index n = c/v (speed in vacuum over speed in medium) measures how strongly a medium slows and bends light.",
+   "ideas": [
+    "n = c/v = sin i / sin r.",
+    "Higher n means optically denser (not necessarily heavier).",
+    "Light travels slowest in the medium with highest n."
+   ],
+   "formulas": [
+    "n = c / v",
+    "n = sin i / sin r"
+   ],
+   "intuition": "Refractive index is a 'slowness score' for light — glass (1.5) slows light more than water (1.33).",
+   "subs": [
+    "Absolute refractive index",
+    "Optical density",
+    "Speed of light in media"
+   ],
+   "kw": [
+    "refractive index",
+    "optical density",
+    "speed of light in",
+    "n = c/v"
+   ]
+  },
+  {
+   "slug": "lenses",
+   "chapter": "light",
+   "topic": "Refraction",
+   "name": "Lenses & Image Formation",
+   "d": 2,
+   "prereq": [
+    "refractive-index"
+   ],
+   "related": [
+    "ray-diagrams",
+    "accommodation"
+   ],
+   "summary": "Convex lenses converge light and can form real or virtual images depending on the object position; concave lenses always form virtual, erect, diminished images.",
+   "ideas": [
+    "Image characteristics depend on the object's position relative to F and 2F.",
+    "A real image forms on the opposite side and is inverted; a virtual image is erect and on the same side as the object.",
+    "Virtual and real describe whether rays actually meet — not whether the image is inverted."
+   ],
+   "formulas": [],
+   "intuition": "Move an object closer to a magnifying glass: far away you get a small flipped image; inside the focal length you get a big upright one.",
+   "subs": [
+    "Convex & concave lenses",
+    "Image formation",
+    "Real vs virtual images"
+   ],
+   "kw": [
+    "lens",
+    "lenses",
+    "convex lens",
+    "concave lens",
+    "image formation",
+    "virtual image",
+    "real image",
+    "magnifying glass"
+   ]
+  },
+  {
+   "slug": "ray-diagrams",
+   "chapter": "light",
+   "topic": "Refraction",
+   "name": "Ray Diagrams",
+   "d": 2,
+   "prereq": [
+    "lenses",
+    "spherical-mirrors"
+   ],
+   "related": [
+    "lens-formula"
+   ],
+   "summary": "Ray diagrams use rules for three special rays to locate images: parallel to axis, through the optical centre/pole, and through the focus.",
+   "ideas": [
+    "A ray through the optical centre goes straight.",
+    "A ray parallel to the axis passes through the focus after a convex lens.",
+    "Two rays are enough to locate the image."
+   ],
+   "formulas": [],
+   "intuition": "A ray diagram is a map: draw two predictable rays and where they cross is where the image forms.",
+   "subs": [
+    "Principal rays",
+    "Locating images",
+    "Mirror and lens diagrams"
+   ],
+   "kw": [
+    "ray diagram",
+    "draw ray",
+    "principal ray",
+    "ray through centre"
+   ]
+  },
+  {
+   "slug": "lens-formula",
+   "chapter": "light",
+   "topic": "Refraction",
+   "name": "Lens Formula",
+   "d": 3,
+   "prereq": [
+    "lenses"
+   ],
+   "related": [
+    "mirror-formula",
+    "magnification"
+   ],
+   "summary": "The lens formula 1/v − 1/u = 1/f connects object distance, image distance and focal length; magnification is m = v/u.",
+   "ideas": [
+    "1/v − 1/u = 1/f with the New Cartesian sign convention.",
+    "u is negative for a real object; f is positive for convex lenses.",
+    "Convert all distances to the same unit before substituting."
+   ],
+   "formulas": [
+    "1/v − 1/u = 1/f",
+    "m = v/u"
+   ],
+   "intuition": "The formula is a bookkeeping rule: it tells you exactly where the image lands once you know where the object is and how strong the lens is.",
+   "subs": [
+    "Sign convention",
+    "Image distance",
+    "Lens magnification",
+    "Unit consistency"
+   ],
+   "kw": [
+    "lens formula",
+    "1/v - 1/u",
+    "image distance",
+    "object distance",
+    "focal length of lens",
+    "numerical lens"
+   ]
+  },
+  {
+   "slug": "power-of-lens",
+   "chapter": "light",
+   "topic": "Refraction",
+   "name": "Power of a Lens",
+   "d": 3,
+   "prereq": [
+    "lens-formula"
+   ],
+   "related": [
+    "vision-defects"
+   ],
+   "summary": "Power P = 1/f with f in metres, measured in dioptres. Short focal length means high power; convex lenses have positive power, concave negative.",
+   "ideas": [
+    "P = 1/f (f in metres).",
+    "Shorter focal length → greater power.",
+    "Powers of lenses in contact add: P = P₁ + P₂."
+   ],
+   "formulas": [
+    "P = 1/f (metres)",
+    "P = P₁ + P₂"
+   ],
+   "intuition": "Power is how sharply a lens bends light — a fat, curvy lens (short f) bends strongly.",
+   "subs": [
+    "Dioptre",
+    "Focal length and power",
+    "Combination of lenses"
+   ],
+   "kw": [
+    "power of lens",
+    "power of a lens",
+    "dioptre",
+    "diopter",
+    "combination of lenses"
+   ]
+  },
+  {
+   "slug": "eye-structure",
+   "chapter": "human-eye",
+   "topic": "The Eye",
+   "name": "Structure of the Eye",
+   "d": 1,
+   "prereq": [],
+   "related": [
+    "lenses"
+   ],
+   "summary": "Light enters through the cornea, passes the pupil (sized by the iris) and the eye lens, and forms an image on the retina.",
+   "ideas": [
+    "The cornea does most of the refraction.",
+    "The iris controls pupil size and the light entering.",
+    "The retina holds light-sensitive cells; the optic nerve sends signals to the brain."
+   ],
+   "formulas": [],
+   "intuition": "The eye is a natural camera: cornea and lens focus, iris is the aperture, retina is the sensor.",
+   "subs": [
+    "Cornea & iris",
+    "Retina & optic nerve",
+    "Eye lens"
+   ],
+   "kw": [
+    "structure of eye",
+    "human eye",
+    "retina",
+    "iris",
+    "cornea",
+    "pupil",
+    "optic nerve"
+   ]
+  },
+  {
+   "slug": "accommodation",
+   "chapter": "human-eye",
+   "topic": "The Eye",
+   "name": "Power of Accommodation",
+   "d": 2,
+   "prereq": [
+    "eye-structure",
+    "lenses"
+   ],
+   "related": [
+    "power-of-lens"
+   ],
+   "summary": "Ciliary muscles change the curvature of the eye lens, altering its focal length so near and far objects both focus on the retina.",
+   "ideas": [
+    "For near objects the lens becomes thicker (shorter focal length).",
+    "The lens does not move — its shape changes.",
+    "Near point ≈ 25 cm, far point = infinity for a normal eye."
+   ],
+   "formulas": [],
+   "intuition": "Instead of sliding a lens like a camera, the eye squeezes its flexible lens fatter or lets it relax thinner.",
+   "subs": [
+    "Ciliary muscles",
+    "Near and far point"
+   ],
+   "kw": [
+    "accommodation",
+    "ciliary",
+    "near point",
+    "far point",
+    "focus near objects",
+    "least distance"
+   ]
+  },
+  {
+   "slug": "vision-defects",
+   "chapter": "human-eye",
+   "topic": "The Eye",
+   "name": "Defects of Vision",
+   "d": 3,
+   "prereq": [
+    "accommodation",
+    "power-of-lens"
+   ],
+   "related": [
+    "power-of-lens"
+   ],
+   "summary": "Myopia (short-sightedness) is corrected with a concave lens; hypermetropia (far-sightedness) with a convex lens; presbyopia with bifocals.",
+   "ideas": [
+    "Myopia: image forms in front of the retina → concave lens.",
+    "Hypermetropia: image forms behind the retina → convex lens.",
+    "Corrective power P = 1/f, with f from the person's far/near point."
+   ],
+   "formulas": [
+    "P = 1/f"
+   ],
+   "intuition": "Match the problem: too much bending needs a diverging lens; too little bending needs a converging one.",
+   "subs": [
+    "Myopia",
+    "Hypermetropia",
+    "Presbyopia",
+    "Corrective lenses"
+   ],
+   "kw": [
+    "myopia",
+    "hypermetropia",
+    "short sighted",
+    "long sighted",
+    "defect of vision",
+    "spectacles",
+    "far point"
+   ]
+  },
+  {
+   "slug": "dispersion-scattering",
+   "chapter": "human-eye",
+   "topic": "Colourful World",
+   "name": "Dispersion & Scattering",
+   "d": 2,
+   "prereq": [
+    "refractive-index"
+   ],
+   "related": [
+    "laws-of-refraction"
+   ],
+   "summary": "A prism splits white light because each colour bends by a different amount. Scattering of short wavelengths makes the sky blue and sunsets red.",
+   "ideas": [
+    "Violet bends the most, red the least.",
+    "A prism separates colours already present; it does not create them.",
+    "Blue light scatters more than red, colouring the sky."
+   ],
+   "formulas": [],
+   "intuition": "White light is a bundle of colours travelling together; the glass sorts them by how much each slows down.",
+   "subs": [
+    "Dispersion by prism",
+    "Rainbow",
+    "Scattering of light"
+   ],
+   "kw": [
+    "dispersion",
+    "prism",
+    "rainbow",
+    "scattering",
+    "blue sky",
+    "sunset",
+    "tyndall"
+   ]
+  },
+  {
+   "slug": "electric-current",
+   "chapter": "electricity",
+   "topic": "Basics",
+   "name": "Current & Potential Difference",
+   "d": 1,
+   "prereq": [],
+   "related": [
+    "ohms-law"
+   ],
+   "summary": "Electric current is the rate of flow of charge, I = Q/t. Potential difference is the work done per unit charge. Current is the same everywhere in a series loop.",
+   "ideas": [
+    "I = Q/t, measured in amperes.",
+    "Current is not used up — it is the same before and after a bulb in series.",
+    "Potential difference (voltage) is what drives charge; energy is transferred, not charge lost."
+   ],
+   "formulas": [
+    "I = Q/t",
+    "V = W/Q"
+   ],
+   "intuition": "A water-pipe loop: water flows at the same rate everywhere around it; the pump (battery) supplies the push.",
+   "subs": [
+    "Charge & current",
+    "Potential difference",
+    "Circuit symbols"
+   ],
+   "kw": [
+    "current",
+    "electric current",
+    "ampere",
+    "charge flow",
+    "potential difference",
+    "voltage"
+   ]
+  },
+  {
+   "slug": "ohms-law",
+   "chapter": "electricity",
+   "topic": "Basics",
+   "name": "Ohm's Law",
+   "d": 2,
+   "prereq": [
+    "electric-current"
+   ],
+   "related": [
+    "resistance"
+   ],
+   "summary": "At constant temperature, current through a conductor is proportional to the potential difference across it: V = IR. Resistance is a property of the conductor, not of V or I.",
+   "ideas": [
+    "V = IR; the V–I graph of an ohmic conductor is a straight line through the origin.",
+    "Resistance stays constant when V changes (at constant temperature).",
+    "For a fixed V, greater resistance means smaller current."
+   ],
+   "formulas": [
+    "V = IR",
+    "I = V/R"
+   ],
+   "intuition": "Resistance is like narrowness of a pipe: for the same push (V), a narrower pipe lets less flow (I) through.",
+   "subs": [
+    "V–I relationship",
+    "Ohmic conductors",
+    "Applying V = IR"
+   ],
+   "kw": [
+    "ohm",
+    "ohms law",
+    "v = ir",
+    "current decrease",
+    "resistance increases",
+    "current and resistance",
+    "voltage and current"
+   ]
+  },
+  {
+   "slug": "resistance",
+   "chapter": "electricity",
+   "topic": "Basics",
+   "name": "Resistance & Resistivity",
+   "d": 2,
+   "prereq": [
+    "ohms-law"
+   ],
+   "related": [
+    "series-parallel"
+   ],
+   "summary": "Resistance R = ρL/A: it grows with length, shrinks with cross-sectional area, and depends on the material and temperature.",
+   "ideas": [
+    "R = ρL/A.",
+    "A thicker wire has LOWER resistance.",
+    "Stretching a wire to double its length (constant volume) quadruples its resistance."
+   ],
+   "formulas": [
+    "R = ρL/A"
+   ],
+   "intuition": "Long, thin corridors are harder to push a crowd through than short, wide ones.",
+   "subs": [
+    "Resistivity",
+    "Factors affecting resistance"
+   ],
+   "kw": [
+    "resistance",
+    "resistivity",
+    "thick wire",
+    "thin wire",
+    "length of wire",
+    "factors affecting resistance"
+   ]
+  },
+  {
+   "slug": "series-parallel",
+   "chapter": "electricity",
+   "topic": "Circuits",
+   "name": "Series & Parallel Circuits",
+   "d": 3,
+   "prereq": [
+    "resistance"
+   ],
+   "related": [
+    "electric-power"
+   ],
+   "summary": "In series R = R₁ + R₂ + … and current is shared; in parallel 1/R = 1/R₁ + 1/R₂ + … and voltage is shared. Parallel combinations have LOWER total resistance.",
+   "ideas": [
+    "Series: R adds, same current.",
+    "Parallel: reciprocals add, same voltage, total R is less than the smallest branch.",
+    "Household appliances are wired in parallel."
+   ],
+   "formulas": [
+    "R = R₁ + R₂",
+    "1/R = 1/R₁ + 1/R₂"
+   ],
+   "intuition": "Parallel paths are extra lanes on a road: more lanes, less overall resistance to traffic.",
+   "subs": [
+    "Series combination",
+    "Parallel combination",
+    "Equivalent resistance"
+   ],
+   "kw": [
+    "series",
+    "parallel",
+    "equivalent resistance",
+    "combination of resistors",
+    "total resistance"
+   ]
+  },
+  {
+   "slug": "electric-power",
+   "chapter": "electricity",
+   "topic": "Circuits",
+   "name": "Electric Power & Energy",
+   "d": 3,
+   "prereq": [
+    "ohms-law"
+   ],
+   "related": [
+    "heating-effect"
+   ],
+   "summary": "Power P = VI = I²R = V²/R is the rate of energy use. Energy E = Pt; the commercial unit is the kilowatt-hour.",
+   "ideas": [
+    "P = VI = I²R = V²/R — choose the form that fits what is constant.",
+    "At the same voltage, LOWER resistance means HIGHER power.",
+    "1 kWh = 3.6 × 10⁶ J."
+   ],
+   "formulas": [
+    "P = VI",
+    "P = V²/R",
+    "E = Pt"
+   ],
+   "intuition": "Power is how fast the circuit 'spends' energy — a low-resistance heater draws more current and spends faster.",
+   "subs": [
+    "Power formulas",
+    "Energy and kWh",
+    "Appliance ratings"
+   ],
+   "kw": [
+    "power",
+    "electric power",
+    "watt",
+    "kilowatt hour",
+    "kwh",
+    "energy consumed",
+    "rating of bulb"
+   ]
+  },
+  {
+   "slug": "heating-effect",
+   "chapter": "electricity",
+   "topic": "Circuits",
+   "name": "Heating Effect of Current",
+   "d": 2,
+   "prereq": [
+    "ohms-law"
+   ],
+   "related": [
+    "electric-power"
+   ],
+   "summary": "Joule's law: heat produced H = I²Rt. This is used in heaters, bulbs and fuses.",
+   "ideas": [
+    "H = I²Rt.",
+    "Doubling the current quadruples the heat.",
+    "Fuses and heaters are applications of heating effect."
+   ],
+   "formulas": [
+    "H = I²Rt"
+   ],
+   "intuition": "Moving charges bump into atoms, handing over energy as heat; more current means more bumps, squared.",
+   "subs": [
+    "Joule's law",
+    "Applications"
+   ],
+   "kw": [
+    "heating effect",
+    "joule",
+    "heat produced",
+    "i2rt",
+    "heater"
+   ]
+  },
+  {
+   "slug": "magnetic-field",
+   "chapter": "magnetic-effects",
+   "topic": "Fields",
+   "name": "Magnetic Field & Field Lines",
+   "d": 1,
+   "prereq": [],
+   "related": [
+    "field-current-wire"
+   ],
+   "summary": "A magnetic field is the region around a magnet where its force is felt. Field lines never intersect; closer lines mean a stronger field.",
+   "ideas": [
+    "Field lines leave the north pole and enter the south pole outside the magnet.",
+    "Field lines never cross.",
+    "Crowded lines indicate a stronger field."
+   ],
+   "formulas": [],
+   "intuition": "Field lines are a map of the push a tiny compass would feel at each point.",
+   "subs": [
+    "Field lines",
+    "Bar magnet",
+    "Compass"
+   ],
+   "kw": [
+    "magnetic field",
+    "field lines",
+    "bar magnet",
+    "compass",
+    "north pole"
+   ]
+  },
+  {
+   "slug": "field-current-wire",
+   "chapter": "magnetic-effects",
+   "topic": "Fields",
+   "name": "Field due to Current-Carrying Conductor",
+   "d": 2,
+   "prereq": [
+    "magnetic-field",
+    "electric-current"
+   ],
+   "related": [
+    "force-on-conductor"
+   ],
+   "summary": "A current-carrying wire produces circular field lines around it; the direction follows the right-hand thumb rule, and the field grows with current and shrinks with distance.",
+   "ideas": [
+    "Field lines around a straight wire are concentric circles.",
+    "Right-hand thumb rule gives direction.",
+    "A solenoid has a field like a bar magnet."
+   ],
+   "formulas": [],
+   "intuition": "Moving charge creates magnetism — current is a magnet in disguise.",
+   "subs": [
+    "Right-hand thumb rule",
+    "Solenoid"
+   ],
+   "kw": [
+    "right hand thumb rule",
+    "current carrying wire",
+    "solenoid",
+    "oersted",
+    "field around wire"
+   ]
+  },
+  {
+   "slug": "force-on-conductor",
+   "chapter": "magnetic-effects",
+   "topic": "Forces",
+   "name": "Force on a Current-Carrying Conductor",
+   "d": 3,
+   "prereq": [
+    "field-current-wire"
+   ],
+   "related": [
+    "electric-motor"
+   ],
+   "summary": "A current-carrying conductor in a magnetic field feels a force, greatest when current is perpendicular to the field. Fleming's left-hand rule gives its direction.",
+   "ideas": [
+    "Force is maximum when current ⟂ field and zero when parallel.",
+    "Fleming's left-hand rule: thumb = force, forefinger = field, middle finger = current.",
+    "Reversing current or field reverses the force."
+   ],
+   "formulas": [],
+   "intuition": "The field pushes sideways on moving charge — perpendicular to both field and current.",
+   "subs": [
+    "Fleming's left-hand rule",
+    "Direction of force"
+   ],
+   "kw": [
+    "fleming",
+    "force on conductor",
+    "left hand rule",
+    "force on current"
+   ]
+  },
+  {
+   "slug": "electric-motor",
+   "chapter": "magnetic-effects",
+   "topic": "Forces",
+   "name": "Electric Motor",
+   "d": 3,
+   "prereq": [
+    "force-on-conductor"
+   ],
+   "related": [
+    "ac-dc-generator"
+   ],
+   "summary": "A DC motor turns electrical energy into mechanical energy; the split-ring commutator reverses current every half turn to keep the coil rotating the same way.",
+   "ideas": [
+    "Opposite forces on the two coil sides create rotation.",
+    "The commutator reverses current every half rotation.",
+    "Stronger magnet, more turns or more current → greater torque."
+   ],
+   "formulas": [],
+   "intuition": "The commutator keeps 'flipping the push' at exactly the right moment so the coil never gets stuck.",
+   "subs": [
+    "Split-ring commutator",
+    "Working of motor"
+   ],
+   "kw": [
+    "electric motor",
+    "dc motor",
+    "commutator",
+    "armature"
+   ]
+  },
+  {
+   "slug": "em-induction",
+   "chapter": "magnetic-effects",
+   "topic": "Induction",
+   "name": "Electromagnetic Induction",
+   "d": 3,
+   "prereq": [
+    "field-current-wire"
+   ],
+   "related": [
+    "ac-dc-generator"
+   ],
+   "summary": "A changing magnetic field through a coil induces a current. No change in flux means no induced current, however strong the magnet.",
+   "ideas": [
+    "Induction needs relative motion / changing field.",
+    "A stationary magnet in a coil induces no current.",
+    "Faster change or more turns → larger induced current."
+   ],
+   "formulas": [],
+   "intuition": "The coil responds to change, not to presence — it only 'notices' when the field through it varies.",
+   "subs": [
+    "Faraday's experiments",
+    "Direction of induced current"
+   ],
+   "kw": [
+    "induction",
+    "electromagnetic induction",
+    "induced current",
+    "galvanometer",
+    "faraday"
+   ]
+  },
+  {
+   "slug": "ac-dc-generator",
+   "chapter": "magnetic-effects",
+   "topic": "Induction",
+   "name": "Generators, AC & DC",
+   "d": 3,
+   "prereq": [
+    "em-induction"
+   ],
+   "related": [
+    "electric-motor"
+   ],
+   "summary": "A generator turns mechanical energy into electrical energy using induction. AC generators use slip rings; DC generators use split rings. Mains AC in India is 50 Hz.",
+   "ideas": [
+    "AC reverses direction periodically (50 Hz → 100 reversals per second).",
+    "Slip rings → AC; split-ring commutator → DC.",
+    "A generator is a motor run in reverse."
+   ],
+   "formulas": [],
+   "intuition": "Spin a coil in a field and the changing flux keeps pushing current back and forth.",
+   "subs": [
+    "AC generator",
+    "DC generator",
+    "Frequency"
+   ],
+   "kw": [
+    "generator",
+    "ac generator",
+    "dc generator",
+    "alternating current",
+    "slip ring",
+    "50 hz"
+   ]
+  },
+  {
+   "slug": "domestic-circuits",
+   "chapter": "magnetic-effects",
+   "topic": "Safety",
+   "name": "Domestic Circuits & Safety",
+   "d": 2,
+   "prereq": [
+    "electric-power"
+   ],
+   "related": [
+    "heating-effect"
+   ],
+   "summary": "Household wiring uses live, neutral and earth wires. Fuses and MCBs protect against overload and short circuits; the earth wire prevents shocks.",
+   "ideas": [
+    "Live (red), neutral (black), earth (green).",
+    "A fuse melts when current is too high, breaking the circuit.",
+    "Earthing gives leakage current a safe path."
+   ],
+   "formulas": [],
+   "intuition": "Safety devices are deliberate weak links that fail first so people and appliances don't.",
+   "subs": [
+    "Fuse",
+    "Earthing",
+    "Overloading and short circuit"
+   ],
+   "kw": [
+    "fuse",
+    "earth wire",
+    "domestic circuit",
+    "short circuit",
+    "overloading",
+    "mcb"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "code": "Q-REF-01",
+   "concept": "laws-of-reflection",
+   "d": 1,
+   "type": "conceptual",
+   "prompt": "A ray strikes a plane mirror making an angle of 30° with the mirror surface. What is the angle of reflection?",
+   "options": [
+    {
+     "id": "A",
+     "text": "30°"
+    },
+    {
+     "id": "B",
+     "text": "60°"
+    },
+    {
+     "id": "C",
+     "text": "90°"
+    },
+    {
+     "id": "D",
+     "text": "120°"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Angles are measured from the normal. The ray makes 30° with the surface, so the angle of incidence is 90° − 30° = 60°, and the angle of reflection is also 60°.",
+   "dm": {
+    "A": "M-REFL-ANGLE"
+   },
+   "mis": [
+    "M-REFL-ANGLE"
+   ],
+   "sub": "Angle of incidence",
+   "obj": "Measure incidence and reflection angles from the normal",
+   "diag": true,
+   "reason": true,
+   "secs": 60
+  },
+  {
+   "code": "Q-REF-02",
+   "concept": "laws-of-reflection",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "Which statement correctly describes the laws of reflection?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Angle of incidence equals angle of reflection; incident ray, reflected ray and normal lie in the same plane"
+    },
+    {
+     "id": "B",
+     "text": "Angle of incidence is always greater than angle of reflection"
+    },
+    {
+     "id": "C",
+     "text": "The reflected ray is always along the normal"
+    },
+    {
+     "id": "D",
+     "text": "Reflection only happens at mirrors, never at paper"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Both laws: ∠i = ∠r and all three lines (incident ray, reflected ray, normal) are coplanar. Rough surfaces also reflect (diffuse reflection).",
+   "sub": "Plane mirror images",
+   "obj": "State both laws of reflection",
+   "secs": 46
+  },
+  {
+   "code": "Q-SPH-01",
+   "concept": "spherical-mirrors",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "Which mirror is used as a rear-view mirror in vehicles?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Concave mirror"
+    },
+    {
+     "id": "B",
+     "text": "Convex mirror"
+    },
+    {
+     "id": "C",
+     "text": "Plane mirror"
+    },
+    {
+     "id": "D",
+     "text": "Parabolic mirror"
+    }
+   ],
+   "answer": "B",
+   "explanation": "A convex mirror always forms a virtual, erect, diminished image and gives a wide field of view.",
+   "sub": "Uses of mirrors",
+   "obj": "Match mirror type to its application",
+   "diag": true,
+   "secs": 40
+  },
+  {
+   "code": "Q-SPH-02",
+   "concept": "spherical-mirrors",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "The radius of curvature of a concave mirror is 30 cm. What is its focal length (in cm, magnitude)?",
+   "answer": "15",
+   "unit": "cm",
+   "explanation": "For spherical mirrors f = R/2 = 30/2 = 15 cm.",
+   "sub": "Pole, centre of curvature, focus",
+   "obj": "Relate focal length and radius of curvature",
+   "wp": [
+    {
+     "v": 60,
+     "err": "calculation",
+     "note": "Doubled R instead of halving it."
+    }
+   ],
+   "secs": 126
+  },
+  {
+   "code": "Q-MIR-01",
+   "concept": "mirror-formula",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "An object is placed 30 cm in front of a concave mirror of focal length 15 cm. Find the image distance v (in cm, with sign, using the New Cartesian convention).",
+   "answer": "-30",
+   "unit": "cm",
+   "explanation": "u = −30, f = −15. 1/v = 1/f − 1/u = −1/15 + 1/30 = −1/30, so v = −30 cm (real image in front of the mirror, at C).",
+   "sub": "Sign convention",
+   "obj": "Apply the mirror formula with correct signs",
+   "diag": true,
+   "mis": [
+    "M-SIGN-CONV"
+   ],
+   "wp": [
+    {
+     "v": 30,
+     "err": "misconception",
+     "m": "M-SIGN-CONV",
+     "note": "The sign is positive — signs were not applied."
+    }
+   ],
+   "secs": 143
+  },
+  {
+   "code": "Q-MIR-02",
+   "concept": "mirror-formula",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "An object is placed at the centre of curvature C of a concave mirror. The image formed is:",
+   "options": [
+    {
+     "id": "A",
+     "text": "At C, real, inverted and same size"
+    },
+    {
+     "id": "B",
+     "text": "At F, real and point-sized"
+    },
+    {
+     "id": "C",
+     "text": "Behind the mirror, virtual and erect"
+    },
+    {
+     "id": "D",
+     "text": "At infinity"
+    }
+   ],
+   "answer": "A",
+   "explanation": "For an object at C, the image forms at C: real, inverted and the same size (m = −1).",
+   "sub": "Image distance",
+   "obj": "Predict image properties from object position",
+   "secs": 69
+  },
+  {
+   "code": "Q-MAG-01",
+   "concept": "magnification",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "A mirror forms an erect image twice the size of the object. The magnification m is:",
+   "options": [
+    {
+     "id": "A",
+     "text": "−2"
+    },
+    {
+     "id": "B",
+     "text": "+2"
+    },
+    {
+     "id": "C",
+     "text": "+0.5"
+    },
+    {
+     "id": "D",
+     "text": "−0.5"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Erect images have positive magnification and 'twice as large' means magnitude 2, so m = +2.",
+   "sub": "Sign of m",
+   "obj": "Interpret the sign and size of magnification",
+   "diag": true,
+   "secs": 69
+  },
+  {
+   "code": "Q-MAG-02",
+   "concept": "magnification",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "A 6 cm tall object forms an erect 2 cm image in a convex mirror. What is the magnification (to 2 decimals)?",
+   "answer": "0.33",
+   "unit": "",
+   "explanation": "m = h′/h = 2/6 ≈ 0.33 (positive since erect).",
+   "sub": "Linear magnification",
+   "obj": "Compute magnification from heights",
+   "tol": 0.05,
+   "wp": [
+    {
+     "v": 3,
+     "err": "calculation",
+     "note": "Ratio inverted (h/h′)."
+    }
+   ],
+   "secs": 143
+  },
+  {
+   "code": "Q-LAW-01",
+   "concept": "laws-of-refraction",
+   "d": 1,
+   "type": "conceptual",
+   "prompt": "A ray of light travels obliquely from air into glass. It will:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Bend towards the normal"
+    },
+    {
+     "id": "B",
+     "text": "Bend away from the normal"
+    },
+    {
+     "id": "C",
+     "text": "Go straight without bending"
+    },
+    {
+     "id": "D",
+     "text": "Be totally reflected"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Glass is optically denser, so light slows down and bends towards the normal.",
+   "dm": {
+    "B": "M-BEND-DENSE"
+   },
+   "mis": [
+    "M-BEND-DENSE"
+   ],
+   "sub": "Bending of light",
+   "obj": "Predict bending direction between media",
+   "diag": true,
+   "reason": true,
+   "secs": 60
+  },
+  {
+   "code": "Q-LAW-02",
+   "concept": "laws-of-refraction",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "A ray travelling along the normal passes from glass into air. What happens to its path?",
+   "options": [
+    {
+     "id": "A",
+     "text": "It bends away from the normal"
+    },
+    {
+     "id": "B",
+     "text": "It bends towards the normal"
+    },
+    {
+     "id": "C",
+     "text": "It does not bend but its speed changes"
+    },
+    {
+     "id": "D",
+     "text": "It reflects back"
+    }
+   ],
+   "answer": "C",
+   "explanation": "At normal incidence (angle 0°) there is no bending, but the speed still changes because the medium changes.",
+   "sub": "Snell's law",
+   "obj": "Recognise normal incidence as a special case",
+   "secs": 46
+  },
+  {
+   "code": "Q-RI-01",
+   "concept": "refractive-index",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "Light goes from air into a medium. The angle of incidence is 30° and the angle of refraction is 19.5° (sin 19.5° ≈ 0.334). Find the refractive index of the medium.",
+   "answer": "1.5",
+   "unit": "",
+   "explanation": "n = sin i / sin r = 0.5 / 0.334 ≈ 1.5.",
+   "sub": "Absolute refractive index",
+   "obj": "Compute n from angles",
+   "diag": true,
+   "tol": 0.04,
+   "wp": [
+    {
+     "v": 0.67,
+     "err": "calculation",
+     "note": "Ratio inverted."
+    }
+   ],
+   "secs": 126
+  },
+  {
+   "code": "Q-RI-02",
+   "concept": "refractive-index",
+   "d": 3,
+   "type": "application",
+   "prompt": "The refractive index of water is 1.33 and the speed of light in air is 3 × 10⁸ m/s. The speed of light in water is about:",
+   "options": [
+    {
+     "id": "A",
+     "text": "4.0 × 10⁸ m/s"
+    },
+    {
+     "id": "B",
+     "text": "2.26 × 10⁸ m/s"
+    },
+    {
+     "id": "C",
+     "text": "3.0 × 10⁸ m/s"
+    },
+    {
+     "id": "D",
+     "text": "1.33 × 10⁸ m/s"
+    }
+   ],
+   "answer": "B",
+   "explanation": "v = c/n = 3 × 10⁸ / 1.33 ≈ 2.26 × 10⁸ m/s. Light is slower in water.",
+   "sub": "Speed of light in media",
+   "obj": "Use n = c/v",
+   "secs": 195
+  },
+  {
+   "code": "Q-RI-03",
+   "concept": "refractive-index",
+   "d": 1,
+   "type": "conceptual",
+   "prompt": "‘Optically denser medium’ means a medium with:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Greater mass density"
+    },
+    {
+     "id": "B",
+     "text": "Higher refractive index"
+    },
+    {
+     "id": "C",
+     "text": "Lower refractive index"
+    },
+    {
+     "id": "D",
+     "text": "Greater thickness"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Optical density refers to refractive index, not mass density. Kerosene has lower mass density than water but higher refractive index.",
+   "dm": {
+    "A": "M-RI-DENSITY"
+   },
+   "mis": [
+    "M-RI-DENSITY"
+   ],
+   "sub": "Optical density",
+   "obj": "Distinguish optical and mass density",
+   "reason": true,
+   "secs": 60
+  },
+  {
+   "code": "Q-LEN-01",
+   "concept": "lenses",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "Parallel rays strike a convex lens parallel to its principal axis. After refraction they:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Diverge as if from the focus"
+    },
+    {
+     "id": "B",
+     "text": "Converge at the principal focus"
+    },
+    {
+     "id": "C",
+     "text": "Pass undeviated"
+    },
+    {
+     "id": "D",
+     "text": "Reflect back"
+    }
+   ],
+   "answer": "B",
+   "explanation": "A convex lens converges parallel rays to its principal focus.",
+   "sub": "Convex & concave lenses",
+   "obj": "Describe the action of a convex lens",
+   "diag": true,
+   "secs": 40
+  },
+  {
+   "code": "Q-LEN-02",
+   "concept": "lenses",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "An object is placed beyond 2F of a convex lens. The image formed is:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Virtual, erect and magnified"
+    },
+    {
+     "id": "B",
+     "text": "Real, inverted and diminished, between F and 2F"
+    },
+    {
+     "id": "C",
+     "text": "Real, inverted and magnified, beyond 2F"
+    },
+    {
+     "id": "D",
+     "text": "Real, erect and diminished"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Beyond 2F the image is real, inverted and diminished and lies between F and 2F on the other side (the working of a camera).",
+   "dm": {
+    "A": "M-OBJ-IMG"
+   },
+   "mis": [
+    "M-OBJ-IMG"
+   ],
+   "sub": "Image formation",
+   "obj": "Predict image from object position",
+   "reason": true,
+   "hints": [
+    "Recall the table: object position → image position, size and nature.",
+    "Beyond 2F, is the object close to the lens or far from it? A far object gives a smaller image.",
+    "Real images form on the other side of the lens and are inverted."
+   ],
+   "secs": 69
+  },
+  {
+   "code": "Q-LEN-03",
+   "concept": "lenses",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "Which statement about virtual images is correct?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A virtual image is always inverted"
+    },
+    {
+     "id": "B",
+     "text": "A virtual image cannot be caught on a screen because rays only appear to meet"
+    },
+    {
+     "id": "C",
+     "text": "A virtual image forms when the object is beyond 2F of a convex lens"
+    },
+    {
+     "id": "D",
+     "text": "A virtual image is always smaller than the object"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Virtual images are formed where rays only appear to meet, so they cannot be projected. Single-lens virtual images are erect and may be magnified.",
+   "dm": {
+    "A": "M-VIRT-INV",
+    "C": "M-OBJ-IMG"
+   },
+   "mis": [
+    "M-VIRT-INV",
+    "M-OBJ-IMG"
+   ],
+   "sub": "Real vs virtual images",
+   "obj": "Separate image nature from orientation",
+   "reason": true,
+   "secs": 69
+  },
+  {
+   "code": "Q-LEN-04",
+   "concept": "lenses",
+   "d": 3,
+   "type": "application",
+   "prompt": "A student holds a convex lens as a magnifying glass, with the object between F and the optical centre. The image is:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Real, inverted and magnified"
+    },
+    {
+     "id": "B",
+     "text": "Virtual, erect and magnified"
+    },
+    {
+     "id": "C",
+     "text": "Virtual, inverted and magnified"
+    },
+    {
+     "id": "D",
+     "text": "Real, erect and diminished"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Inside the focal length a convex lens forms a virtual, erect, magnified image on the same side as the object.",
+   "dm": {
+    "C": "M-VIRT-INV"
+   },
+   "mis": [
+    "M-VIRT-INV"
+   ],
+   "sub": "Image formation",
+   "obj": "Apply image rules to a magnifier",
+   "reason": true,
+   "secs": 195
+  },
+  {
+   "code": "Q-LEN-05",
+   "concept": "lenses",
+   "d": 4,
+   "type": "assertion_reasoning",
+   "prompt": "Assertion (A): A concave lens always forms a virtual, erect and diminished image.\nReason (R): A concave lens diverges rays so they never actually meet on the other side.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Both A and R are true and R is the correct explanation of A"
+    },
+    {
+     "id": "B",
+     "text": "Both A and R are true but R is not the correct explanation of A"
+    },
+    {
+     "id": "C",
+     "text": "A is true but R is false"
+    },
+    {
+     "id": "D",
+     "text": "A is false but R is true"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Diverging rays only appear to meet behind the lens, so the image is always virtual, erect and diminished. R explains A.",
+   "sub": "Concave lenses",
+   "obj": "Link lens action to image nature",
+   "reason": true,
+   "secs": 109
+  },
+  {
+   "code": "Q-RAY-01",
+   "concept": "ray-diagrams",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "Which ray passes through a thin convex lens without deviation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ray parallel to the principal axis"
+    },
+    {
+     "id": "B",
+     "text": "Ray through the principal focus"
+    },
+    {
+     "id": "C",
+     "text": "Ray through the optical centre"
+    },
+    {
+     "id": "D",
+     "text": "Ray at the edge of the lens"
+    }
+   ],
+   "answer": "C",
+   "explanation": "A ray through the optical centre of a thin lens goes straight.",
+   "sub": "Principal rays",
+   "obj": "Recall the three principal rays",
+   "diag": true,
+   "secs": 46
+  },
+  {
+   "code": "Q-RAY-02",
+   "concept": "ray-diagrams",
+   "d": 3,
+   "type": "application",
+   "prompt": "A ray parallel to the principal axis strikes a convex lens. After refraction it:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Passes through the focus on the other side"
+    },
+    {
+     "id": "B",
+     "text": "Passes through the optical centre"
+    },
+    {
+     "id": "C",
+     "text": "Returns parallel to the axis"
+    },
+    {
+     "id": "D",
+     "text": "Diverges as if from the focus on the same side"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Parallel rays converge at the principal focus on the far side of a convex lens — this is one of the principal rays used to locate images.",
+   "sub": "Locating images",
+   "obj": "Trace a principal ray correctly",
+   "secs": 195
+  },
+  {
+   "code": "Q-LF-01",
+   "concept": "lens-formula",
+   "d": 1,
+   "type": "conceptual",
+   "prompt": "In the lens formula 1/v − 1/u = 1/f, what does v represent?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Distance of the object from the lens"
+    },
+    {
+     "id": "B",
+     "text": "Distance of the image from the optical centre"
+    },
+    {
+     "id": "C",
+     "text": "Focal length"
+    },
+    {
+     "id": "D",
+     "text": "Magnification"
+    }
+   ],
+   "answer": "B",
+   "explanation": "v is the image distance measured from the optical centre; u is the object distance and f the focal length.",
+   "sub": "Image distance",
+   "obj": "Identify the quantities in the lens formula",
+   "hints": [
+    "Recall the formula: 1/v − 1/u = 1/f.",
+    "u is for the object. Which letter is left for the image?",
+    "v = image distance from the optical centre."
+   ],
+   "secs": 60
+  },
+  {
+   "code": "Q-LF-02",
+   "concept": "lens-formula",
+   "d": 1,
+   "type": "conceptual",
+   "prompt": "By the New Cartesian sign convention, the object distance u for a real object placed in front of a lens is:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Positive"
+    },
+    {
+     "id": "B",
+     "text": "Negative"
+    },
+    {
+     "id": "C",
+     "text": "Zero"
+    },
+    {
+     "id": "D",
+     "text": "Infinite"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Distances measured against the direction of incident light are negative, and a real object is on the side the light comes from, so u is negative.",
+   "dm": {
+    "A": "M-SIGN-CONV"
+   },
+   "mis": [
+    "M-SIGN-CONV"
+   ],
+   "sub": "Sign convention",
+   "obj": "Apply the sign convention to u",
+   "reason": true,
+   "secs": 60
+  },
+  {
+   "code": "Q-LF-03",
+   "concept": "lens-formula",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "An object is placed 30 cm from a convex lens of focal length 10 cm. Find the image distance (in cm, with sign).",
+   "answer": "15",
+   "unit": "cm",
+   "explanation": "u = −30 cm, f = +10 cm. 1/v = 1/f + 1/u = 1/10 − 1/30 = 2/30, so v = +15 cm (real image on the opposite side).",
+   "sub": "Image distance",
+   "obj": "Use the lens formula with signs",
+   "diag": true,
+   "mis": [
+    "M-SIGN-CONV"
+   ],
+   "hints": [
+    "Recall the lens formula: 1/v − 1/u = 1/f.",
+    "What values do you know? u = −30 cm (real object), f = +10 cm (convex lens).",
+    "Substitute: 1/v = 1/f + 1/u = 1/10 − 1/30. Now find v."
+   ],
+   "wp": [
+    {
+     "v": -15,
+     "err": "misconception",
+     "m": "M-SIGN-CONV",
+     "note": "Sign of v is wrong — likely u was taken as positive."
+    },
+    {
+     "v": 7.5,
+     "err": "calculation",
+     "note": "Added 1/10 + 1/30 incorrectly."
+    }
+   ],
+   "secs": 143
+  },
+  {
+   "code": "Q-LF-04",
+   "concept": "lens-formula",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "A real object is 40 cm from a convex lens and its real image forms 40 cm on the other side. Find the focal length (in cm).",
+   "answer": "20",
+   "unit": "cm",
+   "explanation": "u = −40, v = +40. 1/f = 1/v − 1/u = 1/40 + 1/40 = 1/20, so f = 20 cm.",
+   "sub": "Image distance",
+   "obj": "Find f from u and v",
+   "hints": [
+    "Recall: 1/v − 1/u = 1/f.",
+    "u = −40 cm and v = +40 cm.",
+    "1/f = 1/40 + 1/40. Remember to take the reciprocal at the end!"
+   ],
+   "wp": [
+    {
+     "v": 0.05,
+     "err": "calculation",
+     "note": "Forgot to invert 1/f."
+    },
+    {
+     "v": 40,
+     "err": "calculation",
+     "note": "Used f = v."
+    }
+   ],
+   "secs": 126
+  },
+  {
+   "code": "Q-LF-05",
+   "concept": "lens-formula",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "A real object 15 cm from a convex lens (f = 10 cm) forms an image. Find the magnification m = v/u.",
+   "answer": "-2",
+   "unit": "",
+   "explanation": "u = −15, f = 10 → 1/v = 1/10 − 1/15 = 1/30, v = 30 cm. m = v/u = 30/(−15) = −2: real, inverted, twice the size.",
+   "sub": "Lens magnification",
+   "obj": "Combine lens formula and magnification",
+   "mis": [
+    "M-SIGN-CONV"
+   ],
+   "wp": [
+    {
+     "v": 2,
+     "err": "misconception",
+     "m": "M-SIGN-CONV",
+     "note": "Magnification sign dropped — real images are inverted (negative m)."
+    }
+   ],
+   "secs": 143
+  },
+  {
+   "code": "Q-LF-06",
+   "concept": "lens-formula",
+   "d": 4,
+   "type": "application",
+   "prompt": "A student wants a real image on a screen that is 3 times the size of the object, using a convex lens of focal length 12 cm. How far from the lens (in cm) should the screen be placed?",
+   "answer": "48",
+   "unit": "cm",
+   "explanation": "m = −3 means v = −3u. Then 1/v − 1/u = 1/12 gives −1/(3u) − 1/u = 1/12 → u = −16 cm and v = +48 cm.",
+   "sub": "Lens magnification",
+   "obj": "Solve a multi-step lens problem",
+   "wp": [
+    {
+     "v": 16,
+     "err": "calculation",
+     "note": "This is the object distance, not the screen distance."
+    },
+    {
+     "v": 36,
+     "err": "calculation",
+     "note": "Used v = 3f."
+    }
+   ],
+   "secs": 218
+  },
+  {
+   "code": "Q-LF-07",
+   "concept": "lens-formula",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "A real object is 0.5 m from a convex lens of focal length 20 cm. Find the image distance (in cm).",
+   "answer": "33.3",
+   "unit": "cm",
+   "explanation": "Convert first: u = −0.5 m = −50 cm. 1/v = 1/20 − 1/50 = 3/100 → v = 33.3 cm.",
+   "sub": "Unit consistency",
+   "obj": "Convert units before substituting",
+   "mis": [
+    "M-UNITS-CM"
+   ],
+   "tol": 0.03,
+   "hints": [
+    "Recall: 1/v − 1/u = 1/f.",
+    "What values do you know — and are they in the same unit?",
+    "Convert 0.5 m to cm, then substitute."
+   ],
+   "wp": [
+    {
+     "v": -0.51,
+     "err": "misconception",
+     "m": "M-UNITS-CM",
+     "note": "Mixed metres and centimetres inside one formula."
+    }
+   ],
+   "secs": 143
+  },
+  {
+   "code": "Q-POW-01",
+   "concept": "power-of-lens",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "Lens X has a focal length of 50 cm and lens Y has a focal length of 20 cm. Which lens has the greater power?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Lens X, because its focal length is greater"
+    },
+    {
+     "id": "B",
+     "text": "Lens Y, because its focal length is shorter"
+    },
+    {
+     "id": "C",
+     "text": "Both have the same power"
+    },
+    {
+     "id": "D",
+     "text": "It depends on the colour of light only"
+    }
+   ],
+   "answer": "B",
+   "explanation": "P = 1/f. Lens Y: 1/0.20 = 5 D; lens X: 1/0.50 = 2 D. A shorter focal length means a stronger, more powerful lens.",
+   "dm": {
+    "A": "M-POWER-FOCAL",
+    "C": "M-POWER-FOCAL"
+   },
+   "mis": [
+    "M-POWER-FOCAL"
+   ],
+   "sub": "Focal length and power",
+   "obj": "Compare lens power from focal lengths",
+   "diag": true,
+   "reason": true,
+   "hints": [
+    "Recall P = 1/f.",
+    "Compute 1/f for each lens in metres.",
+    "Compare the two powers — which is larger?"
+   ],
+   "secs": 69
+  },
+  {
+   "code": "Q-POW-02",
+   "concept": "power-of-lens",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "Find the power (in dioptres) of a convex lens of focal length 25 cm.",
+   "answer": "4",
+   "unit": "D",
+   "explanation": "Convert f = 25 cm = 0.25 m. P = 1/f = 1/0.25 = +4 D.",
+   "sub": "Dioptre",
+   "obj": "Compute power with f in metres",
+   "mis": [
+    "M-UNITS-CM"
+   ],
+   "hints": [
+    "Recall P = 1/f, with f in METRES.",
+    "What do you know? f = 25 cm. Convert it to metres.",
+    "Substitute f = 0.25 m into P = 1/f."
+   ],
+   "wp": [
+    {
+     "v": 0.04,
+     "err": "misconception",
+     "m": "M-UNITS-CM",
+     "note": "Used f in centimetres."
+    },
+    {
+     "v": 0.25,
+     "err": "calculation",
+     "note": "Gave f in metres instead of the power."
+    }
+   ],
+   "secs": 126
+  },
+  {
+   "code": "Q-POW-03",
+   "concept": "power-of-lens",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "The SI unit of the power of a lens is:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Watt"
+    },
+    {
+     "id": "B",
+     "text": "Dioptre"
+    },
+    {
+     "id": "C",
+     "text": "Metre"
+    },
+    {
+     "id": "D",
+     "text": "Joule"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Lens power is measured in dioptres (D), where 1 D = 1 m⁻¹.",
+   "sub": "Dioptre",
+   "obj": "Recall the unit of lens power",
+   "secs": 40
+  },
+  {
+   "code": "Q-POW-04",
+   "concept": "power-of-lens",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "A concave lens has a power of −2.5 D. Find its focal length (in cm, with sign).",
+   "answer": "-40",
+   "unit": "cm",
+   "explanation": "f = 1/P = 1/(−2.5) = −0.4 m = −40 cm. Concave lenses have negative focal length.",
+   "sub": "Focal length and power",
+   "obj": "Invert power to focal length with sign",
+   "mis": [
+    "M-POWER-FOCAL"
+   ],
+   "wp": [
+    {
+     "v": 40,
+     "err": "misconception",
+     "m": "M-SIGN-CONV",
+     "note": "Sign dropped — a concave lens has negative f."
+    },
+    {
+     "v": -0.4,
+     "err": "calculation",
+     "note": "Left the answer in metres."
+    }
+   ],
+   "secs": 143
+  },
+  {
+   "code": "Q-POW-05",
+   "concept": "power-of-lens",
+   "d": 4,
+   "type": "application",
+   "prompt": "Two thin lenses of powers +3 D and −1 D are placed in contact. What is the focal length of the combination (in cm)?",
+   "answer": "50",
+   "unit": "cm",
+   "explanation": "P = P₁ + P₂ = 3 − 1 = +2 D, so f = 1/2 = 0.5 m = 50 cm.",
+   "sub": "Combination of lenses",
+   "obj": "Add powers of lenses in contact",
+   "wp": [
+    {
+     "v": 33.3,
+     "err": "calculation",
+     "note": "Used only the +3 D lens."
+    }
+   ],
+   "secs": 218
+  },
+  {
+   "code": "Q-EYE-01",
+   "concept": "eye-structure",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "Which part of the eye controls the amount of light entering it?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Cornea"
+    },
+    {
+     "id": "B",
+     "text": "Iris"
+    },
+    {
+     "id": "C",
+     "text": "Retina"
+    },
+    {
+     "id": "D",
+     "text": "Optic nerve"
+    }
+   ],
+   "answer": "B",
+   "explanation": "The iris adjusts the size of the pupil and so controls how much light enters.",
+   "sub": "Cornea & iris",
+   "obj": "Name the function of the iris",
+   "diag": true,
+   "secs": 40
+  },
+  {
+   "code": "Q-EYE-02",
+   "concept": "eye-structure",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "Most of the refraction of light entering the human eye takes place at the:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Eye lens"
+    },
+    {
+     "id": "B",
+     "text": "Outer surface of the cornea"
+    },
+    {
+     "id": "C",
+     "text": "Retina"
+    },
+    {
+     "id": "D",
+     "text": "Iris"
+    }
+   ],
+   "answer": "B",
+   "explanation": "The cornea provides most of the eye's refracting power; the lens fine-tunes focus.",
+   "sub": "Cornea & iris",
+   "obj": "Locate where refraction occurs in the eye",
+   "secs": 46
+  },
+  {
+   "code": "Q-ACC-01",
+   "concept": "accommodation",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "How does the human eye focus on a nearby object?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The eye lens moves forward away from the retina"
+    },
+    {
+     "id": "B",
+     "text": "Ciliary muscles make the lens thicker, shortening its focal length"
+    },
+    {
+     "id": "C",
+     "text": "The pupil becomes much smaller to sharpen the image"
+    },
+    {
+     "id": "D",
+     "text": "The retina moves towards the lens"
+    }
+   ],
+   "answer": "B",
+   "explanation": "The ciliary muscles contract, increasing the curvature of the lens (thicker), which reduces its focal length so near objects focus on the retina.",
+   "dm": {
+    "A": "M-EYE-LENS-MOVE",
+    "D": "M-EYE-LENS-MOVE"
+   },
+   "mis": [
+    "M-EYE-LENS-MOVE"
+   ],
+   "sub": "Ciliary muscles",
+   "obj": "Explain accommodation",
+   "diag": true,
+   "reason": true,
+   "secs": 69
+  },
+  {
+   "code": "Q-ACC-02",
+   "concept": "accommodation",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "The least distance of distinct vision for a young adult with normal vision is about:",
+   "options": [
+    {
+     "id": "A",
+     "text": "10 cm"
+    },
+    {
+     "id": "B",
+     "text": "25 cm"
+    },
+    {
+     "id": "C",
+     "text": "1 m"
+    },
+    {
+     "id": "D",
+     "text": "Infinity"
+    }
+   ],
+   "answer": "B",
+   "explanation": "The near point of a normal eye is about 25 cm.",
+   "sub": "Near and far point",
+   "obj": "Recall near and far points",
+   "secs": 46
+  },
+  {
+   "code": "Q-VIS-01",
+   "concept": "vision-defects",
+   "d": 3,
+   "type": "conceptual",
+   "prompt": "A person cannot see distant objects clearly. Which lens will correct this defect?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Convex lens"
+    },
+    {
+     "id": "B",
+     "text": "Concave lens"
+    },
+    {
+     "id": "C",
+     "text": "Cylindrical lens"
+    },
+    {
+     "id": "D",
+     "text": "Plane glass"
+    }
+   ],
+   "answer": "B",
+   "explanation": "This is myopia: the image forms in front of the retina. A concave (diverging) lens corrects it.",
+   "dm": {
+    "A": "M-MYOPIA-CONVEX"
+   },
+   "mis": [
+    "M-MYOPIA-CONVEX"
+   ],
+   "sub": "Myopia",
+   "obj": "Choose the lens that corrects myopia",
+   "diag": true,
+   "reason": true,
+   "secs": 78
+  },
+  {
+   "code": "Q-VIS-02",
+   "concept": "vision-defects",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "A myopic person's far point is 80 cm. Find the power (in dioptres, with sign) of the lens that lets them see distant objects.",
+   "answer": "-1.25",
+   "unit": "D",
+   "explanation": "The lens must form an image at the far point: f = −80 cm = −0.8 m. P = 1/f = −1.25 D.",
+   "sub": "Corrective lenses",
+   "obj": "Compute corrective power",
+   "tol": 0.03,
+   "mis": [
+    "M-MYOPIA-CONVEX",
+    "M-UNITS-CM"
+   ],
+   "wp": [
+    {
+     "v": 1.25,
+     "err": "misconception",
+     "m": "M-MYOPIA-CONVEX",
+     "note": "Positive power — a convex lens was chosen."
+    },
+    {
+     "v": -0.0125,
+     "err": "misconception",
+     "m": "M-UNITS-CM",
+     "note": "Used cm instead of metres."
+    }
+   ],
+   "secs": 143
+  },
+  {
+   "code": "Q-VIS-03",
+   "concept": "vision-defects",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "In hypermetropia the image of a nearby object is formed:",
+   "options": [
+    {
+     "id": "A",
+     "text": "On the retina"
+    },
+    {
+     "id": "B",
+     "text": "In front of the retina"
+    },
+    {
+     "id": "C",
+     "text": "Behind the retina"
+    },
+    {
+     "id": "D",
+     "text": "On the cornea"
+    }
+   ],
+   "answer": "C",
+   "explanation": "The eye is too weak (or too short), so the image falls behind the retina; a convex lens corrects it.",
+   "sub": "Hypermetropia",
+   "obj": "Locate the image in hypermetropia",
+   "secs": 46
+  },
+  {
+   "code": "Q-DIS-01",
+   "concept": "dispersion-scattering",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "What does a glass prism do to a beam of white light?",
+   "options": [
+    {
+     "id": "A",
+     "text": "It adds colours to the white light"
+    },
+    {
+     "id": "B",
+     "text": "It splits it into its component colours because each colour bends by a different amount"
+    },
+    {
+     "id": "C",
+     "text": "It makes all colours travel at the same speed"
+    },
+    {
+     "id": "D",
+     "text": "It absorbs all colours except violet"
+    }
+   ],
+   "answer": "B",
+   "explanation": "White light already contains all colours; each is refracted differently, so the prism disperses them (violet bends most).",
+   "dm": {
+    "A": "M-DISP-CREATES"
+   },
+   "mis": [
+    "M-DISP-CREATES"
+   ],
+   "sub": "Dispersion by prism",
+   "obj": "Explain dispersion",
+   "diag": true,
+   "reason": true,
+   "secs": 69
+  },
+  {
+   "code": "Q-DIS-02",
+   "concept": "dispersion-scattering",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "The clear sky appears blue because:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Air molecules scatter blue light more strongly than red"
+    },
+    {
+     "id": "B",
+     "text": "The sky reflects the colour of the sea"
+    },
+    {
+     "id": "C",
+     "text": "Blue light travels fastest in a vacuum"
+    },
+    {
+     "id": "D",
+     "text": "Dust absorbs red light"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Shorter wavelengths (blue) are scattered more strongly by air molecules.",
+   "sub": "Scattering of light",
+   "obj": "Explain the blue sky",
+   "secs": 46
+  },
+  {
+   "code": "Q-CUR-01",
+   "concept": "electric-current",
+   "d": 1,
+   "type": "conceptual",
+   "prompt": "In a simple series circuit, current flows through a bulb. Compared with the current entering the bulb, the current leaving it is:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Less, because the bulb uses some"
+    },
+    {
+     "id": "B",
+     "text": "The same"
+    },
+    {
+     "id": "C",
+     "text": "More"
+    },
+    {
+     "id": "D",
+     "text": "Zero"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Charge is conserved: current is the same at every point in a series loop. The bulb transfers energy, not charge.",
+   "dm": {
+    "A": "M-CURRENT-USED"
+   },
+   "mis": [
+    "M-CURRENT-USED"
+   ],
+   "sub": "Charge & current",
+   "obj": "State that series current is constant",
+   "diag": true,
+   "reason": true,
+   "secs": 60
+  },
+  {
+   "code": "Q-CUR-02",
+   "concept": "electric-current",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "A charge of 120 C flows through a wire in 2 minutes. What is the current (in A)?",
+   "answer": "1",
+   "unit": "A",
+   "explanation": "I = Q/t = 120 C / 120 s = 1 A. Time must be in seconds.",
+   "sub": "Charge & current",
+   "obj": "Use I = Q/t with SI units",
+   "wp": [
+    {
+     "v": 60,
+     "err": "calculation",
+     "note": "Used minutes instead of seconds."
+    }
+   ],
+   "secs": 126
+  },
+  {
+   "code": "Q-OHM-01",
+   "concept": "ohms-law",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "A 10 Ω resistor is connected across a 5 V battery. What current flows (in A)?",
+   "answer": "0.5",
+   "unit": "A",
+   "explanation": "I = V/R = 5/10 = 0.5 A.",
+   "sub": "Applying V = IR",
+   "obj": "Use Ohm's law to find current",
+   "diag": true,
+   "wp": [
+    {
+     "v": 2,
+     "err": "calculation",
+     "note": "Divided R by V."
+    },
+    {
+     "v": 50,
+     "err": "calculation",
+     "note": "Multiplied V and R."
+    }
+   ],
+   "secs": 126
+  },
+  {
+   "code": "Q-OHM-02",
+   "concept": "ohms-law",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "A student says: ‘When the voltage across an ohmic conductor doubles, its resistance doubles.’ This statement is:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Correct, since R = V/I"
+    },
+    {
+     "id": "B",
+     "text": "Incorrect — resistance stays constant while the current doubles"
+    },
+    {
+     "id": "C",
+     "text": "Correct only for metals"
+    },
+    {
+     "id": "D",
+     "text": "Incorrect — the current halves"
+    }
+   ],
+   "answer": "B",
+   "explanation": "R is a property of the conductor. Doubling V doubles I, so R = V/I is unchanged.",
+   "dm": {
+    "A": "M-OHM-DEPENDS"
+   },
+   "mis": [
+    "M-OHM-DEPENDS"
+   ],
+   "sub": "Ohmic conductors",
+   "obj": "Distinguish resistance from V and I",
+   "reason": true,
+   "secs": 69
+  },
+  {
+   "code": "Q-OHM-03",
+   "concept": "ohms-law",
+   "d": 3,
+   "type": "mcq",
+   "prompt": "The V–I graph of an ohmic conductor at constant temperature is:",
+   "options": [
+    {
+     "id": "A",
+     "text": "A curve bending upward"
+    },
+    {
+     "id": "B",
+     "text": "A straight line through the origin"
+    },
+    {
+     "id": "C",
+     "text": "A horizontal line"
+    },
+    {
+     "id": "D",
+     "text": "A straight line not through the origin"
+    }
+   ],
+   "answer": "B",
+   "explanation": "V ∝ I gives a straight line through the origin whose slope is R.",
+   "sub": "V–I relationship",
+   "obj": "Read an ohmic V–I graph",
+   "secs": 52
+  },
+  {
+   "code": "Q-RES-01",
+   "concept": "resistance",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "Two copper wires have the same length. Wire A has diameter 1 mm and wire B has diameter 2 mm. Which statement is correct?",
+   "options": [
+    {
+     "id": "A",
+     "text": "B has more resistance because it has more material"
+    },
+    {
+     "id": "B",
+     "text": "B has less resistance, one quarter of A's"
+    },
+    {
+     "id": "C",
+     "text": "Both have the same resistance"
+    },
+    {
+     "id": "D",
+     "text": "B has half the resistance of A"
+    }
+   ],
+   "answer": "B",
+   "explanation": "R = ρL/A and area ∝ d². B's area is 4× A's, so its resistance is one quarter.",
+   "dm": {
+    "A": "M-RES-THICK"
+   },
+   "mis": [
+    "M-RES-THICK"
+   ],
+   "sub": "Factors affecting resistance",
+   "obj": "Relate resistance to cross-sectional area",
+   "diag": true,
+   "reason": true,
+   "secs": 69
+  },
+  {
+   "code": "Q-RES-02",
+   "concept": "resistance",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "A wire of resistance 8 Ω is stretched uniformly to twice its length (volume unchanged). What is its new resistance (in Ω)?",
+   "answer": "32",
+   "unit": "Ω",
+   "explanation": "Doubling length halves the area, so R = ρL/A becomes 2 × 2 = 4 times larger: 32 Ω.",
+   "sub": "Resistivity",
+   "obj": "Reason about stretching a wire",
+   "wp": [
+    {
+     "v": 16,
+     "err": "calculation",
+     "note": "Only the length effect was counted; area also halves."
+    }
+   ],
+   "secs": 143
+  },
+  {
+   "code": "Q-RES-03",
+   "concept": "resistance",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "The SI unit of resistivity is:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ω"
+    },
+    {
+     "id": "B",
+     "text": "Ω m"
+    },
+    {
+     "id": "C",
+     "text": "Ω/m"
+    },
+    {
+     "id": "D",
+     "text": "S"
+    }
+   ],
+   "answer": "B",
+   "explanation": "ρ = RA/L, so the unit is Ω × m² / m = Ω m.",
+   "sub": "Resistivity",
+   "obj": "Recall the unit of resistivity",
+   "secs": 40
+  },
+  {
+   "code": "Q-SP-01",
+   "concept": "series-parallel",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "Two resistors of 6 Ω and 3 Ω are connected in parallel. What is the equivalent resistance (in Ω)?",
+   "answer": "2",
+   "unit": "Ω",
+   "explanation": "1/R = 1/6 + 1/3 = 3/6 = 1/2, so R = 2 Ω.",
+   "sub": "Parallel combination",
+   "obj": "Compute parallel resistance",
+   "diag": true,
+   "mis": [
+    "M-PARALLEL-ADD"
+   ],
+   "hints": [
+    "Recall: 1/R = 1/R₁ + 1/R₂ for parallel.",
+    "What do you know? R₁ = 6 Ω, R₂ = 3 Ω.",
+    "Add the reciprocals, then invert."
+   ],
+   "wp": [
+    {
+     "v": 9,
+     "err": "misconception",
+     "m": "M-PARALLEL-ADD",
+     "note": "Resistances were added as if in series."
+    },
+    {
+     "v": 0.5,
+     "err": "calculation",
+     "note": "Forgot to invert 1/R."
+    }
+   ],
+   "secs": 126
+  },
+  {
+   "code": "Q-SP-02",
+   "concept": "series-parallel",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "Resistors of 6 Ω and 12 Ω are in series with a 9 V battery. What is the current (in A)?",
+   "answer": "0.5",
+   "unit": "A",
+   "explanation": "R = 6 + 12 = 18 Ω, I = V/R = 9/18 = 0.5 A.",
+   "sub": "Series combination",
+   "obj": "Combine series resistors then apply Ohm's law",
+   "wp": [
+    {
+     "v": 1.5,
+     "err": "calculation",
+     "note": "Used only the 6 Ω resistor."
+    }
+   ],
+   "secs": 143
+  },
+  {
+   "code": "Q-SP-03",
+   "concept": "series-parallel",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "Another resistor is connected in parallel to an existing circuit. The total resistance:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Increases"
+    },
+    {
+     "id": "B",
+     "text": "Decreases"
+    },
+    {
+     "id": "C",
+     "text": "Stays the same"
+    },
+    {
+     "id": "D",
+     "text": "Becomes infinite"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Each parallel branch adds another path for current, so the equivalent resistance decreases.",
+   "dm": {
+    "A": "M-PARALLEL-ADD"
+   },
+   "mis": [
+    "M-PARALLEL-ADD"
+   ],
+   "sub": "Equivalent resistance",
+   "obj": "Predict the effect of extra parallel branches",
+   "reason": true,
+   "secs": 69
+  },
+  {
+   "code": "Q-PWR-01",
+   "concept": "electric-power",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "A 60 W bulb works on a 220 V supply. Find the current drawn (in A, 2 decimals).",
+   "answer": "0.27",
+   "unit": "A",
+   "explanation": "I = P/V = 60/220 ≈ 0.27 A.",
+   "sub": "Power formulas",
+   "obj": "Use P = VI",
+   "diag": true,
+   "tol": 0.04,
+   "wp": [
+    {
+     "v": 3.67,
+     "err": "calculation",
+     "note": "Divided V by P."
+    }
+   ],
+   "secs": 126
+  },
+  {
+   "code": "Q-PWR-02",
+   "concept": "electric-power",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "A 1000 W heater runs for 3 hours. How much energy does it use (in kWh)?",
+   "answer": "3",
+   "unit": "kWh",
+   "explanation": "E = P × t = 1 kW × 3 h = 3 kWh.",
+   "sub": "Energy and kWh",
+   "obj": "Compute energy in kWh",
+   "wp": [
+    {
+     "v": 3000,
+     "err": "calculation",
+     "note": "Left power in watts (this is Wh)."
+    }
+   ],
+   "secs": 143
+  },
+  {
+   "code": "Q-PWR-03",
+   "concept": "electric-power",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "Bulb A has resistance 60 Ω and bulb B has resistance 120 Ω. Both are connected to the same 120 V supply. Which one dissipates more power?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Bulb B, because it has more resistance"
+    },
+    {
+     "id": "B",
+     "text": "Bulb A, because P = V²/R"
+    },
+    {
+     "id": "C",
+     "text": "Both the same"
+    },
+    {
+     "id": "D",
+     "text": "Cannot be determined"
+    }
+   ],
+   "answer": "B",
+   "explanation": "At constant voltage P = V²/R, so the bulb with the SMALLER resistance (bulb A: 240 W vs 120 W) dissipates more power.",
+   "dm": {
+    "A": "M-POWER-R"
+   },
+   "mis": [
+    "M-POWER-R"
+   ],
+   "sub": "Power formulas",
+   "obj": "Choose the right power formula",
+   "reason": true,
+   "secs": 69
+  },
+  {
+   "code": "Q-HEAT-01",
+   "concept": "heating-effect",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "A current of 2 A flows through a 10 Ω resistor for 5 s. How much heat is produced (in J)?",
+   "answer": "200",
+   "unit": "J",
+   "explanation": "H = I²Rt = 4 × 10 × 5 = 200 J.",
+   "sub": "Joule's law",
+   "obj": "Apply H = I²Rt",
+   "diag": true,
+   "wp": [
+    {
+     "v": 100,
+     "err": "calculation",
+     "note": "Used I instead of I²."
+    }
+   ],
+   "secs": 126
+  },
+  {
+   "code": "Q-MF-01",
+   "concept": "magnetic-field",
+   "d": 1,
+   "type": "conceptual",
+   "prompt": "Which statement about magnetic field lines is correct?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Two field lines can cross where the field is strongest"
+    },
+    {
+     "id": "B",
+     "text": "Field lines never intersect; closer lines mean a stronger field"
+    },
+    {
+     "id": "C",
+     "text": "The field exists only at the poles"
+    },
+    {
+     "id": "D",
+     "text": "Field lines start and end at the same pole"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Field lines never intersect, and their density shows the strength of the field.",
+   "dm": {
+    "A": "M-FIELD-CROSS",
+    "C": "M-FIELD-CROSS"
+   },
+   "mis": [
+    "M-FIELD-CROSS"
+   ],
+   "sub": "Field lines",
+   "obj": "State properties of field lines",
+   "diag": true,
+   "reason": true,
+   "secs": 60
+  },
+  {
+   "code": "Q-MF-02",
+   "concept": "magnetic-field",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "Outside a bar magnet, magnetic field lines go from:",
+   "options": [
+    {
+     "id": "A",
+     "text": "South to north"
+    },
+    {
+     "id": "B",
+     "text": "North to south"
+    },
+    {
+     "id": "C",
+     "text": "East to west"
+    },
+    {
+     "id": "D",
+     "text": "Centre to the poles"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Outside the magnet, field lines emerge from the north pole and enter the south pole (they form closed loops inside).",
+   "sub": "Bar magnet",
+   "obj": "Give the direction of field lines",
+   "secs": 46
+  },
+  {
+   "code": "Q-FCW-01",
+   "concept": "field-current-wire",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "A long straight wire carries current vertically upward. The magnetic field lines around it are:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Straight lines parallel to the wire"
+    },
+    {
+     "id": "B",
+     "text": "Concentric circles in a horizontal plane around the wire"
+    },
+    {
+     "id": "C",
+     "text": "Straight lines radiating outward"
+    },
+    {
+     "id": "D",
+     "text": "There is no magnetic field"
+    }
+   ],
+   "answer": "B",
+   "explanation": "By Oersted's discovery and the right-hand thumb rule, the field lines are concentric circles around the wire.",
+   "sub": "Right-hand thumb rule",
+   "obj": "Describe the field around a straight wire",
+   "diag": true,
+   "secs": 46
+  },
+  {
+   "code": "Q-FCW-02",
+   "concept": "field-current-wire",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "The magnetic field near a straight current-carrying wire becomes stronger when:",
+   "options": [
+    {
+     "id": "A",
+     "text": "The current decreases"
+    },
+    {
+     "id": "B",
+     "text": "The distance from the wire increases"
+    },
+    {
+     "id": "C",
+     "text": "The current increases or the point is closer to the wire"
+    },
+    {
+     "id": "D",
+     "text": "The wire is made thinner at constant current only"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Field strength grows with current and falls with distance from the wire.",
+   "sub": "Right-hand thumb rule",
+   "obj": "Identify factors affecting field strength",
+   "secs": 46
+  },
+  {
+   "code": "Q-FOC-01",
+   "concept": "force-on-conductor",
+   "d": 3,
+   "type": "conceptual",
+   "prompt": "The force on a current-carrying conductor in a magnetic field is maximum when the current is:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parallel to the field"
+    },
+    {
+     "id": "B",
+     "text": "Perpendicular to the field"
+    },
+    {
+     "id": "C",
+     "text": "At 45° to the field only"
+    },
+    {
+     "id": "D",
+     "text": "Zero"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Force is greatest when current ⟂ field and zero when they are parallel.",
+   "dm": {
+    "A": "M-FLEMING"
+   },
+   "mis": [
+    "M-FLEMING"
+   ],
+   "sub": "Direction of force",
+   "obj": "Relate force to orientation",
+   "diag": true,
+   "reason": true,
+   "secs": 78
+  },
+  {
+   "code": "Q-FOC-02",
+   "concept": "force-on-conductor",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "In Fleming's left-hand rule, the thumb, forefinger and middle finger respectively represent:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Current, field, force"
+    },
+    {
+     "id": "B",
+     "text": "Force, field, current"
+    },
+    {
+     "id": "C",
+     "text": "Field, force, current"
+    },
+    {
+     "id": "D",
+     "text": "Force, current, field"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Thumb = force (motion), forefinger = field, middle finger = current.",
+   "sub": "Fleming's left-hand rule",
+   "obj": "Recall Fleming's left-hand rule",
+   "secs": 46
+  },
+  {
+   "code": "Q-MOT-01",
+   "concept": "electric-motor",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "The function of the split-ring commutator in a DC motor is to:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Increase the current"
+    },
+    {
+     "id": "B",
+     "text": "Reverse the current direction in the coil every half rotation"
+    },
+    {
+     "id": "C",
+     "text": "Reduce friction"
+    },
+    {
+     "id": "D",
+     "text": "Convert AC to DC outside the motor"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Reversing the current each half turn keeps the torque in the same rotational direction.",
+   "sub": "Split-ring commutator",
+   "obj": "Explain the role of the commutator",
+   "diag": true,
+   "secs": 46
+  },
+  {
+   "code": "Q-MOT-02",
+   "concept": "electric-motor",
+   "d": 3,
+   "type": "application",
+   "prompt": "Which change would NOT increase the force on the coil of a simple DC motor?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Using a stronger magnet"
+    },
+    {
+     "id": "B",
+     "text": "Increasing the number of turns"
+    },
+    {
+     "id": "C",
+     "text": "Increasing the current"
+    },
+    {
+     "id": "D",
+     "text": "Reducing the number of turns"
+    }
+   ],
+   "answer": "D",
+   "explanation": "Force grows with field strength, current and number of turns; fewer turns weakens the force.",
+   "sub": "Working of motor",
+   "obj": "Identify factors affecting motor torque",
+   "secs": 195
+  },
+  {
+   "code": "Q-IND-01",
+   "concept": "em-induction",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "A strong bar magnet is held stationary inside a coil connected to a galvanometer. The galvanometer shows:",
+   "options": [
+    {
+     "id": "A",
+     "text": "A large steady deflection"
+    },
+    {
+     "id": "B",
+     "text": "A small steady deflection"
+    },
+    {
+     "id": "C",
+     "text": "No deflection"
+    },
+    {
+     "id": "D",
+     "text": "Rapid oscillation"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Induced current needs a changing magnetic flux. A stationary magnet gives none.",
+   "dm": {
+    "A": "M-INDUCTION-STATIC",
+    "B": "M-INDUCTION-STATIC"
+   },
+   "mis": [
+    "M-INDUCTION-STATIC"
+   ],
+   "sub": "Faraday's experiments",
+   "obj": "Identify the condition for induction",
+   "diag": true,
+   "reason": true,
+   "secs": 69
+  },
+  {
+   "code": "Q-IND-02",
+   "concept": "em-induction",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "An induced current is produced in a coil when:",
+   "options": [
+    {
+     "id": "A",
+     "text": "It is placed near a stationary magnet"
+    },
+    {
+     "id": "B",
+     "text": "The magnetic field through it changes"
+    },
+    {
+     "id": "C",
+     "text": "A constant current flows in a nearby wire"
+    },
+    {
+     "id": "D",
+     "text": "It is kept in the dark"
+    }
+   ],
+   "answer": "B",
+   "explanation": "A changing magnetic flux through the coil induces an emf and current.",
+   "sub": "Direction of induced current",
+   "obj": "State the condition for induction",
+   "secs": 46
+  },
+  {
+   "code": "Q-GEN-01",
+   "concept": "ac-dc-generator",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "Mains AC in India has a frequency of 50 Hz. This means its direction reverses:",
+   "options": [
+    {
+     "id": "A",
+     "text": "50 times per second"
+    },
+    {
+     "id": "B",
+     "text": "100 times per second"
+    },
+    {
+     "id": "C",
+     "text": "25 times per second"
+    },
+    {
+     "id": "D",
+     "text": "Once per second"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Each cycle has two reversals, so 50 cycles/s gives 100 reversals per second.",
+   "sub": "Frequency",
+   "obj": "Relate frequency to reversals",
+   "diag": true,
+   "secs": 46
+  },
+  {
+   "code": "Q-GEN-02",
+   "concept": "ac-dc-generator",
+   "d": 3,
+   "type": "mcq",
+   "prompt": "An AC generator differs from a DC generator in that it uses:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Split rings instead of slip rings"
+    },
+    {
+     "id": "B",
+     "text": "Slip rings instead of a split-ring commutator"
+    },
+    {
+     "id": "C",
+     "text": "A stronger magnet"
+    },
+    {
+     "id": "D",
+     "text": "No coil"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Slip rings keep a continuous connection, so the output alternates; a split-ring commutator makes the output unidirectional.",
+   "sub": "AC generator",
+   "obj": "Distinguish AC and DC generators",
+   "secs": 52
+  },
+  {
+   "code": "Q-DOM-01",
+   "concept": "domestic-circuits",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "The earth wire in a household circuit is used to:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Increase the current"
+    },
+    {
+     "id": "B",
+     "text": "Provide a safe path for leakage current to the ground"
+    },
+    {
+     "id": "C",
+     "text": "Reduce power consumption"
+    },
+    {
+     "id": "D",
+     "text": "Carry current to the appliance"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Earthing prevents the metal body of an appliance from becoming live, protecting users from shocks.",
+   "sub": "Earthing",
+   "obj": "Explain the role of earthing",
+   "diag": true,
+   "secs": 40
+  },
+  {
+   "code": "Q-DOM-02",
+   "concept": "domestic-circuits",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "A fuse wire should be made of a material with:",
+   "options": [
+    {
+     "id": "A",
+     "text": "A high melting point and low resistance"
+    },
+    {
+     "id": "B",
+     "text": "A low melting point and high resistance"
+    },
+    {
+     "id": "C",
+     "text": "A high melting point and high resistance"
+    },
+    {
+     "id": "D",
+     "text": "A low melting point and low resistance"
+    }
+   ],
+   "answer": "B",
+   "explanation": "A fuse must melt quickly when current is excessive, so it has a low melting point (and relatively high resistance).",
+   "dm": {
+    "A": "M-FUSE-MELT",
+    "C": "M-FUSE-MELT"
+   },
+   "mis": [
+    "M-FUSE-MELT"
+   ],
+   "sub": "Fuse",
+   "obj": "Choose suitable fuse properties",
+   "reason": true,
+   "secs": 69
+  },
+  {
+   "code": "Q-SHORT-01",
+   "concept": "power-of-lens",
+   "d": 2,
+   "type": "short_answer",
+   "prompt": "State, in words or as a formula, how the power of a lens is related to its focal length (taken in metres).",
+   "keywords": [
+    [
+     "reciprocal",
+     "1/f",
+     "inverse",
+     "p = 1/f",
+     "p=1/f",
+     "one over"
+    ]
+   ],
+   "answer": "P = 1/f",
+   "explanation": "Power is the reciprocal of focal length: P = 1/f with f in metres, so a shorter focal length means greater power.",
+   "sub": "Focal length and power",
+   "obj": "State P = 1/f",
+   "mis": [
+    "M-POWER-FOCAL"
+   ],
+   "reason": true,
+   "secs": 81
+  },
+  {
+   "code": "Q-SHORT-02",
+   "concept": "em-induction",
+   "d": 3,
+   "type": "short_answer",
+   "prompt": "In one sentence: what must happen to the magnetic field through a coil for a current to be induced in it?",
+   "keywords": [
+    [
+     "change",
+     "changing",
+     "vary",
+     "varies",
+     "varying",
+     "moving",
+     "move"
+    ]
+   ],
+   "answer": "The magnetic flux through the coil must change",
+   "explanation": "Electromagnetic induction needs a changing magnetic flux — through relative motion or a changing field.",
+   "sub": "Faraday's experiments",
+   "obj": "State the condition for induction",
+   "mis": [
+    "M-INDUCTION-STATIC"
+   ],
+   "reason": true,
+   "secs": 91
+  },
+  {
+   "code": "Q-X-01",
+   "concept": "power-of-lens",
+   "d": 1,
+   "type": "conceptual",
+   "prompt": "A convex lens has a focal length of +50 cm. What is the optical power of this lens in Dioptres (D), and why?",
+   "options": [
+    {
+     "id": "A",
+     "text": "+2.0 D, because f must be converted to +0.5 m before taking P = 1/f"
+    },
+    {
+     "id": "B",
+     "text": "+0.02 D, because P = 1/f = 1/50 D"
+    },
+    {
+     "id": "C",
+     "text": "+50 D, because optical power equals focal length for a converging lens"
+    },
+    {
+     "id": "D",
+     "text": "-2.0 D, because a convex lens has negative power by convention"
+    }
+   ],
+   "answer": "A",
+   "explanation": "1 Dioptre is the power of a lens of focal length 1 metre. Converting f = +50 cm gives +0.5 m. Therefore, P = 1 / (+0.5 m) = +2.0 D.",
+   "hints": [
+    "Hint 1 (Recall): Recall the definition of optical power: P = 1 / f, where focal length f MUST be expressed in metres.",
+    "Hint 2 (Identify Values): Here focal length f = +50 cm. Convert +50 cm into metres first: f = 50 / 100 = +0.5 m.",
+    "Hint 3 (Substitute): Substitute f = +0.5 m into P = 1 / f → P = 1 / 0.5 = +2.0 D."
+   ],
+   "sub": "Power of a Lens & Focal Length Conversion",
+   "obj": "Connect focal length in cm to optical power in Dioptres using P = 100 / f(cm) with proper sign.",
+   "secs": 60,
+   "dm": {
+    "B": "M-POWER-FOCAL",
+    "C": "M-POWER-FOCAL"
+   },
+   "mis": [
+    "M-POWER-FOCAL"
+   ],
+   "reason": true
+  },
+  {
+   "code": "Q-X-02",
+   "concept": "power-of-lens",
+   "d": 1,
+   "type": "conceptual",
+   "prompt": "Lens A has a focal length of +20 cm and Lens B has a focal length of +40 cm. Which lens has greater optical power and bends parallel light rays more sharply?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Lens A (+5 D), because power is inversely proportional to focal length (P = 1/f)"
+    },
+    {
+     "id": "B",
+     "text": "Lens B (+40 D), because larger focal length means stronger optical power"
+    },
+    {
+     "id": "C",
+     "text": "Both have equal power because both are convex lenses"
+    },
+    {
+     "id": "D",
+     "text": "Lens A (+0.05 D), because 1/20 is smaller than 1/40"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Optical power P = 1/f(m) is inversely proportional to focal length. Lens A (f = 0.2 m) has a power of +5 D and converges rays closer to the optical centre than Lens B (f = 0.4 m, P = +2.5 D).",
+   "hints": [
+    "Hint 1 (Recall): Optical power measures the degree of convergence of light rays: P = 1 / f(m) = 100 / f(cm).",
+    "Hint 2 (Identify Values): For Lens A, f_A = 20 cm = 0.2 m. For Lens B, f_B = 40 cm = 0.4 m.",
+    "Hint 3 (Substitute): P_A = 100 / 20 = +5 D, whereas P_B = 100 / 40 = +2.5 D. Shorter focal length means higher power."
+   ],
+   "sub": "Comparing Power vs Focal Length of Two Lenses",
+   "obj": "Resolve the misconception between focal length magnitude and optical converging power.",
+   "secs": 60,
+   "dm": {
+    "B": "M-POWER-FOCAL",
+    "D": "M-POWER-FOCAL"
+   },
+   "mis": [
+    "M-POWER-FOCAL"
+   ],
+   "reason": true
+  },
+  {
+   "code": "Q-X-03",
+   "concept": "lens-formula",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "An object is placed at a distance of 30 cm from a convex lens of focal length 15 cm. Using the lens formula (1/v - 1/u = 1/f), find the image distance v and state the magnification m.",
+   "options": [
+    {
+     "id": "A",
+     "text": "v = +30 cm, m = -1 (Real, inverted, same size at 2F₂)"
+    },
+    {
+     "id": "B",
+     "text": "v = -30 cm, m = +1 (Virtual, erect, same side as object)"
+    },
+    {
+     "id": "C",
+     "text": "v = +10 cm, m = -0.33 (Using 1/v = 1/15 + 1/30)"
+    },
+    {
+     "id": "D",
+     "text": "v = +15 cm, m = -0.5 (At the principal focus F₂)"
+    }
+   ],
+   "answer": "A",
+   "explanation": "With u = -30 cm and f = +15 cm (notice the object is at 2F₁ = 30 cm), 1/v = 1/f + 1/u = 1/15 - 1/30 = 1/30, so v = +30 cm. Magnification m = v/u = 30/(-30) = -1.",
+   "hints": [
+    "Hint 1 (Recall): The lens formula is 1/v - 1/u = 1/f, which rearranges to 1/v = 1/f + 1/u.",
+    "Hint 2 (Identify Values): Apply Cartesian sign convention: u = -30 cm (in front of lens) and f = +15 cm (convex lens).",
+    "Hint 3 (Substitute): 1/v = 1/15 + 1/(-30) = (2 - 1)/30 = 1/30 → v = +30 cm. Magnification m = v/u = +30/(-30) = -1."
+   ],
+   "sub": "Lens Formula Numerical Calculation",
+   "obj": "Apply Cartesian sign convention accurately to solve 1/v - 1/u = 1/f for a convex lens.",
+   "secs": 95,
+   "dm": {
+    "C": "M-SIGN-CONV",
+    "B": "M-VIRT-INV"
+   },
+   "mis": [
+    "M-SIGN-CONV",
+    "M-VIRT-INV"
+   ],
+   "reason": true
+  },
+  {
+   "code": "Q-X-04",
+   "concept": "lens-formula",
+   "d": 3,
+   "type": "application",
+   "prompt": "An optician prescribes a corrective lens of power +2.5 D. If an object is held 60 cm in front of this lens, at what distance from the lens is the image formed?",
+   "options": [
+    {
+     "id": "A",
+     "text": "v = +120 cm (Since f = +40 cm, 1/v = 1/40 - 1/60 = 1/120)"
+    },
+    {
+     "id": "B",
+     "text": "v = +24 cm (Since 1/v = 1/40 + 1/60 = 5/120)"
+    },
+    {
+     "id": "C",
+     "text": "v = -120 cm (Virtual image on the same side)"
+    },
+    {
+     "id": "D",
+     "text": "v = +40 cm (Image forms directly at principal focus)"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Step 1: From P = +2.5 D, f = 100 / 2.5 = +40 cm. Step 2: With u = -60 cm, 1/v = 1/f + 1/u = 1/40 - 1/60 = (3 - 2)/120 = 1/120. Thus v = +120 cm.",
+   "hints": [
+    "Hint 1 (Recall): First find focal length f from power P = +2.5 D using f(cm) = 100 / P.",
+    "Hint 2 (Identify Values): f = 100 / 2.5 = +40 cm. Object distance u = -60 cm.",
+    "Hint 3 (Substitute): Using 1/v - 1/u = 1/f → 1/v = 1/40 + 1/(-60) = (3 - 2)/120 = 1/120 → v = +120 cm."
+   ],
+   "sub": "Multi-step Power to Image Distance Application",
+   "obj": "Synthesize optical power conversion (P → f) with the lens formula (f, u → v) in a multi-step application problem.",
+   "secs": 120,
+   "dm": {
+    "B": "M-SIGN-CONV"
+   },
+   "mis": [
+    "M-SIGN-CONV",
+    "M-POWER-FOCAL"
+   ],
+   "reason": true
+  },
+  {
+   "code": "Q-X-05",
+   "concept": "lenses",
+   "d": 1,
+   "type": "conceptual",
+   "prompt": "An illuminated candle is placed beyond 2F₁ in front of a convex lens. What are the position and nature of the image formed?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Between F₂ and 2F₂ on the other side; Real, inverted, and diminished"
+    },
+    {
+     "id": "B",
+     "text": "On the same side as the candle; Virtual, erect, and magnified"
+    },
+    {
+     "id": "C",
+     "text": "Beyond 2F₂ on the other side; Real, inverted, and magnified"
+    },
+    {
+     "id": "D",
+     "text": "At F₂; Virtual and point-sized"
+    }
+   ],
+   "answer": "A",
+   "explanation": "When an object is beyond 2F₁ in front of a convex lens, the refracted rays converge between F₂ and 2F₂ on the opposite side. Because the rays physically intersect, the image is real, inverted, and smaller than the object.",
+   "hints": [
+    "Hint 1 (Recall): Trace two rays from an object placed beyond 2F₁ of a converging (convex) lens.",
+    "Hint 2 (Identify Values): Ray 1 parallel to principal axis refracts through F₂; Ray 2 passes straight through optical centre O.",
+    "Hint 3 (Substitute): The two refracted rays actually intersect between F₂ and 2F₂ below the principal axis, producing a real, inverted, diminished image."
+   ],
+   "sub": "Image Formation by Convex Lens (Object beyond 2F₁)",
+   "obj": "Determine image position and real/virtual nature for an object placed beyond 2F₁ of a convex lens.",
+   "secs": 65,
+   "dm": {
+    "B": "M-VIRT-INV"
+   },
+   "mis": [
+    "M-VIRT-INV"
+   ],
+   "reason": true
+  },
+  {
+   "code": "Q-X-06",
+   "concept": "lenses",
+   "d": 2,
+   "type": "assertion_reasoning",
+   "prompt": "Assertion (A): A convex lens of focal length 12 cm produces a virtual, erect, and magnified image when a stamp is held 8 cm from the lens.\nReason (R): When an object lies between the optical centre O and principal focus F₁, refracted rays diverge and appear to come from a point on the same side of the lens.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Both A and R are true, and R is the correct explanation of A"
+    },
+    {
+     "id": "B",
+     "text": "Both A and R are true, but R is not the correct explanation of A"
+    },
+    {
+     "id": "C",
+     "text": "A is true, but R is false"
+    },
+    {
+     "id": "D",
+     "text": "A is false, because convex lenses always form real images"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Because u = 8 cm is less than f = 12 cm, the object is between O and F₁. The emerging rays diverge and, when extended backward, form a virtual, erect, magnified image on the same side.",
+   "hints": [
+    "Hint 1 (Recall): Compare the object distance (8 cm) with the focal length (12 cm).",
+    "Hint 2 (Identify Values): Since 8 cm < 12 cm, the object lies between O and F₁.",
+    "Hint 3 (Substitute): Inside F₁, a convex lens cannot converge the rays on the far side; backward extension forms a virtual, erect, magnified image."
+   ],
+   "sub": "Magnifying Glass Condition (Object within F₁)",
+   "obj": "Identify the exact threshold (|u| < f) where a convex lens transitions from forming real images to a virtual magnified image.",
+   "secs": 75,
+   "mis": [
+    "M-VIRT-INV"
+   ],
+   "reason": true
+  },
+  {
+   "code": "Q-X-07",
+   "concept": "refractive-index",
+   "d": 1,
+   "type": "numerical",
+   "prompt": "The refractive index of glass is 1.5 and the speed of light in vacuum is 3 × 10⁸ m/s. What is the speed of light inside the glass slab, and how does the ray bend upon entering from air?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2.0 × 10⁸ m/s; bends towards the normal"
+    },
+    {
+     "id": "B",
+     "text": "4.5 × 10⁸ m/s; bends away from the normal"
+    },
+    {
+     "id": "C",
+     "text": "2.0 × 10⁸ m/s; bends away from the normal"
+    },
+    {
+     "id": "D",
+     "text": "1.5 × 10⁸ m/s; continues undeviated"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Using n = c/v, v = (3 × 10⁸ m/s) / 1.5 = 2.0 × 10⁸ m/s. Entering an optically denser medium (glass, n = 1.5 > air, n = 1.0), the ray bends towards the normal.",
+   "hints": [
+    "Hint 1 (Recall): Refractive index n = c / v, where c = 3 × 10⁸ m/s.",
+    "Hint 2 (Identify Values): Rearranging for speed in glass gives v = c / n = (3 × 10⁸) / 1.5.",
+    "Hint 3 (Substitute): v = 2.0 × 10⁸ m/s. Because light slows down entering an optically denser medium, it bends towards the normal."
+   ],
+   "sub": "Refractive Index & Speed of Light",
+   "obj": "Calculate speed of light in a medium from refractive index and predict ray bending direction.",
+   "secs": 70,
+   "mis": [
+    "M-RI-DENSITY"
+   ],
+   "reason": true
+  },
+  {
+   "code": "Q-X-08",
+   "concept": "refractive-index",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "Kerosene has a refractive index of 1.44 while water has a refractive index of 1.33, even though kerosene floats on water. When a light ray travels from water into kerosene, how will it bend?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Towards the normal, because kerosene has a higher refractive index (optically denser) than water"
+    },
+    {
+     "id": "B",
+     "text": "Away from the normal, because kerosene floats on water and is less dense"
+    },
+    {
+     "id": "C",
+     "text": "It will not bend because both are transparent liquids"
+    },
+    {
+     "id": "D",
+     "text": "Away from the normal, because light speeds up in kerosene"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Optical density is governed by refractive index (n = 1.44 > 1.33), not mass density. Light slows down entering kerosene from water and therefore bends towards the normal.",
+   "hints": [
+    "Hint 1 (Recall): Ray bending depends on optical density (refractive index n), NOT mass density.",
+    "Hint 2 (Identify Values): n_water = 1.33 and n_kerosene = 1.44. Since 1.44 > 1.33, kerosene is optically denser.",
+    "Hint 3 (Substitute): Travelling from optically rarer (water, 1.33) to optically denser (kerosene, 1.44), light slows down and bends towards the normal."
+   ],
+   "sub": "Optical Density vs Mass Density",
+   "obj": "Distinguish optical density from mass density when predicting refraction across liquid interfaces.",
+   "secs": 75,
+   "dm": {
+    "B": "M-RI-DENSITY"
+   },
+   "mis": [
+    "M-RI-DENSITY"
+   ],
+   "reason": true
+  },
+  {
+   "code": "Q-X-09",
+   "concept": "magnification",
+   "d": 1,
+   "type": "conceptual",
+   "prompt": "A concave mirror produces a magnification of m = -2.5 for an object placed in front of it. What does the negative sign and magnitude 2.5 indicate about the image?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Real, inverted, and 2.5 times magnified"
+    },
+    {
+     "id": "B",
+     "text": "Virtual, erect, and 2.5 times magnified"
+    },
+    {
+     "id": "C",
+     "text": "Real, inverted, and diminished by 2.5 times"
+    },
+    {
+     "id": "D",
+     "text": "Virtual, inverted, and formed behind the mirror"
+    }
+   ],
+   "answer": "A",
+   "explanation": "A negative magnification (m < 0) signifies an inverted (and therefore real) image, while |m| = 2.5 > 1 indicates the image is 2.5 times larger than the object.",
+   "hints": [
+    "Hint 1 (Recall): In magnification m = h'/h, the sign tells orientation and |m| tells relative size.",
+    "Hint 2 (Identify Values): Negative sign (-) means h' is negative (inverted, hence real). |m| = 2.5 > 1.",
+    "Hint 3 (Substitute): Therefore the image is real, inverted, and 2.5 times larger than the object."
+   ],
+   "sub": "Spherical Mirror Magnification & Nature",
+   "obj": "Interpret the sign and magnitude of linear magnification for spherical mirrors.",
+   "secs": 55,
+   "reason": true
+  },
+  {
+   "code": "Q-X-10",
+   "concept": "vision-defects",
+   "d": 2,
+   "type": "application",
+   "prompt": "A student sitting in the back row cannot read the blackboard clearly beyond 2 m. Name the defect of vision and determine the power of the corrective lens required.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Myopia; Concave lens of power -0.5 D"
+    },
+    {
+     "id": "B",
+     "text": "Hypermetropia; Convex lens of power +0.5 D"
+    },
+    {
+     "id": "C",
+     "text": "Myopia; Concave lens of power -2.0 D"
+    },
+    {
+     "id": "D",
+     "text": "Presbyopia; Convex lens of power +2.0 D"
+    }
+   ],
+   "answer": "A",
+   "explanation": "The student has Myopia with a far point of 2 m. The corrective concave lens must form a virtual image of distant objects (u = -∞) at v = -2 m, giving f = -2 m and P = 1/(-2) = -0.5 D.",
+   "hints": [
+    "Hint 1 (Recall): Difficulty seeing distant objects beyond a finite far point is Myopia (near-sightedness), corrected by a diverging (concave) lens.",
+    "Hint 2 (Identify Values): To image a distant object (u = -∞) at the student's far point (v = -2 m), use 1/f = 1/v - 1/u.",
+    "Hint 3 (Substitute): 1/f = 1/(-2 m) - 0 → f = -2 m, so Power P = 1/f = -0.5 D."
+   ],
+   "sub": "Myopia & Corrective Lens Prescription",
+   "obj": "Calculate the corrective lens power for a myopic eye given its far point distance.",
+   "secs": 80,
+   "mis": [
+    "M-POWER-FOCAL"
+   ],
+   "reason": true
+  },
+  {
+   "code": "Q-X-11",
+   "concept": "resistance",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "A cylindrical copper wire of resistance 4 Ω is stretched uniformly so that its length doubles (while volume remains constant). What is the new resistance of the stretched wire?",
+   "options": [
+    {
+     "id": "A",
+     "text": "16 Ω (Length doubles and cross-sectional area halves, so R becomes 4×)"
+    },
+    {
+     "id": "B",
+     "text": "8 Ω (Resistance is directly proportional to length only)"
+    },
+    {
+     "id": "C",
+     "text": "4 Ω (Resistivity of copper does not change)"
+    },
+    {
+     "id": "D",
+     "text": "2 Ω (Stretched wire is thinner so current flows faster)"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Because total volume V = A × l is constant, doubling the length (2l) reduces the area to A/2. Thus R' = ρ(2l)/(A/2) = 4R = 4 × 4 Ω = 16 Ω.",
+   "hints": [
+    "Hint 1 (Recall): R = ρ(l / A). When a wire is stretched at constant volume, length l doubles AND cross-sectional area A halves.",
+    "Hint 2 (Identify Values): l' = 2l and A' = A/2.",
+    "Hint 3 (Substitute): R' = ρ(2l / (A/2)) = 4 × ρ(l/A) = 4 × 4 Ω = 16 Ω."
+   ],
+   "sub": "Wire Stretching & Resistance Change",
+   "obj": "Account for simultaneous length and area changes when computing resistance of a stretched conductor.",
+   "secs": 80,
+   "reason": true
+  },
+  {
+   "code": "Q-X-12",
+   "concept": "series-parallel",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "Two resistors of 3 Ω and 6 Ω are connected in parallel, and this combination is connected in series with a 4 Ω resistor across a 12 V battery. What is the total equivalent resistance and total current drawn?",
+   "options": [
+    {
+     "id": "A",
+     "text": "R_eq = 6 Ω, Current I = 2.0 A"
+    },
+    {
+     "id": "B",
+     "text": "R_eq = 4.5 Ω, Current I = 2.67 A (Forgot to invert 1/R_p = 1/2)"
+    },
+    {
+     "id": "C",
+     "text": "R_eq = 13 Ω, Current I = 0.92 A (Added all resistors in series)"
+    },
+    {
+     "id": "D",
+     "text": "R_eq = 2 Ω, Current I = 6.0 A"
+    }
+   ],
+   "answer": "A",
+   "explanation": "For the parallel pair: Rp = (3 × 6)/(3 + 6) = 18/9 = 2 Ω. In series with 4 Ω: R_eq = 2 + 4 = 6 Ω. Current I = 12 V / 6 Ω = 2.0 A.",
+   "hints": [
+    "Hint 1 (Recall): First find the parallel equivalent Rp of 3 Ω and 6 Ω using 1/Rp = 1/3 + 1/6.",
+    "Hint 2 (Identify Values): 1/Rp = (2 + 1)/6 = 3/6 = 1/2 → Invert to get Rp = 2 Ω.",
+    "Hint 3 (Substitute): Add the series 4 Ω resistor: R_eq = 2 Ω + 4 Ω = 6 Ω. Total current I = V / R_eq = 12 V / 6 Ω = 2.0 A."
+   ],
+   "sub": "Parallel & Series Combination Network",
+   "obj": "Solve mixed parallel-series resistor networks without omitting the reciprocal step.",
+   "secs": 90,
+   "dm": {
+    "B": "M-PARALLEL-ADD"
+   },
+   "mis": [
+    "M-PARALLEL-ADD"
+   ],
+   "reason": true
+  },
+  {
+   "code": "Q-X-13",
+   "concept": "electric-power",
+   "d": 3,
+   "type": "conceptual",
+   "prompt": "Two resistors R₁ = 10 Ω and R₂ = 20 Ω are connected in SERIES across a battery. Which resistor dissipates more electrical power, and which formula explains why?",
+   "options": [
+    {
+     "id": "A",
+     "text": "R₂ (20 Ω) dissipates twice the power of R₁, because current I is identical in series and P = I²R"
+    },
+    {
+     "id": "B",
+     "text": "R₁ (10 Ω) dissipates twice the power of R₂, because P = V²/R is inversely proportional to R"
+    },
+    {
+     "id": "C",
+     "text": "Both dissipate equal power because the same current flows through both"
+    },
+    {
+     "id": "D",
+     "text": "R₁ dissipates more power because current reaches it first"
+    }
+   ],
+   "answer": "A",
+   "explanation": "In a series circuit, current I is identical through every resistor. Applying P = I²R shows that power is directly proportional to resistance R in series, so the 20 Ω resistor dissipates twice the heat/power of the 10 Ω resistor.",
+   "hints": [
+    "Hint 1 (Recall): To compare two components, choose the power formula where one variable is constant for both components.",
+    "Hint 2 (Identify Values): In a SERIES connection, the same current I flows through both R₁ and R₂.",
+    "Hint 3 (Substitute): Using P = I²R with constant I, power is directly proportional to R. Thus R₂ (20 Ω) dissipates 2× the power of R₁ (10 Ω)."
+   ],
+   "sub": "Power Dissipation in Series vs Parallel Resistors",
+   "obj": "Select P = I²R vs P = V²/R appropriately based on series vs parallel circuit topology.",
+   "secs": 85,
+   "dm": {
+    "B": "M-POWER-R"
+   },
+   "mis": [
+    "M-POWER-R"
+   ],
+   "reason": true
+  },
+  {
+   "code": "Q-X-14",
+   "concept": "magnetic-field",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "What is the nature of the magnetic field lines inside a long current-carrying solenoid, and what does this pattern indicate?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parallel straight lines, indicating that the magnetic field is uniform at all points inside the solenoid"
+    },
+    {
+     "id": "B",
+     "text": "Concentric circles, indicating the field is strongest only at the wire surface"
+    },
+    {
+     "id": "C",
+     "text": "Radial lines diverging from the centre, indicating zero field at the axis"
+    },
+    {
+     "id": "D",
+     "text": "Intersecting curves, indicating the field direction changes continuously"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Inside a long current-carrying solenoid, the magnetic field lines are parallel, equally spaced straight lines, which proves the magnetic field is uniform throughout the interior of the solenoid.",
+   "hints": [
+    "Hint 1 (Recall): Recall the magnetic field pattern of a bar magnet vs inside a current-carrying coil (solenoid).",
+    "Hint 2 (Identify Values): Inside the core of a solenoid, fields from adjacent turns reinforce each other.",
+    "Hint 3 (Substitute): Equally spaced parallel straight lines represent a uniform magnetic field (same magnitude and direction everywhere inside)."
+   ],
+   "sub": "Solenoid Magnetic Field & Fleming's Left-Hand Rule",
+   "obj": "Relate magnetic field line geometry inside a solenoid to field uniformity.",
+   "secs": 60,
+   "reason": true
+  }
+ ],
+ "misconceptions": [
+  {
+   "code": "M-OBJ-IMG",
+   "concept": "lenses",
+   "severity": 3,
+   "base": 0.88,
+   "name": "Confusing object position with image characteristics",
+   "description": "Treats the object's position (e.g. 'beyond 2F') as if it were the type of image, instead of using it to work out where the image forms and what it looks like.",
+   "triggers": [
+    "virtual.{0,40}(beyond|outside|far|2f)",
+    "(beyond|outside|after)\\s*(the\\s*)?2f.{0,40}virtual",
+    "because the object is (far|beyond|close)"
+   ],
+   "correct": "The object's position decides the image's position, size and nature. Beyond 2F a convex lens forms a real, inverted, diminished image between F and 2F. Virtual images only appear when the object lies between F and the lens.",
+   "steps": [
+    "Review image formation for convex lenses",
+    "Solve a guided ray-diagram question",
+    "Attempt a similar question with a new object position"
+   ],
+   "related": [
+    "Q-LEN-02",
+    "Q-LEN-03",
+    "Q-LEN-04"
+   ]
+  },
+  {
+   "code": "M-VIRT-INV",
+   "concept": "lenses",
+   "severity": 3,
+   "base": 0.9,
+   "name": "“Virtual image means inverted image”",
+   "description": "Believes virtual images are inverted (or real images are erect). Real/virtual describes whether light rays actually meet — orientation is a separate property.",
+   "triggers": [
+    "virtual.{0,30}(is|are|means|always|therefore).{0,20}inverted",
+    "inverted.{0,30}virtual",
+    "virtual.{0,15}upside.?down"
+   ],
+   "correct": "Virtual images formed by a single lens or mirror are ERECT; real images are INVERTED. Virtual = rays only appear to meet; real = rays actually meet and can be caught on a screen.",
+   "steps": [
+    "Compare a real and a virtual image side by side",
+    "Answer an easy conceptual check",
+    "Apply to a magnifying-glass scenario"
+   ],
+   "related": [
+    "Q-LEN-03",
+    "Q-LEN-04"
+   ]
+  },
+  {
+   "code": "M-POWER-FOCAL",
+   "concept": "power-of-lens",
+   "severity": 3,
+   "base": 0.89,
+   "name": "Confusing focal length with lens power",
+   "description": "Thinks a longer focal length means a more powerful lens, or treats power and focal length as the same quantity.",
+   "triggers": [
+    "(longer|larger|greater|bigger|more)\\s*(focal length|f).{0,30}(more|greater|higher|larger)\\s*power",
+    "power.{0,20}(same as|equal to|is) (the )?focal length",
+    "higher focal length.{0,20}higher power",
+    "focal length.{0,25}(directly|proportional) to power"
+   ],
+   "correct": "Power is the reciprocal of focal length: P = 1/f (f in metres). A SHORT focal length means a STRONGER lens with greater power.",
+   "steps": [
+    "Review P = 1/f with a comparison table",
+    "Solve a guided power-comparison question",
+    "Attempt a numerical problem on power"
+   ],
+   "related": [
+    "Q-POW-01",
+    "Q-POW-02",
+    "Q-POW-04"
+   ]
+  },
+  {
+   "code": "M-UNITS-CM",
+   "concept": "lens-formula",
+   "severity": 2,
+   "base": 0.82,
+   "name": "Incorrect unit conversion (cm vs m)",
+   "description": "Substitutes quantities in mixed units (centimetres and metres) or uses centimetres for focal length when computing power in dioptres.",
+   "triggers": [
+    "(forgot|didn.?t|did not|without) (to )?convert",
+    "used (cm|centimet)",
+    "(cm|centimet\\w*).{0,25}(instead of|not) (m|metre|meter)",
+    "mixed units"
+   ],
+   "correct": "Convert every length to the same unit before substituting. Power in dioptres needs f in METRES, so 25 cm = 0.25 m.",
+   "steps": [
+    "List all given values with units",
+    "Convert to a single unit",
+    "Re-solve a numerical problem with mixed units"
+   ],
+   "related": [
+    "Q-LF-07",
+    "Q-POW-02"
+   ]
+  },
+  {
+   "code": "M-SIGN-CONV",
+   "concept": "lens-formula",
+   "severity": 2,
+   "base": 0.84,
+   "name": "Ignoring the New Cartesian sign convention",
+   "description": "Treats all distances as positive or assigns signs inconsistently, giving answers with the wrong sign or magnitude.",
+   "triggers": [
+    "all distances (are )?positive",
+    "(ignore|ignored|don.?t need|not needed|doesn.?t matter).{0,25}sign",
+    "sign (doesn.?t|does not|is not) matter",
+    "u is positive",
+    "took u as positive"
+   ],
+   "correct": "Measure distances from the optical centre/pole. Distances against the direction of incident light are NEGATIVE, so a real object has negative u. Always attach signs before substituting.",
+   "steps": [
+    "Draw a sign-convention sketch",
+    "Substitute with signs on a worked example",
+    "Attempt a similar numerical question"
+   ],
+   "related": [
+    "Q-LF-03",
+    "Q-LF-05",
+    "Q-MIR-01"
+   ]
+  },
+  {
+   "code": "M-REFL-ANGLE",
+   "concept": "laws-of-reflection",
+   "severity": 2,
+   "base": 0.86,
+   "name": "Measuring angles from the surface instead of the normal",
+   "description": "Uses the angle between the ray and the mirror surface as the angle of incidence.",
+   "triggers": [
+    "angle.{0,25}(with|from|to|between).{0,15}(the )?(surface|mirror)",
+    "30.{0,10}(with|from) the (surface|mirror)"
+   ],
+   "correct": "Angles of incidence and reflection are measured from the NORMAL (the perpendicular to the surface). A ray at 30° to the surface makes 60° with the normal.",
+   "steps": [
+    "Redraw the normal on the diagram",
+    "Convert surface angles to normal angles",
+    "Solve a similar question"
+   ],
+   "related": [
+    "Q-REF-01"
+   ]
+  },
+  {
+   "code": "M-BEND-DENSE",
+   "concept": "laws-of-refraction",
+   "severity": 2,
+   "base": 0.85,
+   "name": "Light bends away from the normal in a denser medium",
+   "description": "Thinks light speeds up or bends away from the normal when entering glass or water.",
+   "triggers": [
+    "(glass|water|denser).{0,30}(away from|bends away)",
+    "speed.{0,20}increase.{0,20}(denser|glass|water)",
+    "bends away from the normal.{0,30}(glass|denser)"
+   ],
+   "correct": "Entering an optically denser medium, light SLOWS down and bends TOWARDS the normal; entering a rarer medium it speeds up and bends away.",
+   "steps": [
+    "Revisit the car-on-sand analogy",
+    "Predict bending for three media pairs",
+    "Attempt a slab question"
+   ],
+   "related": [
+    "Q-LAW-01"
+   ]
+  },
+  {
+   "code": "M-RI-DENSITY",
+   "concept": "refractive-index",
+   "severity": 2,
+   "base": 0.84,
+   "name": "Optical density is the same as mass density",
+   "description": "Equates 'optically denser' with 'heavier' or higher mass density.",
+   "triggers": [
+    "optical density.{0,30}(mass density|same as density|heavier|mass)",
+    "denser means heavier",
+    "more dense.{0,15}so.{0,15}(higher|greater) refractive"
+   ],
+   "correct": "Optical density refers to the refractive index, i.e. how much a medium slows light. Kerosene is optically denser than water yet has lower mass density.",
+   "steps": [
+    "Compare water and kerosene",
+    "Rank media by refractive index",
+    "Attempt a speed-of-light question"
+   ],
+   "related": [
+    "Q-RI-03"
+   ]
+  },
+  {
+   "code": "M-MYOPIA-CONVEX",
+   "concept": "vision-defects",
+   "severity": 3,
+   "base": 0.88,
+   "name": "Myopia is corrected with a convex lens",
+   "description": "Mixes up which lens corrects short-sightedness and far-sightedness.",
+   "triggers": [
+    "(myopia|short.?sighted|near.?sighted).{0,40}convex",
+    "convex.{0,30}(myopia|short.?sighted)",
+    "cannot see (far|distant).{0,30}convex"
+   ],
+   "correct": "Myopia: the eye bends light too much, the image forms in front of the retina — a CONCAVE (diverging) lens spreads rays slightly and fixes it.",
+   "steps": [
+    "Draw where the image falls in myopia",
+    "Choose the correcting lens",
+    "Compute the corrective power"
+   ],
+   "related": [
+    "Q-VIS-01",
+    "Q-VIS-02"
+   ]
+  },
+  {
+   "code": "M-EYE-LENS-MOVE",
+   "concept": "accommodation",
+   "severity": 2,
+   "base": 0.84,
+   "name": "The eye focuses by moving its lens like a camera",
+   "description": "Believes the eye lens moves forward/backward to focus rather than changing shape.",
+   "triggers": [
+    "(moves|move|shifts|slides) (the )?lens (forward|backward|back and forth|closer|away)",
+    "distance between (the )?lens and retina (changes|increases|decreases)"
+   ],
+   "correct": "The lens-to-retina distance is fixed. Ciliary muscles change the lens CURVATURE (thicker for near objects), changing its focal length.",
+   "steps": [
+    "Contrast eye vs camera focusing",
+    "Describe near vs far accommodation",
+    "Attempt a conceptual question"
+   ],
+   "related": [
+    "Q-ACC-01"
+   ]
+  },
+  {
+   "code": "M-DISP-CREATES",
+   "concept": "dispersion-scattering",
+   "severity": 2,
+   "base": 0.83,
+   "name": "A prism creates the colours",
+   "description": "Thinks a prism adds or produces colours instead of separating those already in white light.",
+   "triggers": [
+    "prism (adds|creates|produces|makes|gives) (the )?colou?rs",
+    "colou?rs (are )?(added|created|produced) by the prism"
+   ],
+   "correct": "White light already contains all colours. A prism disperses them because each colour is refracted by a different amount (violet most, red least).",
+   "steps": [
+    "Recombine spectrum with a second prism",
+    "Order colours by bending",
+    "Attempt a rainbow question"
+   ],
+   "related": [
+    "Q-DIS-01"
+   ]
+  },
+  {
+   "code": "M-CURRENT-USED",
+   "concept": "electric-current",
+   "severity": 3,
+   "base": 0.9,
+   "name": "Current is used up by the bulb",
+   "description": "Thinks the current that leaves a bulb is less than the current entering it.",
+   "triggers": [
+    "current (is |gets |was )?(used up|consumed|lost|reduced)",
+    "(less|lower|smaller) current.{0,20}(after|leaving|out of|exits)",
+    "bulb (uses|consumes|takes) (up )?(the )?current"
+   ],
+   "correct": "In a series loop, current is the same everywhere. The bulb transfers ENERGY (potential difference drops across it); charge keeps flowing.",
+   "steps": [
+    "Revisit the water-loop analogy",
+    "Compare ammeter readings either side of a bulb",
+    "Attempt a similar question"
+   ],
+   "related": [
+    "Q-CUR-01"
+   ]
+  },
+  {
+   "code": "M-OHM-DEPENDS",
+   "concept": "ohms-law",
+   "severity": 3,
+   "base": 0.88,
+   "name": "Resistance depends on voltage and current",
+   "description": "Thinks resistance changes when V or I changes, instead of being a property of the conductor (at constant temperature).",
+   "triggers": [
+    "resistance (depends|changes|increases|doubles|decreases).{0,30}(voltage|current)",
+    "(voltage|current).{0,25}(doubles|increases).{0,25}resistance (also )?(doubles|increases)",
+    "r = v/i so r (changes|depends)"
+   ],
+   "correct": "R = V/I is a ratio that stays constant for an ohmic conductor. Doubling V doubles I, leaving R unchanged. R depends on material, length, area and temperature.",
+   "steps": [
+    "Read a V–I graph of an ohmic conductor",
+    "Predict I when V doubles",
+    "Attempt a numerical Ohm's law problem"
+   ],
+   "related": [
+    "Q-OHM-02"
+   ]
+  },
+  {
+   "code": "M-RES-THICK",
+   "concept": "resistance",
+   "severity": 2,
+   "base": 0.85,
+   "name": "Thicker wires have more resistance",
+   "description": "Believes a wider wire resists current more because it has 'more material'.",
+   "triggers": [
+    "thick(er)? (wire|conductor).{0,30}(more|higher|greater) resistance",
+    "more material.{0,20}more resistance",
+    "larger area.{0,25}(more|higher) resistance"
+   ],
+   "correct": "R = ρL/A: resistance is INVERSELY proportional to cross-sectional area. A thicker wire gives charges more room, so resistance is lower.",
+   "steps": [
+    "Use the corridor analogy",
+    "Compare wires with different areas",
+    "Attempt a stretched-wire problem"
+   ],
+   "related": [
+    "Q-RES-01",
+    "Q-RES-02"
+   ]
+  },
+  {
+   "code": "M-PARALLEL-ADD",
+   "concept": "series-parallel",
+   "severity": 3,
+   "base": 0.9,
+   "name": "Resistances simply add in parallel",
+   "description": "Applies R = R₁ + R₂ to parallel combinations, or thinks adding a branch increases total resistance.",
+   "triggers": [
+    "parallel.{0,30}(add|sum|added together)",
+    "(add|adding).{0,20}resistors? in parallel.{0,25}(increase|more)",
+    "total resistance (is )?(the )?sum"
+   ],
+   "correct": "In parallel, reciprocals add: 1/R = 1/R₁ + 1/R₂. Each extra branch is another path for current, so total resistance DECREASES.",
+   "steps": [
+    "Derive 1/R for two branches",
+    "Check that R < smallest branch",
+    "Attempt a mixed-circuit question"
+   ],
+   "related": [
+    "Q-SP-01",
+    "Q-SP-03"
+   ]
+  },
+  {
+   "code": "M-POWER-R",
+   "concept": "electric-power",
+   "severity": 2,
+   "base": 0.84,
+   "name": "More resistance always means more power",
+   "description": "Thinks power is directly proportional to resistance regardless of what is held constant.",
+   "triggers": [
+    "(more|higher|greater) resistance.{0,25}(more|higher|greater) power",
+    "power.{0,20}(directly )?proportional to resistance",
+    "p = i.?2.?r so.{0,20}(higher|more) resistance"
+   ],
+   "correct": "Which formula applies depends on what is constant. At constant VOLTAGE, P = V²/R, so more resistance means LESS power. At constant current, P = I²R.",
+   "steps": [
+    "Choose the right power formula",
+    "Compare two bulbs on the same supply",
+    "Attempt a numerical power question"
+   ],
+   "related": [
+    "Q-PWR-03"
+   ]
+  },
+  {
+   "code": "M-FIELD-CROSS",
+   "concept": "magnetic-field",
+   "severity": 2,
+   "base": 0.84,
+   "name": "Magnetic field lines can cross each other",
+   "description": "Thinks field lines may intersect, or that the field exists only at the poles.",
+   "triggers": [
+    "(field )?lines (can|may|do) (cross|intersect)",
+    "field (exists|is present) only (at|near) the poles",
+    "lines cross.{0,20}strong"
+   ],
+   "correct": "Field lines never intersect — at a crossing point the field would have two directions. Line density, not crossings, shows strength, and the field exists all around the magnet.",
+   "steps": [
+    "Sketch field lines of a bar magnet",
+    "Explain why crossing is impossible",
+    "Attempt a conceptual question"
+   ],
+   "related": [
+    "Q-MF-01"
+   ]
+  },
+  {
+   "code": "M-FLEMING",
+   "concept": "force-on-conductor",
+   "severity": 2,
+   "base": 0.84,
+   "name": "Force is greatest when current is parallel to the field",
+   "description": "Thinks the force on a conductor is maximum when it lies along the field direction.",
+   "triggers": [
+    "(maximum|greatest|largest) force.{0,30}parallel",
+    "parallel to (the )?field.{0,30}(maximum|greatest|most)",
+    "force.{0,20}along the field"
+   ],
+   "correct": "The force is greatest when current is PERPENDICULAR to the field and zero when parallel. Its direction is perpendicular to both (Fleming's left-hand rule).",
+   "steps": [
+    "Rotate a conductor in a field mentally",
+    "Apply Fleming's left-hand rule",
+    "Attempt a direction question"
+   ],
+   "related": [
+    "Q-FOC-01"
+   ]
+  },
+  {
+   "code": "M-INDUCTION-STATIC",
+   "concept": "em-induction",
+   "severity": 3,
+   "base": 0.88,
+   "name": "A stationary magnet induces current",
+   "description": "Believes a strong magnet at rest inside a coil induces current; ignores that the flux must change.",
+   "triggers": [
+    "(stationary|at rest|still|held|kept).{0,30}(induce|induces|produces|deflect|current)",
+    "strong magnet.{0,25}(always|will) (induce|produce)",
+    "magnet inside the coil.{0,25}(induces|current)"
+   ],
+   "correct": "Induction needs a CHANGING magnetic field through the coil. A stationary magnet — however strong — produces no induced current.",
+   "steps": [
+    "Predict galvanometer for moving vs still magnet",
+    "List ways to change flux",
+    "Attempt a similar question"
+   ],
+   "related": [
+    "Q-IND-01"
+   ]
+  },
+  {
+   "code": "M-FUSE-MELT",
+   "concept": "domestic-circuits",
+   "severity": 2,
+   "base": 0.83,
+   "name": "A fuse wire should have a high melting point",
+   "description": "Thinks a good fuse must withstand heat, instead of melting quickly to break the circuit.",
+   "triggers": [
+    "fuse.{0,30}(high|higher) melting",
+    "fuse.{0,30}(not melt|never melt|strong)"
+   ],
+   "correct": "A fuse wire has a LOW melting point (and fairly high resistance) so it melts as soon as current exceeds the safe value, breaking the circuit.",
+   "steps": [
+    "Explain overload using H = I²Rt",
+    "Choose the right fuse material",
+    "Attempt a safety question"
+   ],
+   "related": [
+    "Q-DOM-02"
+   ]
+  }
+ ],
+ "exam": {
+  "title": "Class 10 Physics — Full Syllabus Mock",
+  "durationMinutes": 30,
+  "questionCount": 20,
+  "distribution": {
+   "1": 0.25,
+   "2": 0.4,
+   "3": 0.25,
+   "4": 0.1
+  }
+ },
+ "notes": [],
+ "links": [
+  {
+   "concept": null,
+   "title": "NCERT Science textbook for Class 10 (official, free)",
+   "url": "https://ncert.nic.in/textbook.php?jesc1=0-13"
+  }
+ ]
+}

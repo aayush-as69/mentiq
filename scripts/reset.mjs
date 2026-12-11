@@ -24,7 +24,7 @@ if (existsSync(lock)) {
 }
 if (!process.argv.includes("--yes")) {
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  const answer = await rl.question(`This deletes all your Mentiq progress in ${dataDir}. Type "yes" to continue: `);
+  const answer = await rl.question(`This deletes all your Mentiq progress, notes and files in ${dataDir}. Type "yes" to continue: `);
   rl.close();
   if (answer.trim().toLowerCase() !== "yes") {
     console.log("Nothing was deleted.");

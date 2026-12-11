@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "packs": [
+    {
+      "id": "class10-physics",
+      "version": "1.0.0",
+      "name": "Class 10 Physics",
+      "description": "CBSE / NCERT Class 10 Physics: light, the human eye, electricity and magnetic effects of current. Comes with an optional sample class for the class view.",
+      "audience": {
+        "level": "school",
+        "board": "CBSE",
+        "grade": 10,
+        "course": null,
+        "branch": null,
+        "year": null
+      },
+      "author": "Mentiq contributors",
+      "licence": "MIT",
+      "file": "class10-physics.json",
+      "sha256": "3d1b7e3d874fc64be32ea7a4d4d2e4d036d29f35b6b58d86c6feeb2c8c19a76f",
+      "bytes": 119589,
+      "counts": {
+        "chapters": 4,
+        "concepts": 27,
+        "questions": 86,
+        "notes": 0
+      }
+    },
+    {
+      "id": "data-structures-btech",
+      "version": "1.0.0",
+      "name": "Data Structures",
+      "description": "B.Tech CSE second-year Data Structures: complexity, arrays, linked lists, stacks, queues, recursion, searching, sorting, hashing, graphs and trees. Written for Mentiq; check the units against your university's syllabus.",
+      "audience": {
+        "level": "college",
+        "board": null,
+        "grade": null,
+        "course": "B.Tech",
+        "branch": "CSE",
+        "year": 2
+      },
+      "author": "Mentiq contributors",
+      "licence": "MIT",
+      "file": "data-structures-btech.json",
+      "sha256": "9e17acf87ebdd71943f4e4f3cc57f9f91d48ab791c1364abc1dbbad90dfb97dd",
+      "bytes": 112587,
+      "counts": {
+        "chapters": 5,
+        "concepts": 19,
+        "questions": 88,
+        "notes": 20
+      }
+    }
+  ]
+}

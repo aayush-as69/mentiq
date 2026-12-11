@@ -1,0 +1,3905 @@
+{
+ "format": 1,
+ "id": "data-structures-btech",
+ "version": "1.0.0",
+ "name": "Data Structures",
+ "description": "B.Tech CSE second-year Data Structures: complexity, arrays, linked lists, stacks, queues, recursion, searching, sorting, hashing, graphs and trees. Written for Mentiq; check the units against your university's syllabus.",
+ "audience": {
+  "level": "college",
+  "board": null,
+  "grade": null,
+  "course": "B.Tech",
+  "branch": "CSE",
+  "year": 2
+ },
+ "author": "Mentiq contributors",
+ "licence": "MIT",
+ "subject": {
+  "slug": "data-structures",
+  "name": "Data Structures",
+  "grade": null,
+  "curriculum": "B.Tech CSE, 2nd year (common university syllabus)",
+  "description": "Complexity, arrays, linked lists, stacks, queues, recursion, searching, sorting, hashing, graphs and trees."
+ },
+ "chapters": [
+  {
+   "slug": "ds-unit-1",
+   "name": "Unit 1 · Complexity, arrays and linked lists",
+   "description": "Measuring algorithms, storing data in arrays, and building lists from nodes."
+  },
+  {
+   "slug": "ds-unit-2",
+   "name": "Unit 2 · Stacks, queues and recursion",
+   "description": "LIFO and FIFO structures, expression conversion and recursive thinking."
+  },
+  {
+   "slug": "ds-unit-3",
+   "name": "Unit 3 · Searching, sorting and hashing",
+   "description": "Finding and ordering data, and constant-time lookup with hash tables."
+  },
+  {
+   "slug": "ds-unit-4",
+   "name": "Unit 4 · Graphs",
+   "description": "Representing graphs, traversing them, shortest paths and spanning trees."
+  },
+  {
+   "slug": "ds-unit-5",
+   "name": "Unit 5 · Trees",
+   "description": "Binary trees, search trees, balanced AVL trees and heaps."
+  }
+ ],
+ "concepts": [
+  {
+   "slug": "ds-complexity",
+   "chapter": "ds-unit-1",
+   "topic": "Analysis",
+   "name": "Time and Space Complexity",
+   "d": 2,
+   "prereq": [],
+   "related": [
+    "ds-searching"
+   ],
+   "summary": "Complexity describes how the work an algorithm does grows with the input size n. Big O gives an upper bound on that growth, ignoring constant factors and smaller terms.",
+   "ideas": [
+    "Big O (upper bound), Big Ω (lower bound) and Big Θ (tight bound) describe growth, not exact step counts.",
+    "Drop constants and lower-order terms: 3n² + 100n + 50 is O(n²).",
+    "Common orders from fastest to slowest: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)."
+   ],
+   "formulas": [
+    "f(n) = O(g(n)) if f(n) ≤ c·g(n) for all n ≥ n₀",
+    "1 + 2 + … + n = n(n + 1)/2"
+   ],
+   "intuition": "Big O answers \"if the input doubles, roughly how much longer does it take?\" O(n) doubles, O(n²) quadruples, O(log n) adds one step.",
+   "subs": [
+    "Asymptotic notation",
+    "Counting loop iterations",
+    "Best, average and worst case"
+   ],
+   "kw": [
+    "complexity",
+    "big o",
+    "asymptotic",
+    "time complexity",
+    "space complexity",
+    "omega",
+    "theta"
+   ]
+  },
+  {
+   "slug": "ds-arrays",
+   "chapter": "ds-unit-1",
+   "topic": "Arrays",
+   "name": "Arrays and Address Calculation",
+   "d": 2,
+   "prereq": [
+    "ds-complexity"
+   ],
+   "related": [
+    "ds-linked-lists"
+   ],
+   "summary": "An array stores elements of one type in consecutive memory, so the address of any element can be computed directly from its index. 2-D arrays are laid out row by row (row-major) or column by column (column-major).",
+   "ideas": [
+    "Access by index is O(1) because the address is base + index × element size.",
+    "Inserting or deleting in the middle shifts elements: O(n).",
+    "Row-major stores a whole row before the next; column-major stores a whole column before the next."
+   ],
+   "formulas": [
+    "Address(A[i]) = Base + (i − LB) × w",
+    "Row-major: Address(A[i][j]) = Base + ((i − LR) × N + (j − LC)) × w",
+    "Column-major: Address(A[i][j]) = Base + ((j − LC) × M + (i − LR)) × w"
+   ],
+   "intuition": "Think of houses on a straight road with equal plots: knowing the first house number and the plot width, you can walk straight to house i.",
+   "subs": [
+    "1-D address calculation",
+    "Row-major and column-major order",
+    "Insertion and deletion cost"
+   ],
+   "kw": [
+    "array",
+    "row major",
+    "column major",
+    "base address",
+    "address calculation",
+    "index"
+   ]
+  },
+  {
+   "slug": "ds-linked-lists",
+   "chapter": "ds-unit-1",
+   "topic": "Linked lists",
+   "name": "Linked Lists",
+   "d": 2,
+   "prereq": [
+    "ds-arrays"
+   ],
+   "related": [
+    "ds-stacks",
+    "ds-queues"
+   ],
+   "summary": "A linked list stores each element in a node that also holds a pointer to the next node (and, in a doubly linked list, the previous one). It grows and shrinks easily but has no direct access by index.",
+   "ideas": [
+    "Insert or delete at the head is O(1); reaching the k-th node takes O(k).",
+    "A doubly linked list lets you delete a node in O(1) when you already have a pointer to it.",
+    "In a circular list the last node points back to the first."
+   ],
+   "formulas": [
+    "Singly linked node: [data | next]",
+    "Doubly linked node: [prev | data | next]"
+   ],
+   "intuition": "A treasure hunt: each clue tells you where the next clue is. To reach clue 10 you must follow clues 1 to 9.",
+   "subs": [
+    "Singly linked lists",
+    "Doubly linked lists",
+    "Circular lists",
+    "Insertion and deletion"
+   ],
+   "kw": [
+    "linked list",
+    "node",
+    "pointer",
+    "head",
+    "doubly linked",
+    "circular list",
+    "singly linked"
+   ]
+  },
+  {
+   "slug": "ds-stacks",
+   "chapter": "ds-unit-2",
+   "topic": "Stacks",
+   "name": "Stacks",
+   "d": 1,
+   "prereq": [
+    "ds-linked-lists"
+   ],
+   "related": [
+    "ds-expressions",
+    "ds-recursion",
+    "ds-queues"
+   ],
+   "summary": "A stack is a LIFO (last in, first out) structure: elements are pushed onto and popped from the same end, the top. It powers function calls, undo and expression evaluation.",
+   "ideas": [
+    "push and pop both work at the top in O(1).",
+    "Popping an empty stack is underflow; pushing onto a full array stack is overflow.",
+    "The call stack stores each active function call, which is why recursion uses a stack."
+   ],
+   "formulas": [
+    "push(x): top = top + 1; S[top] = x",
+    "pop(): x = S[top]; top = top − 1"
+   ],
+   "intuition": "A pile of plates: you add plates on top and take the top one off first.",
+   "subs": [
+    "Push and pop",
+    "Overflow and underflow",
+    "Array and linked implementations",
+    "Applications"
+   ],
+   "kw": [
+    "stack",
+    "lifo",
+    "push",
+    "pop",
+    "top",
+    "overflow",
+    "underflow"
+   ]
+  },
+  {
+   "slug": "ds-expressions",
+   "chapter": "ds-unit-2",
+   "topic": "Stacks",
+   "name": "Infix, Prefix and Postfix Expressions",
+   "d": 3,
+   "prereq": [
+    "ds-stacks"
+   ],
+   "related": [],
+   "summary": "Postfix (Reverse Polish) notation puts each operator after its operands, so it needs no brackets and no precedence rules. A stack converts infix to postfix and evaluates postfix in one left-to-right pass.",
+   "ideas": [
+    "Precedence: ^ above * and /, which are above + and −; brackets override it.",
+    "To evaluate postfix, push operands; on an operator pop two, apply, push the result.",
+    "When popping for evaluation, the first value popped is the right operand."
+   ],
+   "formulas": [
+    "A + B * C  →  A B C * +",
+    "(A + B) * C  →  A B + C *"
+   ],
+   "intuition": "Postfix is like a recipe written in the order you actually do things: gather B and C, multiply, then add A.",
+   "subs": [
+    "Precedence and associativity",
+    "Infix to postfix",
+    "Evaluating postfix"
+   ],
+   "kw": [
+    "postfix",
+    "infix",
+    "prefix",
+    "reverse polish",
+    "precedence",
+    "expression evaluation"
+   ]
+  },
+  {
+   "slug": "ds-queues",
+   "chapter": "ds-unit-2",
+   "topic": "Queues",
+   "name": "Queues and Circular Queues",
+   "d": 2,
+   "prereq": [
+    "ds-stacks"
+   ],
+   "related": [
+    "ds-graph-traversal",
+    "ds-heaps"
+   ],
+   "summary": "A queue is FIFO (first in, first out): elements join at the rear and leave from the front. A circular queue wraps indices around the array so freed slots at the front are reused.",
+   "ideas": [
+    "enqueue at rear, dequeue at front, both O(1).",
+    "In a circular queue of size N, the next index is (i + 1) mod N.",
+    "A priority queue removes the highest-priority element first and is usually built with a heap."
+   ],
+   "formulas": [
+    "Next index: (i + 1) mod N",
+    "Full (one slot kept empty): (rear + 1) mod N == front"
+   ],
+   "intuition": "A ticket counter line: the first person to join is the first served, and the counter never serves from the back.",
+   "subs": [
+    "Linear queues",
+    "Circular queues",
+    "Deques",
+    "Priority queues"
+   ],
+   "kw": [
+    "queue",
+    "fifo",
+    "enqueue",
+    "dequeue",
+    "circular queue",
+    "deque",
+    "priority queue"
+   ]
+  },
+  {
+   "slug": "ds-recursion",
+   "chapter": "ds-unit-2",
+   "topic": "Recursion",
+   "name": "Recursion",
+   "d": 2,
+   "prereq": [
+    "ds-stacks"
+   ],
+   "related": [
+    "ds-sorting-fast",
+    "ds-binary-trees"
+   ],
+   "summary": "A recursive function solves a problem by calling itself on a smaller version of it, until it reaches a base case it can answer directly. Each pending call sits on the call stack.",
+   "ideas": [
+    "Every recursive function needs a reachable base case, or it overflows the stack.",
+    "Tower of Hanoi with n discs needs 2ⁿ − 1 moves.",
+    "Recursion that only calls itself as its last action (tail recursion) can be turned into a loop."
+   ],
+   "formulas": [
+    "Hanoi moves: T(n) = 2T(n − 1) + 1 = 2ⁿ − 1",
+    "Factorial: n! = n × (n − 1)!, 0! = 1"
+   ],
+   "intuition": "Russian dolls: open one, and inside is a smaller doll of the same kind, until the smallest doll that doesn't open.",
+   "subs": [
+    "Base case and recursive case",
+    "Tracing recursive calls",
+    "Tower of Hanoi",
+    "Recursion vs iteration"
+   ],
+   "kw": [
+    "recursion",
+    "base case",
+    "recursive",
+    "tower of hanoi",
+    "call stack",
+    "factorial"
+   ]
+  },
+  {
+   "slug": "ds-searching",
+   "chapter": "ds-unit-3",
+   "topic": "Searching",
+   "name": "Linear and Binary Search",
+   "d": 1,
+   "prereq": [
+    "ds-complexity",
+    "ds-arrays"
+   ],
+   "related": [
+    "ds-bst"
+   ],
+   "summary": "Linear search checks elements one by one in O(n). Binary search works only on sorted data: it compares with the middle element and throws away half the range each step, in O(log n).",
+   "ideas": [
+    "Binary search needs the array to be sorted.",
+    "It needs at most ⌊log₂ n⌋ + 1 comparisons.",
+    "Linear search works on any order and on linked lists."
+   ],
+   "formulas": [
+    "mid = (low + high) / 2",
+    "Comparisons (binary search) ≤ ⌊log₂ n⌋ + 1"
+   ],
+   "intuition": "Finding a word in a dictionary: open the middle, decide which half the word is in, and repeat.",
+   "subs": [
+    "Linear search",
+    "Binary search",
+    "Counting comparisons"
+   ],
+   "kw": [
+    "linear search",
+    "binary search",
+    "sorted",
+    "mid",
+    "comparisons",
+    "search"
+   ]
+  },
+  {
+   "slug": "ds-sorting-simple",
+   "chapter": "ds-unit-3",
+   "topic": "Sorting",
+   "name": "Bubble, Selection and Insertion Sort",
+   "d": 2,
+   "prereq": [
+    "ds-arrays"
+   ],
+   "related": [
+    "ds-sorting-fast"
+   ],
+   "summary": "The simple sorts compare and swap neighbouring or chosen elements and take O(n²) time in the worst case. Insertion sort is fast on nearly sorted data; selection sort makes the fewest swaps.",
+   "ideas": [
+    "Bubble sort pushes the largest remaining element to the end on each pass.",
+    "Selection sort picks the minimum of the unsorted part and swaps it into place: at most n − 1 swaps.",
+    "Insertion sort is O(n) on already sorted input and is stable."
+   ],
+   "formulas": [
+    "Comparisons (selection sort) = n(n − 1)/2"
+   ],
+   "intuition": "Insertion sort is how most people sort a hand of cards: pick up the next card and slide it into its place.",
+   "subs": [
+    "Bubble sort",
+    "Selection sort",
+    "Insertion sort",
+    "Stability"
+   ],
+   "kw": [
+    "bubble sort",
+    "selection sort",
+    "insertion sort",
+    "stable sort",
+    "swap",
+    "pass"
+   ]
+  },
+  {
+   "slug": "ds-sorting-fast",
+   "chapter": "ds-unit-3",
+   "topic": "Sorting",
+   "name": "Merge, Quick and Heap Sort",
+   "d": 3,
+   "prereq": [
+    "ds-sorting-simple",
+    "ds-recursion"
+   ],
+   "related": [
+    "ds-heaps"
+   ],
+   "summary": "Divide-and-conquer sorts split the problem: merge sort splits evenly and merges in O(n log n) always; quick sort partitions around a pivot and is O(n log n) on average but O(n²) in its worst case. Heap sort is O(n log n) and in place.",
+   "ideas": [
+    "Merge sort is O(n log n) in every case but needs O(n) extra space.",
+    "Quick sort degrades to O(n²) when the pivot is always the smallest or largest element.",
+    "Heap sort guarantees O(n log n) with O(1) extra space, but is not stable."
+   ],
+   "formulas": [
+    "Merge sort: T(n) = 2T(n/2) + n = O(n log n)",
+    "Quick sort worst case: T(n) = T(n − 1) + n = O(n²)"
+   ],
+   "intuition": "Merge sort is like sorting two halves of a deck separately and then merging them by always taking the smaller top card.",
+   "subs": [
+    "Merge sort",
+    "Quick sort and pivots",
+    "Heap sort",
+    "Comparing sorts"
+   ],
+   "kw": [
+    "merge sort",
+    "quick sort",
+    "quicksort",
+    "heap sort",
+    "pivot",
+    "partition",
+    "divide and conquer"
+   ]
+  },
+  {
+   "slug": "ds-hashing",
+   "chapter": "ds-unit-3",
+   "topic": "Hashing",
+   "name": "Hashing and Collisions",
+   "d": 2,
+   "prereq": [
+    "ds-arrays"
+   ],
+   "related": [
+    "ds-searching"
+   ],
+   "summary": "A hash function turns a key into a table index, so insert and search take O(1) on average. When two keys land on the same index (a collision), chaining or open addressing resolves it.",
+   "ideas": [
+    "Division method: h(k) = k mod m, with m often chosen prime.",
+    "Chaining keeps a list at each slot; open addressing probes for another free slot.",
+    "Load factor α = n/m; performance drops as α grows."
+   ],
+   "formulas": [
+    "h(k) = k mod m",
+    "Linear probing: h(k, i) = (h(k) + i) mod m",
+    "Load factor α = n / m"
+   ],
+   "intuition": "Lockers numbered by the last digit of your roll number: usually you go straight to yours, but two students with the same last digit have to share or find the next free one.",
+   "subs": [
+    "Hash functions",
+    "Collisions",
+    "Chaining",
+    "Open addressing",
+    "Load factor"
+   ],
+   "kw": [
+    "hashing",
+    "hash function",
+    "collision",
+    "chaining",
+    "linear probing",
+    "open addressing",
+    "load factor"
+   ]
+  },
+  {
+   "slug": "ds-graph-basics",
+   "chapter": "ds-unit-4",
+   "topic": "Graphs",
+   "name": "Graph Terminology and Representation",
+   "d": 2,
+   "prereq": [
+    "ds-linked-lists"
+   ],
+   "related": [
+    "ds-graph-traversal"
+   ],
+   "summary": "A graph is a set of vertices joined by edges, which may be directed or weighted. It is stored as an adjacency matrix (V × V) or adjacency lists (one list of neighbours per vertex).",
+   "ideas": [
+    "Adjacency matrix: O(V²) space, O(1) edge check; adjacency list: O(V + E) space.",
+    "In an undirected graph the degrees add up to twice the number of edges.",
+    "A simple undirected graph with V vertices has at most V(V − 1)/2 edges."
+   ],
+   "formulas": [
+    "Σ degree(v) = 2E",
+    "Max edges (undirected) = V(V − 1)/2"
+   ],
+   "intuition": "A city map: junctions are vertices, roads are edges, one-way roads are directed edges and road lengths are weights.",
+   "subs": [
+    "Terminology",
+    "Adjacency matrix",
+    "Adjacency list",
+    "Degree"
+   ],
+   "kw": [
+    "graph",
+    "vertex",
+    "edge",
+    "adjacency matrix",
+    "adjacency list",
+    "degree",
+    "directed",
+    "weighted"
+   ]
+  },
+  {
+   "slug": "ds-graph-traversal",
+   "chapter": "ds-unit-4",
+   "topic": "Graphs",
+   "name": "Breadth-first and Depth-first Search",
+   "d": 3,
+   "prereq": [
+    "ds-graph-basics",
+    "ds-queues",
+    "ds-stacks"
+   ],
+   "related": [
+    "ds-shortest-paths"
+   ],
+   "summary": "BFS visits vertices level by level using a queue; DFS goes as deep as possible along one path before backtracking, using a stack or recursion. Both take O(V + E) with adjacency lists.",
+   "ideas": [
+    "BFS uses a queue; DFS uses a stack (or the call stack through recursion).",
+    "BFS finds the path with the fewest edges in an unweighted graph.",
+    "Mark vertices as visited so each is processed once."
+   ],
+   "formulas": [
+    "Time (adjacency list) = O(V + E)"
+   ],
+   "intuition": "BFS is a ripple spreading out from a stone dropped in water; DFS is exploring a maze by always taking the next unexplored turn until you hit a dead end.",
+   "subs": [
+    "BFS",
+    "DFS",
+    "Visited marking",
+    "Applications"
+   ],
+   "kw": [
+    "bfs",
+    "dfs",
+    "breadth first",
+    "depth first",
+    "traversal",
+    "visited",
+    "backtrack"
+   ]
+  },
+  {
+   "slug": "ds-shortest-paths",
+   "chapter": "ds-unit-4",
+   "topic": "Graphs",
+   "name": "Shortest Paths",
+   "d": 3,
+   "prereq": [
+    "ds-graph-traversal"
+   ],
+   "related": [
+    "ds-mst"
+   ],
+   "summary": "Dijkstra's algorithm finds shortest paths from one source when no edge weight is negative, by always finalising the closest unfinished vertex. Bellman–Ford allows negative edges, and Floyd–Warshall finds all pairs.",
+   "ideas": [
+    "Dijkstra needs non-negative edge weights.",
+    "Relaxation: if dist[u] + w(u, v) < dist[v], update dist[v].",
+    "Bellman–Ford handles negative weights and detects negative cycles; Floyd–Warshall is O(V³) for all pairs."
+   ],
+   "formulas": [
+    "Relax: dist[v] = min(dist[v], dist[u] + w(u, v))",
+    "Dijkstra with a binary heap: O((V + E) log V)"
+   ],
+   "intuition": "Like water flowing out from a source through pipes: it reaches the nearest points first, and a point's arrival time is final once water gets there.",
+   "subs": [
+    "Relaxation",
+    "Dijkstra's algorithm",
+    "Bellman–Ford",
+    "Floyd–Warshall"
+   ],
+   "kw": [
+    "shortest path",
+    "dijkstra",
+    "bellman ford",
+    "floyd warshall",
+    "relaxation",
+    "negative edge"
+   ]
+  },
+  {
+   "slug": "ds-mst",
+   "chapter": "ds-unit-4",
+   "topic": "Graphs",
+   "name": "Minimum Spanning Trees",
+   "d": 3,
+   "prereq": [
+    "ds-graph-basics"
+   ],
+   "related": [
+    "ds-shortest-paths"
+   ],
+   "summary": "A minimum spanning tree connects every vertex of a connected weighted graph with the least total edge weight and no cycles. Kruskal adds the cheapest safe edges; Prim grows one tree from a start vertex.",
+   "ideas": [
+    "A spanning tree of V vertices has exactly V − 1 edges.",
+    "Kruskal sorts edges by weight and skips any edge that would form a cycle (checked with union–find).",
+    "Prim repeatedly adds the cheapest edge leaving the tree built so far."
+   ],
+   "formulas": [
+    "Edges in a spanning tree = V − 1",
+    "Kruskal: O(E log E)"
+   ],
+   "intuition": "Laying cable to connect villages as cheaply as possible: you never lay a cable between two villages that are already connected.",
+   "subs": [
+    "Spanning trees",
+    "Kruskal's algorithm",
+    "Prim's algorithm",
+    "Union–find"
+   ],
+   "kw": [
+    "minimum spanning tree",
+    "mst",
+    "kruskal",
+    "prim",
+    "spanning tree",
+    "union find"
+   ]
+  },
+  {
+   "slug": "ds-binary-trees",
+   "chapter": "ds-unit-5",
+   "topic": "Trees",
+   "name": "Binary Trees and Traversals",
+   "d": 2,
+   "prereq": [
+    "ds-recursion",
+    "ds-linked-lists"
+   ],
+   "related": [
+    "ds-bst",
+    "ds-heaps"
+   ],
+   "summary": "A binary tree is a tree in which each node has at most two children. Its nodes can be visited in preorder (root, left, right), inorder (left, root, right), postorder (left, right, root) or level order.",
+   "ideas": [
+    "A binary tree of height h (root alone has height 0) has at most 2^(h+1) − 1 nodes.",
+    "In a full binary tree, leaves = internal nodes + 1.",
+    "Traversals are naturally recursive."
+   ],
+   "formulas": [
+    "Max nodes at level l = 2^l",
+    "Max nodes with height h = 2^(h+1) − 1",
+    "Full binary tree: L = I + 1"
+   ],
+   "intuition": "A family tree where every parent has at most two children; the traversal names say when you visit the parent: before (pre), between (in) or after (post) its children.",
+   "subs": [
+    "Terminology",
+    "Properties",
+    "Preorder, inorder, postorder",
+    "Level order"
+   ],
+   "kw": [
+    "binary tree",
+    "preorder",
+    "inorder",
+    "postorder",
+    "traversal",
+    "leaf",
+    "height",
+    "level order"
+   ]
+  },
+  {
+   "slug": "ds-bst",
+   "chapter": "ds-unit-5",
+   "topic": "Trees",
+   "name": "Binary Search Trees",
+   "d": 3,
+   "prereq": [
+    "ds-binary-trees",
+    "ds-searching"
+   ],
+   "related": [
+    "ds-avl"
+   ],
+   "summary": "In a binary search tree every key in a node's left subtree is smaller and every key in its right subtree is larger. Search, insert and delete follow one path down, so they take O(h), where h is the height.",
+   "ideas": [
+    "Inorder traversal of a BST lists the keys in increasing order.",
+    "A BST built from sorted input becomes a chain: height n − 1 and O(n) search.",
+    "To delete a node with two children, replace it with its inorder successor (or predecessor)."
+   ],
+   "formulas": [
+    "Search, insert, delete: O(h)",
+    "Balanced: h ≈ log₂ n; skewed: h = n − 1"
+   ],
+   "intuition": "Twenty questions with numbers: each answer \"smaller\" or \"larger\" sends you left or right, ruling out a whole subtree.",
+   "subs": [
+    "Search",
+    "Insertion",
+    "Deletion",
+    "Skewed trees"
+   ],
+   "kw": [
+    "binary search tree",
+    "bst",
+    "inorder successor",
+    "insert",
+    "delete",
+    "skewed"
+   ]
+  },
+  {
+   "slug": "ds-avl",
+   "chapter": "ds-unit-5",
+   "topic": "Trees",
+   "name": "AVL Trees",
+   "d": 4,
+   "prereq": [
+    "ds-bst"
+   ],
+   "related": [
+    "ds-heaps"
+   ],
+   "summary": "An AVL tree is a BST that keeps itself balanced: at every node the heights of the two subtrees differ by at most one. After an insertion or deletion, rotations restore the balance, so operations stay O(log n).",
+   "ideas": [
+    "Balance factor = height(left) − height(right), and must be −1, 0 or +1.",
+    "LL and RR cases need one rotation; LR and RL cases need two.",
+    "Minimum nodes for height h: N(h) = N(h − 1) + N(h − 2) + 1."
+   ],
+   "formulas": [
+    "BF = h(left) − h(right) ∈ {−1, 0, +1}",
+    "N(0) = 1, N(1) = 2, N(h) = N(h − 1) + N(h − 2) + 1"
+   ],
+   "intuition": "A see-saw that is allowed to tilt by one notch at most: tip it further and you shift weight (rotate) until it is level again.",
+   "subs": [
+    "Balance factor",
+    "Single rotations",
+    "Double rotations",
+    "Height bounds"
+   ],
+   "kw": [
+    "avl",
+    "balance factor",
+    "rotation",
+    "balanced tree",
+    "ll rotation",
+    "rr rotation"
+   ]
+  },
+  {
+   "slug": "ds-heaps",
+   "chapter": "ds-unit-5",
+   "topic": "Trees",
+   "name": "Heaps and Priority Queues",
+   "d": 3,
+   "prereq": [
+    "ds-binary-trees"
+   ],
+   "related": [
+    "ds-sorting-fast",
+    "ds-queues"
+   ],
+   "summary": "A binary heap is a complete binary tree stored in an array in which every parent is at least as large as its children (max-heap) or at most as large (min-heap). It gives O(log n) insert and delete-max and builds in O(n).",
+   "ideas": [
+    "The maximum of a max-heap is at the root; the array is not sorted.",
+    "With the root at index 1, the children of i are 2i and 2i + 1 and the parent is ⌊i/2⌋.",
+    "Bottom-up heapify builds a heap in O(n); insert and delete-max are O(log n)."
+   ],
+   "formulas": [
+    "Root at 1: left = 2i, right = 2i + 1, parent = ⌊i/2⌋",
+    "Root at 0: left = 2i + 1, right = 2i + 2"
+   ],
+   "intuition": "A company org chart where every manager outranks their direct reports, but two people on the same level can be in any order.",
+   "subs": [
+    "Heap property",
+    "Array representation",
+    "Heapify",
+    "Priority queues"
+   ],
+   "kw": [
+    "heap",
+    "max heap",
+    "min heap",
+    "heapify",
+    "priority queue",
+    "complete binary tree"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-CX-01",
+   "concept": "ds-complexity",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "What is the time complexity of reading the element at index i of an array?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(n²)"
+    },
+    {
+     "id": "B",
+     "text": "O(1)"
+    },
+    {
+     "id": "C",
+     "text": "O(n)"
+    },
+    {
+     "id": "D",
+     "text": "O(log n)"
+    }
+   ],
+   "answer": "B",
+   "explanation": "The address of A[i] is computed directly as base + i × size, so no matter how large the array is, one step reaches it.",
+   "sub": "Asymptotic notation",
+   "obj": "Recognise constant-time operations",
+   "diag": true,
+   "secs": 40
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-BIGO-CONST"
+   ],
+   "dm": {
+    "C": "M-DS-BIGO-CONST"
+   },
+   "wp": [],
+   "code": "DS-CX-02",
+   "concept": "ds-complexity",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "An algorithm takes 3n² + 100n + 50 steps. What is its time complexity in Big O notation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(n)"
+    },
+    {
+     "id": "B",
+     "text": "O(100n)"
+    },
+    {
+     "id": "C",
+     "text": "O(3n² + 100n)"
+    },
+    {
+     "id": "D",
+     "text": "O(n²)"
+    }
+   ],
+   "answer": "D",
+   "explanation": "Big O keeps only the fastest-growing term and drops constant factors: for large n, 3n² dominates 100n and 50, and the 3 is dropped, giving O(n²).",
+   "sub": "Asymptotic notation",
+   "obj": "Simplify a step count to Big O",
+   "reason": true,
+   "secs": 69
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 7,
+     "err": "calculation",
+     "note": "Counted i = 64 too, but the loop stops when i < n is false."
+    },
+    {
+     "v": 64,
+     "err": "calculation",
+     "note": "Treated the loop as running n times; i doubles, it doesn't go up by one."
+    }
+   ],
+   "code": "DS-CX-03",
+   "concept": "ds-complexity",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "How many times does x++ run in: for (i = 1; i < n; i = i * 2) { x++; } when n = 64?",
+   "answer": "6",
+   "explanation": "i takes the values 1, 2, 4, 8, 16 and 32; at 64 the condition i < 64 fails. That is 6 runs, which is log₂ 64 — the loop is O(log n).",
+   "sub": "Counting loop iterations",
+   "obj": "Count iterations of a doubling loop",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-CX-04",
+   "concept": "ds-complexity",
+   "d": 3,
+   "type": "conceptual",
+   "prompt": "What is the tight bound for: for (i = 0; i < n; i++) for (j = 0; j < i; j++) work();",
+   "options": [
+    {
+     "id": "A",
+     "text": "Θ(n³)"
+    },
+    {
+     "id": "B",
+     "text": "Θ(n²)"
+    },
+    {
+     "id": "C",
+     "text": "Θ(n)"
+    },
+    {
+     "id": "D",
+     "text": "Θ(n log n)"
+    }
+   ],
+   "answer": "B",
+   "explanation": "The inner loop runs 0 + 1 + … + (n − 1) = n(n − 1)/2 times in total, which grows like n²/2, so the bound is Θ(n²).",
+   "sub": "Counting loop iterations",
+   "obj": "Analyse dependent nested loops",
+   "reason": true,
+   "secs": 78
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-CX-05",
+   "concept": "ds-complexity",
+   "d": 4,
+   "type": "conceptual",
+   "prompt": "For large n, how do f(n) = n log n and g(n) = n^1.5 compare?",
+   "options": [
+    {
+     "id": "A",
+     "text": "f(n) grows faster than g(n)"
+    },
+    {
+     "id": "B",
+     "text": "They grow at the same rate"
+    },
+    {
+     "id": "C",
+     "text": "They cannot be compared"
+    },
+    {
+     "id": "D",
+     "text": "g(n) grows faster than f(n)"
+    }
+   ],
+   "answer": "D",
+   "explanation": "Divide both by n: compare log n with √n. Any positive power of n eventually beats a logarithm, so √n > log n for large n and g grows faster.",
+   "sub": "Asymptotic notation",
+   "obj": "Compare growth rates of common functions",
+   "reason": true,
+   "secs": 87
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 1028,
+     "err": "calculation",
+     "note": "Used 7 instead of 6: the index starts at 0."
+    }
+   ],
+   "code": "DS-AR-01",
+   "concept": "ds-arrays",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "An integer array A[0..9] starts at address 1000 and each element takes 4 bytes. What is the address of A[6]?",
+   "answer": "1024",
+   "explanation": "Address = base + index × size = 1000 + 6 × 4 = 1024.",
+   "sub": "1-D address calculation",
+   "obj": "Compute the address of an array element",
+   "diag": true,
+   "secs": 126
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-ROWCOL"
+   ],
+   "dm": {},
+   "wp": [
+    {
+     "v": 2046,
+     "err": "misconception",
+     "m": "M-DS-ROWCOL",
+     "note": "That's the column-major address."
+    }
+   ],
+   "code": "DS-AR-02",
+   "concept": "ds-arrays",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "A[0..4][0..5] (5 rows, 6 columns) is stored in row-major order from address 2000, and each element takes 2 bytes. What is the address of A[3][4]?",
+   "answer": "2044",
+   "explanation": "Row-major: skip 3 full rows of 6 elements, then 4 more: (3 × 6 + 4) × 2 = 44, so 2000 + 44 = 2044.",
+   "sub": "Row-major and column-major order",
+   "obj": "Compute addresses in row-major order",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-AR-03",
+   "concept": "ds-arrays",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "Inserting a new element at the start of an array of n elements, keeping the order of the others, takes:",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(1)"
+    },
+    {
+     "id": "B",
+     "text": "O(log n)"
+    },
+    {
+     "id": "C",
+     "text": "O(n²)"
+    },
+    {
+     "id": "D",
+     "text": "O(n), because every element shifts one place"
+    }
+   ],
+   "answer": "D",
+   "explanation": "Every existing element has to move one place to the right to make room at index 0, so the work grows linearly with n.",
+   "sub": "Insertion and deletion cost",
+   "obj": "Explain the cost of inserting into an array",
+   "secs": 40
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-ROWCOL"
+   ],
+   "dm": {},
+   "wp": [
+    {
+     "v": 2044,
+     "err": "misconception",
+     "m": "M-DS-ROWCOL",
+     "note": "That's the row-major address."
+    }
+   ],
+   "code": "DS-AR-04",
+   "concept": "ds-arrays",
+   "d": 4,
+   "type": "numerical",
+   "prompt": "The same array A[0..4][0..5] (5 rows, 6 columns, 2 bytes each, base 2000) is now stored in column-major order. What is the address of A[3][4]?",
+   "answer": "2046",
+   "explanation": "Column-major: skip 4 full columns of 5 elements, then 3 more: (4 × 5 + 3) × 2 = 46, so 2000 + 46 = 2046.",
+   "sub": "Row-major and column-major order",
+   "obj": "Compute addresses in column-major order",
+   "secs": 160
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-LL-01",
+   "concept": "ds-linked-lists",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "In a singly linked list, what does each node store?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Its data and pointers to the next and previous nodes"
+    },
+    {
+     "id": "B",
+     "text": "Its data and a pointer to the next node"
+    },
+    {
+     "id": "C",
+     "text": "The array index of the next element"
+    },
+    {
+     "id": "D",
+     "text": "Only its data"
+    }
+   ],
+   "answer": "B",
+   "explanation": "A singly linked node holds the element and one link forward. Holding a link back as well makes it a doubly linked list.",
+   "sub": "Singly linked lists",
+   "obj": "Describe the structure of a node",
+   "diag": true,
+   "secs": 40
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-LL-INDEX"
+   ],
+   "dm": {
+    "B": "M-DS-LL-INDEX"
+   },
+   "wp": [],
+   "code": "DS-LL-02",
+   "concept": "ds-linked-lists",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "How long does it take to reach the k-th node of a singly linked list, starting from the head?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(k²)"
+    },
+    {
+     "id": "B",
+     "text": "O(1)"
+    },
+    {
+     "id": "C",
+     "text": "O(log k)"
+    },
+    {
+     "id": "D",
+     "text": "O(k)"
+    }
+   ],
+   "answer": "D",
+   "explanation": "Nodes are not stored next to each other, so the only way to the k-th node is to follow k − 1 links from the head.",
+   "sub": "Insertion and deletion",
+   "obj": "Contrast list access with array access",
+   "reason": true,
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-LL-03",
+   "concept": "ds-linked-lists",
+   "d": 3,
+   "type": "application",
+   "prompt": "To delete node p from the middle of a doubly linked list, which links must change?",
+   "options": [
+    {
+     "id": "A",
+     "text": "No links change; p is just freed"
+    },
+    {
+     "id": "B",
+     "text": "Only the head pointer"
+    },
+    {
+     "id": "C",
+     "text": "Only p→prev→next = p→next"
+    },
+    {
+     "id": "D",
+     "text": "p→prev→next = p→next and p→next→prev = p→prev"
+    }
+   ],
+   "answer": "D",
+   "explanation": "Both neighbours must skip over p: the previous node's next must point past p, and the next node's prev must point back past p. Updating only one leaves a broken backward chain.",
+   "sub": "Doubly linked lists",
+   "obj": "Update links when deleting from a doubly linked list",
+   "secs": 195
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-LL-04",
+   "concept": "ds-linked-lists",
+   "d": 4,
+   "type": "conceptual",
+   "prompt": "A circular singly linked list is accessed only through a pointer to its last node. How long does inserting at the front take?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(log n)"
+    },
+    {
+     "id": "B",
+     "text": "O(1)"
+    },
+    {
+     "id": "C",
+     "text": "It isn't possible without a head pointer"
+    },
+    {
+     "id": "D",
+     "text": "O(n)"
+    }
+   ],
+   "answer": "B",
+   "explanation": "The last node's next is the first node, so you can link the new node after the last node and before the old first one in constant time — no traversal needed.",
+   "sub": "Circular lists",
+   "obj": "Use the tail pointer of a circular list",
+   "reason": true,
+   "secs": 87
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-LL-05",
+   "concept": "ds-linked-lists",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "A singly linked list holds 10 → 20 → 30 → 40. A new node 25 is inserted after the node holding 20. Which value now follows 25?",
+   "answer": "30",
+   "explanation": "Inserting after 20 makes 20 → 25, and 25 takes over 20's old next pointer, which pointed to 30.",
+   "sub": "Insertion and deletion",
+   "obj": "Trace an insertion into a linked list",
+   "secs": 126
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-LIFO-FIFO"
+   ],
+   "dm": {},
+   "wp": [
+    {
+     "v": 3,
+     "err": "misconception",
+     "m": "M-DS-LIFO-FIFO",
+     "note": "Removing 1 and 2 first is FIFO, which is a queue."
+    }
+   ],
+   "code": "DS-ST-01",
+   "concept": "ds-stacks",
+   "d": 1,
+   "type": "numerical",
+   "prompt": "Push 1, 2 and 3 onto an empty stack, then pop twice. Which value is on top now?",
+   "answer": "1",
+   "explanation": "The stack is LIFO: the pops remove 3 and then 2, leaving 1 on top.",
+   "sub": "Push and pop",
+   "obj": "Trace push and pop",
+   "diag": true,
+   "secs": 110
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-ST-02",
+   "concept": "ds-stacks",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "An array stack of size 5 already holds 5 elements. What happens when you push one more?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Nothing; it is ignored silently"
+    },
+    {
+     "id": "B",
+     "text": "Underflow"
+    },
+    {
+     "id": "C",
+     "text": "Overflow"
+    },
+    {
+     "id": "D",
+     "text": "The bottom element is dropped"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Pushing onto a full stack is overflow; underflow is popping an empty stack. A correct implementation reports the overflow rather than losing data.",
+   "sub": "Overflow and underflow",
+   "obj": "Distinguish overflow from underflow",
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-BFS-STACK"
+   ],
+   "dm": {
+    "C": "M-DS-BFS-STACK"
+   },
+   "wp": [],
+   "code": "DS-ST-03",
+   "concept": "ds-stacks",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "Which of these relies on a stack?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Function calls and recursion"
+    },
+    {
+     "id": "B",
+     "text": "Printer job scheduling"
+    },
+    {
+     "id": "C",
+     "text": "Breadth-first search of a graph"
+    },
+    {
+     "id": "D",
+     "text": "Round-robin CPU scheduling"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Each function call is pushed onto the call stack and popped when it returns — the most recent call finishes first. The other three process items in arrival order, which is a queue.",
+   "sub": "Applications",
+   "obj": "Recognise stack applications",
+   "secs": 69
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-ST-04",
+   "concept": "ds-stacks",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "Starting with an empty stack: push(4), push(7), pop(), push(2), push(9), pop(), pop(). Which value is on top?",
+   "answer": "4",
+   "explanation": "[4] → [4, 7] → [4] → [4, 2] → [4, 2, 9] → [4, 2] → [4]. The top is 4.",
+   "sub": "Push and pop",
+   "obj": "Trace a sequence of stack operations",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-LIFO-FIFO"
+   ],
+   "dm": {},
+   "wp": [],
+   "code": "DS-ST-05",
+   "concept": "ds-stacks",
+   "d": 2,
+   "type": "short_answer",
+   "prompt": "In a word or a short phrase, in what order does a stack remove its elements?",
+   "keywords": [
+    [
+     "lifo",
+     "last in first out",
+     "last-in first-out",
+     "last in, first out",
+     "last-in, first-out"
+    ]
+   ],
+   "answer": "LIFO: last in, first out",
+   "explanation": "The element pushed most recently is the first one popped.",
+   "sub": "Push and pop",
+   "obj": "State the LIFO principle",
+   "secs": 81
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-PRECEDENCE"
+   ],
+   "dm": {
+    "B": "M-DS-PRECEDENCE"
+   },
+   "wp": [],
+   "code": "DS-EX-01",
+   "concept": "ds-expressions",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "What is the postfix form of A + B * C?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A B * C +"
+    },
+    {
+     "id": "B",
+     "text": "A B + C *"
+    },
+    {
+     "id": "C",
+     "text": "A B C * +"
+    },
+    {
+     "id": "D",
+     "text": "+ A * B C"
+    }
+   ],
+   "answer": "C",
+   "explanation": "* has higher precedence than +, so B * C is done first and becomes B C *; then A is added: A B C * +. A B + C * would mean (A + B) * C.",
+   "sub": "Infix to postfix",
+   "obj": "Convert infix to postfix respecting precedence",
+   "diag": true,
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": -26,
+     "err": "calculation",
+     "note": "Subtracted in the wrong order: the first value popped is the right operand."
+    }
+   ],
+   "code": "DS-EX-02",
+   "concept": "ds-expressions",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "Evaluate the postfix expression: 6 2 3 + * 4 -",
+   "answer": "26",
+   "explanation": "Push 6, 2, 3. + pops 3 and 2 → 5. * pops 5 and 6 → 30. Push 4. − pops 4 and 30 → 30 − 4 = 26.",
+   "sub": "Evaluating postfix",
+   "obj": "Evaluate postfix with a stack",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-EX-03",
+   "concept": "ds-expressions",
+   "d": 3,
+   "type": "mcq",
+   "prompt": "What is the postfix form of (A + B) * (C − D)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A B C D + − *"
+    },
+    {
+     "id": "B",
+     "text": "A B + C D − *"
+    },
+    {
+     "id": "C",
+     "text": "A B + * C D −"
+    },
+    {
+     "id": "D",
+     "text": "+ A B − C D *"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Each bracket is converted first: A B + and C D −. The * then applies to both results: A B + C D − *.",
+   "sub": "Infix to postfix",
+   "obj": "Convert bracketed infix to postfix",
+   "secs": 52
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-EX-04",
+   "concept": "ds-expressions",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "Evaluate the postfix expression: 5 1 2 + 4 * + 3 -",
+   "answer": "14",
+   "explanation": "1 + 2 = 3; 3 × 4 = 12; 5 + 12 = 17; 17 − 3 = 14.",
+   "sub": "Evaluating postfix",
+   "obj": "Evaluate a longer postfix expression",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-EX-05",
+   "concept": "ds-expressions",
+   "d": 4,
+   "type": "numerical",
+   "prompt": "While converting A * (B + C) / D to postfix with an operator stack, what is the largest number of symbols (operators and '(' together) on the stack at any moment?",
+   "answer": "3",
+   "explanation": "Stack after each symbol: * → [*]; ( → [*, (]; + → [*, (, +] (3 items); ) pops + and ( → [*]; / pops * (same precedence, left to right) then pushes / → [/]. The maximum is 3.",
+   "sub": "Infix to postfix",
+   "obj": "Trace the operator stack during conversion",
+   "secs": 160
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-LIFO-FIFO"
+   ],
+   "dm": {},
+   "wp": [
+    {
+     "v": 3,
+     "err": "misconception",
+     "m": "M-DS-LIFO-FIFO",
+     "note": "Removing the newest element is LIFO, which is a stack."
+    }
+   ],
+   "code": "DS-QU-01",
+   "concept": "ds-queues",
+   "d": 1,
+   "type": "numerical",
+   "prompt": "Enqueue 1, 2 and 3 into an empty queue, then dequeue once. Which value is removed?",
+   "answer": "1",
+   "explanation": "A queue is FIFO: the first value in, 1, is the first one out.",
+   "sub": "Linear queues",
+   "obj": "Trace enqueue and dequeue",
+   "diag": true,
+   "secs": 110
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-CQ-FULL"
+   ],
+   "dm": {
+    "D": "M-DS-CQ-FULL"
+   },
+   "wp": [],
+   "code": "DS-QU-02",
+   "concept": "ds-queues",
+   "d": 3,
+   "type": "conceptual",
+   "prompt": "A circular queue of size N keeps one slot empty. front is the index of the first element and rear the index of the last. When is it full?",
+   "options": [
+    {
+     "id": "A",
+     "text": "(rear + 1) mod N == front"
+    },
+    {
+     "id": "B",
+     "text": "front == rear"
+    },
+    {
+     "id": "C",
+     "text": "rear == front − 1, without mod"
+    },
+    {
+     "id": "D",
+     "text": "rear == N − 1"
+    }
+   ],
+   "answer": "A",
+   "explanation": "In a circular queue, the slot after rear wraps around with mod N. If that slot is front, there is no room. rear == N − 1 can happen while slots at the start are free.",
+   "sub": "Circular queues",
+   "obj": "State the full condition of a circular queue",
+   "reason": true,
+   "secs": 78
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-QU-03",
+   "concept": "ds-queues",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "Why is a circular queue better than a simple array queue?",
+   "options": [
+    {
+     "id": "A",
+     "text": "It reuses the slots freed at the front"
+    },
+    {
+     "id": "B",
+     "text": "It allows access by index"
+    },
+    {
+     "id": "C",
+     "text": "It keeps elements sorted"
+    },
+    {
+     "id": "D",
+     "text": "It can never overflow"
+    }
+   ],
+   "answer": "A",
+   "explanation": "In a simple array queue, rear only moves forward, so space freed by dequeues is wasted. Wrapping around with mod N reuses it.",
+   "sub": "Circular queues",
+   "obj": "Explain the advantage of circular queues",
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 4,
+     "err": "calculation",
+     "note": "Forgot to count both ends."
+    }
+   ],
+   "code": "DS-QU-04",
+   "concept": "ds-queues",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "A circular queue has 8 slots (0 to 7). front = 6 is the first element and rear = 2 is the last. How many elements are in the queue?",
+   "answer": "5",
+   "explanation": "The elements sit at 6, 7, 0, 1 and 2: that is 5. In general, count = (rear − front + N) mod N + 1 = (2 − 6 + 8) mod 8 + 1 = 5.",
+   "sub": "Circular queues",
+   "obj": "Count elements in a wrapped circular queue",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-QU-05",
+   "concept": "ds-queues",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "Which structure is the usual way to build a priority queue?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A circular queue"
+    },
+    {
+     "id": "B",
+     "text": "A binary heap"
+    },
+    {
+     "id": "C",
+     "text": "A stack"
+    },
+    {
+     "id": "D",
+     "text": "An unsorted singly linked list"
+    }
+   ],
+   "answer": "B",
+   "explanation": "A binary heap gives O(log n) insert and O(log n) removal of the highest priority, which is why priority queues are built on heaps.",
+   "sub": "Priority queues",
+   "obj": "Choose a structure for a priority queue",
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-RC-01",
+   "concept": "ds-recursion",
+   "d": 1,
+   "type": "conceptual",
+   "prompt": "What must every recursive function have?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A global variable"
+    },
+    {
+     "id": "B",
+     "text": "A base case that stops the recursion"
+    },
+    {
+     "id": "C",
+     "text": "Two recursive calls"
+    },
+    {
+     "id": "D",
+     "text": "A loop inside it"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Without a base case that is reached, the calls never stop and the program runs out of stack space.",
+   "sub": "Base case and recursive case",
+   "obj": "Identify the parts of a recursive function",
+   "diag": true,
+   "secs": 60
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 32,
+     "err": "calculation",
+     "note": "That's 2⁵; the formula is 2ⁿ − 1."
+    }
+   ],
+   "code": "DS-RC-02",
+   "concept": "ds-recursion",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "What is the minimum number of moves to solve the Tower of Hanoi with 5 discs?",
+   "answer": "31",
+   "explanation": "Moves = 2ⁿ − 1 = 2⁵ − 1 = 31: move 4 discs aside (15), move the largest (1), move the 4 back on top (15).",
+   "sub": "Tower of Hanoi",
+   "obj": "Apply the Tower of Hanoi formula",
+   "secs": 126
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-RC-03",
+   "concept": "ds-recursion",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "int f(int n) { if (n <= 1) return 1; return n * f(n - 2); } What does f(7) return?",
+   "answer": "105",
+   "explanation": "f(7) = 7 × f(5) = 7 × 5 × f(3) = 7 × 5 × 3 × f(1) = 7 × 5 × 3 × 1 = 105.",
+   "sub": "Tracing recursive calls",
+   "obj": "Trace a recursive function",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-RC-04",
+   "concept": "ds-recursion",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "What happens when a recursive function never reaches a base case?",
+   "options": [
+    {
+     "id": "A",
+     "text": "It returns 0"
+    },
+    {
+     "id": "B",
+     "text": "It runs exactly once"
+    },
+    {
+     "id": "C",
+     "text": "It keeps calling itself until the call stack overflows"
+    },
+    {
+     "id": "D",
+     "text": "The compiler always refuses to compile it"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Each call takes stack space for its frame. With no base case reached the calls never return, and the program crashes with a stack overflow.",
+   "sub": "Base case and recursive case",
+   "obj": "Explain the failure mode of missing base cases",
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-RC-05",
+   "concept": "ds-recursion",
+   "d": 4,
+   "type": "numerical",
+   "prompt": "int g(int n) { if (n == 0) return 0; return g(n / 2) + 1; } With integer division, what is g(100)?",
+   "answer": "7",
+   "explanation": "100 → 50 → 25 → 12 → 6 → 3 → 1 → 0: seven halvings before reaching 0, each adding 1. g(n) counts the binary digits of n, and 100 = 1100100₂ has 7.",
+   "sub": "Tracing recursive calls",
+   "obj": "Trace recursion that halves its input",
+   "secs": 160
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-BS-UNSORTED"
+   ],
+   "dm": {
+    "A": "M-DS-BS-UNSORTED"
+   },
+   "wp": [],
+   "code": "DS-SR-01",
+   "concept": "ds-searching",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "Binary search needs the array to be:",
+   "options": [
+    {
+     "id": "A",
+     "text": "In any order"
+    },
+    {
+     "id": "B",
+     "text": "Stored as a linked list"
+    },
+    {
+     "id": "C",
+     "text": "Sorted"
+    },
+    {
+     "id": "D",
+     "text": "Of even length"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Binary search discards half the range based on a comparison with the middle element. That only works if everything left of the middle is smaller and everything right is larger.",
+   "sub": "Binary search",
+   "obj": "State the precondition of binary search",
+   "diag": true,
+   "secs": 40
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-SR-02",
+   "concept": "ds-searching",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "What is the maximum number of comparisons binary search needs on a sorted array of 1000 elements?",
+   "answer": "10",
+   "explanation": "At most ⌊log₂ 1000⌋ + 1 = 9 + 1 = 10, since 2⁹ = 512 ≤ 1000 < 1024 = 2¹⁰.",
+   "sub": "Counting comparisons",
+   "obj": "Bound the comparisons of binary search",
+   "secs": 126
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-SR-03",
+   "concept": "ds-searching",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "Binary search for 23 in [2, 5, 8, 12, 16, 23, 38, 56, 72, 91] (indices 0 to 9), with mid = (low + high) / 2 using integer division. How many elements are compared with 23, including the final match?",
+   "answer": "3",
+   "explanation": "mid = 4 (16): 23 is larger, low = 5. mid = 7 (56): smaller, high = 6. mid = 5 (23): found. Three comparisons: 16, 56, 23.",
+   "sub": "Binary search",
+   "obj": "Trace binary search step by step",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-SR-04",
+   "concept": "ds-searching",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "What is the worst-case time of linear search on n elements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(log n)"
+    },
+    {
+     "id": "B",
+     "text": "O(n log n)"
+    },
+    {
+     "id": "C",
+     "text": "O(1)"
+    },
+    {
+     "id": "D",
+     "text": "O(n)"
+    }
+   ],
+   "answer": "D",
+   "explanation": "In the worst case the key is last or absent, so every one of the n elements is checked.",
+   "sub": "Linear search",
+   "obj": "State linear search complexity",
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-SS-01",
+   "concept": "ds-sorting-simple",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "Which of these runs in O(n) time on an array that is already sorted?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Both"
+    },
+    {
+     "id": "B",
+     "text": "Selection sort"
+    },
+    {
+     "id": "C",
+     "text": "Insertion sort"
+    },
+    {
+     "id": "D",
+     "text": "Neither"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Insertion sort compares each new element with its left neighbour once and stops, so a sorted array takes n − 1 comparisons. Selection sort always scans the rest of the array for the minimum: O(n²).",
+   "sub": "Insertion sort",
+   "obj": "Compare best cases of simple sorts",
+   "diag": true,
+   "reason": true,
+   "secs": 69
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-SS-02",
+   "concept": "ds-sorting-simple",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "Selection sort is run on [29, 10, 14, 37, 13], swapping only when the minimum isn't already in place. How many swaps happen in total?",
+   "answer": "3",
+   "explanation": "Pass 1: min 10 swaps with 29 → [10, 29, 14, 37, 13]. Pass 2: min 13 swaps with 29 → [10, 13, 14, 37, 29]. Pass 3: 14 is already in place. Pass 4: 29 swaps with 37 → [10, 13, 14, 29, 37]. Three swaps.",
+   "sub": "Selection sort",
+   "obj": "Trace selection sort",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-SS-03",
+   "concept": "ds-sorting-simple",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "Which of these sorts is stable as it is usually written?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Selection sort"
+    },
+    {
+     "id": "B",
+     "text": "Insertion sort"
+    },
+    {
+     "id": "C",
+     "text": "Heap sort"
+    },
+    {
+     "id": "D",
+     "text": "Quick sort"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Insertion sort only moves an element past larger ones, so equal elements keep their order. The others can swap an element past an equal one.",
+   "sub": "Stability",
+   "obj": "Identify stable sorting algorithms",
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-SS-04",
+   "concept": "ds-sorting-simple",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "What is the worst-case time complexity of bubble sort?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(n log n)"
+    },
+    {
+     "id": "B",
+     "text": "O(n)"
+    },
+    {
+     "id": "C",
+     "text": "O(n²)"
+    },
+    {
+     "id": "D",
+     "text": "O(log n)"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Up to n − 1 passes, each comparing up to n − 1 pairs: about n² comparisons.",
+   "sub": "Bubble sort",
+   "obj": "State bubble sort complexity",
+   "secs": 40
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-SS-05",
+   "concept": "ds-sorting-simple",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "One pass of bubble sort (compare neighbours left to right, swap if out of order) is run on [5, 1, 4, 2, 8]. Which value is at index 3 afterwards?",
+   "answer": "5",
+   "explanation": "(5,1) swap → [1, 5, 4, 2, 8]; (5,4) swap → [1, 4, 5, 2, 8]; (5,2) swap → [1, 4, 2, 5, 8]; (5,8) no swap. Index 3 holds 5.",
+   "sub": "Bubble sort",
+   "obj": "Trace one pass of bubble sort",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-SF-01",
+   "concept": "ds-sorting-fast",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "What is the worst-case time complexity of merge sort?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(log n)"
+    },
+    {
+     "id": "B",
+     "text": "O(n)"
+    },
+    {
+     "id": "C",
+     "text": "O(n log n)"
+    },
+    {
+     "id": "D",
+     "text": "O(n²)"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Merge sort always splits in half (log n levels) and merges each level in O(n) work, whatever the input.",
+   "sub": "Merge sort",
+   "obj": "State merge sort complexity",
+   "diag": true,
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-QUICK-ALWAYS"
+   ],
+   "dm": {
+    "B": "M-DS-QUICK-ALWAYS"
+   },
+   "wp": [],
+   "code": "DS-SF-02",
+   "concept": "ds-sorting-fast",
+   "d": 3,
+   "type": "conceptual",
+   "prompt": "When does quick sort take O(n²) time?",
+   "options": [
+    {
+     "id": "A",
+     "text": "When the pivot is always the smallest or largest element"
+    },
+    {
+     "id": "B",
+     "text": "Never; quick sort is always O(n log n)"
+    },
+    {
+     "id": "C",
+     "text": "When all elements are distinct"
+    },
+    {
+     "id": "D",
+     "text": "When n is a power of 2"
+    }
+   ],
+   "answer": "A",
+   "explanation": "A pivot at an extreme splits n elements into 0 and n − 1, so there are n levels of partitioning: n + (n − 1) + … = O(n²). A first-element pivot on sorted input does exactly this.",
+   "sub": "Quick sort and pivots",
+   "obj": "Explain quick sort's worst case",
+   "reason": true,
+   "secs": 78
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-SF-03",
+   "concept": "ds-sorting-fast",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "Which sort needs O(n) extra memory?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Heap sort"
+    },
+    {
+     "id": "B",
+     "text": "Selection sort"
+    },
+    {
+     "id": "C",
+     "text": "Insertion sort"
+    },
+    {
+     "id": "D",
+     "text": "Merge sort"
+    }
+   ],
+   "answer": "D",
+   "explanation": "Merging two sorted halves needs a temporary array of their combined size. The others rearrange elements in place.",
+   "sub": "Comparing sorts",
+   "obj": "Compare memory use of sorting algorithms",
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-SF-04",
+   "concept": "ds-sorting-fast",
+   "d": 4,
+   "type": "conceptual",
+   "prompt": "Which sort guarantees O(n log n) in the worst case and uses only O(1) extra memory?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Merge sort"
+    },
+    {
+     "id": "B",
+     "text": "Quick sort"
+    },
+    {
+     "id": "C",
+     "text": "Heap sort"
+    },
+    {
+     "id": "D",
+     "text": "Insertion sort"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Heap sort builds a heap in the array itself and repeatedly moves the max to the end. Merge sort needs O(n) extra space; quick sort can be O(n²); insertion sort is O(n²).",
+   "sub": "Heap sort",
+   "obj": "Choose a sort from its guarantees",
+   "reason": true,
+   "secs": 87
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-SF-05",
+   "concept": "ds-sorting-fast",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "Merge sort splits 16 elements down to single elements. How many levels of merging are there?",
+   "answer": "4",
+   "explanation": "16 → 8 → 4 → 2 → 1 is log₂ 16 = 4 splits, so the pieces are merged back in 4 levels.",
+   "sub": "Merge sort",
+   "obj": "Relate merge sort depth to log n",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-HS-01",
+   "concept": "ds-hashing",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "In hashing, a collision means:",
+   "options": [
+    {
+     "id": "A",
+     "text": "The hash function is too slow"
+    },
+    {
+     "id": "B",
+     "text": "The table is full"
+    },
+    {
+     "id": "C",
+     "text": "A key isn't in the table"
+    },
+    {
+     "id": "D",
+     "text": "Two keys map to the same index"
+    }
+   ],
+   "answer": "D",
+   "explanation": "A hash function maps many possible keys to few slots, so two different keys can get the same index. That is a collision, and it must be resolved.",
+   "sub": "Collisions",
+   "obj": "Define a collision",
+   "diag": true,
+   "secs": 40
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-HS-02",
+   "concept": "ds-hashing",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "With h(k) = k mod 10, at which index is key 47 stored?",
+   "answer": "7",
+   "explanation": "47 mod 10 = 7.",
+   "sub": "Hash functions",
+   "obj": "Apply the division method",
+   "secs": 126
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 3,
+     "err": "calculation",
+     "note": "That's the home slot, but it's already taken."
+    }
+   ],
+   "code": "DS-HS-03",
+   "concept": "ds-hashing",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "Table size 7, h(k) = k mod 7, linear probing. Insert 10, 17 and 24 in that order. At which index does 24 end up?",
+   "answer": "5",
+   "explanation": "10 mod 7 = 3 → slot 3. 17 mod 7 = 3 is taken → slot 4. 24 mod 7 = 3 is taken, 4 is taken → slot 5.",
+   "sub": "Open addressing",
+   "obj": "Trace linear probing",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 1.333,
+     "err": "calculation",
+     "note": "Divided slots by keys; it's keys over slots."
+    }
+   ],
+   "code": "DS-HS-04",
+   "concept": "ds-hashing",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "A hash table with 20 slots holds 15 keys. What is its load factor? Give a decimal.",
+   "answer": "0.75",
+   "explanation": "Load factor α = keys / slots = 15 / 20 = 0.75.",
+   "sub": "Load factor",
+   "obj": "Compute the load factor",
+   "secs": 126
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-HS-05",
+   "concept": "ds-hashing",
+   "d": 3,
+   "type": "mcq",
+   "prompt": "How does separate chaining deal with collisions?",
+   "options": [
+    {
+     "id": "A",
+     "text": "It moves on to the next free slot"
+    },
+    {
+     "id": "B",
+     "text": "It rehashes with a second function"
+    },
+    {
+     "id": "C",
+     "text": "It rejects the new key"
+    },
+    {
+     "id": "D",
+     "text": "It keeps a list of all keys that hash to each slot"
+    }
+   ],
+   "answer": "D",
+   "explanation": "With chaining, each slot holds a linked list, and colliding keys are simply added to it. Moving to the next free slot is open addressing.",
+   "sub": "Chaining",
+   "obj": "Contrast chaining and open addressing",
+   "secs": 52
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-HS-06",
+   "concept": "ds-hashing",
+   "d": 3,
+   "type": "short_answer",
+   "prompt": "Name one way to resolve collisions in a hash table.",
+   "keywords": [
+    [
+     "chaining",
+     "separate chaining",
+     "linear probing",
+     "quadratic probing",
+     "double hashing",
+     "open addressing",
+     "probing"
+    ]
+   ],
+   "answer": "Chaining, or open addressing (linear probing, quadratic probing, double hashing)",
+   "explanation": "Chaining stores colliding keys in a list at the slot; open addressing probes other slots until it finds a free one.",
+   "sub": "Collisions",
+   "obj": "Name collision-resolution methods",
+   "secs": 91
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 20,
+     "err": "calculation",
+     "note": "Counted each edge twice; divide by 2."
+    }
+   ],
+   "code": "DS-GB-01",
+   "concept": "ds-graph-basics",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "An undirected graph has 5 vertices, with no self-loops and no repeated edges. What is the largest number of edges it can have?",
+   "answer": "10",
+   "explanation": "Each pair of vertices can have one edge: 5 × 4 / 2 = 10.",
+   "sub": "Terminology",
+   "obj": "Count edges in a complete graph",
+   "diag": true,
+   "secs": 126
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-GB-02",
+   "concept": "ds-graph-basics",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "For a sparse graph with V vertices and E edges, how much space do adjacency lists use?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(V + E)"
+    },
+    {
+     "id": "B",
+     "text": "O(E²)"
+    },
+    {
+     "id": "C",
+     "text": "O(V²)"
+    },
+    {
+     "id": "D",
+     "text": "O(V)"
+    }
+   ],
+   "answer": "A",
+   "explanation": "There is one list per vertex and one entry per edge (two for undirected), so space grows with V + E. A matrix always uses V².",
+   "sub": "Adjacency list",
+   "obj": "Compare graph representations by space",
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 10,
+     "err": "calculation",
+     "note": "That's the degree sum; each edge is counted twice in it."
+    }
+   ],
+   "code": "DS-GB-03",
+   "concept": "ds-graph-basics",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "An undirected graph has vertices with degrees 3, 2, 2, 1 and 2. How many edges does it have?",
+   "answer": "5",
+   "explanation": "Every edge adds 1 to the degree of each of its two ends, so the degrees add up to 2E: 3 + 2 + 2 + 1 + 2 = 10 = 2E, so E = 5.",
+   "sub": "Degree",
+   "obj": "Use the handshaking lemma",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-GB-04",
+   "concept": "ds-graph-basics",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "What is a graph called when every pair of vertices is joined by an edge?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A tree"
+    },
+    {
+     "id": "B",
+     "text": "A bipartite graph"
+    },
+    {
+     "id": "C",
+     "text": "A complete graph"
+    },
+    {
+     "id": "D",
+     "text": "A directed graph"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Complete graph: all V(V − 1)/2 possible edges are present.",
+   "sub": "Terminology",
+   "obj": "Name common kinds of graphs",
+   "secs": 40
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-BFS-STACK"
+   ],
+   "dm": {
+    "D": "M-DS-BFS-STACK"
+   },
+   "wp": [],
+   "code": "DS-GT-01",
+   "concept": "ds-graph-traversal",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "Which data structure does breadth-first search use to hold the vertices waiting to be visited?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A heap"
+    },
+    {
+     "id": "B",
+     "text": "A queue"
+    },
+    {
+     "id": "C",
+     "text": "A hash table"
+    },
+    {
+     "id": "D",
+     "text": "A stack"
+    }
+   ],
+   "answer": "B",
+   "explanation": "BFS must visit vertices in the order they were discovered, level by level — first in, first out. A stack would give depth-first order.",
+   "sub": "BFS",
+   "obj": "Match traversals to their data structures",
+   "diag": true,
+   "secs": 40
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {
+    "A": "M-DS-BFS-STACK"
+   },
+   "wp": [],
+   "code": "DS-GT-02",
+   "concept": "ds-graph-traversal",
+   "d": 3,
+   "type": "application",
+   "prompt": "Edges: A–B, A–C, B–D, C–D, D–E. BFS from A, taking neighbours in alphabetical order, visits:",
+   "options": [
+    {
+     "id": "A",
+     "text": "A B D C E"
+    },
+    {
+     "id": "B",
+     "text": "A C D B E"
+    },
+    {
+     "id": "C",
+     "text": "A B C D E"
+    },
+    {
+     "id": "D",
+     "text": "A B D E C"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Level 0: A. Level 1: B, C (A's neighbours). Level 2: D (via B; C's neighbour D is already queued). Level 3: E. Order: A B C D E.",
+   "sub": "BFS",
+   "obj": "Trace BFS on a small graph",
+   "secs": 195
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-BFS-STACK"
+   ],
+   "dm": {
+    "B": "M-DS-BFS-STACK"
+   },
+   "wp": [],
+   "code": "DS-GT-03",
+   "concept": "ds-graph-traversal",
+   "d": 3,
+   "type": "application",
+   "prompt": "Same graph (A–B, A–C, B–D, C–D, D–E). Recursive DFS from A, neighbours in alphabetical order, visits:",
+   "options": [
+    {
+     "id": "A",
+     "text": "A C D E B"
+    },
+    {
+     "id": "B",
+     "text": "A B C D E"
+    },
+    {
+     "id": "C",
+     "text": "A B D C E"
+    },
+    {
+     "id": "D",
+     "text": "A B D E C"
+    }
+   ],
+   "answer": "C",
+   "explanation": "A → B (first neighbour) → D (B's unvisited neighbour) → C (D's first unvisited neighbour; its neighbours are done, so back to D) → E. Order: A B D C E. A B C D E is the BFS order.",
+   "sub": "DFS",
+   "obj": "Trace DFS on a small graph",
+   "secs": 195
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-GT-04",
+   "concept": "ds-graph-traversal",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "What is the time complexity of BFS on a graph stored as adjacency lists?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(V × E)"
+    },
+    {
+     "id": "B",
+     "text": "O(V²)"
+    },
+    {
+     "id": "C",
+     "text": "O(E log V)"
+    },
+    {
+     "id": "D",
+     "text": "O(V + E)"
+    }
+   ],
+   "answer": "D",
+   "explanation": "Each vertex is enqueued once and each adjacency list is scanned once: V + E steps in total.",
+   "sub": "BFS",
+   "obj": "State traversal complexity",
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-GT-05",
+   "concept": "ds-graph-traversal",
+   "d": 4,
+   "type": "conceptual",
+   "prompt": "In an unweighted graph, which traversal finds a path with the fewest edges from the start vertex to every other vertex?",
+   "options": [
+    {
+     "id": "A",
+     "text": "DFS"
+    },
+    {
+     "id": "B",
+     "text": "BFS"
+    },
+    {
+     "id": "C",
+     "text": "Neither does"
+    },
+    {
+     "id": "D",
+     "text": "Both always do"
+    }
+   ],
+   "answer": "B",
+   "explanation": "BFS reaches every vertex at distance k before any vertex at distance k + 1, so the first time it reaches a vertex is along a shortest path. DFS can wander down a long path first.",
+   "sub": "Applications",
+   "obj": "Use BFS for unweighted shortest paths",
+   "reason": true,
+   "secs": 87
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-DIJKSTRA-NEG"
+   ],
+   "dm": {
+    "B": "M-DS-DIJKSTRA-NEG"
+   },
+   "wp": [],
+   "code": "DS-SP-01",
+   "concept": "ds-shortest-paths",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "Dijkstra's algorithm is guaranteed to give correct shortest paths when:",
+   "options": [
+    {
+     "id": "A",
+     "text": "No edge weight is negative"
+    },
+    {
+     "id": "B",
+     "text": "The graph has negative edges but no cycles"
+    },
+    {
+     "id": "C",
+     "text": "The graph is undirected"
+    },
+    {
+     "id": "D",
+     "text": "The graph is a tree"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Dijkstra finalises the closest unfinished vertex for good. A negative edge found later could make that vertex cheaper, which the algorithm never revisits.",
+   "sub": "Dijkstra's algorithm",
+   "obj": "State when Dijkstra's algorithm works",
+   "diag": true,
+   "reason": true,
+   "secs": 69
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 5,
+     "err": "calculation",
+     "note": "Took S→A→C without noticing the cheaper way to A through B."
+    },
+    {
+     "v": 6,
+     "err": "calculation",
+     "note": "That's S→B→C."
+    }
+   ],
+   "code": "DS-SP-02",
+   "concept": "ds-shortest-paths",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "Directed weighted edges: S→A 4, S→B 1, B→A 2, A→C 1, B→C 5. What is the shortest distance from S to C?",
+   "answer": "4",
+   "explanation": "S→B costs 1; B→A makes A cost 3 (cheaper than the direct 4); A→C makes C cost 4. The other routes cost 5 (S→A→C) and 6 (S→B→C).",
+   "sub": "Relaxation",
+   "obj": "Find a shortest path by relaxation",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-SP-03",
+   "concept": "ds-shortest-paths",
+   "d": 3,
+   "type": "mcq",
+   "prompt": "Which algorithm finds the shortest paths between every pair of vertices?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dijkstra from a single source"
+    },
+    {
+     "id": "B",
+     "text": "Prim's algorithm"
+    },
+    {
+     "id": "C",
+     "text": "Floyd–Warshall"
+    },
+    {
+     "id": "D",
+     "text": "Kruskal's algorithm"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Floyd–Warshall builds all-pairs distances in O(V³) by allowing one more intermediate vertex at each step. Prim and Kruskal build spanning trees, not shortest paths.",
+   "sub": "Floyd–Warshall",
+   "obj": "Choose an all-pairs algorithm",
+   "secs": 52
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-DIJKSTRA-NEG"
+   ],
+   "dm": {
+    "A": "M-DS-DIJKSTRA-NEG"
+   },
+   "wp": [],
+   "code": "DS-SP-04",
+   "concept": "ds-shortest-paths",
+   "d": 4,
+   "type": "mcq",
+   "prompt": "Which single-source algorithm still works when some edges are negative (but there is no negative cycle)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dijkstra"
+    },
+    {
+     "id": "B",
+     "text": "Kruskal"
+    },
+    {
+     "id": "C",
+     "text": "Prim"
+    },
+    {
+     "id": "D",
+     "text": "Bellman–Ford"
+    }
+   ],
+   "answer": "D",
+   "explanation": "Bellman–Ford relaxes every edge V − 1 times, so a cheaper path through a negative edge is always found. It can also detect a negative cycle with one more pass.",
+   "sub": "Bellman–Ford",
+   "obj": "Choose an algorithm for negative weights",
+   "secs": 58
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 8,
+     "err": "calculation",
+     "note": "A tree has one edge fewer than vertices."
+    }
+   ],
+   "code": "DS-MT-01",
+   "concept": "ds-mst",
+   "d": 1,
+   "type": "numerical",
+   "prompt": "A connected graph has 8 vertices. How many edges does any spanning tree of it have?",
+   "answer": "7",
+   "explanation": "A tree on V vertices always has V − 1 edges: 8 − 1 = 7.",
+   "sub": "Spanning trees",
+   "obj": "Count the edges of a spanning tree",
+   "diag": true,
+   "secs": 110
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-MT-02",
+   "concept": "ds-mst",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "How does Kruskal's algorithm choose edges?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Cheapest first, skipping any edge that would form a cycle"
+    },
+    {
+     "id": "B",
+     "text": "Most expensive first"
+    },
+    {
+     "id": "C",
+     "text": "In the order they are listed"
+    },
+    {
+     "id": "D",
+     "text": "It grows one tree from a start vertex, adding the cheapest edge leaving it"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Kruskal sorts all edges by weight and adds each one unless it would close a cycle. Growing a single tree from a start vertex is Prim's algorithm.",
+   "sub": "Kruskal's algorithm",
+   "obj": "Describe Kruskal's algorithm",
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 10,
+     "err": "calculation",
+     "note": "Included B–C, which forms a cycle."
+    }
+   ],
+   "code": "DS-MT-03",
+   "concept": "ds-mst",
+   "d": 3,
+   "type": "numerical",
+   "prompt": "Edges: A–B 1, B–C 3, A–C 2, C–D 4, B–D 5. What is the total weight of the minimum spanning tree?",
+   "answer": "7",
+   "explanation": "Kruskal: take A–B (1), A–C (2); skip B–C (3) because A, B, C are already connected; take C–D (4); skip B–D (5). Total 1 + 2 + 4 = 7.",
+   "sub": "Kruskal's algorithm",
+   "obj": "Build a minimum spanning tree",
+   "secs": 143
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-MT-04",
+   "concept": "ds-mst",
+   "d": 3,
+   "type": "mcq",
+   "prompt": "What does Kruskal's algorithm use to check quickly whether an edge would form a cycle?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A stack"
+    },
+    {
+     "id": "B",
+     "text": "A queue"
+    },
+    {
+     "id": "C",
+     "text": "A disjoint-set (union–find) structure"
+    },
+    {
+     "id": "D",
+     "text": "An AVL tree"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Union–find keeps track of which vertices are already connected: an edge forms a cycle exactly when both ends are in the same set.",
+   "sub": "Union–find",
+   "obj": "Explain cycle detection in Kruskal's algorithm",
+   "secs": 52
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 7,
+     "err": "calculation",
+     "note": "Used 2^h − 1, which counts height from 1."
+    },
+    {
+     "v": 8,
+     "err": "calculation",
+     "note": "That's just the last level."
+    }
+   ],
+   "code": "DS-BT-01",
+   "concept": "ds-binary-trees",
+   "d": 1,
+   "type": "numerical",
+   "prompt": "What is the largest number of nodes a binary tree of height 3 can have? (A tree with only a root has height 0.)",
+   "answer": "15",
+   "explanation": "Levels 0 to 3 hold at most 1 + 2 + 4 + 8 = 15 nodes, which is 2^(h+1) − 1 = 2⁴ − 1.",
+   "sub": "Properties",
+   "obj": "Bound the nodes in a binary tree",
+   "diag": true,
+   "secs": 110
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-BT-02",
+   "concept": "ds-binary-trees",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "In which order does an inorder traversal visit a node and its subtrees?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Left subtree, right subtree, node"
+    },
+    {
+     "id": "B",
+     "text": "Level by level"
+    },
+    {
+     "id": "C",
+     "text": "Node, left subtree, right subtree"
+    },
+    {
+     "id": "D",
+     "text": "Left subtree, node, right subtree"
+    }
+   ],
+   "answer": "D",
+   "explanation": "In-order puts the node in between its subtrees. Pre-order visits the node before them, post-order after them.",
+   "sub": "Preorder, inorder, postorder",
+   "obj": "Define the three depth-first traversals",
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-BT-03",
+   "concept": "ds-binary-trees",
+   "d": 3,
+   "type": "application",
+   "prompt": "Root 1 has left child 2 and right child 3; node 2 has left child 4 and right child 5. What is the postorder traversal?",
+   "options": [
+    {
+     "id": "A",
+     "text": "1 2 4 5 3"
+    },
+    {
+     "id": "B",
+     "text": "4 5 3 2 1"
+    },
+    {
+     "id": "C",
+     "text": "4 5 2 3 1"
+    },
+    {
+     "id": "D",
+     "text": "4 2 5 1 3"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Postorder is left, right, node. Left subtree of 1 gives 4 5 2, right subtree gives 3, then the root 1: 4 5 2 3 1.",
+   "sub": "Preorder, inorder, postorder",
+   "obj": "Trace postorder traversal",
+   "secs": 195
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-BT-04",
+   "concept": "ds-binary-trees",
+   "d": 4,
+   "type": "numerical",
+   "prompt": "A full binary tree (every node has 0 or 2 children) has 10 internal nodes. How many leaves does it have?",
+   "answer": "11",
+   "explanation": "In a full binary tree, leaves = internal nodes + 1, so 10 + 1 = 11.",
+   "sub": "Properties",
+   "obj": "Apply the full binary tree property",
+   "secs": 160
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-BS-01",
+   "concept": "ds-bst",
+   "d": 2,
+   "type": "conceptual",
+   "prompt": "An inorder traversal of a binary search tree lists the keys in:",
+   "options": [
+    {
+     "id": "A",
+     "text": "The order they were inserted"
+    },
+    {
+     "id": "B",
+     "text": "Increasing order"
+    },
+    {
+     "id": "C",
+     "text": "No particular order"
+    },
+    {
+     "id": "D",
+     "text": "Decreasing order"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Inorder visits the left subtree (smaller keys), then the node, then the right subtree (larger keys), at every level — so the keys come out sorted.",
+   "sub": "Search",
+   "obj": "Relate inorder traversal to BST order",
+   "diag": true,
+   "secs": 69
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-BS-02",
+   "concept": "ds-bst",
+   "d": 3,
+   "type": "application",
+   "prompt": "Insert 50, 30, 70, 20, 40, 60 into an empty BST. What is its preorder traversal?",
+   "options": [
+    {
+     "id": "A",
+     "text": "20 30 40 50 60 70"
+    },
+    {
+     "id": "B",
+     "text": "50 30 20 40 70 60"
+    },
+    {
+     "id": "C",
+     "text": "50 30 70 20 40 60"
+    },
+    {
+     "id": "D",
+     "text": "20 40 30 60 70 50"
+    }
+   ],
+   "answer": "B",
+   "explanation": "The tree is 50 with left child 30 (children 20 and 40) and right child 70 (left child 60). Preorder (node, left, right): 50 30 20 40 70 60. The sorted list is the inorder traversal.",
+   "sub": "Insertion",
+   "obj": "Build a BST and traverse it",
+   "secs": 195
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-BST-BALANCED"
+   ],
+   "dm": {
+    "A": "M-DS-BST-BALANCED"
+   },
+   "wp": [],
+   "code": "DS-BS-03",
+   "concept": "ds-bst",
+   "d": 3,
+   "type": "conceptual",
+   "prompt": "What is the worst-case time to search a binary search tree with n nodes?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(log n)"
+    },
+    {
+     "id": "B",
+     "text": "O(1)"
+    },
+    {
+     "id": "C",
+     "text": "O(n)"
+    },
+    {
+     "id": "D",
+     "text": "O(n log n)"
+    }
+   ],
+   "answer": "C",
+   "explanation": "A BST built from sorted input is a chain of n nodes, and a search may walk all of it. O(log n) only holds when the tree is balanced.",
+   "sub": "Skewed trees",
+   "obj": "Explain BST worst case",
+   "reason": true,
+   "secs": 78
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-BS-04",
+   "concept": "ds-bst",
+   "d": 4,
+   "type": "mcq",
+   "prompt": "When you delete a node with two children from a BST, what replaces it?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The root"
+    },
+    {
+     "id": "B",
+     "text": "Its inorder successor (or inorder predecessor)"
+    },
+    {
+     "id": "C",
+     "text": "Its parent"
+    },
+    {
+     "id": "D",
+     "text": "Always its left child"
+    }
+   ],
+   "answer": "B",
+   "explanation": "The inorder successor (smallest key in the right subtree) is larger than everything on the left and smaller than everything else on the right, so the BST order is kept.",
+   "sub": "Deletion",
+   "obj": "Delete a node with two children",
+   "secs": 58
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-AV-01",
+   "concept": "ds-avl",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "In an AVL tree, the balance factor of every node must be:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Exactly 0"
+    },
+    {
+     "id": "B",
+     "text": "−1, 0 or +1"
+    },
+    {
+     "id": "C",
+     "text": "Between −2 and +2"
+    },
+    {
+     "id": "D",
+     "text": "Positive"
+    }
+   ],
+   "answer": "B",
+   "explanation": "AVL allows the two subtree heights to differ by at most one at every node; a balance factor of ±2 triggers a rotation.",
+   "sub": "Balance factor",
+   "obj": "State the AVL balance condition",
+   "diag": true,
+   "secs": 46
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-AV-02",
+   "concept": "ds-avl",
+   "d": 3,
+   "type": "application",
+   "prompt": "Inserting 10, 20, 30 (in that order) into an empty AVL tree needs which fix?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A left-right double rotation"
+    },
+    {
+     "id": "B",
+     "text": "A single left rotation (RR case)"
+    },
+    {
+     "id": "C",
+     "text": "No rotation"
+    },
+    {
+     "id": "D",
+     "text": "A single right rotation (LL case)"
+    }
+   ],
+   "answer": "B",
+   "explanation": "After inserting 30, node 10 has balance factor −2 with the extra height in the right child's right subtree: the RR case, fixed by one left rotation about 10, making 20 the root.",
+   "sub": "Single rotations",
+   "obj": "Identify the rotation case",
+   "secs": 195
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-AV-03",
+   "concept": "ds-avl",
+   "d": 3,
+   "type": "mcq",
+   "prompt": "What is the worst-case time to search an AVL tree with n nodes?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(n)"
+    },
+    {
+     "id": "B",
+     "text": "O(n log n)"
+    },
+    {
+     "id": "C",
+     "text": "O(log n)"
+    },
+    {
+     "id": "D",
+     "text": "O(1)"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Rotations keep the height about 1.44 log₂ n at most, so a search path is always O(log n).",
+   "sub": "Height bounds",
+   "obj": "State AVL search complexity",
+   "secs": 52
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 15,
+     "err": "calculation",
+     "note": "That's the maximum, for a complete tree."
+    }
+   ],
+   "code": "DS-AV-04",
+   "concept": "ds-avl",
+   "d": 4,
+   "type": "numerical",
+   "prompt": "What is the smallest number of nodes an AVL tree of height 3 can have? (A single node has height 0.)",
+   "answer": "7",
+   "explanation": "N(0) = 1, N(1) = 2, N(2) = N(1) + N(0) + 1 = 4, N(3) = N(2) + N(1) + 1 = 7.",
+   "sub": "Height bounds",
+   "obj": "Use the AVL minimum-node recurrence",
+   "secs": 160
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-HP-01",
+   "concept": "ds-heaps",
+   "d": 1,
+   "type": "mcq",
+   "prompt": "Where is the largest element of a max-heap?",
+   "options": [
+    {
+     "id": "A",
+     "text": "At the last leaf"
+    },
+    {
+     "id": "B",
+     "text": "Anywhere"
+    },
+    {
+     "id": "C",
+     "text": "At the root"
+    },
+    {
+     "id": "D",
+     "text": "Somewhere in the left subtree"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Every parent is at least as large as its children, so following any path upward the values only grow: the root holds the maximum.",
+   "sub": "Heap property",
+   "obj": "Locate the max of a max-heap",
+   "diag": true,
+   "secs": 40
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [
+    {
+     "v": 13,
+     "err": "calculation",
+     "note": "That's the right child."
+    }
+   ],
+   "code": "DS-HP-02",
+   "concept": "ds-heaps",
+   "d": 2,
+   "type": "numerical",
+   "prompt": "In an array heap with the root at index 1, which index holds the left child of the node at index 6?",
+   "answer": "12",
+   "explanation": "With the root at 1, the children of i are at 2i and 2i + 1: 2 × 6 = 12.",
+   "sub": "Array representation",
+   "obj": "Navigate an array-based heap",
+   "secs": 126
+  },
+  {
+   "hints": [],
+   "mis": [
+    "M-DS-HEAP-SORTED"
+   ],
+   "dm": {
+    "C": "M-DS-HEAP-SORTED"
+   },
+   "wp": [],
+   "code": "DS-HP-03",
+   "concept": "ds-heaps",
+   "d": 3,
+   "type": "conceptual",
+   "prompt": "Is [90, 15, 10, 7, 12, 2] (root at index 0) a valid max-heap?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Yes"
+    },
+    {
+     "id": "B",
+     "text": "No, because 15 is smaller than 12"
+    },
+    {
+     "id": "C",
+     "text": "No, because the array isn't sorted"
+    },
+    {
+     "id": "D",
+     "text": "No, because 10 should come before 15"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Check each parent: 90 ≥ 15 and 10; 15 (index 1) ≥ 7 and 12 (indices 3, 4); 10 (index 2) ≥ 2 (index 5). The heap property holds. A heap doesn't need to be sorted.",
+   "sub": "Heap property",
+   "obj": "Check the heap property",
+   "reason": true,
+   "secs": 78
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-HP-04",
+   "concept": "ds-heaps",
+   "d": 4,
+   "type": "conceptual",
+   "prompt": "How long does it take to build a heap from n unsorted elements with bottom-up heapify?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(n log n)"
+    },
+    {
+     "id": "B",
+     "text": "O(n)"
+    },
+    {
+     "id": "C",
+     "text": "O(n²)"
+    },
+    {
+     "id": "D",
+     "text": "O(log n)"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Most nodes are near the bottom and sift down only a few levels; summing the work over all levels gives O(n), better than n separate insertions.",
+   "sub": "Heapify",
+   "obj": "State the cost of building a heap",
+   "reason": true,
+   "secs": 87
+  },
+  {
+   "hints": [],
+   "mis": [],
+   "dm": {},
+   "wp": [],
+   "code": "DS-HP-05",
+   "concept": "ds-heaps",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "How long does removing the maximum from a max-heap of n elements take?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(log n)"
+    },
+    {
+     "id": "B",
+     "text": "O(1)"
+    },
+    {
+     "id": "C",
+     "text": "O(n log n)"
+    },
+    {
+     "id": "D",
+     "text": "O(n)"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Move the last element to the root and sift it down one path of height log n.",
+   "sub": "Priority queues",
+   "obj": "State delete-max complexity",
+   "secs": 46
+  }
+ ],
+ "misconceptions": [
+  {
+   "code": "M-DS-BIGO-CONST",
+   "concept": "ds-complexity",
+   "severity": 2,
+   "base": 0.85,
+   "name": "Keeping constants and smaller terms in Big O",
+   "description": "Writes O(3n² + 100n) or O(2n) instead of simplifying, as if Big O were an exact step count.",
+   "triggers": [
+    "o\\(\\s*\\d+\\s*n",
+    "o\\(.{0,20}n\\^?2\\s*\\+\\s*\\d*n",
+    "keep (the )?constant"
+   ],
+   "correct": "Big O describes how the cost grows for large n. Keep only the fastest-growing term and drop its constant factor: 3n² + 100n + 50 is O(n²).",
+   "steps": [
+    "Revise the rules for simplifying Big O",
+    "Simplify three step counts by hand",
+    "Compare n² and 100n for n = 10, 100 and 1000"
+   ],
+   "related": [
+    "DS-CX-02",
+    "DS-CX-04"
+   ]
+  },
+  {
+   "code": "M-DS-ROWCOL",
+   "concept": "ds-arrays",
+   "severity": 2,
+   "base": 0.85,
+   "name": "Mixing up row-major and column-major order",
+   "description": "Uses the row-major formula for a column-major array, or the other way round.",
+   "triggers": [
+    "column.{0,20}(i\\s*\\*\\s*n|row\\s*\\*\\s*cols)",
+    "row.major.{0,30}(j\\s*\\*\\s*m|col\\s*\\*\\s*rows)"
+   ],
+   "correct": "Row-major stores one whole row after another, so you skip i full rows of n columns: base + (i × n + j) × size. Column-major stores whole columns, so you skip j full columns of m rows: base + (j × m + i) × size.",
+   "steps": [
+    "Draw a 2 × 3 array and number the cells in both orders",
+    "Derive both formulas from the drawing",
+    "Compute one address both ways"
+   ],
+   "related": [
+    "DS-AR-02",
+    "DS-AR-04"
+   ]
+  },
+  {
+   "code": "M-DS-LL-INDEX",
+   "concept": "ds-linked-lists",
+   "severity": 2,
+   "base": 0.85,
+   "name": "Expecting index access on a linked list",
+   "description": "Thinks the k-th node of a linked list can be reached in constant time, as in an array.",
+   "triggers": [
+    "(directly|instantly|o\\(1\\)).{0,30}(k-?th|index|node)",
+    "like an array"
+   ],
+   "correct": "List nodes live anywhere in memory and only know their next node, so reaching the k-th node means following k − 1 links: O(k).",
+   "steps": [
+    "Trace reaching the 4th node of a list",
+    "Compare with computing the address of A[3]",
+    "Name a task where lists beat arrays"
+   ],
+   "related": [
+    "DS-LL-02"
+   ]
+  },
+  {
+   "code": "M-DS-LIFO-FIFO",
+   "concept": "ds-stacks",
+   "severity": 3,
+   "base": 0.85,
+   "name": "Swapping stack and queue order",
+   "description": "Treats a stack as first in, first out or a queue as last in, first out.",
+   "triggers": [
+    "stack.{0,30}(fifo|first in,? first out)",
+    "queue.{0,30}(lifo|last in,? first out)"
+   ],
+   "correct": "A stack is LIFO: the newest element leaves first, like a pile of plates. A queue is FIFO: the oldest element leaves first, like a line at a counter.",
+   "steps": [
+    "Act out three pushes and pops",
+    "Act out three enqueues and dequeues",
+    "Match five applications to stack or queue"
+   ],
+   "related": [
+    "DS-ST-01",
+    "DS-ST-05",
+    "DS-QU-01"
+   ]
+  },
+  {
+   "code": "M-DS-PRECEDENCE",
+   "concept": "ds-expressions",
+   "severity": 2,
+   "base": 0.85,
+   "name": "Ignoring operator precedence when converting to postfix",
+   "description": "Converts infix to postfix strictly left to right, so A + B * C becomes A B + C *.",
+   "triggers": [
+    "a\\s*b\\s*\\+\\s*c\\s*\\*",
+    "left to right.{0,30}(always|regardless)"
+   ],
+   "correct": "Postfix must respect precedence: * and / bind tighter than + and −. Pop an operator from the stack only when the incoming one has lower or equal precedence.",
+   "steps": [
+    "Revise the precedence table",
+    "Convert A + B * C step by step with a stack",
+    "Evaluate both postfix forms with numbers to see which is right"
+   ],
+   "related": [
+    "DS-EX-01",
+    "DS-EX-03"
+   ]
+  },
+  {
+   "code": "M-DS-CQ-FULL",
+   "concept": "ds-queues",
+   "severity": 2,
+   "base": 0.85,
+   "name": "Using the linear-queue full test on a circular queue",
+   "description": "Says a circular queue is full when rear reaches the last index, ignoring free slots at the start.",
+   "triggers": [
+    "rear\\s*==\\s*(n|size|max)\\s*-\\s*1",
+    "rear.{0,20}last index"
+   ],
+   "correct": "In a circular queue, rear wraps round with mod N. It is full when the slot after rear, (rear + 1) mod N, is front.",
+   "steps": [
+    "Draw a circular queue of size 5",
+    "Enqueue and dequeue until rear wraps",
+    "Write the full and empty tests"
+   ],
+   "related": [
+    "DS-QU-02",
+    "DS-QU-04"
+   ]
+  },
+  {
+   "code": "M-DS-BS-UNSORTED",
+   "concept": "ds-searching",
+   "severity": 3,
+   "base": 0.85,
+   "name": "Running binary search on unsorted data",
+   "description": "Believes binary search works on any array.",
+   "triggers": [
+    "(any|unsorted).{0,20}(order|array).{0,30}binary",
+    "binary search.{0,40}(unsorted|any order)"
+   ],
+   "correct": "Binary search throws away half the array after each comparison. That is only safe when the array is sorted, so every element left of the middle is smaller.",
+   "steps": [
+    "Try binary search for 7 in [9, 2, 7, 1, 5]",
+    "See where it goes wrong",
+    "Sort first and try again"
+   ],
+   "related": [
+    "DS-SR-01"
+   ]
+  },
+  {
+   "code": "M-DS-QUICK-ALWAYS",
+   "concept": "ds-sorting-fast",
+   "severity": 2,
+   "base": 0.85,
+   "name": "Thinking quick sort is always O(n log n)",
+   "description": "Forgets that quick sort degrades to O(n²) with bad pivots.",
+   "triggers": [
+    "quick ?sort.{0,30}(always|never).{0,20}n log n",
+    "quick ?sort.{0,20}worst.{0,20}n log n"
+   ],
+   "correct": "Quick sort is O(n log n) on average, but a pivot that is always the smallest or largest makes it O(n²). Random or median-of-three pivots make that unlikely.",
+   "steps": [
+    "Trace quick sort on [1, 2, 3, 4, 5] with the first element as pivot",
+    "Count the comparisons",
+    "Repeat with a middle pivot"
+   ],
+   "related": [
+    "DS-SF-02"
+   ]
+  },
+  {
+   "code": "M-DS-HEAP-SORTED",
+   "concept": "ds-heaps",
+   "severity": 2,
+   "base": 0.85,
+   "name": "Thinking a heap is a sorted array",
+   "description": "Believes the array behind a heap must be in sorted order.",
+   "triggers": [
+    "heap.{0,30}(sorted|in order)",
+    "not sorted.{0,20}(so|therefore).{0,20}not a heap"
+   ],
+   "correct": "A max-heap only needs every parent to be at least as large as its children. Siblings and cousins can be in any order, so [90, 15, 10, 7, 12, 2] is a valid heap.",
+   "steps": [
+    "Draw [90, 15, 10, 7, 12, 2] as a tree",
+    "Check each parent against its children",
+    "Find another valid heap with the same values"
+   ],
+   "related": [
+    "DS-HP-03"
+   ]
+  },
+  {
+   "code": "M-DS-BFS-STACK",
+   "concept": "ds-graph-traversal",
+   "severity": 2,
+   "base": 0.85,
+   "name": "Mixing up the structures behind BFS and DFS",
+   "description": "Uses a stack for breadth-first search or a queue for depth-first search, or swaps their visit orders.",
+   "triggers": [
+    "bfs.{0,30}stack",
+    "dfs.{0,30}queue"
+   ],
+   "correct": "BFS visits by distance, so the first vertex found is the first explored: a queue. DFS goes as deep as possible and backtracks: a stack, or recursion.",
+   "steps": [
+    "Trace BFS on a five-vertex graph with a queue",
+    "Trace DFS with a stack",
+    "Compare the two visit orders"
+   ],
+   "related": [
+    "DS-GT-01",
+    "DS-GT-02",
+    "DS-GT-03",
+    "DS-ST-03"
+   ]
+  },
+  {
+   "code": "M-DS-DIJKSTRA-NEG",
+   "concept": "ds-shortest-paths",
+   "severity": 3,
+   "base": 0.85,
+   "name": "Using Dijkstra's algorithm with negative edges",
+   "description": "Believes Dijkstra's algorithm handles negative edge weights as long as there is no cycle.",
+   "triggers": [
+    "dijkstra.{0,40}negative.{0,30}(works|fine|ok)",
+    "dijkstra.{0,40}(no|without) (negative )?cycle"
+   ],
+   "correct": "Dijkstra finalises the nearest unfinished vertex and never looks at it again. A negative edge found later could make it cheaper. Use Bellman–Ford when there are negative edges.",
+   "steps": [
+    "Run Dijkstra on a 3-vertex graph with one negative edge",
+    "Find the true shortest path by hand",
+    "Run Bellman–Ford on the same graph"
+   ],
+   "related": [
+    "DS-SP-01",
+    "DS-SP-04"
+   ]
+  },
+  {
+   "code": "M-DS-BST-BALANCED",
+   "concept": "ds-bst",
+   "severity": 2,
+   "base": 0.85,
+   "name": "Assuming every BST is balanced",
+   "description": "Says search in any binary search tree is O(log n) in the worst case.",
+   "triggers": [
+    "bst.{0,30}(always|worst).{0,20}log ?n",
+    "binary search tree.{0,30}always.{0,20}log"
+   ],
+   "correct": "A BST is only O(log n) deep when it is balanced. Inserting sorted keys builds a chain of height n − 1, so worst-case search is O(n). AVL and red–black trees fix this.",
+   "steps": [
+    "Insert 1 to 6 in order into an empty BST",
+    "Measure its height",
+    "Insert 4, 2, 6, 1, 3, 5 and compare"
+   ],
+   "related": [
+    "DS-BS-03"
+   ]
+  }
+ ],
+ "exam": {
+  "title": "Data Structures — Full Syllabus Mock",
+  "durationMinutes": 40,
+  "questionCount": 20,
+  "distribution": {
+   "1": 0.2,
+   "2": 0.4,
+   "3": 0.3,
+   "4": 0.1
+  }
+ },
+ "notes": [
+  {
+   "concept": null,
+   "title": "How to use this pack",
+   "markdown": "## What this pack covers\nThe core topics most B.Tech CSE second-year Data Structures courses teach, in five units. University syllabi differ in order and depth, so check the unit list against your own syllabus and add anything missing to **My notes**.\n\n## Suggested way through\n1. Take the short check-up so Mentiq knows where to start.\n2. Work through each topic page: read the note, then practise.\n3. Add your class notes, lab programs and past papers to **My notes**, tagged with the topic.\n4. Sit the mock exam a week before your sessional or end-semester exam.\n\n## What isn't here\nUniversity question papers and teachers' notes belong to their authors, so they aren't in the pack. Keep your own copies in **My notes**."
+  },
+  {
+   "concept": "ds-complexity",
+   "title": "Time and space complexity",
+   "markdown": "## Big O in one line\nBig O says how the work grows as the input size n grows. Keep the fastest-growing term and drop constants: `3n² + 100n + 50` is **O(n²)**.\n\n## Common orders, slowest-growing first\n- O(1): array access\n- O(log n): binary search\n- O(n): linear search\n- O(n log n): merge sort\n- O(n²): bubble, selection and insertion sort (worst case)\n- O(2ⁿ): naive recursive Fibonacci\n\n## Counting loops\n- A loop that adds 1 each time runs n times: O(n).\n- A loop that doubles (`i = i * 2`) runs about log₂ n times.\n- Two nested loops over n: O(n²). If the inner loop runs to i, it's still n(n − 1)/2, which is O(n²).\n\n## Notation\n- **O**: upper bound\n- **Ω**: lower bound\n- **Θ**: tight bound (both)"
+  },
+  {
+   "concept": "ds-arrays",
+   "title": "Arrays and address calculation",
+   "markdown": "## 1-D arrays\n`address(A[i]) = base + i × size` for an array starting at index 0. If the lower bound is L, use `(i − L)`.\n\n## 2-D arrays, m rows × n columns\n- **Row-major** (C, C++): `base + (i × n + j) × size`\n- **Column-major** (Fortran, MATLAB): `base + (j × m + i) × size`\n\nA quick check: in row-major order, moving one column to the right adds just one element's size.\n\n## Costs\n- Access by index: O(1)\n- Insert or delete at the front or middle: O(n), because elements shift\n- Insert at the end (if there's room): O(1)"
+  },
+  {
+   "concept": "ds-linked-lists",
+   "title": "Linked lists",
+   "markdown": "## Kinds\n- **Singly linked**: each node has data and `next`.\n- **Doubly linked**: data, `next` and `prev`, so you can walk both ways and delete a node you hold in O(1).\n- **Circular**: the last node points back to the first. Keeping a pointer to the last node gives O(1) insertion at both ends.\n\n## Inserting after node p (singly linked)\n```\nnew->next = p->next;\np->next = new;\n```\nDo it in that order, or you lose the rest of the list.\n\n## Arrays or lists?\n- Arrays: O(1) access, but inserting in the middle shifts elements.\n- Lists: O(1) insertion once you hold the node, but O(k) to reach the k-th node."
+  },
+  {
+   "concept": "ds-stacks",
+   "title": "Stacks",
+   "markdown": "## The idea\nA stack is **LIFO**: last in, first out. You only touch the top.\n\n## Operations, all O(1)\n- `push(x)`: add to the top. On a full array stack this is **overflow**.\n- `pop()`: remove from the top. On an empty stack this is **underflow**.\n- `peek()`: read the top without removing it.\n\n## Array implementation\n```\npush: if (top == MAX - 1) overflow; else a[++top] = x;\npop:  if (top == -1) underflow; else return a[top--];\n```\n\n## Where stacks are used\nFunction calls and recursion, undo, matching brackets, converting and evaluating expressions, and depth-first search."
+  },
+  {
+   "concept": "ds-expressions",
+   "title": "Infix, prefix and postfix",
+   "markdown": "## Three ways to write A + B\n- Infix: `A + B`\n- Prefix (Polish): `+ A B`\n- Postfix (reverse Polish): `A B +`\n\nPostfix needs no brackets, which is why compilers like it.\n\n## Infix to postfix with a stack\n1. Operands go straight to the output.\n2. `(` is pushed. `)` pops to the output until the matching `(`.\n3. For an operator, pop operators of higher or equal precedence first (left to right), then push it. `^` is right-to-left, so pop only higher ones.\n4. At the end, pop everything.\n\n## Evaluating postfix\nPush numbers. On an operator, pop **b** then **a** and push `a op b`. The order matters for − and /."
+  },
+  {
+   "concept": "ds-queues",
+   "title": "Queues",
+   "markdown": "## The idea\nA queue is **FIFO**: first in, first out. Add at the rear, remove from the front.\n\n## Circular queue of size N\n- Next position: `(i + 1) % N`\n- Empty: `front == -1` (or a count of 0)\n- Full: `(rear + 1) % N == front`\n- Count: `(rear − front + N) % N + 1` when not empty\n\nIt reuses the slots freed by dequeues, which a simple array queue wastes.\n\n## Variants\n- **Deque**: add and remove at both ends.\n- **Priority queue**: remove the highest priority first. Usually built on a binary heap.\n\n## Where queues are used\nBreadth-first search, CPU and printer scheduling, buffers."
+  },
+  {
+   "concept": "ds-recursion",
+   "title": "Recursion",
+   "markdown": "## Two parts\n- **Base case**: stops the recursion.\n- **Recursive case**: calls itself on a smaller input that moves towards the base case.\n\nEvery call gets its own stack frame. Too many unfinished calls cause a stack overflow.\n\n## Tower of Hanoi\nMove n − 1 discs aside, move the largest, move the n − 1 back on top: `T(n) = 2T(n − 1) + 1`, so **2ⁿ − 1** moves.\n\n## Tracing tip\nWrite each call on its own line, then fill in return values from the bottom up.\n\n## Tail recursion\nWhen the recursive call is the very last thing a function does, it can be turned into a loop."
+  },
+  {
+   "concept": "ds-searching",
+   "title": "Searching",
+   "markdown": "## Linear search\nCheck each element in turn. Works on any array. O(n).\n\n## Binary search (sorted arrays only)\n```\nlow = 0; high = n - 1;\nwhile (low <= high) {\n  mid = (low + high) / 2;\n  if (a[mid] == key) return mid;\n  if (a[mid] < key) low = mid + 1; else high = mid - 1;\n}\nreturn -1;\n```\nAt most ⌊log₂ n⌋ + 1 comparisons: 10 for 1000 elements."
+  },
+  {
+   "concept": "ds-sorting-simple",
+   "title": "Bubble, selection and insertion sort",
+   "markdown": "## At a glance\n- **Bubble**: best O(n) with an early-exit flag, worst O(n²), stable.\n- **Selection**: O(n²) always, not stable.\n- **Insertion**: best O(n), worst O(n²), stable.\n\n## How each works\n- **Bubble**: swap neighbours that are out of order; the largest value bubbles to the end each pass.\n- **Selection**: find the minimum of the unsorted part and swap it into place. At most n − 1 swaps.\n- **Insertion**: take the next element and slide it left into place. Very fast on nearly sorted data.\n\n**Stable** means equal keys keep their original order."
+  },
+  {
+   "concept": "ds-sorting-fast",
+   "title": "Merge, quick and heap sort",
+   "markdown": "## Merge sort\nSplit in half, sort each half, merge. Always **O(n log n)**, stable, needs O(n) extra space.\n\n## Quick sort\nPick a pivot, put smaller values left and larger right, sort each side. **O(n log n)** on average, **O(n²)** when pivots are always extreme (for example, a first-element pivot on sorted input). In place, not stable.\n\n## Heap sort\nBuild a max-heap, then swap the root to the end and sift down, n times. Always **O(n log n)**, O(1) extra space, not stable.\n\n## Lower bound\nAny sort that only compares elements needs Ω(n log n) comparisons in the worst case."
+  },
+  {
+   "concept": "ds-hashing",
+   "title": "Hashing",
+   "markdown": "## The idea\nA hash function turns a key into a table index, giving O(1) average search, insert and delete.\n\n## Division method\n`h(k) = k mod m`, where m is usually a prime not close to a power of 2.\n\n## Collisions\n- **Chaining**: each slot holds a list.\n- **Open addressing**: probe for another slot.\n  - Linear: `h(k), h(k) + 1, h(k) + 2, …` (causes clustering)\n  - Quadratic: `h(k) + 1², h(k) + 2², …`\n  - Double hashing: `h(k) + i × h2(k)`\n\n## Load factor\nα = keys / slots. Keep it low (below about 0.7 for open addressing) or rehash into a bigger table."
+  },
+  {
+   "concept": "ds-graph-basics",
+   "title": "Graph basics",
+   "markdown": "## Terms\nVertex, edge, directed and undirected, weighted, degree (in-degree and out-degree for directed), path, cycle, connected, complete graph.\n\n## Useful counts\n- Sum of all degrees = **2E** (each edge has two ends).\n- A simple undirected graph on V vertices has at most **V(V − 1)/2** edges.\n\n## Representations\n- **Adjacency matrix**: V × V, O(V²) space, O(1) to test an edge. Good for dense graphs.\n- **Adjacency list**: a list per vertex, O(V + E) space. Good for sparse graphs."
+  },
+  {
+   "concept": "ds-graph-traversal",
+   "title": "BFS and DFS",
+   "markdown": "## Breadth-first search\nUses a **queue**. Visits vertices in order of distance from the start, so it finds the fewest-edge path in an unweighted graph.\n\n## Depth-first search\nUses a **stack** or recursion. Goes as deep as it can, then backtracks. Used for cycle detection, topological sort and connected components.\n\n## Cost\nBoth are **O(V + E)** with adjacency lists and O(V²) with a matrix.\n\n## Tip for exam traces\nState the neighbour order you use (usually alphabetical or numerical) and mark each vertex as visited when you add it, not when you take it out."
+  },
+  {
+   "concept": "ds-shortest-paths",
+   "title": "Shortest paths",
+   "markdown": "## Dijkstra\nSingle source, **no negative edges**. Repeatedly finalise the closest unfinished vertex and relax its edges. O((V + E) log V) with a binary heap.\n\n## Relaxation\n`if (d[u] + w(u, v) < d[v]) d[v] = d[u] + w(u, v)`\n\n## Bellman–Ford\nSingle source, allows negative edges. Relax every edge V − 1 times: O(VE). One more pass that still improves something means a negative cycle.\n\n## Floyd–Warshall\nAll pairs, O(V³). Allows negative edges but not negative cycles."
+  },
+  {
+   "concept": "ds-mst",
+   "title": "Minimum spanning trees",
+   "markdown": "A spanning tree of a connected graph with V vertices has exactly **V − 1** edges. A minimum spanning tree has the smallest total weight.\n\n## Kruskal\nSort all edges by weight; add each edge unless it would make a cycle. Use union–find to check. O(E log E).\n\n## Prim\nGrow one tree from any start vertex, always adding the cheapest edge that leaves it. O(E log V) with a heap.\n\nBoth give the same total weight. If all weights are different, the MST is unique."
+  },
+  {
+   "concept": "ds-binary-trees",
+   "title": "Binary trees",
+   "markdown": "## Counts (height of a single node = 0)\n- Level k has at most 2ᵏ nodes.\n- Height h has at most **2^(h+1) − 1** nodes.\n- In a full binary tree, leaves = internal nodes + 1.\n\n## Traversals\n- Preorder: node, left, right\n- Inorder: left, node, right\n- Postorder: left, right, node\n- Level order: by levels, using a queue\n\nInorder together with preorder (or postorder) is enough to rebuild a tree."
+  },
+  {
+   "concept": "ds-bst",
+   "title": "Binary search trees",
+   "markdown": "## Rule\nEvery key in the left subtree is smaller than the node, every key in the right subtree is larger. Inorder traversal gives sorted order.\n\n## Costs\nO(h), where h is the height: O(log n) if balanced, **O(n)** if the tree is a chain (for example, after inserting sorted keys).\n\n## Deletion\n- Leaf: remove it.\n- One child: link the parent to the child.\n- Two children: replace with the **inorder successor** (smallest in the right subtree) or predecessor, then delete that node."
+  },
+  {
+   "concept": "ds-avl",
+   "title": "AVL trees",
+   "markdown": "## Balance factor\nheight(left) − height(right), which must be −1, 0 or +1 at every node.\n\n## Fixing an imbalance after insertion\n- **LL**: one right rotation\n- **RR**: one left rotation\n- **LR**: left rotation on the child, then right rotation\n- **RL**: right rotation on the child, then left rotation\n\n## Height\nThe fewest nodes at height h follows N(h) = N(h − 1) + N(h − 2) + 1, with N(0) = 1 and N(1) = 2. Height stays below about 1.44 log₂ n, so search is O(log n)."
+  },
+  {
+   "concept": "ds-heaps",
+   "title": "Heaps and priority queues",
+   "markdown": "## Heap property\nMax-heap: every parent ≥ its children. A heap is a complete binary tree, stored in an array. It is **not** sorted.\n\n## Array indices\n- Root at 1: children of i are 2i and 2i + 1, parent is ⌊i/2⌋.\n- Root at 0: children are 2i + 1 and 2i + 2, parent is ⌊(i − 1)/2⌋.\n\n## Costs\n- Insert (sift up): O(log n)\n- Delete max (sift down): O(log n)\n- Build a heap bottom-up: **O(n)**\n- Heap sort: O(n log n)"
+  }
+ ],
+ "links": [
+  {
+   "concept": null,
+   "title": "VisuAlgo: animations of sorting, lists, trees, hashing and graphs (free)",
+   "url": "https://visualgo.net/en"
+  },
+  {
+   "concept": "ds-complexity",
+   "title": "Big O notation (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+  },
+  {
+   "concept": "ds-arrays",
+   "title": "Row- and column-major order (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Row-_and_column-major_order"
+  },
+  {
+   "concept": "ds-linked-lists",
+   "title": "Linked list (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Linked_list"
+  },
+  {
+   "concept": "ds-stacks",
+   "title": "Stack (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)"
+  },
+  {
+   "concept": "ds-expressions",
+   "title": "Reverse Polish notation (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Reverse_Polish_notation"
+  },
+  {
+   "concept": "ds-queues",
+   "title": "Queue (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Queue_(abstract_data_type)"
+  },
+  {
+   "concept": "ds-recursion",
+   "title": "Tower of Hanoi (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Tower_of_Hanoi"
+  },
+  {
+   "concept": "ds-searching",
+   "title": "Binary search (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Binary_search"
+  },
+  {
+   "concept": "ds-sorting-simple",
+   "title": "Insertion sort (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Insertion_sort"
+  },
+  {
+   "concept": "ds-sorting-fast",
+   "title": "Quicksort (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Quicksort"
+  },
+  {
+   "concept": "ds-hashing",
+   "title": "Hash table (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Hash_table"
+  },
+  {
+   "concept": "ds-graph-basics",
+   "title": "Adjacency list (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Adjacency_list"
+  },
+  {
+   "concept": "ds-graph-traversal",
+   "title": "Breadth-first search (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Breadth-first_search"
+  },
+  {
+   "concept": "ds-shortest-paths",
+   "title": "Dijkstra's algorithm (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"
+  },
+  {
+   "concept": "ds-mst",
+   "title": "Kruskal's algorithm (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Kruskal%27s_algorithm"
+  },
+  {
+   "concept": "ds-binary-trees",
+   "title": "Tree traversal (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Tree_traversal"
+  },
+  {
+   "concept": "ds-bst",
+   "title": "Binary search tree (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Binary_search_tree"
+  },
+  {
+   "concept": "ds-avl",
+   "title": "AVL tree (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/AVL_tree"
+  },
+  {
+   "concept": "ds-heaps",
+   "title": "Binary heap (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Binary_heap"
+  }
+ ]
+}

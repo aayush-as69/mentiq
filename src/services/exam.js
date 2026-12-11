@@ -1,11 +1,12 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import * as t from "@/db/schema";
 import { ApiError } from "@/lib/http";
 import { getSyllabus, toClientQuestion } from "@/services/syllabus";
 import { persistAnswer, prepareAnswer } from "@/services/learning";
 import { examDeadline } from "@/services/examTiming";
-import { loadSnapshot, refreshLearnerModel } from "@/services/learner";
+import { refreshLearnerModel } from "@/services/learner";
+import { loadProfile } from "@/services/students";
 
 const WEIGHT = { 1: 1, 2: 1.25, 3: 1.5, 4: 2 };
 const shuffle = (xs) => xs.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
@@ -29,13 +30,16 @@ function pickQuestions(syllabus, exam) {
   return shuffle(picked);
 }
 
-export async function getExamDefinition() {
-  const [exam] = await db.select().from(t.exams).where(eq(t.exams.isActive, true)).limit(1);
+/** The mock exam of a subject (each pack brings one). */
+export async function getExamDefinition(subjectId) {
+  if (!subjectId) return null;
+  const [exam] = await db.select().from(t.exams).where(and(eq(t.exams.isActive, true), eq(t.exams.subjectId, subjectId))).limit(1);
   return exam ?? null;
 }
 
 export async function startExam(userId) {
-  const exam = await getExamDefinition();
+  const profile = await loadProfile(userId);
+  const exam = await getExamDefinition(profile?.subjectId);
   if (!exam) throw new ApiError(404, "No exam is available right now.");
   const open = await db.select().from(t.examAttempts)
     .where(and(eq(t.examAttempts.userId, userId), eq(t.examAttempts.status, "in_progress")));
@@ -45,7 +49,7 @@ export async function startExam(userId) {
     // Time ran out on an earlier attempt that was never submitted: grade what was saved, then start fresh.
     await submitExam(userId, existing.id, null);
   }
-  const syllabus = await getSyllabus();
+  const syllabus = await getSyllabus(exam.subjectId);
   const questions = pickQuestions(syllabus, exam);
   if (!questions.length) throw new ApiError(409, "There are no validated questions to build an exam from yet.");
   const [attempt] = await db.insert(t.examAttempts).values({ examId: exam.id, userId, questionIds: questions.map((q) => q.id) }).returning({ id: t.examAttempts.id });
@@ -164,10 +168,14 @@ async function gradeClaimedAttempt({ userId, attempt, exam, answers, marked, lat
     for (const p of prepared) await persistAnswer(tx, p, { sessionId: session.id });
   });
   await refreshLearnerModel(userId);
-  const snapshot = await loadSnapshot(userId);
+  // Read mastery straight from the records: the learner may have switched subject since starting this exam.
+  const conceptIds = [...new Set(prepared.map((p) => p.question.conceptId))];
+  const records = await db.select({ conceptId: t.masteryRecords.conceptId, mastery: t.masteryRecords.mastery }).from(t.masteryRecords)
+    .where(and(eq(t.masteryRecords.userId, userId), inArray(t.masteryRecords.conceptId, conceptIds)));
+  const masteryBySlug = Object.fromEntries(records.map((r) => [syllabus.conceptById[r.conceptId]?.slug, r.mastery]));
 
   const breakdown = Object.values(byConcept).map((row) => {
-    const mastery = snapshot.conceptBySlug[row.slug].mastery;
+    const mastery = masteryBySlug[row.slug] ?? 0;
     return { ...row, accuracy: row.correct / row.asked, mastery, priority: row.correct / row.asked < 0.5 || mastery < 0.5 };
   }).sort((a, b) => a.mastery - b.mastery);
 

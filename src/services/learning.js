@@ -63,9 +63,10 @@ export async function assertNotInOpenExam(userId, questionIds) {
 
 /** Grading and reasoning analysis. Reads only, so the optional AI call never holds a database transaction open. */
 export async function prepareAnswer({ userId, questionId, answer, reasoning = "", selfConfidence = 0.6, timeSeconds = 0, hintsUsed = 0, context = "practice" }) {
-  const syllabus = await getSyllabus();
-  const question = syllabus.questionById[questionId];
+  const question = (await getSyllabus()).questionById[questionId];
   if (!question) throw new ApiError(404, "That question could not be found.");
+  // Misconceptions are matched against the question's own subject.
+  const syllabus = await getSyllabus(question.subjectId);
   if (context === "practice") await assertNotInOpenExam(userId, [questionId]);
   const concept = syllabus.conceptById[question.conceptId];
 
@@ -161,10 +162,11 @@ export async function recordAnswer({ userId, questionId, answer, reasoning = "",
 
 /** Chooses the next practice question from the learner model and records the session. */
 export async function nextQuestion(userId, { concept, fix, challenge, sessionId }) {
-  const syllabus = await getSyllabus();
   const [snapshot, attempts] = await Promise.all([loadSnapshot(userId), loadRecentAttempts(userId, 80)]);
+  if (!snapshot.subject) throw new ApiError(409, "Add a study pack from the Library first.");
+  const syllabus = await getSyllabus(snapshot.subject.id);
   if (!snapshot.profile?.diagnosticCompletedAt) throw new ApiError(409, "Complete your diagnostic first so Mentiq can personalise practice.");
-  if (concept && !syllabus.conceptBySlug[concept]) throw new ApiError(404, "Unknown concept.");
+  if (concept && !snapshot.conceptBySlug[concept]) throw new ApiError(404, "That topic isn't in the subject you have open.");
 
   let session = sessionId;
   let excluded = [];

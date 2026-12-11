@@ -21,7 +21,7 @@ export async function refineWithAI({ analysis, grade, reasoning, question, conce
   ].join("\n");
 
   const raw = await generateText({
-    system: "You classify student physics reasoning against a fixed list of misconceptions. Respond with JSON only.",
+    system: "You classify student reasoning against a fixed list of misconceptions. Respond with JSON only.",
     prompt, maxTokens: 80, timeoutMs: 6000,
   });
   if (!raw) return analysis;

@@ -33,7 +33,7 @@ export default async function TutorPage({ searchParams }) {
               </dl>
             )}
           </Card>
-          <Card className="text-sm text-slate-600"><p className="font-semibold text-slate-800">Guardrails</p><p className="mt-1">Answers are grounded in the Class 10 Physics syllabus. If Mentiq isn't sure, it says so instead of guessing.</p></Card>
+          <Card className="text-sm text-slate-600"><p className="font-semibold text-slate-800">Guardrails</p><p className="mt-1">Answers are grounded in the study pack you have open. If Mentiq isn't sure, it says so instead of guessing.</p></Card>
         </aside>
       </div>
     </>

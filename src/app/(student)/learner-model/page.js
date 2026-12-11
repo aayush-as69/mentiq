@@ -13,7 +13,8 @@ const STATUS_TONE = { weak: "rose", learning: "sky", mastered: "emerald", not_st
 
 export default async function LearnerModelPage() {
   const user = await getLocalUser();
-  const [snapshot, attempts, syllabus] = await Promise.all([getLearnerSnapshot(user.id), getRecentAttempts(user.id, 10), getSyllabus()]);
+  const [snapshot, attempts] = await Promise.all([getLearnerSnapshot(user.id), getRecentAttempts(user.id, 10)]);
+  const syllabus = await getSyllabus(snapshot.subject.id);
   const model = snapshot.model;
 
   if (!snapshot.profile?.diagnosticCompletedAt || !model?.totalAttempts) {

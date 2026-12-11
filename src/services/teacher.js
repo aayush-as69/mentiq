@@ -14,7 +14,8 @@ export const getTeacherClassroom = cache(async (teacherUserId) => {
 
 /** Aggregates every learner model in the classroom. */
 export const getClassAnalytics = cache(async (classroomId) => {
-  const syllabus = await getSyllabus();
+  const [classroom] = await db.select({ subjectId: t.classrooms.subjectId }).from(t.classrooms).where(eq(t.classrooms.id, classroomId)).limit(1);
+  const syllabus = await getSyllabus(classroom?.subjectId ?? 0);
   const members = await db
     .select({ id: t.users.id, name: t.users.name, overall: t.learnerModels.overallMastery, totalAttempts: t.learnerModels.totalAttempts, velocity: t.learnerModels.learningVelocity })
     .from(t.studentProfiles)

@@ -8,6 +8,20 @@
       "when": 1797011473192,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797012694619,
+      "tag": "0001_packs_and_library",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797012703730,
+      "tag": "0002_study_details",
+      "breakpoints": true
     }
   ]
 }

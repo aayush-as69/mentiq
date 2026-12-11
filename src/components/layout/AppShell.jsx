@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/layout/Logo";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { NotificationBell } from "@/components/layout/NotificationBell";
+import { SubjectSwitcher } from "@/components/layout/SubjectSwitcher";
 import { cn } from "@/lib/format";
 
 // One person uses this copy of Mentiq, so instead of roles there are three areas to move between.
@@ -11,7 +12,7 @@ const AREAS = [
   { id: "content", href: "/admin", label: "Content" },
 ];
 
-export function AppShell({ user, nav, notifications, area, home, children }) {
+export function AppShell({ user, nav, notifications, area, home, subjects, activeSubjectId, children }) {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/85 backdrop-blur">
@@ -19,6 +20,7 @@ export function AppShell({ user, nav, notifications, area, home, children }) {
           <Logo href={home} />
           <div className="order-last w-full sm:order-none sm:w-auto sm:flex-1"><NavLinks items={nav} /></div>
           <div className="ml-auto flex items-center gap-2">
+            {subjects && <SubjectSwitcher subjects={subjects} activeId={activeSubjectId} />}
             {notifications && <NotificationBell items={notifications} />}
             <nav aria-label="Areas" className="flex rounded-xl bg-slate-100 p-0.5 text-sm">
               {AREAS.map((a) => (

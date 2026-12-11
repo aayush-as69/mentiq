@@ -1,7 +1,7 @@
 {
   "name": "mentiq",
   "version": "0.1.0",
-  "description": "Adaptive exam-prep tutor with a living learner model (Class 10 Physics).",
+  "description": "Local study app: install study packs for your course, keep your own notes and files, and practise with an adaptive tutor. No login.",
   "license": "MIT",
   "engines": {
     "node": ">=20.9"
@@ -17,7 +17,8 @@
     "test": "node --test",
     "reset": "node scripts/reset.mjs",
     "db:generate": "drizzle-kit generate",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "packs": "node scripts/packs.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.3",

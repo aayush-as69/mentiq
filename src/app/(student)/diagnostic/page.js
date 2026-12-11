@@ -14,7 +14,7 @@ export default async function DiagnosticPage({ searchParams }) {
   const snapshot = await getLearnerSnapshot(user.id);
 
   if (snapshot.profile?.diagnosticCompletedAt && !params.retake) {
-    const syllabus = await getSyllabus();
+    const syllabus = await getSyllabus(snapshot.subject.id);
     const tested = snapshot.concepts.filter((c) => c.attempts > 0);
     const weak = [...tested].sort((a, b) => a.mastery - b.mastery).slice(0, 3);
     const strong = [...tested].sort((a, b) => b.mastery - a.mastery).slice(0, 3);
@@ -32,10 +32,10 @@ export default async function DiagnosticPage({ searchParams }) {
     );
   }
 
-  const questions = await getDiagnosticQuestions();
+  const questions = await getDiagnosticQuestions(snapshot.subject.id);
   return (
     <>
-      <PageHeader eyebrow="Step 2 of 2" title="Physics diagnostic" description="Different concepts, difficulty levels and question types. Explain your thinking where you can — Mentiq reads it to find misconceptions." />
+      <PageHeader eyebrow={snapshot.subject.name} title="Check-up" description="Different concepts, difficulty levels and question types. Explain your thinking where you can — Mentiq reads it to find misconceptions." />
       <DiagnosticFlow questions={questions} />
     </>
   );

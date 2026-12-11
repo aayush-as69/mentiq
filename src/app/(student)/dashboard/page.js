@@ -58,7 +58,7 @@ export default async function DashboardPage() {
 
       <form action="/tutor" className="mb-6 flex gap-2" role="search">
         <label className="sr-only" htmlFor="ask">Ask Mentiq</label>
-        <input id="ask" name="q" placeholder="Ask Mentiq anything about Class 10 Physics — answers adapt to what you know…" className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+        <input id="ask" name="q" placeholder="Ask Mentiq about any topic in this subject — answers adapt to what you know…" className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
         <button className="shrink-0 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800">Ask</button>
       </form>
 

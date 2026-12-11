@@ -36,6 +36,7 @@ export const classrooms = pgTable("classrooms", {
   name: varchar("name", { length: 80 }).notNull(),
   grade: integer("grade").notNull(),
   joinCode: varchar("join_code", { length: 24 }).notNull().unique(),
+  subjectId: integer("subject_id").references(() => subjects.id, { onDelete: "set null" }),
   teacherId: integer("teacher_id").references(() => users.id, { onDelete: "set null" }),
   createdAt: createdAt(),
 });
@@ -45,7 +46,7 @@ export const subjects = pgTable("subjects", {
   id: serial("id").primaryKey(),
   slug: varchar("slug", { length: 60 }).notNull().unique(),
   name: varchar("name", { length: 120 }).notNull(),
-  grade: integer("grade").notNull(),
+  grade: integer("grade"),
   curriculum: varchar("curriculum", { length: 60 }).notNull(),
   description: text("description"),
 });
@@ -139,13 +140,76 @@ export const misconceptions = pgTable("misconceptions", {
   relatedQuestionCodes: jsonb("related_question_codes").notNull().default([]),
 });
 
+// ───────────── Study packs ─────────────
+// A pack fills one subject. The pack file as installed is kept so it can be exported again.
+export const installedPacks = pgTable("installed_packs", {
+  id: serial("id").primaryKey(),
+  packId: varchar("pack_id", { length: 60 }).notNull().unique(),
+  version: varchar("version", { length: 20 }).notNull(),
+  name: varchar("name", { length: 120 }).notNull(),
+  subjectId: integer("subject_id").notNull().unique().references(() => subjects.id, { onDelete: "cascade" }),
+  audience: jsonb("audience").notNull().default({}),
+  author: varchar("author", { length: 120 }).notNull(),
+  licence: varchar("licence", { length: 60 }).notNull(),
+  source: varchar("source", { length: 16 }).notNull().default("bundled"), // bundled | catalogue | file
+  content: jsonb("content").notNull(),
+  installedAt: timestamp("installed_at").notNull().defaultNow(),
+}, (t) => [check("installed_packs_source", sql`${t.source} in ('bundled', 'catalogue', 'file')`)]);
+
+/** Notes and outside links that came with a pack, optionally tied to one concept. */
+export const resources = pgTable(
+  "resources",
+  {
+    id: serial("id").primaryKey(),
+    subjectId: integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
+    conceptId: integer("concept_id").references(() => concepts.id, { onDelete: "cascade" }),
+    kind: varchar("kind", { length: 8 }).notNull(), // note | link
+    title: varchar("title", { length: 200 }).notNull(),
+    body: text("body"),
+    url: varchar("url", { length: 500 }),
+    position: integer("position").notNull().default(0),
+  },
+  (t) => [index("resources_subject").on(t.subjectId), check("resources_kind", sql`${t.kind} in ('note', 'link')`)],
+);
+
+// ───────────── The learner's own library ─────────────
+// Notes, files and links the learner adds themselves. Files live in the data folder, never in the database.
+export const libraryItems = pgTable(
+  "library_items",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    kind: varchar("kind", { length: 8 }).notNull(), // note | file | link
+    title: varchar("title", { length: 200 }).notNull(),
+    body: text("body"),
+    url: varchar("url", { length: 500 }),
+    fileName: varchar("file_name", { length: 200 }),
+    storedName: varchar("stored_name", { length: 80 }),
+    mime: varchar("mime", { length: 120 }),
+    size: integer("size"),
+    tags: jsonb("tags").notNull().default([]),
+    subjectId: integer("subject_id").references(() => subjects.id, { onDelete: "set null" }),
+    conceptId: integer("concept_id").references(() => concepts.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (t) => [index("library_user").on(t.userId, t.updatedAt), check("library_kind", sql`${t.kind} in ('note', 'file', 'link')`)],
+);
+
 // ───────────── Students ─────────────
 export const studentProfiles = pgTable("student_profiles", {
   id: serial("id").primaryKey(),
   userId: integer("user_id").notNull().unique().references(() => users.id, { onDelete: "cascade" }),
   classroomId: integer("classroom_id").references(() => classrooms.id, { onDelete: "set null" }),
-  subjectId: integer("subject_id").references(() => subjects.id),
-  grade: integer("grade").notNull().default(10),
+  // The subject currently open; a learner can study several (see enrolments).
+  subjectId: integer("subject_id").references(() => subjects.id, { onDelete: "set null" }),
+  // What they study, from the "What are you studying?" step: school (board + class) or college (course, branch, year).
+  studyLevel: varchar("study_level", { length: 16 }).notNull().default("school"),
+  board: varchar("board", { length: 60 }),
+  grade: integer("grade"),
+  course: varchar("course", { length: 60 }),
+  branch: varchar("branch", { length: 60 }),
+  year: integer("year"),
   exam: varchar("exam", { length: 80 }),
   confidence: integer("confidence").notNull().default(3), // 1-5 self-rating
   goals: jsonb("goals").notNull().default([]),
@@ -154,9 +218,21 @@ export const studentProfiles = pgTable("student_profiles", {
   targetScore: integer("target_score"),
   weeklyGoal: integer("weekly_goal").notNull().default(30),
   onboardedAt: timestamp("onboarded_at"),
-  diagnosticCompletedAt: timestamp("diagnostic_completed_at"),
   createdAt: createdAt(),
 });
+
+/** Which subjects a learner studies; each has its own diagnostic. */
+export const enrolments = pgTable(
+  "enrolments",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    subjectId: integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
+    diagnosticCompletedAt: timestamp("diagnostic_completed_at"),
+    addedAt: timestamp("added_at").notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("enrolments_user_subject").on(t.userId, t.subjectId)],
+);
 
 export const learnerModels = pgTable("learner_models", {
   id: serial("id").primaryKey(),
@@ -323,7 +399,7 @@ export const reviewSchedules = pgTable(
 export const exams = pgTable("exams", {
   id: serial("id").primaryKey(),
   title: varchar("title", { length: 160 }).notNull(),
-  subjectId: integer("subject_id").references(() => subjects.id),
+  subjectId: integer("subject_id").references(() => subjects.id, { onDelete: "cascade" }),
   durationMinutes: integer("duration_minutes").notNull().default(30),
   questionCount: integer("question_count").notNull().default(20),
   distribution: jsonb("distribution").notNull().default({}),
