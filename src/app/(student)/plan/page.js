@@ -1,14 +1,14 @@
 import { PlanList } from "@/components/student/PlanList";
 import { ButtonLink, Card, EmptyState, Notice, PageHeader } from "@/components/ui/primitives";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { getLearnerSnapshot } from "@/services/learner";
 import { getTodayPlan } from "@/services/plan";
 
 export const metadata = { title: "Study plan" };
 
 export default async function PlanPage() {
-  const session = await requireRole(["student"]);
-  const [plan, snapshot] = await Promise.all([getTodayPlan(session.id), getLearnerSnapshot(session.id)]);
+  const user = await getLocalUser();
+  const [plan, snapshot] = await Promise.all([getTodayPlan(user.id), getLearnerSnapshot(user.id)]);
   if (!snapshot.profile?.diagnosticCompletedAt) {
     return <><PageHeader eyebrow="Study plan" title="Today's plan" /><EmptyState title="No plan yet" body="No learning history yet. Complete your diagnostic to build your learner model." action={<ButtonLink href="/diagnostic">Start diagnostic</ButtonLink>} /></>;
   }

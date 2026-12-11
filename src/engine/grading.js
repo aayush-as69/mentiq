@@ -1,6 +1,16 @@
 // Deterministic answer validation. Never depends on an LLM.
+const NUMBER = String.raw`-?\d*\.?\d+`;
+/** "20 or -20", "5 and 6", "±3": an answer that offers more than one value is not a single answer. */
+const HEDGED = new RegExp(String.raw`${NUMBER}\s*(?:\bor\b|\band\b|\+\s*\/\s*-|±)\s*[-+]?\d*\.?\d+|±\s*\d`, "i");
+
+export function isHedged(raw) {
+  return HEDGED.test(String(raw ?? "").replace(/[\u2212\u2013]/g, "-"));
+}
+
 export function parseNumber(raw) {
-  const s = String(raw ?? "").replace(/[\u2212\u2013]/g, "-").replace(/,/g, "").trim();
+  let s = String(raw ?? "").replace(/[\u2212\u2013]/g, "-").trim();
+  // "1,5" is a decimal comma; "1,500" or "12,000" is a thousands separator.
+  s = /^-?\d+,\d{1,2}(?!\d)/.test(s) && !s.includes(".") ? s.replace(",", ".") : s.replace(/,/g, "");
   const frac = s.match(/(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
   if (frac && Number(frac[2]) !== 0) return Number(frac[1]) / Number(frac[2]);
   const sci = s.match(/(-?\d*\.?\d+)\s*(?:x|×|\*)\s*10\^?\s*(-?\d+)/i);
@@ -29,7 +39,7 @@ export function gradeAnswer(question, answer) {
 
   if (question.keywords?.length) {
     const text = raw.toLowerCase();
-    const matched = question.keywords.filter((group) => group.some((k) => text.includes(k.toLowerCase())));
+    const matched = question.keywords.filter((group) => group.some((k) => mentionsWithoutNegation(text, k.toLowerCase())));
     return {
       kind: "text", blank, rawAnswer: raw, chosen: null, chosenText: raw,
       isCorrect: !blank && matched.length === question.keywords.length,
@@ -37,16 +47,36 @@ export function gradeAnswer(question, answer) {
     };
   }
 
-  const numeric = parseNumber(raw);
+  const hedged = isHedged(raw);
+  const numeric = hedged ? null : parseNumber(raw);
   const expected = Number(question.correctAnswer);
   const tolerance = question.tolerance ?? 0.02;
   return {
-    kind: "numeric", blank: blank || numeric === null, rawAnswer: raw, chosen: null, chosenText: raw, numeric,
+    kind: "numeric", blank: blank || (numeric === null && !hedged), hedged, rawAnswer: raw, chosen: null, chosenText: raw, numeric,
     isCorrect: numeric !== null && within(numeric, expected, tolerance),
     expectedText: `${question.correctAnswer}${question.unit ? ` ${question.unit}` : ""}`,
     distractorCode: null,
     patternMatch: numeric === null ? null : (question.wrongPatterns ?? []).find((p) => within(numeric, p.v, 0.04)) ?? null,
   };
+}
+
+const NEGATION = /\b(?:not|no|never|neither|nor|cannot|without)\b|n't\b/;
+
+/**
+ * True when the keyword appears at least once without a negation in the few words before it,
+ * so "it does not increase" doesn't count as saying "increase". A keyword that itself contains a
+ * negation ("does not change") is matched as written.
+ */
+export function mentionsWithoutNegation(text, keyword) {
+  if (NEGATION.test(keyword)) return text.includes(keyword);
+  let from = 0;
+  while (true) {
+    const at = text.indexOf(keyword, from);
+    if (at === -1) return false;
+    const before = text.slice(Math.max(0, at - 30), at).split(/[.;!?]/).pop().trim().split(/\s+/).slice(-3).join(" ");
+    if (!NEGATION.test(before)) return true;
+    from = at + keyword.length;
+  }
 }
 
 /** Three progressive hints; explicit hints win, otherwise they are derived from the concept. */

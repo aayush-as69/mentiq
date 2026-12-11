@@ -1,15 +1,15 @@
 import { InsightCard } from "@/components/teacher/InsightCard";
 import { Badge, Card, EmptyState, PageHeader, SectionTitle } from "@/components/ui/primitives";
 import { MasteryBar } from "@/components/ui/Mastery";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { getClassAnalytics, getTeacherClassroom } from "@/services/teacher";
 
 export const metadata = { title: "Class analytics" };
 
 export default async function ClassAnalyticsPage() {
-  const session = await requireRole(["teacher"]);
-  const classroom = await getTeacherClassroom(session.id);
-  if (!classroom) return <EmptyState title="No classroom assigned" body="Ask an administrator to assign a classroom to your account." />;
+  const user = await getLocalUser();
+  const classroom = await getTeacherClassroom(user.id);
+  if (!classroom) return <EmptyState title="The sample class is turned off" body="Mentiq creates a sample class on first run unless MENTIQ_SAMPLE_CLASS=false was set. Run npm run reset without that setting to get it back." />;
   const a = await getClassAnalytics(classroom.id);
   if (!a.studentCount) return <EmptyState title="No class data yet" body="Analytics appear once students complete their diagnostic." />;
 

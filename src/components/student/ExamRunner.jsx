@@ -44,7 +44,10 @@ export function ExamRunner({ attemptId, questions, endsAt, initialAnswers, initi
 
   useEffect(() => { if (remaining === 0 && !submitting) submit(); }, [remaining, submitting, submit]);
 
-  const save = () => api(`/api/exam/${attemptId}`, { method: "PATCH", body: latest.current }).catch(() => null);
+  const [saveError, setSaveError] = useState("");
+  const save = () => api(`/api/exam/${attemptId}`, { method: "PATCH", body: latest.current })
+    .then(() => setSaveError(""))
+    .catch((e) => setSaveError(`Your latest answers weren't saved: ${e.message}`));
   const go = (i) => { save(); setIndex(i); };
   const toggleMark = () => setMarked((m) => (m.includes(question.id) ? m.filter((x) => x !== question.id) : [...m, question.id]));
   const answeredCount = questions.filter((q) => (answers[q.id] ?? "").trim()).length;
@@ -90,6 +93,7 @@ export function ExamRunner({ attemptId, questions, endsAt, initialAnswers, initi
           <p className="mt-3 text-xs text-slate-500">Filled = answered · amber dot = marked for review</p>
         </Card>
         {error && <Notice tone="rose">{error}</Notice>}
+        {saveError && <Notice tone="amber">{saveError}</Notice>}
         {!confirming ? <Button variant="dark" className="w-full" onClick={() => setConfirming(true)}>Submit exam</Button> : (
           <Card className="border-amber-300 bg-amber-50">
             <p className="text-sm font-semibold text-amber-900">Submit now?</p>

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
-import { getSession } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
+import { isTrustedRequest } from "@/lib/origin";
 
 export class ApiError extends Error {
   constructor(status, message) {
@@ -9,22 +10,11 @@ export class ApiError extends Error {
   }
 }
 
-const buckets = new Map();
-
-/** Small in-memory sliding-window limiter (swap for Redis when running multiple instances). */
-export function rateLimit(key, max, windowMs) {
-  const now = Date.now();
-  const hits = (buckets.get(key) ?? []).filter((t) => now - t < windowMs);
-  if (hits.length >= max) {
-    throw new ApiError(429, "You're going a bit fast. Please wait a moment and try again.");
-  }
-  hits.push(now);
-  buckets.set(key, hits);
-  if (buckets.size > 5000) buckets.clear();
-}
-
-function clientIp(request) {
-  return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+/** Parses a numeric route segment such as /api/exam/[id]; anything else is a 400, not a 500. */
+export function idParam(value) {
+  const id = Number(value);
+  if (!Number.isSafeInteger(id) || id <= 0) throw new ApiError(400, "Invalid id.");
+  return id;
 }
 
 async function readJson(request) {
@@ -36,24 +26,20 @@ async function readJson(request) {
 }
 
 /**
- * Wraps a route handler with auth, role checks, rate limiting, JSON parsing and
- * consistent error responses.  handler({ request, session, params, body }).
+ * Wraps a route handler with the local user, a same-origin check, JSON parsing and consistent error
+ * responses. handler({ request, user, params, body }).
  */
-export function route(handler, { roles, limit } = {}) {
+export function route(handler) {
   return async (request, context) => {
     try {
-      let session = null;
-      if (roles) {
-        session = await getSession();
-        if (!session) throw new ApiError(401, "Please sign in to continue.");
-        if (!roles.includes(session.role)) throw new ApiError(403, "You don't have access to this resource.");
-      }
-      if (limit) {
-        rateLimit(`${limit.name}:${session?.id ?? clientIp(request)}`, limit.max, limit.windowMs);
-      }
+      const writes = ["POST", "PUT", "PATCH", "DELETE"].includes(request.method);
+      // There is no login, so the only thing stopping another website from driving this local API
+      // through the browser is refusing requests that did not come from Mentiq's own pages.
+      if (!isTrustedRequest(request.headers, { writes })) throw new ApiError(403, "Requests from other sites are not allowed.");
+      const user = await getLocalUser();
       const params = context?.params ? await context.params : {};
-      const body = ["POST", "PUT", "PATCH", "DELETE"].includes(request.method) ? await readJson(request) : null;
-      const data = await handler({ request, session, params, body });
+      const body = writes ? await readJson(request) : null;
+      const data = await handler({ request, user, params, body });
       return data instanceof Response ? data : NextResponse.json(data ?? { ok: true });
     } catch (error) {
       if (error instanceof ZodError) {

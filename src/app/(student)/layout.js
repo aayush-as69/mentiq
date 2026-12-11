@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { AppShell } from "@/components/layout/AppShell";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { getNotifications } from "@/services/notifications";
 import { getStudentProfile } from "@/services/students";
 
@@ -11,9 +11,9 @@ const NAV = [
 ];
 
 export default async function StudentLayout({ children }) {
-  const session = await requireRole(["student"]);
-  const profile = await getStudentProfile(session.id);
+  const user = await getLocalUser();
+  const profile = await getStudentProfile(user.id);
   if (!profile?.onboardedAt) redirect("/onboarding");
-  const notifications = await getNotifications(session.id);
-  return <AppShell session={session} nav={NAV} notifications={notifications} roleLabel="Student" home="/dashboard">{children}</AppShell>;
+  const notifications = await getNotifications(user.id);
+  return <AppShell user={user} nav={NAV} notifications={notifications} area="learn" home="/dashboard">{children}</AppShell>;
 }

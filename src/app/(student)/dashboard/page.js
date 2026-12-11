@@ -5,7 +5,7 @@ import { ReviewList } from "@/components/student/ReviewList";
 import { Badge, ButtonLink, Card, EmptyState, PageHeader, SectionTitle, Stat } from "@/components/ui/primitives";
 import { LineChart } from "@/components/ui/Charts";
 import { MasteryBar, MasteryRing } from "@/components/ui/Mastery";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { getProgressAnalytics } from "@/services/analytics";
 import { getGamification } from "@/services/gamification";
 import { getLearnerSnapshot } from "@/services/learner";
@@ -28,9 +28,9 @@ function ConceptBars({ items, empty }) {
 }
 
 export default async function DashboardPage() {
-  const session = await requireRole(["student"]);
-  const [snapshot, plan, analytics, game] = await Promise.all([getLearnerSnapshot(session.id), getTodayPlan(session.id), getProgressAnalytics(session.id), getGamification(session.id)]);
-  const first = session.name.split(" ")[0];
+  const user = await getLocalUser();
+  const [snapshot, plan, analytics, game] = await Promise.all([getLearnerSnapshot(user.id), getTodayPlan(user.id), getProgressAnalytics(user.id), getGamification(user.id)]);
+  const first = user.name.split(" ")[0];
 
   if (!snapshot.profile?.diagnosticCompletedAt) {
     return (

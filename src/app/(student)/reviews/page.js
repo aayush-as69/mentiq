@@ -1,6 +1,6 @@
 import { ReviewList } from "@/components/student/ReviewList";
 import { ButtonLink, Card, EmptyState, PageHeader, SectionTitle } from "@/components/ui/primitives";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { projectLadder } from "@/engine/spaced";
 import { DAY_MS } from "@/lib/format";
 import { getLearnerSnapshot } from "@/services/learner";
@@ -10,8 +10,8 @@ export const metadata = { title: "Review schedule" };
 const dayLabel = (d) => (d === 0 ? "Today" : d === 1 ? "Tomorrow" : `Day ${d}`);
 
 export default async function ReviewsPage() {
-  const session = await requireRole(["student"]);
-  const snapshot = await getLearnerSnapshot(session.id);
+  const user = await getLocalUser();
+  const snapshot = await getLearnerSnapshot(user.id);
   const now = snapshot.now;
   const scheduled = snapshot.concepts.filter((c) => c.attempts > 0 && c.schedule).sort((a, b) => new Date(a.schedule.dueAt) - new Date(b.schedule.dueAt));
 

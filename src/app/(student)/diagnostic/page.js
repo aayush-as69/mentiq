@@ -1,7 +1,7 @@
 import { ConceptMasteryTree } from "@/components/student/ConceptMasteryTree";
 import { DiagnosticFlow } from "@/components/student/DiagnosticFlow";
 import { ButtonLink, Card, Notice, PageHeader } from "@/components/ui/primitives";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { getDiagnosticQuestions } from "@/services/diagnostic";
 import { getLearnerSnapshot } from "@/services/learner";
 import { getSyllabus } from "@/services/syllabus";
@@ -9,9 +9,9 @@ import { getSyllabus } from "@/services/syllabus";
 export const metadata = { title: "Diagnostic" };
 
 export default async function DiagnosticPage({ searchParams }) {
-  const session = await requireRole(["student"]);
+  const user = await getLocalUser();
   const params = await searchParams;
-  const snapshot = await getLearnerSnapshot(session.id);
+  const snapshot = await getLearnerSnapshot(user.id);
 
   if (snapshot.profile?.diagnosticCompletedAt && !params.retake) {
     const syllabus = await getSyllabus();

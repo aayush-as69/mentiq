@@ -9,11 +9,11 @@ const schema = z.object({
   timeSeconds: z.number().min(0).max(3600).default(0), hintsUsed: z.number().int().min(0).max(4).default(0),
 });
 
-export const POST = route(async ({ session, body }) => {
+export const POST = route(async ({ user, body }) => {
   const input = schema.parse(body);
   const result = await recordAnswer({
-    userId: session.id, questionId: input.questionId, answer: input.answer, reasoning: input.reasoning, selfConfidence: input.confidence,
+    userId: user.id, questionId: input.questionId, answer: input.answer, reasoning: input.reasoning, selfConfidence: input.confidence,
     timeSeconds: input.timeSeconds, hintsUsed: input.hintsUsed, sessionId: input.sessionId ?? null, context: "practice",
   });
   return { ...result, aiAvailable: aiEnabled() };
-}, { roles: ["student"], limit: { name: "answer", max: 90, windowMs: 60_000 } });
+});

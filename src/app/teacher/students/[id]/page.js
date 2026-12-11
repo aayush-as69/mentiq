@@ -4,7 +4,7 @@ import { MisconceptionList } from "@/components/student/MisconceptionList";
 import { Badge, Card, PageHeader, SectionTitle, Stat } from "@/components/ui/primitives";
 import { LineChart } from "@/components/ui/Charts";
 import { MasteryBar } from "@/components/ui/Mastery";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { ApiError } from "@/lib/http";
 import { cn, pct, relativeDay } from "@/lib/format";
 import { getProgressAnalytics } from "@/services/analytics";
@@ -13,11 +13,13 @@ import { getStudentForTeacher } from "@/services/teacher";
 export const metadata = { title: "Student profile" };
 
 export default async function TeacherStudentPage({ params }) {
-  const session = await requireRole(["teacher"]);
+  const user = await getLocalUser();
   const { id } = await params;
   let data;
   try {
-    data = await getStudentForTeacher(session.id, Number(id));
+    const studentId = Number(id);
+    if (!Number.isSafeInteger(studentId) || studentId <= 0) notFound();
+    data = await getStudentForTeacher(user.id, studentId);
   } catch (error) {
     if (error instanceof ApiError) notFound();
     throw error;
@@ -31,7 +33,7 @@ export default async function TeacherStudentPage({ params }) {
 
   return (
     <>
-      <PageHeader eyebrow={<Link href="/teacher" className="hover:underline">← {classroom.name}</Link>} title={student.name} description={student.email} />
+      <PageHeader eyebrow={<Link href="/teacher" className="hover:underline">← {classroom.name}</Link>} title={student.name} description={student.isSample ? "Sample classmate" : "You"} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Overall mastery" value={pct(model?.overallMastery)} tone="indigo" />
         <Stat label="Questions answered" value={analytics.totalAttempts} />

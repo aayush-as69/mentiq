@@ -3,19 +3,19 @@ import { InsightCard } from "@/components/teacher/InsightCard";
 import { StudentTable } from "@/components/teacher/StudentTable";
 import { Badge, Card, EmptyState, Notice, PageHeader, SectionTitle, Stat } from "@/components/ui/primitives";
 import { Heatmap } from "@/components/ui/Charts";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { pct } from "@/lib/format";
 import { getClassAnalytics, getTeacherClassroom, listInsights, refreshTeacherInsights } from "@/services/teacher";
 
 export const metadata = { title: "Class overview" };
 
 export default async function TeacherPage() {
-  const session = await requireRole(["teacher"]);
-  const classroom = await getTeacherClassroom(session.id);
-  if (!classroom) return <EmptyState title="No classroom assigned" body="Ask an administrator to assign a classroom to your account, then your class learner models will appear here." />;
+  const user = await getLocalUser();
+  const classroom = await getTeacherClassroom(user.id);
+  if (!classroom) return <EmptyState title="The sample class is turned off" body="Mentiq creates a sample class on first run unless MENTIQ_SAMPLE_CLASS=false was set. Run npm run reset without that setting to get it back." />;
 
   const analysis = await getClassAnalytics(classroom.id);
-  if (analysis.studentCount === 0) return <EmptyState title="No students have joined yet" body={`Share the classroom code ${classroom.joinCode} so students can join during onboarding.`} />;
+  if (analysis.studentCount === 0) return <EmptyState title="No students have joined yet" body={`Use the class code ${classroom.joinCode} during onboarding to put your own learner model in this class.`} />;
   await refreshTeacherInsights(classroom.id, analysis);
   const insights = await listInsights(classroom.id);
   const attentionIds = new Set(analysis.attention.map((s) => s.id));
@@ -23,7 +23,7 @@ export default async function TeacherPage() {
 
   return (
     <>
-      <PageHeader eyebrow={`Class overview · code ${classroom.joinCode}`} title={classroom.name} description="Aggregated from every student's living learner model." />
+      <PageHeader eyebrow={`Class overview · code ${classroom.joinCode}`} title={classroom.name} description="Synthetic classmates plus you, if you joined with the class code. Aggregated from every learner model." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Students" value={analysis.studentCount} />
         <Stat label="Average mastery" value={pct(analysis.classAverage)} tone="indigo" />

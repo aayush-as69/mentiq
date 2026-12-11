@@ -2,7 +2,7 @@ import { ConceptMasteryTree } from "@/components/student/ConceptMasteryTree";
 import { Badge, ButtonLink, Card, EmptyState, PageHeader, SectionTitle } from "@/components/ui/primitives";
 import { MasteryBar, StatusPill, TrendTag } from "@/components/ui/Mastery";
 import { MisconceptionList } from "@/components/student/MisconceptionList";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { DIFFICULTY_LABELS, RISK, TYPE_LABELS, cn, pct, relativeDay } from "@/lib/format";
 import { getLearnerSnapshot, getRecentAttempts } from "@/services/learner";
 import { getSyllabus } from "@/services/syllabus";
@@ -12,8 +12,8 @@ export const metadata = { title: "Learner model" };
 const STATUS_TONE = { weak: "rose", learning: "sky", mastered: "emerald", not_started: "slate" };
 
 export default async function LearnerModelPage() {
-  const session = await requireRole(["student"]);
-  const [snapshot, attempts, syllabus] = await Promise.all([getLearnerSnapshot(session.id), getRecentAttempts(session.id, 10), getSyllabus()]);
+  const user = await getLocalUser();
+  const [snapshot, attempts, syllabus] = await Promise.all([getLearnerSnapshot(user.id), getRecentAttempts(user.id, 10), getSyllabus()]);
   const model = snapshot.model;
 
   if (!snapshot.profile?.diagnosticCompletedAt || !model?.totalAttempts) {

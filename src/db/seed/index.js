@@ -1,13 +1,10 @@
-import { count, sql } from "drizzle-orm";
+import { count } from "drizzle-orm";
 import { db } from "../index.js";
 import * as t from "../schema.js";
-import { hashPassword } from "../../lib/password.js";
 import { subject, chapters, concepts, misconceptions, questions, exam, estimateSeconds } from "../../content/class10-physics/index.js";
 import { clamp, emptyRecord, statusFor } from "../../engine/mastery.js";
 import { summarizeModel } from "../../engine/learnerModel.js";
 import { buildStudentHistory, mulberry32 } from "./students.js";
-
-export const DEMO_PASSWORD = "mentiq-demo";
 
 const FIRST = ["Aarav", "Diya", "Kabir", "Ananya", "Rohan", "Ishita", "Vihaan", "Meera", "Arjun", "Saanvi", "Aditya", "Riya", "Kartik", "Nisha", "Reyansh", "Tara", "Dev", "Pooja", "Yash", "Kavya", "Neel"];
 const LAST = ["Mehta", "Iyer", "Singh", "Nair", "Gupta", "Reddy", "Kapoor", "Das"];
@@ -95,10 +92,10 @@ async function insertStudentHistory(tx, userId, history, misconceptionEntries, c
   await tx.insert(t.learnerModels).values({ userId, ...summary, updatedAt: history.lastActiveAt });
 }
 
-async function seedDemo(tx, syllabusRows) {
+/** A sample classroom of synthetic classmates, so the class view has something to show on a single computer. */
+async function seedSampleClass(tx, syllabusRows, localUserId) {
   const now = new Date();
   const rng = mulberry32(20240601);
-  const passwordHash = hashPassword(DEMO_PASSWORD);
   const { conceptRows, questionRows, misconceptionRows, subjectRow } = syllabusRows;
   const miscByCode = Object.fromEntries(misconceptionRows.map((m) => [m.code, m]));
   const miscConceptSlug = Object.fromEntries(misconceptions.map((m) => [m.code, m.concept]));
@@ -106,17 +103,12 @@ async function seedDemo(tx, syllabusRows) {
   const questionsBySlug = {};
   for (const q of questionRows) (questionsBySlug[conceptSlugById[q.conceptId]] ??= []).push(q);
 
-  const [teacher, admin] = await tx.insert(t.users).values([
-    { email: "teacher@mentiq.demo", name: "Ms. Priya Sharma", passwordHash, role: "teacher" },
-    { email: "admin@mentiq.demo", name: "Admin Rao", passwordHash, role: "admin" },
-  ]).returning();
-  await tx.insert(t.teacherProfiles).values({ userId: teacher.id, department: "Science" });
-  const [classroom] = await tx.insert(t.classrooms).values({ name: "Class 10-A", grade: 10, joinCode: "10A-PHY", teacherId: teacher.id }).returning();
+  // The local user "teaches" the sample class, which is what unlocks the class view for them.
+  const [classroom] = await tx.insert(t.classrooms).values({ name: "Class 10-A (sample)", grade: 10, joinCode: SAMPLE_JOIN_CODE, teacherId: localUserId }).returning();
 
   const studentUsers = await tx.insert(t.users).values(Array.from({ length: 42 }, (_, i) => ({
-    email: i === 0 ? "student@mentiq.demo" : `student${i}@mentiq.demo`,
     name: i === 0 ? "Aarav Mehta" : `${FIRST[i % 21]} ${LAST[(i * 3 + Math.floor(i / 21) + 1) % 8]}`,
-    passwordHash, role: "student", createdAt: new Date(now.getTime() - (30 + Math.floor(rng() * 30)) * 86400000),
+    isSample: true, createdAt: new Date(now.getTime() - (30 + Math.floor(rng() * 30)) * 86400000),
   }))).returning();
 
   await tx.insert(t.studentProfiles).values(studentUsers.map((u, i) => ({
@@ -126,7 +118,7 @@ async function seedDemo(tx, syllabusRows) {
     onboardedAt: new Date(now.getTime() - 35 * 86400000), diagnosticCompletedAt: new Date(now.getTime() - 28 * 86400000),
   })));
 
-  // Demo student: mixed mastery, several misconceptions, history, upcoming reviews, 9-day streak.
+  // First sample student: mixed mastery, several misconceptions, history, upcoming reviews, 9-day streak.
   const demoLive = new Set(["lens-formula", "power-of-lens", "lenses"]);
   const demoHistory = buildStudentHistory({ rng, userId: studentUsers[0].id, targets: DEMO_TARGETS, conceptRows, questionsBySlug, liveMisconceptionConcepts: demoLive, attemptsRange: [5, 9], daysSpan: 28, streakDays: 9, now });
   const demoMis = [
@@ -166,17 +158,25 @@ async function seedDemo(tx, syllabusRows) {
   }
 }
 
+export const SAMPLE_JOIN_CODE = "10A-PHY";
+
+/** MENTIQ_SAMPLE_CLASS=false skips the synthetic classmates (the class view then stays empty). */
+const sampleClassEnabled = () => process.env.MENTIQ_SAMPLE_CLASS !== "false";
+
 let running = null;
 
-/** Idempotent: seeds the syllabus and the demo classroom the first time the app is used. */
+/**
+ * Idempotent: on the first run, loads the syllabus, creates the one local learner and (by default) the sample class.
+ * Runs in one transaction, so a crash part-way leaves an empty database that is seeded again next time.
+ */
 export function ensureSeeded() {
   if (!running) {
     running = db.transaction(async (tx) => {
-      await tx.execute(sql`select pg_advisory_xact_lock(7731)`);
       const [{ n }] = await tx.select({ n: count() }).from(t.subjects);
       if (n > 0) return false;
       const rows = await seedSyllabus(tx);
-      await seedDemo(tx, rows);
+      const [local] = await tx.insert(t.users).values({ name: "Learner", isSample: false }).returning({ id: t.users.id });
+      if (sampleClassEnabled()) await seedSampleClass(tx, rows, local.id);
       return true;
     }).catch((error) => {
       running = null;

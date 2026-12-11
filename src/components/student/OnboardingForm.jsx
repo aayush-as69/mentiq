@@ -41,7 +41,7 @@ export function OnboardingForm({ name }) {
       <Card>
         <h2 className="font-display text-xl font-semibold">About you</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
-          <label className="text-sm font-medium text-slate-700">Name<input className={cn(field, "bg-slate-50")} value={name} readOnly /></label>
+          <label className="text-sm font-medium text-slate-700">What should Mentiq call you?<input name="name" className={field} defaultValue={name === "Learner" ? "" : name} placeholder="Your first name" maxLength={80} required /></label>
           <label className="text-sm font-medium text-slate-700">Class
             <select name="grade" className={field} defaultValue="10"><option value="10">Class 10</option></select>
           </label>
@@ -90,8 +90,8 @@ export function OnboardingForm({ name }) {
           <label className="text-sm font-medium text-slate-700">Weekly goal (questions)
             <select name="weeklyGoal" className={field} defaultValue="30">{[15, 30, 50, 80].map((m) => <option key={m} value={m}>{m} questions</option>)}</select>
           </label>
-          <label className="text-sm font-medium text-slate-700">Classroom code (optional)
-            <input name="joinCode" className={field} placeholder="e.g. 10A-PHY" />
+          <label className="text-sm font-medium text-slate-700">Sample class code (optional)
+            <input name="joinCode" className={field} placeholder="10A-PHY joins the sample class" />
           </label>
         </div>
       </Card>

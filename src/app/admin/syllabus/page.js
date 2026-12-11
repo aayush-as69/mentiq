@@ -1,12 +1,12 @@
 import { Badge, Card, PageHeader } from "@/components/ui/primitives";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { DIFFICULTY_LABELS } from "@/lib/format";
 import { getSyllabus } from "@/services/syllabus";
 
 export const metadata = { title: "Syllabus management" };
 
 export default async function AdminSyllabusPage() {
-  await requireRole(["admin"]);
+  await getLocalUser();
   const syllabus = await getSyllabus();
   return (
     <>

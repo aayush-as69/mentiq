@@ -1,9 +1,9 @@
 import { AppShell } from "@/components/layout/AppShell";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 
 const NAV = [{ href: "/admin", label: "Overview", exact: true }, { href: "/admin/syllabus", label: "Syllabus" }, { href: "/admin/questions", label: "Question bank" }];
 
 export default async function AdminLayout({ children }) {
-  const session = await requireRole(["admin"]);
-  return <AppShell session={session} nav={NAV} roleLabel="Admin" home="/admin">{children}</AppShell>;
+  const user = await getLocalUser();
+  return <AppShell user={user} nav={NAV} area="content" home="/admin">{children}</AppShell>;
 }

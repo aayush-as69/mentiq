@@ -1,7 +1,7 @@
 import { Badge, ButtonLink, Card, EmptyState, Notice, PageHeader, SectionTitle, Stat } from "@/components/ui/primitives";
 import { ChartLegend, LineChart, MiniBars } from "@/components/ui/Charts";
 import { MasteryBar } from "@/components/ui/Mastery";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { pct } from "@/lib/format";
 import { getProgressAnalytics } from "@/services/analytics";
 import { getGamification } from "@/services/gamification";
@@ -9,8 +9,8 @@ import { getGamification } from "@/services/gamification";
 export const metadata = { title: "Progress" };
 
 export default async function ProgressPage() {
-  const session = await requireRole(["student"]);
-  const [a, game] = await Promise.all([getProgressAnalytics(session.id), getGamification(session.id)]);
+  const user = await getLocalUser();
+  const [a, game] = await Promise.all([getProgressAnalytics(user.id), getGamification(user.id)]);
 
   if (a.totalAttempts === 0) {
     return <><PageHeader eyebrow="Progress" title="Is it working?" /><EmptyState title="No learning history yet" body="Complete your diagnostic to build your learner model — then progress analytics appear here." action={<ButtonLink href="/diagnostic">Start diagnostic</ButtonLink>} /></>;

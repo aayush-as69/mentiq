@@ -13,8 +13,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm install
+      - run: npm ci
       - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
       - run: npm run build
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/mentiq

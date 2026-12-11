@@ -14,13 +14,18 @@ export async function saveOnboarding(userId, input) {
   let classroomId = null;
   if (input.joinCode) {
     const [classroom] = await db.select().from(t.classrooms).where(eq(t.classrooms.joinCode, input.joinCode.trim().toUpperCase())).limit(1);
-    if (!classroom) throw new ApiError(400, "That classroom code wasn't found. Check with your teacher or leave it blank.");
+    if (!classroom) throw new ApiError(400, "That classroom code wasn't found. Leave it blank, or use 10A-PHY to join the sample class.");
     classroomId = classroom.id;
   }
   const values = {
     classroomId, subjectId: subject?.id ?? null, grade: input.grade, exam: input.exam, confidence: input.confidence, goals: input.goals,
     pace: input.pace, dailyMinutes: input.dailyMinutes, targetScore: input.targetScore ?? null, weeklyGoal: input.weeklyGoal, onboardedAt: new Date(),
   };
-  await db.insert(t.studentProfiles).values({ userId, ...values }).onConflictDoUpdate({ target: t.studentProfiles.userId, set: values });
-  await db.insert(t.learnerModels).values({ userId }).onConflictDoNothing();
+  const [profile] = await db.transaction(async (tx) => {
+    await tx.update(t.users).set({ name: input.name }).where(eq(t.users.id, userId));
+    await tx.insert(t.learnerModels).values({ userId }).onConflictDoNothing();
+    return tx.insert(t.studentProfiles).values({ userId, ...values }).onConflictDoUpdate({ target: t.studentProfiles.userId, set: values })
+      .returning({ diagnosticCompletedAt: t.studentProfiles.diagnosticCompletedAt });
+  });
+  return { diagnosticDone: Boolean(profile?.diagnosticCompletedAt) };
 }

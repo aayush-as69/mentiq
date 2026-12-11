@@ -10,25 +10,26 @@ import {
   doublePrecision,
   uniqueIndex,
   index,
+  check,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 
 const createdAt = () => timestamp("created_at").notNull().defaultNow();
 
-// ───────────── Identity ─────────────
-export const users = pgTable("users", {
-  id: serial("id").primaryKey(),
-  email: varchar("email", { length: 255 }).notNull().unique(),
-  name: varchar("name", { length: 120 }).notNull(),
-  passwordHash: text("password_hash").notNull(),
-  role: varchar("role", { length: 16 }).notNull().default("student"), // student | teacher | admin
-  createdAt: createdAt(),
-});
-
-export const sessions = pgTable("sessions", {
-  token: varchar("token", { length: 64 }).primaryKey(),
-  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-  expiresAt: timestamp("expires_at").notNull(),
-});
+// ───────────── People ─────────────
+// Mentiq runs on one computer for one person, so there are no accounts, passwords or sessions.
+// `users` holds the local learner (isSample = false, exactly one row) plus the synthetic classmates
+// of the sample class used by the class view (isSample = true).
+export const users = pgTable(
+  "users",
+  {
+    id: serial("id").primaryKey(),
+    name: varchar("name", { length: 120 }).notNull(),
+    isSample: boolean("is_sample").notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("users_single_local").on(t.isSample).where(sql`${t.isSample} = false`)],
+);
 
 export const classrooms = pgTable("classrooms", {
   id: serial("id").primaryKey(),
@@ -36,13 +37,6 @@ export const classrooms = pgTable("classrooms", {
   grade: integer("grade").notNull(),
   joinCode: varchar("join_code", { length: 24 }).notNull().unique(),
   teacherId: integer("teacher_id").references(() => users.id, { onDelete: "set null" }),
-  createdAt: createdAt(),
-});
-
-export const teacherProfiles = pgTable("teacher_profiles", {
-  id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull().unique().references(() => users.id, { onDelete: "cascade" }),
-  department: varchar("department", { length: 80 }),
   createdAt: createdAt(),
 });
 
@@ -89,7 +83,10 @@ export const conceptDependencies = pgTable(
     relatedConceptId: integer("related_concept_id").notNull().references(() => concepts.id, { onDelete: "cascade" }),
     kind: varchar("kind", { length: 16 }).notNull().default("prerequisite"), // prerequisite | related
   },
-  (t) => [uniqueIndex("concept_dep_unique").on(t.conceptId, t.relatedConceptId, t.kind)],
+  (t) => [
+    uniqueIndex("concept_dep_unique").on(t.conceptId, t.relatedConceptId, t.kind),
+    check("concept_dep_kind", sql`${t.kind} in ('prerequisite', 'related')`),
+  ],
 );
 
 export const questions = pgTable(
@@ -121,7 +118,11 @@ export const questions = pgTable(
     source: varchar("source", { length: 24 }).notNull().default("curated"), // curated | ai_generated
     createdAt: createdAt(),
   },
-  (t) => [index("questions_concept_idx").on(t.conceptId)],
+  (t) => [
+    index("questions_concept_idx").on(t.conceptId),
+    check("questions_difficulty", sql`${t.difficulty} between 1 and 4`),
+    check("questions_source", sql`${t.source} in ('curated', 'ai_generated')`),
+  ],
 );
 
 export const misconceptions = pgTable("misconceptions", {
@@ -207,7 +208,9 @@ export const masterySnapshots = pgTable(
   (t) => [index("snapshots_user_time").on(t.userId, t.createdAt)],
 );
 
-export const learningSessions = pgTable("learning_sessions", {
+export const learningSessions = pgTable(
+  "learning_sessions",
+  {
   id: serial("id").primaryKey(),
   userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   kind: varchar("kind", { length: 16 }).notNull().default("practice"),
@@ -216,7 +219,9 @@ export const learningSessions = pgTable("learning_sessions", {
   correctCount: integer("correct_count").notNull().default(0),
   startedAt: timestamp("started_at").notNull().defaultNow(),
   endedAt: timestamp("ended_at"),
-});
+  },
+  (t) => [index("learning_sessions_user").on(t.userId), check("learning_sessions_kind", sql`${t.kind} in ('practice', 'diagnostic', 'exam')`)],
+);
 
 export const questionAttempts = pgTable(
   "question_attempts",
@@ -239,10 +244,17 @@ export const questionAttempts = pgTable(
     masteryAfter: doublePrecision("mastery_after"),
     createdAt: createdAt(),
   },
-  (t) => [index("attempts_user_time").on(t.userId, t.createdAt), index("attempts_concept").on(t.conceptId)],
+  (t) => [
+    index("attempts_user_time").on(t.userId, t.createdAt),
+    index("attempts_concept").on(t.conceptId),
+    index("attempts_session").on(t.sessionId),
+    check("attempts_context", sql`${t.context} in ('diagnostic', 'practice', 'exam')`),
+  ],
 );
 
-export const reasoningAttempts = pgTable("reasoning_attempts", {
+export const reasoningAttempts = pgTable(
+  "reasoning_attempts",
+  {
   id: serial("id").primaryKey(),
   attemptId: integer("attempt_id").notNull().references(() => questionAttempts.id, { onDelete: "cascade" }),
   userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
@@ -253,7 +265,9 @@ export const reasoningAttempts = pgTable("reasoning_attempts", {
   analysis: jsonb("analysis").notNull().default({}),
   provider: varchar("provider", { length: 24 }).notNull().default("rules"),
   createdAt: createdAt(),
-});
+  },
+  (t) => [index("reasoning_user").on(t.userId)],
+);
 
 export const studentMisconceptions = pgTable(
   "student_misconceptions",
@@ -269,7 +283,10 @@ export const studentMisconceptions = pgTable(
     lastDetectedAt: timestamp("last_detected_at").notNull().defaultNow(),
     resolvedAt: timestamp("resolved_at"),
   },
-  (t) => [uniqueIndex("student_misc_unique").on(t.userId, t.misconceptionId)],
+  (t) => [
+    uniqueIndex("student_misc_unique").on(t.userId, t.misconceptionId),
+    check("student_misc_status", sql`${t.status} in ('active', 'improving', 'resolved')`),
+  ],
 );
 
 export const studyPlans = pgTable(
@@ -313,11 +330,13 @@ export const exams = pgTable("exams", {
   isActive: boolean("is_active").notNull().default(true),
 });
 
-export const examAttempts = pgTable("exam_attempts", {
+export const examAttempts = pgTable(
+  "exam_attempts",
+  {
   id: serial("id").primaryKey(),
   examId: integer("exam_id").notNull().references(() => exams.id, { onDelete: "cascade" }),
   userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-  status: varchar("status", { length: 16 }).notNull().default("in_progress"),
+  status: varchar("status", { length: 16 }).notNull().default("in_progress"), // in_progress | grading | submitted
   startedAt: timestamp("started_at").notNull().defaultNow(),
   submittedAt: timestamp("submitted_at"),
   questionIds: jsonb("question_ids").notNull().default([]),
@@ -327,7 +346,12 @@ export const examAttempts = pgTable("exam_attempts", {
   conceptBreakdown: jsonb("concept_breakdown"),
   mistakeAnalysis: jsonb("mistake_analysis"),
   recommendations: jsonb("recommendations"),
-});
+  },
+  (t) => [
+    index("exam_attempts_user_status").on(t.userId, t.status),
+    check("exam_attempts_status", sql`${t.status} in ('in_progress', 'grading', 'submitted')`),
+  ],
+);
 
 // ───────────── Teacher intelligence, gamification, tutor ─────────────
 export const teacherInsights = pgTable("teacher_insights", {

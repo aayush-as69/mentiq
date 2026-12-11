@@ -1,6 +1,6 @@
 import { ConceptExplorer } from "@/components/student/ConceptExplorer";
 import { PageHeader } from "@/components/ui/primitives";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { rankConcepts } from "@/engine/selector";
 import { getLearnerSnapshot } from "@/services/learner";
 import { getSyllabus } from "@/services/syllabus";
@@ -8,9 +8,9 @@ import { getSyllabus } from "@/services/syllabus";
 export const metadata = { title: "Concept explorer" };
 
 export default async function ConceptsPage({ searchParams }) {
-  const session = await requireRole(["student"]);
+  const user = await getLocalUser();
   const params = await searchParams;
-  const [snapshot, syllabus] = await Promise.all([getLearnerSnapshot(session.id), getSyllabus()]);
+  const [snapshot, syllabus] = await Promise.all([getLearnerSnapshot(user.id), getSyllabus()]);
   const miscStatus = Object.fromEntries(snapshot.misconceptions.map((m) => [m.code, m.status]));
 
   const concepts = snapshot.concepts.map((c) => ({

@@ -7,39 +7,28 @@ import { api } from "@/lib/client";
 
 const field = "mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
 
-export function RoleSelect({ userId, role, disabled }) {
-  const router = useRouter();
-  const [error, setError] = useState("");
-  const change = async (event) => {
-    setError("");
-    try {
-      await api(`/api/admin/users/${userId}`, { method: "PATCH", body: { role: event.target.value } });
-      router.refresh();
-    } catch (e) {
-      setError(e.message);
-    }
-  };
-  return (
-    <div>
-      <label className="sr-only" htmlFor={`role-${userId}`}>Role</label>
-      <select id={`role-${userId}`} defaultValue={role} disabled={disabled} onChange={change} className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm disabled:opacity-60">
-        <option value="student">student</option><option value="teacher">teacher</option><option value="admin">admin</option>
-      </select>
-      {error && <p className="mt-1 text-xs text-rose-600">{error}</p>}
-    </div>
-  );
-}
-
 export function ValidateToggle({ questionId, validated }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const toggle = async () => {
     setBusy(true);
-    await api(`/api/admin/questions/${questionId}`, { method: "PATCH", body: { validated: !validated } }).catch(() => null);
-    router.refresh();
-    setBusy(false);
+    setError("");
+    try {
+      await api(`/api/admin/questions/${questionId}`, { method: "PATCH", body: { validated: !validated } });
+      router.refresh();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
   };
-  return <button type="button" onClick={toggle} disabled={busy} className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${validated ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}`} aria-label={validated ? "Unpublish question" : "Validate and publish question"}>{validated ? "Validated" : "Needs validation"}</button>;
+  return (
+    <span className="inline-flex flex-col items-start gap-1">
+      <button type="button" onClick={toggle} disabled={busy} className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${validated ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}`} aria-label={validated ? "Unpublish question" : "Validate and publish question"}>{validated ? "Validated" : "Needs validation"}</button>
+      {error && <span role="alert" className="text-xs text-rose-600">{error}</span>}
+    </span>
+  );
 }
 
 export function QuestionForm({ concepts }) {

@@ -15,7 +15,7 @@ function SectionHead({ id, eyebrow, title, body }) {
   );
 }
 
-export function LandingNav({ session, startHref }) {
+export function LandingNav({ startHref, startLabel }) {
   const link = "rounded-md px-1 py-0.5 transition-colors hover:text-white";
   return (
     <header className="sticky top-0 z-30 border-b border-white/10 bg-[#060914]/95 backdrop-blur-xl">
@@ -28,9 +28,8 @@ export function LandingNav({ session, startHref }) {
           <a href="#teachers" className={link}>Teachers</a>
         </nav>
         <div className="flex items-center gap-2">
-          {!session && <Link href="/login" className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white">Sign in</Link>}
-          <Link href={session ? "/dashboard" : startHref} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-indigo-100">
-            {session ? "Open app" : "Start diagnostic"}
+          <Link href={startHref} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-indigo-100">
+            {startLabel}
           </Link>
         </div>
       </div>
@@ -38,7 +37,7 @@ export function LandingNav({ session, startHref }) {
   );
 }
 
-export function Hero({ startHref }) {
+export function Hero({ startHref, startLabel }) {
   return (
     <section className="relative overflow-hidden bg-[#060914] text-white">
       {/* depth: two soft light sources and a faint dot grid that fades out */}
@@ -61,7 +60,7 @@ export function Hero({ startHref }) {
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href={startHref} className="inline-flex items-center justify-center rounded-xl bg-indigo-500 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-indigo-500/30 transition hover:bg-indigo-400">
-              Start diagnostic
+              {startLabel}
             </Link>
             <Link href="#how-it-works" className="inline-flex items-center justify-center rounded-xl px-6 py-3 text-base font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/10">
               See how Mentiq works
@@ -215,19 +214,19 @@ export function ProgressSection() {
   );
 }
 
-export function CtaSection({ startHref }) {
+export function CtaSection({ startHref, startLabel }) {
   return (
     <section className="bg-indigo-600 py-16 text-center text-white">
       <h2 className="font-display text-3xl font-semibold sm:text-4xl">Build your learner model in one diagnostic</h2>
       <p className="mx-auto mt-3 max-w-xl text-indigo-100">Concept-level mastery, your first misconceptions and a personal plan — in about 20 minutes.</p>
       <div className="mt-7 flex justify-center gap-3">
-        <ButtonLink href={startHref} variant="secondary" className="px-6 py-3 text-base">Start Diagnostic</ButtonLink>
-        <ButtonLink href="/login" variant="ghost" className="px-6 py-3 text-base text-white hover:bg-indigo-500">Try the demo</ButtonLink>
+        <ButtonLink href={startHref} variant="secondary" className="px-6 py-3 text-base">{startLabel}</ButtonLink>
+        <ButtonLink href="/teacher" variant="ghost" className="px-6 py-3 text-base text-white hover:bg-indigo-500">Explore the sample class</ButtonLink>
       </div>
     </section>
   );
 }
 
 export function Footer() {
-  return <footer className="border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-500">Mentiq · AI that learns how you learn · Class 10 Physics</footer>;
+  return <footer className="border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-500">Mentiq · AI that learns how you learn · Class 10 Physics · runs on this computer, no account needed</footer>;
 }

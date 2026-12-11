@@ -1,18 +1,18 @@
 import { notFound, redirect } from "next/navigation";
 import { ExamRunner } from "@/components/student/ExamRunner";
 import { PageHeader } from "@/components/ui/primitives";
-import { requireRole } from "@/lib/auth";
+import { getLocalUser } from "@/lib/localUser";
 import { ApiError } from "@/lib/http";
 import { getExamSession } from "@/services/exam";
 
 export const metadata = { title: "Exam in progress" };
 
 export default async function ExamAttemptPage({ params }) {
-  const session = await requireRole(["student"]);
+  const user = await getLocalUser();
   const { id } = await params;
   let data;
   try {
-    data = await getExamSession(session.id, Number(id));
+    data = await getExamSession(user.id, Number(id));
   } catch (error) {
     if (error instanceof ApiError) notFound();
     throw error;

@@ -10,4 +10,4 @@ const schema = z.object({
   subconcept: z.string().max(120).optional(),
 });
 
-export const POST = route(async ({ body }) => createQuestion(schema.parse(body)), { roles: ["admin"] });
+export const POST = route(async ({ body }) => createQuestion(schema.parse(body)));
