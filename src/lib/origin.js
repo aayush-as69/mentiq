@@ -20,10 +20,15 @@ function allowedHosts() {
   return new Set([...LOCAL_HOSTS, ...extra]);
 }
 
+/** True when the Host header names this computer (or a host listed in MENTIQ_ALLOWED_HOSTS). */
+export function isAllowedHost(headers) {
+  return allowedHosts().has(hostName(headers.get("host")));
+}
+
 /** headers: a Headers object. writes: true for POST/PUT/PATCH/DELETE. */
 export function isTrustedRequest(headers, { writes }) {
   const host = headers.get("host");
-  if (!allowedHosts().has(hostName(host))) return false;
+  if (!isAllowedHost(headers)) return false;
   if (!writes) return true;
   const origin = headers.get("origin");
   if (origin) {

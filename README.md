@@ -161,6 +161,7 @@ npm start
 ## Privacy, Storage & Backups
 
 - **Loopback Isolation:** Binds to `127.0.0.1` by default. `src/proxy.js` and `src/lib/origin.js` reject untrusted `Host` headers and cross-site write `Origin`/`Referer` headers.
+- **Public Deployments:** Opened on any other host, such as a public deployment, Mentiq shows a static page about the app and how to run it, and serves none of the app, its API or its data.
 - **Directory Separation:** Data is stored outside source code (`./data` or `$APPDATA/mentiq` / `~/Library/Application Support/mentiq` / `~/.local/share/mentiq` when `MENTIQ_USE_APPDATA=1`), organized into `database/`, `packs/`, `library/`, `catalogue/`, `exports/`, `backups/`, `logs/`, `settings.json`, and `.secrets.json`.
 - **Secret Isolation:** Cloud AI keys live exclusively in `.secrets.json` (or process env) and are stripped automatically from settings exports, study packs, and portable workspace backups.
 - **Backups & Portability:** Visit **Settings (`/settings`)** to inspect storage usage, toggle strict **Offline Mode**, run DB/disk integrity checks, create retention-managed `.zip` workspace snapshots, preview and restore backups, or download a human-portable ZIP (`notes/*.md`, `documents/*`, `academic-plan.ics`, `learning-history.json`).
