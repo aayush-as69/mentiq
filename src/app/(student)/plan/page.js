@@ -1,28 +1,66 @@
+import { AcademicPlanner } from "@/components/student/AcademicPlanner";
 import { PlanList } from "@/components/student/PlanList";
-import { ButtonLink, Card, EmptyState, Notice, PageHeader } from "@/components/ui/primitives";
+import { ButtonLink, Card, EmptyState, PageHeader, SectionTitle } from "@/components/ui/primitives";
 import { getLocalUser } from "@/lib/localUser";
-import { getLearnerSnapshot } from "@/services/learner";
-import { getTodayPlan } from "@/services/plan";
+import { getPlannerOverview } from "@/services/planner";
 
-export const metadata = { title: "Study plan" };
+export const metadata = { title: "Academic Planner" };
 
 export default async function PlanPage() {
   const user = await getLocalUser();
-  const [plan, snapshot] = await Promise.all([getTodayPlan(user.id), getLearnerSnapshot(user.id)]);
-  if (!snapshot.profile?.diagnosticCompletedAt) {
-    return <><PageHeader eyebrow="Study plan" title="Today's plan" /><EmptyState title="No plan yet" body="No learning history yet. Complete your diagnostic to build your learner model." action={<ButtonLink href="/diagnostic">Start diagnostic</ButtonLink>} /></>;
+  const overview = await getPlannerOverview(user.id);
+
+  if (!overview.subject) {
+    return (
+      <>
+        <PageHeader eyebrow="Planner" title="Academic planner" />
+        <EmptyState
+          title="No active subject"
+          body="Install a study pack from the Library or start a focus session to build a curriculum-aware schedule."
+          action={<ButtonLink href="/library">Open Library</ButtonLink>}
+        />
+      </>
+    );
   }
-  const done = plan.items.filter((i) => i.done).length;
+
+  const serializedOverview = {
+    ...overview,
+    events: overview.events.map((e) => ({
+      ...e,
+      dueAt: e.dueAt instanceof Date ? e.dueAt.toISOString() : e.dueAt,
+      createdAt: e.createdAt instanceof Date ? e.createdAt.toISOString() : e.createdAt,
+      completedAt: e.completedAt instanceof Date ? e.completedAt.toISOString() : e.completedAt,
+    })),
+  };
+
+  const done = overview.plan.items.filter((i) => i.done).length;
+
   return (
-    <>
-      <PageHeader eyebrow="Study plan" title="Today's plan" description={`${plan.summary} Fits your ${snapshot.profile.dailyMinutes}-minute day (about ${plan.totalMinutes} minutes).`} />
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="Academic Planner"
+        title="Schedule, deadlines & study plan"
+        description={`Balanced around ${overview.workload.dailyBudget} min/day capacity · syllabus backlog ~${Math.round(overview.workload.remainingSyllabusMinutes / 60)}h.`}
+        actions={<ButtonLink href="/focus" variant="secondary">Open Focus Mode →</ButtonLink>}
+      />
+
+      <AcademicPlanner initialOverview={serializedOverview} subjectId={overview.subject.id} />
+
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2"><PlanList plan={plan} /></div>
-        <div className="space-y-4">
-          <Card><p className="text-sm text-slate-500">Completed today</p><p className="font-display text-3xl font-semibold">{done} / {plan.items.length}</p></Card>
-          <Notice title="This plan is alive">It is regenerated from your learner model every time you open it. Improve a weak concept and it disappears; miss a review and it moves to the top.</Notice>
+        <div className="lg:col-span-2">
+          <SectionTitle hint="Live recommendations derived from mastery gaps and FSRS due dates">
+            Today&apos;s adaptive study items
+          </SectionTitle>
+          <PlanList plan={overview.plan} />
         </div>
+        <Card className="h-fit space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Adaptive items done today</p>
+          <p className="font-serif text-3xl font-semibold tabular-nums text-[var(--text-primary)]">
+            {done} / {overview.plan.items.length}
+          </p>
+          <p className="text-xs text-[var(--text-secondary)]">{overview.plan.summary}</p>
+        </Card>
       </div>
-    </>
+    </div>
   );
 }

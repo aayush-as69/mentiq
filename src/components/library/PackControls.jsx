@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Badge, Button, Notice } from "@/components/ui/primitives";
 import { api } from "@/lib/client";
 
@@ -13,11 +14,13 @@ function useAction() {
     setBusy(true);
     setError("");
     try {
-      await fn();
-      if (after) after();
+      const res = await fn();
+      if (after) after(res);
       router.refresh();
+      return res;
     } catch (e) {
       setError(e.message);
+      return null;
     } finally {
       setBusy(false);
     }
@@ -25,94 +28,277 @@ function useAction() {
   return { busy, error, run };
 }
 
-/** Install button for a pack that came with this copy of Mentiq, or one from the online catalogue. */
 export function InstallButton({ packId, from = "bundled", label = "Install" }) {
-  const { busy, error, run } = useAction();
-  return (
-    <div>
-      <Button disabled={busy} onClick={() => run(() => api("/api/packs", { method: "POST", body: { packId, from } }))}>{busy ? "Installing…" : label}</Button>
-      {error && <p role="alert" className="mt-2 text-sm text-rose-700">{error}</p>}
-    </div>
-  );
-}
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const abortRef = useRef(null);
 
-/** Open, export and remove buttons for an installed pack. */
-export function InstalledPackActions({ packId, subjectId, name, active }) {
-  const { busy, error, run } = useAction();
-  const remove = () => {
-    if (!window.confirm(`Remove ${name}? Your practice history and progress in it will be deleted. Notes and files you added yourself stay in My notes.`)) return;
-    run(() => api(`/api/packs/${packId}`, { method: "DELETE" }));
+  const start = async () => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setBusy(true);
+    setError("");
+    try {
+      await api("/api/packs", { method: "POST", body: { packId, from }, signal: controller.signal });
+      router.refresh();
+    } catch (e) {
+      if (e.name === "AbortError") {
+        setError("Cancelled. Any partial download is retained cleanly for resume.");
+      } else {
+        setError(e.message);
+      }
+    } finally {
+      setBusy(false);
+    }
   };
+
   return (
-    <div>
-      <div className="flex flex-wrap gap-2">
-        {active ? <Badge tone="emerald">Open now</Badge> : (
-          <Button variant="secondary" disabled={busy} onClick={() => run(() => api("/api/subjects/active", { method: "POST", body: { subjectId } }))}>Study this</Button>
+    <div className="space-y-1.5">
+      <div className="flex flex-wrap items-center gap-2">
+        <Button disabled={busy} onClick={start}>
+          {busy ? (from === "catalogue" ? "Downloading & verifying…" : "Installing…") : label}
+        </Button>
+        {busy && from === "catalogue" && (
+          <Button type="button" variant="ghost" onClick={() => abortRef.current?.abort()} className="text-xs">
+            Cancel
+          </Button>
         )}
-        <a href={`/library/${packId}`} className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50">Study notes</a>
-        <a href={`/api/packs/${packId}`} download className="inline-flex items-center rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100">Export</a>
-        <Button variant="ghost" disabled={busy} onClick={remove} className="text-rose-700 hover:bg-rose-50">Remove</Button>
       </div>
-      {error && <p role="alert" className="mt-2 text-sm text-rose-700">{error}</p>}
+      {error && <p role="alert" className="text-xs text-[var(--accent-crimson)]">{error}</p>}
     </div>
   );
 }
 
-/** Installs a pack from a .json file. */
-export function ImportPackForm() {
+export function InstalledPackActions({ packId, subjectId, name, active, canRollback = false }) {
   const { busy, error, run } = useAction();
-  const [done, setDone] = useState(false);
+  const [retainProgress, setRetainProgress] = useState(true);
+  const [confirmRemove, setConfirmRemove] = useState(false);
+
+  const doRemove = () => {
+    run(
+      () => api(`/api/packs/${packId}?retainProgress=${retainProgress ? "1" : "0"}`, { method: "DELETE" }),
+      () => setConfirmRemove(false),
+    );
+  };
+
+  const doRollback = () => {
+    run(() => api(`/api/packs/${packId}`, { method: "POST", body: { action: "rollback" } }));
+  };
+
+  return (
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-center gap-2">
+        {active ? (
+          <Badge tone="emerald">Active subject</Badge>
+        ) : (
+          <Button variant="secondary" disabled={busy} onClick={() => run(() => api("/api/subjects/active", { method: "POST", body: { subjectId } }))}>
+            Activate
+          </Button>
+        )}
+        <Link
+          href={`/library/${packId}`}
+          className="inline-flex items-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+        >
+          Details & Notes
+        </Link>
+        <a
+          href={`/api/packs/${packId}?format=mentiqpack`}
+          download
+          className="inline-flex items-center rounded-lg px-2.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+        >
+          Export .mentiqpack
+        </a>
+        <a
+          href={`/api/packs/${packId}?format=json`}
+          download
+          className="inline-flex items-center rounded-lg px-2.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+        >
+          .json
+        </a>
+        {canRollback && (
+          <Button variant="ghost" disabled={busy} onClick={doRollback} className="text-xs">
+            Roll back
+          </Button>
+        )}
+        <Button variant="ghost" disabled={busy} onClick={() => setConfirmRemove((v) => !v)} className="text-xs text-[var(--accent-crimson)]">
+          Uninstall
+        </Button>
+      </div>
+
+      {confirmRemove && (
+        <div className="rounded-lg border border-[var(--accent-crimson)]/40 bg-[var(--accent-crimson-soft)] p-3 text-xs">
+          <p className="font-semibold text-[var(--text-primary)]">Uninstall {name}?</p>
+          <p className="mt-0.5 text-[var(--text-secondary)]">Your personal notes and uploaded files always stay safe in Knowledge.</p>
+          <label className="mt-2 flex items-center gap-2 text-[var(--text-primary)]">
+            <input type="checkbox" checked={retainProgress} onChange={(e) => setRetainProgress(e.target.checked)} />
+            Keep my mastery & review progress in case I reinstall later
+          </label>
+          <div className="mt-2.5 flex gap-2">
+            <Button variant="danger" disabled={busy} onClick={doRemove} className="px-3 py-1 text-xs">
+              Confirm uninstall
+            </Button>
+            <Button variant="secondary" disabled={busy} onClick={() => setConfirmRemove(false)} className="px-3 py-1 text-xs">
+              Cancel
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {error && <p role="alert" className="text-xs text-[var(--accent-crimson)]">{error}</p>}
+    </div>
+  );
+}
+
+export function ImportPackForm({ installedPacks = [] }) {
+  const { busy, error, run } = useAction();
+  const [summary, setSummary] = useState("");
+  const [updatePackId, setUpdatePackId] = useState("");
+
   const submit = (event) => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
     if (!data.get("file")?.size) return;
-    setDone(false);
-    run(async () => {
-      const response = await fetch("/api/packs/import", { method: "POST", body: data });
-      const body = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(body.error ?? "The pack couldn't be installed.");
-    }, () => { form.reset(); setDone(true); });
+    if (updatePackId) {
+      data.set("mode", "update");
+      data.set("packId", updatePackId);
+    }
+    setSummary("");
+    run(
+      async () => {
+        const response = await fetch("/api/packs/import", { method: "POST", body: data });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(body.error ?? "The pack couldn't be installed.");
+        return body;
+      },
+      (res) => {
+        form.reset();
+        const sigNote =
+          res?.signature?.status === "verified_trusted"
+            ? ` · Signature verified (${res.signature.keyId})`
+            : res?.signature?.status === "signed_author"
+              ? ` · Signed by author key (${res.signature.keyId})`
+              : "";
+        if (res?.summary) {
+          setSummary(
+            `Updated from v${res.summary.fromVersion} to v${res.summary.toVersion} (${res.summary.preservedProgressCount} mastery records preserved)${sigNote}.`,
+          );
+        } else {
+          setSummary(`Pack validated and installed${sigNote}.`);
+        }
+      },
+    );
   };
+
   return (
     <form onSubmit={submit} className="space-y-3">
-      <input type="file" name="file" accept=".json,application/json" required className="block w-full text-sm text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-3 file:py-2 file:font-semibold file:text-indigo-700" />
-      <Button type="submit" variant="secondary" disabled={busy}>{busy ? "Checking and installing…" : "Install from file"}</Button>
+      <input
+        type="file"
+        name="file"
+        accept=".json,.mentiqpack,application/json,application/zip"
+        required
+        className="block w-full text-xs text-[var(--text-secondary)] file:mr-3 file:rounded-lg file:border file:border-[var(--border-strong)] file:bg-[var(--bg-subtle)] file:px-3 file:py-1.5 file:font-medium file:text-[var(--text-primary)]"
+      />
+      {installedPacks.length > 0 && (
+        <label className="block text-xs text-[var(--text-muted)]">
+          Mode
+          <select
+            value={updatePackId}
+            onChange={(e) => setUpdatePackId(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
+          >
+            <option value="">Install as new pack</option>
+            {installedPacks.map((p) => (
+              <option key={p.packId} value={p.packId}>
+                Update existing: {p.name} (v{p.version}) — preserves progress
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <Button type="submit" variant="secondary" disabled={busy}>
+        {busy ? "Validating & staging…" : updatePackId ? "Update from file" : "Install from file"}
+      </Button>
       {error && <Notice tone="rose">{error}</Notice>}
-      {done && <Notice tone="emerald">Installed. It's in your packs above.</Notice>}
+      {summary && <Notice tone="emerald">{summary}</Notice>}
     </form>
   );
 }
 
-/** Looks up the online catalogue, only when asked. */
-export function OnlineCatalog() {
+export function OnlineCatalog({ offlineMode = false, cachedPacks = [] }) {
   const [state, setState] = useState({ loading: false, packs: null, error: "" });
+  const abortRef = useRef(null);
+
   const load = async () => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
     setState({ loading: true, packs: null, error: "" });
     try {
-      const { packs } = await api("/api/packs/catalog");
-      setState({ loading: false, packs, error: "" });
+      const response = await fetch("/api/packs/catalog", { signal: controller.signal });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Could not load online catalogue.");
+      setState({ loading: false, packs: data.packs ?? [], error: "" });
     } catch (e) {
-      setState({ loading: false, packs: null, error: e.message });
+      if (e.name === "AbortError") {
+        setState({ loading: false, packs: null, error: "Catalogue sync cancelled." });
+      } else {
+        setState({ loading: false, packs: null, error: e.message });
+      }
     }
   };
+
+  const cancel = () => {
+    abortRef.current?.abort();
+  };
+
+  const displayList = state.packs ?? cachedPacks;
+
   return (
     <div className="space-y-3">
-      <Button variant="secondary" onClick={load} disabled={state.loading}>{state.loading ? "Checking…" : state.packs ? "Check again" : "Check for packs online"}</Button>
+      {offlineMode ? (
+        <Notice tone="amber" title="Offline Mode active">
+          Network requests are disabled. Showing locally cached catalogue only. Change this in Settings if you want to sync online packs.
+        </Notice>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" onClick={load} disabled={state.loading}>
+            {state.loading ? "Fetching catalogue…" : state.packs ? "Refresh online catalogue" : "Check online catalogue"}
+          </Button>
+          {state.loading && (
+            <Button variant="ghost" onClick={cancel}>
+              Cancel
+            </Button>
+          )}
+        </div>
+      )}
+
       {state.error && <Notice tone="rose">{state.error}</Notice>}
-      {state.packs && state.packs.length === 0 && <p className="text-sm text-slate-500">The online catalogue has no packs yet.</p>}
-      {state.packs && state.packs.length > 0 && (
-        <ul className="divide-y divide-slate-100">
-          {state.packs.map((p) => (
+
+      {displayList.length > 0 && (
+        <ul className="divide-y divide-[var(--border-subtle)]">
+          {displayList.map((p) => (
             <li key={p.id} className="flex flex-wrap items-start justify-between gap-3 py-3">
               <div className="min-w-0">
-                <p className="font-semibold text-slate-900">{p.name} <span className="text-sm font-normal text-slate-500">v{p.version}</span></p>
-                <p className="text-sm text-slate-600">{[p.label, p.counts?.questions && `${p.counts.questions} questions`, `${Math.max(1, Math.round(p.bytes / 1024))} KB`].filter(Boolean).join(" · ")}</p>
-                {p.fit > 0 && <Badge tone="indigo" className="mt-1">Fits what you study</Badge>}
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-semibold text-[var(--text-primary)]">
+                    {p.name} <span className="text-xs font-normal text-[var(--text-muted)]">v{p.version}</span>
+                  </p>
+                  <Badge tone={p.reviewStatus === "official" ? "emerald" : "slate"}>{p.reviewStatus || "community"}</Badge>
+                </div>
+                <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                  {[p.label, p.counts?.questions && `${p.counts.questions} questions`, p.bytes && `${Math.max(1, Math.round(p.bytes / 1024))} KB`].filter(Boolean).join(" · ")}
+                </p>
               </div>
-              {p.installedVersion === p.version ? <Badge tone="emerald">Installed</Badge>
-                : p.installedVersion ? <Badge tone="amber">You have v{p.installedVersion}</Badge>
-                  : <InstallButton packId={p.id} from="catalogue" label="Download and install" />}
+              {p.installedVersion === p.version ? (
+                <Badge tone="emerald">Installed</Badge>
+              ) : p.installedVersion ? (
+                <Badge tone="amber">Installed v{p.installedVersion}</Badge>
+              ) : !offlineMode ? (
+                <InstallButton packId={p.id} from="catalogue" label="Download & install" />
+              ) : null}
             </li>
           ))}
         </ul>
@@ -121,7 +307,6 @@ export function OnlineCatalog() {
   );
 }
 
-/** Opens another installed subject, then goes to a page in it (for example practice on one topic). */
 export function OpenSubjectButton({ subjectId, href, label }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -140,8 +325,102 @@ export function OpenSubjectButton({ subjectId, href, label }) {
   };
   return (
     <div>
-      <Button disabled={busy} onClick={go}>{busy ? "Opening…" : label}</Button>
-      {error && <p role="alert" className="mt-2 text-sm text-rose-700">{error}</p>}
+      <Button disabled={busy} onClick={go}>
+        {busy ? "Opening…" : label}
+      </Button>
+      {error && <p role="alert" className="mt-2 text-xs text-[var(--accent-crimson)]">{error}</p>}
+    </div>
+  );
+}
+
+export function TrustedKeyManager({ initialKeys = [] }) {
+  const [keys, setKeys] = useState(initialKeys);
+  const [label, setLabel] = useState("");
+  const [publicKey, setPublicKey] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [status, setStatus] = useState("");
+
+  const addKey = async (e) => {
+    e.preventDefault();
+    if (!publicKey.trim()) return;
+    setBusy(true);
+    setError("");
+    setStatus("");
+    try {
+      const added = await api("/api/packs/trusted-keys", {
+        method: "POST",
+        body: { publicKey: publicKey.trim(), label: label.trim() || "Custom Publisher" },
+      });
+      setKeys((prev) => [...prev.filter((k) => k.keyId !== added.keyId), added]);
+      setLabel("");
+      setPublicKey("");
+      setStatus(`Pinned Ed25519 key ${added.keyId}.`);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const removeKey = async (keyId) => {
+    setBusy(true);
+    setError("");
+    try {
+      await api(`/api/packs/trusted-keys?keyId=${encodeURIComponent(keyId)}`, { method: "DELETE" });
+      setKeys((prev) => prev.filter((k) => k.keyId !== keyId));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      {keys.length > 0 ? (
+        <ul className="space-y-2 text-xs">
+          {keys.map((k) => (
+            <li key={k.keyId} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-paper)] px-3 py-2">
+              <div>
+                <span className="font-semibold text-[var(--text-primary)]">{k.label || "Trusted Key"}</span>
+                <span className="ml-2 font-mono text-[var(--text-muted)]">keyId: {k.keyId}</span>
+              </div>
+              {k.builtin ? (
+                <Badge tone="emerald">Built-in</Badge>
+              ) : (
+                <button type="button" disabled={busy} onClick={() => removeKey(k.keyId)} className="font-medium text-[var(--accent-crimson)] hover:underline">
+                  Remove
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-xs text-[var(--text-muted)]">
+          No custom Ed25519 publisher keys pinned yet. Signed <code>.mentiqpack</code> archives still verify signature integrity automatically.
+        </p>
+      )}
+
+      <form onSubmit={addKey} className="grid gap-2 text-xs sm:grid-cols-[180px_1fr_auto]">
+        <input
+          value={label}
+          onChange={(e) => setLabel(e.target.value)}
+          placeholder="Publisher name"
+          className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5"
+        />
+        <input
+          value={publicKey}
+          onChange={(e) => setPublicKey(e.target.value)}
+          placeholder="Paste -----BEGIN PUBLIC KEY----- PEM…"
+          className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono"
+        />
+        <Button type="submit" variant="secondary" disabled={busy} className="px-3 py-1.5 text-xs">
+          Pin key
+        </Button>
+      </form>
+      {error && <p role="alert" className="text-xs text-[var(--accent-crimson)]">{error}</p>}
+      {status && <p className="text-xs text-[var(--accent-forest)]">{status}</p>}
     </div>
   );
 }

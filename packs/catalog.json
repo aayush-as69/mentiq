@@ -6,6 +6,7 @@
       "version": "1.0.0",
       "name": "Class 10 Physics",
       "description": "CBSE / NCERT Class 10 Physics: light, the human eye, electricity and magnetic effects of current. Comes with an optional sample class for the class view.",
+      "reviewStatus": "official",
       "audience": {
         "level": "school",
         "board": "CBSE",
@@ -17,13 +18,14 @@
       "author": "Mentiq contributors",
       "licence": "MIT",
       "file": "class10-physics.json",
-      "sha256": "3d1b7e3d874fc64be32ea7a4d4d2e4d036d29f35b6b58d86c6feeb2c8c19a76f",
-      "bytes": 119589,
+      "sha256": "7fe23807b472b8a2122f9d1296efbf7a600fd17747e033ef4416516fa235ec81",
+      "bytes": 133323,
       "counts": {
         "chapters": 4,
         "concepts": 27,
         "questions": 86,
-        "notes": 0
+        "notes": 20,
+        "flashcards": 10
       }
     },
     {
@@ -31,6 +33,7 @@
       "version": "1.0.0",
       "name": "Data Structures",
       "description": "B.Tech CSE second-year Data Structures: complexity, arrays, linked lists, stacks, queues, recursion, searching, sorting, hashing, graphs and trees. Written for Mentiq; check the units against your university's syllabus.",
+      "reviewStatus": "official",
       "audience": {
         "level": "college",
         "board": null,
@@ -42,13 +45,107 @@
       "author": "Mentiq contributors",
       "licence": "MIT",
       "file": "data-structures-btech.json",
-      "sha256": "9e17acf87ebdd71943f4e4f3cc57f9f91d48ab791c1364abc1dbbad90dfb97dd",
-      "bytes": 112587,
+      "sha256": "40dc7847767911c974e40ce5725d08c22ad9888774636f2315d534f75de53dda",
+      "bytes": 123967,
       "counts": {
         "chapters": 5,
-        "concepts": 19,
-        "questions": 88,
-        "notes": 20
+        "concepts": 21,
+        "questions": 93,
+        "notes": 22,
+        "flashcards": 10
+      }
+    },
+    {
+      "id": "dbms-btech",
+      "version": "1.0.0",
+      "name": "Database Management Systems",
+      "description": "B.Tech CSE second-year Database Management Systems: ER design, relational algebra, SQL queries, functional dependencies, normalization (1NF–BCNF), B+ trees, ACID transactions, serializability, 2PL, and WAL recovery. Written for mentiq; compare unit order against your university syllabus.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "college",
+        "board": null,
+        "university": null,
+        "grade": null,
+        "course": "B.Tech",
+        "programme": "B.Tech",
+        "branch": "CSE",
+        "year": 2,
+        "semester": "4",
+        "language": "English"
+      },
+      "author": "Mentiq contributors",
+      "licence": "MIT",
+      "file": "dbms-btech.json",
+      "sha256": "e79c026ef8317a9c477db28301c67398cce61de9481c5b11ef0ec44635778cf4",
+      "bytes": 111341,
+      "counts": {
+        "chapters": 5,
+        "concepts": 16,
+        "questions": 62,
+        "notes": 16,
+        "flashcards": 12
+      }
+    },
+    {
+      "id": "discrete-mathematics-btech",
+      "version": "1.0.0",
+      "name": "Discrete Mathematics",
+      "description": "B.Tech CSE Discrete Mathematics: propositional & predicate logic, mathematical induction, sets, relations, Hasse posets & lattices, pigeonhole counting, recurrences, groups & Lagrange's theorem, Boolean algebra & K-maps, and graph theory.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "college",
+        "board": null,
+        "university": null,
+        "grade": null,
+        "course": "B.Tech",
+        "programme": "B.Tech",
+        "branch": "CSE",
+        "year": 2,
+        "semester": "3",
+        "language": "English"
+      },
+      "author": "Mentiq contributors",
+      "licence": "MIT",
+      "file": "discrete-mathematics-btech.json",
+      "sha256": "fe20268265211155dceb52f729fe61a93c2e293dcbc010309945413a7cab5cb4",
+      "bytes": 62840,
+      "counts": {
+        "chapters": 5,
+        "concepts": 16,
+        "questions": 32,
+        "notes": 16,
+        "flashcards": 11
+      }
+    },
+    {
+      "id": "operating-systems-btech",
+      "version": "1.0.0",
+      "name": "Operating Systems",
+      "description": "B.Tech CSE second-year Operating Systems: dual-mode kernels, processes and threads, CPU scheduling, synchronization, deadlocks and Banker's algorithm, paging, TLB, virtual memory page replacement, file allocation, and disk scheduling.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "college",
+        "board": null,
+        "university": null,
+        "grade": null,
+        "course": "B.Tech",
+        "programme": "B.Tech",
+        "branch": "CSE",
+        "year": 2,
+        "semester": "4",
+        "language": "English"
+      },
+      "author": "Mentiq contributors",
+      "licence": "MIT",
+      "file": "operating-systems-btech.json",
+      "sha256": "7dceea0cca059c3e8b217738a03317f5181a14a50a8594fc6c24e76c986bd1ae",
+      "bytes": 90696,
+      "counts": {
+        "chapters": 5,
+        "concepts": 16,
+        "questions": 48,
+        "notes": 16,
+        "flashcards": 10
       }
     }
   ]

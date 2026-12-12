@@ -6,18 +6,35 @@ import { getLocalUser } from "@/lib/localUser";
 import { readBundledCatalog } from "@/packs/install";
 import { getStudentProfile } from "@/services/students";
 
-export const metadata = { title: "Set up your profile" };
+export const metadata = { title: "Academic setup" };
 
 export default async function OnboardingPage() {
   const user = await getLocalUser();
   const profile = await getStudentProfile(user.id);
-  if (profile?.onboardedAt) redirect(!profile.subjectId ? "/library" : profile.diagnosticCompletedAt ? "/dashboard" : "/diagnostic");
-  const packs = readBundledCatalog().packs.map(({ id, name, description, audience, counts }) => ({ id, name, description, audience, counts }));
+  if (profile?.onboardedAt) redirect(!profile.subjectId ? "/library" : "/dashboard");
+  const packs = readBundledCatalog().packs.map(({ id, name, description, audience, counts, reviewStatus }) => ({
+    id,
+    name,
+    description,
+    audience,
+    counts,
+    reviewStatus: reviewStatus ?? "official",
+  }));
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <div className="mb-8"><Logo /></div>
-      <PageHeader eyebrow="Step 1 of 2" title={`Welcome, ${user.name.split(" ")[0]}`} description="Tell Mentiq what you study and it sets up the right subjects. Everything stays on this computer, and you can change it later." />
-      <main id="main"><OnboardingForm name={user.name} packs={packs} /></main>
+    <div className="min-h-screen bg-[var(--bg-paper)] px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-3xl">
+        <div className="mb-8">
+          <Logo />
+        </div>
+        <PageHeader
+          eyebrow="Local Academic Setup"
+          title={`Welcome${user.name && user.name !== "Learner" ? `, ${user.name.split(" ")[0]}` : ""}`}
+          description="Set up your academic profile and pick study packs—or skip optional fields and start with an empty workspace. Everything stays on this computer; no account is ever required."
+        />
+        <main id="main">
+          <OnboardingForm name={user.name} packs={packs} />
+        </main>
+      </div>
     </div>
   );
 }

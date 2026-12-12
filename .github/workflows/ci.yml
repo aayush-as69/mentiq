@@ -18,4 +18,5 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run packs -- --check
+      - run: node scripts/validate-pack.mjs packs
       - run: npm run build

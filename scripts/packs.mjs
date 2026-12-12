@@ -4,7 +4,8 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { parsePack, MAX_PACK_BYTES } from "../src/packs/schema.js";
+import { pathToFileURL } from "node:url";
+import { parsePack, MAX_PACK_BYTES, validatePackReport } from "../src/packs/schema.js";
 
 const dir = path.join(process.cwd(), "packs");
 const catalogPath = path.join(dir, "catalog.json");
@@ -14,9 +15,19 @@ export function buildCatalog() {
   const packs = files.map((file) => {
     const bytes = readFileSync(path.join(dir, file));
     if (bytes.length > MAX_PACK_BYTES) throw new Error(`${file} is larger than ${MAX_PACK_BYTES} bytes`);
+    let raw;
+    try {
+      raw = JSON.parse(bytes.toString("utf8"));
+    } catch (err) {
+      throw new Error(`${file}: invalid JSON (${err.message})`);
+    }
+    const report = validatePackReport(raw);
+    if (!report.valid) {
+      throw new Error(`${file}: ${report.errors.slice(0, 3).map((e) => e.message).join("; ")}`);
+    }
     let pack;
     try {
-      pack = parsePack(JSON.parse(bytes.toString("utf8")));
+      pack = parsePack(raw);
     } catch (err) {
       throw new Error(`${file}: ${err.message}`);
     }
@@ -26,19 +37,28 @@ export function buildCatalog() {
       version: pack.version,
       name: pack.name,
       description: pack.description,
+      reviewStatus: pack.reviewStatus ?? "official",
       audience: pack.audience,
       author: pack.author,
       licence: pack.licence,
       file,
       sha256: createHash("sha256").update(bytes).digest("hex"),
       bytes: bytes.length,
-      counts: { chapters: pack.chapters.length, concepts: pack.concepts.length, questions: pack.questions.length, notes: pack.notes.length },
+      counts: {
+        chapters: pack.chapters.length,
+        concepts: pack.concepts.length,
+        questions: pack.questions.length,
+        notes: pack.notes.length,
+        flashcards: (pack.flashcards ?? []).length,
+      },
     };
   });
   return JSON.stringify({ format: 1, packs }, null, 2) + "\n";
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+const isEntrypoint = process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+
+if (isEntrypoint) {
   const next = buildCatalog();
   if (process.argv.includes("--check")) {
     let current = "";

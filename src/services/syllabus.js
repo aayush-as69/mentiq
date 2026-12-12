@@ -94,12 +94,75 @@ export function subjectLabel(subject) {
   return subject.grade ? `${subject.name} · Class ${subject.grade}` : subject.name;
 }
 
+function deterministicShuffle(list, seed) {
+  const arr = [...list];
+  let s = (Number(seed) || 1) * 9301 + 49297;
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    s = (s * 9301 + 49297) % 233280;
+    const j = Math.floor((s / 233280) * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function parseListSafe(raw) {
+  const s = String(raw ?? "").trim();
+  if (!s) return [];
+  if (s.startsWith("[")) {
+    try {
+      const a = JSON.parse(s);
+      if (Array.isArray(a)) return a.map(String);
+    } catch {}
+  }
+  return s.split(/[,;|]/).map((x) => x.trim()).filter(Boolean);
+}
+
 /** Strips answers/explanations — safe to send to the browser before an answer is submitted. */
 export function toClientQuestion(q) {
+  let answerKind = q.options?.length ? "choice" : q.keywords?.length || q.rubric ? "text" : "number";
+  let orderingItems = null;
+  let matchingLeft = null;
+  let matchingRight = null;
+
+  if (q.type === "multiple_select" && q.options?.length) {
+    answerKind = "multiple_select";
+  } else if (q.type === "true_false" && !q.options?.length) {
+    answerKind = "true_false";
+  } else if (q.type === "ordering") {
+    answerKind = "ordering";
+    const items = q.options?.length ? q.options.map((o) => o.text) : parseListSafe(q.correctAnswer);
+    orderingItems = deterministicShuffle(items, q.id + 7);
+  } else if (q.type === "matching") {
+    answerKind = "matching";
+    try {
+      const pairs = JSON.parse(q.correctAnswer);
+      if (pairs && typeof pairs === "object" && !Array.isArray(pairs)) {
+        matchingLeft = Object.keys(pairs);
+        matchingRight = deterministicShuffle(Object.values(pairs).map(String), q.id + 13);
+      }
+    } catch {}
+  } else if (q.type === "fill_blank" || q.type === "algorithm_analysis" || (q.type === "code_tracing" && !Number.isFinite(Number(q.correctAnswer)))) {
+    answerKind = q.options?.length ? "choice" : "text";
+  }
+
   return {
-    id: q.id, code: q.code, conceptSlug: q.conceptSlug, conceptName: q.conceptName, subconcept: q.subconcept,
-    difficulty: q.difficulty, type: q.type, prompt: q.prompt, options: q.options ?? null, unit: q.unit,
-    requiresReasoning: q.requiresReasoning, estimatedSeconds: q.estimatedSeconds, objective: q.learningObjective,
-    answerKind: q.options?.length ? "choice" : q.keywords?.length ? "text" : "number",
+    id: q.id,
+    code: q.code,
+    conceptSlug: q.conceptSlug,
+    conceptName: q.conceptName,
+    subconcept: q.subconcept,
+    difficulty: q.difficulty,
+    type: q.type,
+    prompt: q.prompt,
+    options: q.options ?? null,
+    orderingItems,
+    matchingLeft,
+    matchingRight,
+    hasRubric: Boolean(q.rubric),
+    unit: q.unit,
+    requiresReasoning: q.requiresReasoning,
+    estimatedSeconds: q.estimatedSeconds,
+    objective: q.learningObjective,
+    answerKind,
   };
 }

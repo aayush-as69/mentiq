@@ -1,0 +1,51 @@
+{
+  "appId": "org.mentiq.academic",
+  "productName": "mentiq",
+  "copyright": "Copyright © 2026 Mentiq Contributors",
+  "directories": {
+    "output": "dist-desktop",
+    "buildResources": "electron"
+  },
+  "files": [
+    ".next/**/*",
+    "public/**/*",
+    "packs/**/*",
+    "drizzle/**/*",
+    "src/**/*",
+    "scripts/**/*",
+    "electron/**/*",
+    "next.config.mjs",
+    "package.json",
+    "LICENSE"
+  ],
+  "fileAssociations": [
+    {
+      "ext": "mentiqpack",
+      "name": "Mentiq Study Pack",
+      "description": "Local-first academic curriculum study pack",
+      "role": "Editor"
+    }
+  ],
+  "win": {
+    "icon": "electron/icon.png",
+    "target": [
+      { "target": "nsis", "arch": ["x64"] },
+      { "target": "portable", "arch": ["x64"] }
+    ]
+  },
+  "linux": {
+    "icon": "electron/icon.png",
+    "category": "Education",
+    "target": ["AppImage", "deb"]
+  },
+  "mac": {
+    "icon": "electron/icon.png",
+    "category": "public.app-category.education",
+    "target": ["dmg", "zip"]
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true
+  }
+}

@@ -4,17 +4,30 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/format";
 
-export function NavLinks({ items }) {
+export function NavLinks({ items, compact = false, onNavigate }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Primary" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-      <ul className="flex min-w-max gap-1">
+    <nav aria-label="Primary" className="space-y-0.5">
+      <ul className="space-y-0.5">
         {items.map((item) => {
-          const active = item.exact ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`);
+          const active = item.exact
+            ? pathname === item.href
+            : pathname === item.href || pathname.startsWith(`${item.href}/`);
           return (
             <li key={item.href}>
-              <Link href={item.href} aria-current={active ? "page" : undefined} className={cn("block rounded-lg px-3 py-2 text-sm font-medium transition", active ? "bg-indigo-50 text-indigo-700" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900")}>
-                {item.label}
+              <Link
+                href={item.href}
+                onClick={onNavigate}
+                title={compact ? item.label : undefined}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex items-center justify-between rounded-lg px-2.5 py-1.5 text-sm font-medium transition",
+                  active
+                    ? "border-l-2 border-[var(--accent-forest)] bg-[var(--accent-sage-soft)] text-[var(--accent-forest)]"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]",
+                )}
+              >
+                <span className="truncate">{compact ? item.label.slice(0, 2) : item.label}</span>
               </Link>
             </li>
           );

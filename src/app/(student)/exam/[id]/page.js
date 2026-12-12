@@ -21,7 +21,15 @@ export default async function ExamAttemptPage({ params }) {
   return (
     <>
       <PageHeader eyebrow="Exam in progress" title={data.exam.title} />
-      <ExamRunner attemptId={data.attempt.id} questions={data.questions} endsAt={data.endsAt} initialAnswers={data.attempt.answers} initialMarked={data.attempt.marked} />
+      <ExamRunner
+        attemptId={data.attempt.id}
+        examTitle={data.exam.title}
+        questions={data.questions}
+        endsAt={data.endsAt}
+        initialAnswers={data.attempt.answers}
+        initialMarked={data.attempt.marked}
+        initialTimeSpent={data.attempt.timeSpentByQuestion ?? {}}
+      />
     </>
   );
 }

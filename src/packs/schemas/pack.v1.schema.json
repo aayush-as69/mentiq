@@ -1,0 +1,276 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mentiq.local/schemas/pack.v1.schema.json",
+  "title": "Mentiq Study Pack Format v1",
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "version",
+    "name",
+    "description",
+    "audience",
+    "author",
+    "licence",
+    "subject",
+    "chapters",
+    "concepts",
+    "questions",
+    "exam"
+  ],
+  "properties": {
+    "format": { "const": 1 },
+    "schemaVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "minAppVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,58}$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+    "reviewStatus": {
+      "type": "string",
+      "enum": ["official", "reviewed", "community", "personal"]
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "sourceType": { "type": "string", "maxLength": 80 },
+        "curriculum": { "type": "string", "maxLength": 160 },
+        "verifiedBy": { "type": ["string", "null"], "maxLength": 160 },
+        "notes": { "type": ["string", "null"], "maxLength": 500 }
+      },
+      "additionalProperties": true
+    },
+    "audience": {
+      "type": "object",
+      "required": ["level"],
+      "properties": {
+        "level": { "type": "string", "enum": ["school", "college", "university", "competitive", "independent", "other"] },
+        "board": { "type": ["string", "null"], "maxLength": 120 },
+        "university": { "type": ["string", "null"], "maxLength": 120 },
+        "grade": { "type": ["integer", "null"], "minimum": 1, "maximum": 20 },
+        "course": { "type": ["string", "null"], "maxLength": 80 },
+        "programme": { "type": ["string", "null"], "maxLength": 80 },
+        "branch": { "type": ["string", "null"], "maxLength": 80 },
+        "year": { "type": ["integer", "null"], "minimum": 1, "maximum": 8 },
+        "semester": { "type": ["string", "null"], "maxLength": 40 },
+        "language": { "type": ["string", "null"], "maxLength": 40 }
+      },
+      "additionalProperties": true
+    },
+    "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "licence": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "subject": {
+      "type": "object",
+      "required": ["slug", "name", "curriculum"],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,58}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "grade": { "type": ["integer", "null"], "minimum": 1, "maximum": 20 },
+        "curriculum": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 1000 }
+      },
+      "additionalProperties": true
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["slug", "name"],
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,58}$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "description": { "type": "string", "maxLength": 1000 },
+          "examWeightage": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+          "estimatedMinutes": { "type": "integer", "minimum": 5, "maximum": 6000 },
+          "learningObjectives": { "type": "array", "items": { "type": "string", "maxLength": 300 } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": ["slug", "chapter", "name", "d", "summary"],
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,58}$" },
+          "chapter": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,58}$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "topic": { "type": "string", "maxLength": 80 },
+          "d": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "summary": { "type": "string", "minLength": 1, "maxLength": 2000 },
+          "ideas": { "type": "array", "maxItems": 20, "items": { "type": "string", "minLength": 1, "maxLength": 500 } },
+          "formulas": { "type": "array", "maxItems": 25, "items": { "type": "string", "minLength": 1, "maxLength": 300 } },
+          "intuition": { "type": "string", "maxLength": 1200 },
+          "subs": { "type": "array", "maxItems": 20, "items": { "type": "string", "minLength": 1, "maxLength": 120 } },
+          "kw": { "type": "array", "maxItems": 40, "items": { "type": "string", "minLength": 1, "maxLength": 80 } },
+          "prereq": { "type": "array", "maxItems": 20, "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,58}$" } },
+          "related": { "type": "array", "maxItems": 20, "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,58}$" } },
+          "estimatedMinutes": { "type": "integer", "minimum": 5, "maximum": 1200 },
+          "learningObjectives": { "type": "array", "maxItems": 20, "items": { "type": "string", "maxLength": 300 } },
+          "workedExamples": { "type": "array", "maxItems": 10, "items": { "type": "object" } },
+          "codeExamples": { "type": "array", "maxItems": 10, "items": { "type": "object" } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "required": ["code", "concept", "d", "type", "prompt", "answer", "explanation", "obj"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{1,38}$" },
+          "concept": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,58}$" },
+          "d": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "type": {
+            "type": "string",
+            "enum": [
+              "mcq",
+              "multiple_select",
+              "numerical",
+              "short_answer",
+              "fill_blank",
+              "matching",
+              "ordering",
+              "true_false",
+              "code_tracing",
+              "algorithm_analysis",
+              "conceptual",
+              "assertion_reasoning",
+              "application"
+            ]
+          },
+          "prompt": { "type": "string", "minLength": 1, "maxLength": 3000 },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "required": ["id", "text"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[A-H]$" },
+                "text": { "type": "string", "minLength": 1, "maxLength": 600 }
+              }
+            }
+          },
+          "answer": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "tol": { "type": "number", "minimum": 0, "maximum": 1 },
+          "unit": { "type": "string", "maxLength": 24 },
+          "keywords": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "type": "string", "minLength": 1, "maxLength": 80 } }
+          },
+          "explanation": { "type": "string", "minLength": 1, "maxLength": 4000 },
+          "hints": { "type": "array", "maxItems": 3, "items": { "type": "string", "minLength": 1, "maxLength": 500 } },
+          "mis": { "type": "array", "maxItems": 10, "items": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{1,38}$" } },
+          "dm": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{1,38}$" } },
+          "wp": { "type": "array", "maxItems": 10 },
+          "obj": { "type": "string", "minLength": 1, "maxLength": 400 },
+          "secs": { "type": "integer", "minimum": 5, "maximum": 1800 },
+          "marks": { "type": "number", "minimum": 0.25, "maximum": 100 },
+          "negativeMarks": { "type": "number", "minimum": 0, "maximum": 100 },
+          "rubric": { "type": ["object", "null"] },
+          "diag": { "type": "boolean" },
+          "reason": { "type": "boolean" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "misconceptions": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": ["code", "concept", "name", "description", "severity", "correct"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{1,38}$" },
+          "concept": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,58}$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "severity": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "correct": { "type": "string", "minLength": 1, "maxLength": 1500 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "exam": {
+      "type": "object",
+      "required": ["title", "durationMinutes", "questionCount", "distribution"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "durationMinutes": { "type": "integer", "minimum": 5, "maximum": 300 },
+        "questionCount": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "distribution": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "negativeMarking": { "type": "number", "minimum": 0, "maximum": 10 },
+        "partialMarking": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "flashcards": {
+      "type": "array",
+      "maxItems": 3000,
+      "items": {
+        "type": "object",
+        "required": ["front", "back"],
+        "properties": {
+          "concept": { "type": ["string", "null"] },
+          "cardType": { "type": "string", "enum": ["basic", "definition", "formula", "diagram", "conceptual", "viva"] },
+          "front": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "back": { "type": "string", "minLength": 1, "maxLength": 2000 },
+          "hint": { "type": ["string", "null"], "maxLength": 400 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "notes": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "required": ["title", "markdown"],
+        "properties": {
+          "concept": { "type": ["string", "null"] },
+          "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "markdown": { "type": "string", "minLength": 1, "maxLength": 40000 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "links": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "required": ["title", "url"],
+        "properties": {
+          "concept": { "type": ["string", "null"] },
+          "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "url": { "type": "string", "pattern": "^https://", "maxLength": 500 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "migrations": {
+      "type": "object",
+      "properties": {
+        "renamedConcepts": { "type": "object", "additionalProperties": { "type": "string" } },
+        "renamedQuestions": { "type": "object", "additionalProperties": { "type": "string" } }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

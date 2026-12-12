@@ -4250,12 +4250,203 @@
    "4": 0.1
   }
  },
- "notes": [],
+ "notes": [
+  {
+   "concept": null,
+   "title": "Class 10 Physics — Study Guide & SI Units",
+   "markdown": "# Class 10 Physics Overview\n\nAlways convert quantities into **SI units** before substituting into formulas, and follow the **New Cartesian Sign Convention** for mirrors and lenses.\n\n| Quantity | Symbol | SI Unit |\n|---|---|---|\n| Focal length / distance | $f, u, v$ | metre ($\\text{m}$) |\n| Power of a lens | $P$ | dioptre ($\\text{D} = \\text{m}^{-1}$) |\n| Electric current | $I$ | ampere ($\\text{A}$) |\n| Potential difference | $V$ | volt ($\\text{V}$) |\n| Resistance | $R$ | ohm ($\\Omega$) |\n| Electric power | $P$ | watt ($\\text{W}$) |\n| Heat / Electrical energy | $H, E$ | joule ($\\text{J}$) or $\\text{kWh}$ |"
+  },
+  {
+   "concept": "laws-of-reflection",
+   "title": "Laws of Reflection & Plane Mirrors",
+   "markdown": "## Laws of Reflection\n\n1. The angle of incidence equals the angle of reflection: $\\angle i = \\angle r$.\n2. The incident ray, the reflected ray, and the **normal** at the point of incidence all lie in the same plane.\n\n**Key pitfall:** Angles are always measured from the **normal** (perpendicular to the mirror), never from the mirror surface. If a ray makes $30^\\circ$ with the mirror, then $\\angle i = 90^\\circ - 30^\\circ = 60^\\circ$.\n\n### Plane Mirror Image Properties\n- Virtual and erect (cannot be caught on a screen).\n- Same size as the object ($m = +1$).\n- Laterally inverted (left-right reversed).\n- Image distance behind the mirror equals object distance in front."
+  },
+  {
+   "concept": "spherical-mirrors",
+   "title": "Spherical Mirrors & Focal Length",
+   "markdown": "## Concave vs Convex Mirrors\n\n- **Concave mirror** (converging): reflecting surface curves inward. Used in shaving mirrors, torches, headlights, and solar concentrators.\n- **Convex mirror** (diverging): reflecting surface curves outward. Always forms a **virtual, erect, and diminished** image — ideal for vehicle rear-view mirrors because it gives a wider field of view.\n\n### Principal Focus & Radius of Curvature\nFor spherical mirrors of small aperture:\n\n$$f = \\frac{R}{2}$$\n\n- Concave mirror: $f < 0$\n- Convex mirror: $f > 0$"
+  },
+  {
+   "concept": "mirror-formula",
+   "title": "Mirror Formula & New Cartesian Sign Convention",
+   "markdown": "## New Cartesian Sign Convention\n\n- Object is always placed to the left of the mirror, so $u < 0$.\n- Distances measured in the direction of incident light (to the right of pole $P$) are **positive**.\n- Distances measured opposite to incident light (to the left of $P$) are **negative**.\n- Heights above principal axis are positive ($+$); below are negative ($-$).\n\n## Mirror Formula\n\n$$\\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u}$$\n\n### Worked Example\nAn object is placed $30\\text{ cm}$ in front of a concave mirror of focal length $15\\text{ cm}$. Find $v$.\n- $u = -30\\text{ cm}$, $f = -15\\text{ cm}$\n- $\\frac{1}{v} = \\frac{1}{f} - \\frac{1}{u} = -\\frac{1}{15} - \\left(-\\frac{1}{30}\\right) = -\\frac{1}{30}$\n- $v = -30\\text{ cm}$ (real, inverted, same size, formed at $C$)."
+  },
+  {
+   "concept": "magnification",
+   "title": "Linear Magnification in Mirrors & Lenses",
+   "markdown": "## Magnification Formula\n\nFor mirrors:\n$$m = \\frac{h'}{h} = -\\frac{v}{u}$$\n\nFor lenses:\n$$m = \\frac{h'}{h} = \\frac{v}{u}$$\n\n### Interpreting Sign & Magnitude\n- **Sign of $m$:** Negative $m \\implies$ real & inverted image; Positive $m \\implies$ virtual & erect image.\n- **Magnitude $|m|$:** $|m| > 1$ enlarged, $|m| = 1$ same size, $|m| < 1$ diminished."
+  },
+  {
+   "concept": "laws-of-refraction",
+   "title": "Laws of Refraction & Snell's Law",
+   "markdown": "## Snell's Law of Refraction\n\n$$\\frac{\\sin i}{\\sin r} = \\text{constant} = n_{21}$$\n\n- Moving from **rarer to denser** medium: light slows down and bends **towards** the normal ($r < i$).\n- Moving from **denser to rarer** medium: light speeds up and bends **away** from the normal ($r > i$)."
+  },
+  {
+   "concept": "refractive-index",
+   "title": "Absolute & Relative Refractive Index",
+   "markdown": "## Refractive Index\n\n$$n = \\frac{c}{v} \\qquad n_{21} = \\frac{n_2}{n_1} = \\frac{v_1}{v_2}$$\n\nHere $c \\approx 3 \\times 10^8\\text{ m/s}$ is the speed of light in vacuum. Higher optical density means higher refractive index $n$ and slower light speed in that medium."
+  },
+  {
+   "concept": "lenses",
+   "title": "Convex & Concave Lenses",
+   "markdown": "## Image Formation by Lenses\n\n- **Convex (converging) lens** ($f > 0$): forms real, inverted images for objects beyond $F_1$, and a virtual, erect, magnified image when the object is between $O$ and $F_1$.\n- **Concave (diverging) lens** ($f < 0$): always produces a **virtual, erect, and diminished** image between $O$ and $F_1$ on the same side as the object."
+  },
+  {
+   "concept": "ray-diagrams",
+   "title": "Standard Rays for Mirrors and Lenses",
+   "markdown": "## Three Standard Rays\n\n1. A ray **parallel to the principal axis** passes through (or appears to diverge from) the principal focus $F$.\n2. A ray passing through the **focus** emerges parallel to the principal axis.\n3. A ray passing through the **optical centre** $O$ of a thin lens (or centre of curvature $C$ of a mirror) goes undeviated."
+  },
+  {
+   "concept": "lens-formula",
+   "title": "Lens Formula & Worked Example",
+   "markdown": "## Thin Lens Formula\n\n$$\\frac{1}{f} = \\frac{1}{v} - \\frac{1}{u}$$\n\n**Careful:** Mirrors use $+$ ($\\frac{1}{v} + \\frac{1}{u}$); lenses use $-$ ($\\frac{1}{v} - \\frac{1}{u}$).\n\n### Worked Example\nObject at $u = -0.5\\text{ m} = -50\\text{ cm}$ in front of a convex lens of $f = +20\\text{ cm}$:\n- $\\frac{1}{v} = \\frac{1}{20} + \\frac{1}{-50} = \\frac{3}{100}$\n- $v = +33.3\\text{ cm}$ (real, inverted image on the opposite side)."
+  },
+  {
+   "concept": "power-of-lens",
+   "title": "Power of a Lens & Combination of Lenses",
+   "markdown": "## Power of a Lens\n\n$$P = \\frac{1}{f\\text{ (in metres)}} = \\frac{100}{f\\text{ (in cm)}}$$\n\n- Unit: **Dioptre ($\\text{D}$)** where $1\\text{ D} = 1\\text{ m}^{-1}$.\n- Convex lens: $P > 0$; Concave lens: $P < 0$.\n- Thin lenses in contact: $P_{\\text{net}} = P_1 + P_2 + \\dots$"
+  },
+  {
+   "concept": "vision-defects",
+   "title": "Defects of Vision & Correction",
+   "markdown": "## Common Refractive Defects\n\n| Defect | Cause | Image forms | Correction |\n|---|---|---|---|\n| **Myopia** (near-sightedness) | Eyeball elongated or excessive curvature | In front of retina | **Concave** lens ($f = -\\text{far point}$) |\n| **Hypermetropia** (far-sightedness) | Eyeball too short or focal length too long | Behind retina | **Convex** lens |\n| **Presbyopia** | Weakening ciliary muscles & rigid lens | Poor near/far focus | Bifocal lens |"
+  },
+  {
+   "concept": "electric-current",
+   "title": "Electric Current & Potential Difference",
+   "markdown": "## Fundamental Definitions\n\n- **Electric Current:** Rate of flow of charge: $I = \\frac{Q}{t}$ (SI unit: ampere, $1\\text{ A} = 1\\text{ C/s}$).\n- **Potential Difference:** Work done per unit charge: $V = \\frac{W}{Q}$ (SI unit: volt, $1\\text{ V} = 1\\text{ J/C}$).\n- Remember to convert minutes to seconds ($t = \\text{minutes} \\times 60$)."
+  },
+  {
+   "concept": "ohms-law",
+   "title": "Ohm's Law & V-I Graphs",
+   "markdown": "## Ohm's Law\n\nAt constant temperature and physical conditions, potential difference across a metallic conductor is directly proportional to current:\n\n$$V = I R$$\n\n**Important:** $R$ depends on the material, length, cross-sectional area, and temperature — **not** on $V$ or $I$ for an ohmic resistor."
+  },
+  {
+   "concept": "resistance",
+   "title": "Resistance & Resistivity",
+   "markdown": "## Factors Affecting Resistance\n\n$$R = \\rho \\frac{L}{A}$$\n\n- Directly proportional to length $L$.\n- Inversely proportional to cross-sectional area $A = \\pi r^2$.\n- **Stretching a wire:** If length doubles ($2L$) at constant volume ($A \\to A/2$), resistance increases by $2 \\times 2 = 4\\times$.\n- **Resistivity $\\rho$** (unit: $\\Omega\\cdot\\text{m}$) depends only on material and temperature, not dimensions."
+  },
+  {
+   "concept": "series-parallel",
+   "title": "Series & Parallel Resistor Networks",
+   "markdown": "## Series vs Parallel\n\n- **Series:** Same current $I$ through each resistor; voltages add ($V = V_1 + V_2$). $R_s = R_1 + R_2 + \\dots$\n- **Parallel:** Same potential difference $V$ across each branch; currents add ($I = I_1 + I_2$). $\\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots$\n- Parallel equivalent resistance is always **smaller** than the smallest individual resistor."
+  },
+  {
+   "concept": "electric-power",
+   "title": "Electric Power & Commercial Energy",
+   "markdown": "## Electric Power Formulas\n\n$$P = V I = I^2 R = \\frac{V^2}{R}$$\n\n- Commercial unit of energy: $1\\text{ kWh} = 1000\\text{ W} \\times 3600\\text{ s} = 3.6 \\times 10^6\\text{ J}$."
+  },
+  {
+   "concept": "heating-effect",
+   "title": "Joule's Law of Heating & Fuses",
+   "markdown": "## Joule's Law of Heating\n\n$$H = I^2 R t$$\n\nUsed in electric irons, toasters, water heaters (high-resistivity nichrome alloy), and safety fuses (low melting point lead-tin alloy connected in series with live wire)."
+  },
+  {
+   "concept": "force-on-conductor",
+   "title": "Force on a Current-Carrying Conductor & Fleming's Left-Hand Rule",
+   "markdown": "## Fleming's Left-Hand Rule\n\nStretch thumb, forefinger, and middle finger mutually perpendicular:\n- **Forefinger** $\\to$ Magnetic **F**ield ($B$)\n- **Middle finger** $\\to$ **C**urrent ($I$)\n- **Thumb** $\\to$ **M**otion / Force ($F$)\n\nForce is maximum when current is perpendicular to the magnetic field and **zero** when parallel."
+  },
+  {
+   "concept": "em-induction",
+   "title": "Electromagnetic Induction & Fleming's Right-Hand Rule",
+   "markdown": "## Electromagnetic Induction\n\nA changing magnetic field linked with a conductor induces current. A **stationary** magnet next to a stationary coil induces **no** current — relative motion or changing flux is required.\n\n**Fleming's Right-Hand Rule** gives the direction of induced current (used in electric generators)."
+  }
+ ],
  "links": [
   {
    "concept": null,
    "title": "NCERT Science textbook for Class 10 (official, free)",
    "url": "https://ncert.nic.in/textbook.php?jesc1=0-13"
+  },
+  {
+   "concept": "lenses",
+   "title": "PhET Interactive Simulation — Geometric Optics",
+   "url": "https://phet.colorado.edu/en/simulations/geometric-optics"
+  },
+  {
+   "concept": "ohms-law",
+   "title": "PhET Interactive Simulation — Ohm's Law",
+   "url": "https://phet.colorado.edu/en/simulations/ohms-law"
+  },
+  {
+   "concept": "series-parallel",
+   "title": "PhET Interactive Simulation — Circuit Construction Kit",
+   "url": "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc"
+  },
+  {
+   "concept": "em-induction",
+   "title": "PhET Interactive Simulation — Faraday's Electromagnetic Lab",
+   "url": "https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab"
+  }
+ ],
+ "schemaVersion": "1.0.0",
+ "minAppVersion": "2.0.0",
+ "reviewStatus": "official",
+ "provenance": {
+  "sourceType": "curated-original",
+  "curriculum": "CBSE / NCERT Class 10 Science (Physics Chapters)",
+  "notes": "Original study notes, worked examples, and practice questions aligned to Class 10 Physics concepts."
+ },
+ "flashcards": [
+  {
+   "concept": "laws-of-reflection",
+   "cardType": "basic",
+   "front": "From which reference line are the angles of incidence and reflection always measured?",
+   "back": "From the normal (the line perpendicular to the reflecting surface at the point of incidence)."
+  },
+  {
+   "concept": "spherical-mirrors",
+   "cardType": "formula",
+   "front": "Relation between focal length $f$ and radius of curvature $R$ for a spherical mirror",
+   "back": "$f = R / 2$"
+  },
+  {
+   "concept": "mirror-formula",
+   "cardType": "formula",
+   "front": "Mirror formula (with New Cartesian Sign Convention)",
+   "back": "$\\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u}$ (object distance $u$ is negative for real objects)."
+  },
+  {
+   "concept": "lens-formula",
+   "cardType": "formula",
+   "front": "Thin lens formula vs mirror formula",
+   "back": "Lens: $\\frac{1}{f} = \\frac{1}{v} - \\frac{1}{u}$. Mirror: $\\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u}$."
+  },
+  {
+   "concept": "power-of-lens",
+   "cardType": "formula",
+   "front": "Power of a lens in dioptres ($\\text{D}$) when focal length $f$ is in cm",
+   "back": "$P = \\frac{100}{f\\text{ (cm)}}$ (or $P = 1/f$ with $f$ in metres)."
+  },
+  {
+   "concept": "vision-defects",
+   "cardType": "definition",
+   "front": "Which lens corrects myopia vs hypermetropia?",
+   "back": "Myopia: concave (diverging) lens. Hypermetropia: convex (converging) lens."
+  },
+  {
+   "concept": "ohms-law",
+   "cardType": "conceptual",
+   "front": "If potential difference across an ohmic resistor doubles, what happens to its resistance $R$?",
+   "back": "Resistance $R$ stays constant (provided temperature stays constant); current $I$ doubles instead."
+  },
+  {
+   "concept": "resistance",
+   "cardType": "formula",
+   "front": "If a uniform wire is stretched to $n$ times its original length (volume constant), how does resistance change?",
+   "back": "Resistance becomes $n^2 R$ because length increases by $n$ and cross-sectional area decreases by $n$."
+  },
+  {
+   "concept": "electric-power",
+   "cardType": "formula",
+   "front": "Convert $1\\text{ kWh}$ into joules ($\\text{J}$).",
+   "back": "$1\\text{ kWh} = 3.6 \\times 10^6\\text{ J}$."
+  },
+  {
+   "concept": "em-induction",
+   "cardType": "conceptual",
+   "front": "What is required to induce a current in a closed coil using a magnet?",
+   "back": "A changing magnetic field through the coil (e.g., relative motion between magnet and coil)."
   }
  ]
 }

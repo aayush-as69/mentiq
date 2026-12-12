@@ -3,28 +3,50 @@ import { cn } from "@/lib/format";
 
 export function Card({ className, children, as: Tag = "section", ...rest }) {
   return (
-    <Tag className={cn("rounded-2xl border border-slate-200 bg-white p-5 shadow-sm", className)} {...rest}>
+    <Tag
+      className={cn(
+        "rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[0_1px_2px_rgba(35,39,37,0.04)]",
+        className,
+      )}
+      {...rest}
+    >
       {children}
     </Tag>
   );
 }
 
 const TONES = {
-  slate: "bg-slate-100 text-slate-700", emerald: "bg-emerald-50 text-emerald-700", rose: "bg-rose-50 text-rose-700",
-  amber: "bg-amber-50 text-amber-800", sky: "bg-sky-50 text-sky-700", indigo: "bg-indigo-50 text-indigo-700",
+  slate: "bg-[var(--bg-subtle)] text-[var(--text-secondary)]",
+  emerald: "bg-[var(--accent-sage-soft)] text-[var(--accent-forest)]",
+  rose: "bg-[var(--accent-crimson-soft)] text-[var(--accent-crimson)]",
+  amber: "bg-[var(--accent-ochre-soft)] text-[var(--text-primary)]",
+  sky: "bg-[var(--accent-sky-soft)] text-[var(--accent-sky)]",
+  indigo: "bg-[var(--accent-sage-soft)] text-[var(--accent-forest)]",
+  forest: "bg-[var(--accent-forest)] text-[var(--accent-forest-fg)]",
 };
 
 export function Badge({ tone = "slate", children, className }) {
-  return <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold", TONES[tone], className)}>{children}</span>;
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium",
+        TONES[tone] ?? TONES.slate,
+        className,
+      )}
+    >
+      {children}
+    </span>
+  );
 }
 
-const BUTTON_BASE = "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50";
+const BUTTON_BASE =
+  "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50";
 const VARIANTS = {
-  primary: "bg-indigo-600 text-white shadow-sm hover:bg-indigo-700",
-  secondary: "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50",
-  ghost: "text-slate-600 hover:bg-slate-100",
-  danger: "bg-rose-600 text-white hover:bg-rose-700",
-  dark: "bg-slate-900 text-white hover:bg-slate-800",
+  primary: "bg-[var(--accent-forest)] text-[var(--accent-forest-fg)] hover:bg-[var(--accent-forest-hover)]",
+  secondary: "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]",
+  ghost: "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]",
+  danger: "bg-[var(--accent-crimson)] text-white hover:opacity-90",
+  dark: "bg-[var(--text-primary)] text-[var(--bg-paper)] hover:opacity-90",
 };
 
 export function Button({ variant = "primary", className, ...props }) {
@@ -41,11 +63,15 @@ export function ButtonLink({ href, variant = "primary", className, children, ...
 
 export function PageHeader({ eyebrow, title, description, actions }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <header className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
       <div className="max-w-2xl">
-        {eyebrow && <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">{eyebrow}</p>}
-        <h1 className="font-display mt-1 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{title}</h1>
-        {description && <p className="mt-2 text-slate-600">{description}</p>}
+        {eyebrow && (
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-sage)]">{eyebrow}</p>
+        )}
+        <h1 className="font-display mt-1 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-[2.15rem]">
+          {title}
+        </h1>
+        {description && <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </header>
@@ -54,10 +80,10 @@ export function PageHeader({ eyebrow, title, description, actions }) {
 
 export function SectionTitle({ children, action, hint }) {
   return (
-    <div className="mb-3 flex items-center justify-between gap-3">
+    <div className="mb-3 flex items-start justify-between gap-3">
       <div>
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500">{children}</h2>
-        {hint && <p className="mt-0.5 text-xs text-slate-400">{hint}</p>}
+        <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--text-muted)]">{children}</h2>
+        {hint && <p className="mt-0.5 text-xs text-[var(--text-muted)]">{hint}</p>}
       </div>
       {action}
     </div>
@@ -65,58 +91,93 @@ export function SectionTitle({ children, action, hint }) {
 }
 
 export function Stat({ label, value, sub, tone = "slate" }) {
-  const color = { slate: "text-slate-900", emerald: "text-emerald-600", rose: "text-rose-600", indigo: "text-indigo-600", amber: "text-amber-600" }[tone];
+  const color = {
+    slate: "text-[var(--text-primary)]",
+    emerald: "text-[var(--accent-sage)]",
+    rose: "text-[var(--accent-crimson)]",
+    indigo: "text-[var(--accent-forest)]",
+    amber: "text-[var(--accent-ochre)]",
+  }[tone];
   return (
     <Card className="p-4">
-      <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className={cn("font-display mt-1 text-3xl font-semibold tabular-nums", color)}>{value}</p>
-      {sub && <p className="mt-0.5 text-xs text-slate-500">{sub}</p>}
+      <p className="text-xs font-medium text-[var(--text-muted)]">{label}</p>
+      <p className={cn("font-display mt-1 text-2xl font-semibold tabular-nums sm:text-3xl", color)}>{value}</p>
+      {sub && <p className="mt-0.5 text-xs text-[var(--text-muted)]">{sub}</p>}
     </Card>
   );
 }
 
 export function EmptyState({ title, body, action, icon = "◌" }) {
   return (
-    <div className="rounded-2xl border border-dashed border-slate-300 bg-white/60 px-6 py-12 text-center">
-      <div aria-hidden className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-xl text-indigo-500">{icon}</div>
-      <h3 className="font-display text-xl font-semibold text-slate-900">{title}</h3>
-      {body && <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">{body}</p>}
-      {action && <div className="mt-5 flex justify-center">{action}</div>}
+    <div className="rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-10 text-center">
+      <div
+        aria-hidden
+        className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--bg-subtle)] text-lg text-[var(--accent-forest)]"
+      >
+        {icon}
+      </div>
+      <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">{title}</h3>
+      {body && <p className="mx-auto mt-2 max-w-md text-sm text-[var(--text-secondary)]">{body}</p>}
+      {action && <div className="mt-5 flex justify-center gap-2">{action}</div>}
     </div>
   );
 }
 
 export function ErrorState({ title = "Something went wrong", body, onRetry }) {
   return (
-    <div role="alert" className="mx-auto max-w-lg rounded-2xl border border-rose-200 bg-rose-50 px-6 py-10 text-center">
-      <h2 className="font-display text-xl font-semibold text-rose-900">{title}</h2>
-      <p className="mt-2 text-sm text-rose-800">{body ?? "Try again in a moment. If the problem continues, refresh the page or restart Mentiq."}</p>
-      {onRetry && <Button variant="danger" className="mt-5" onClick={onRetry}>Try again</Button>}
+    <div
+      role="alert"
+      className="mx-auto max-w-lg rounded-xl border border-[var(--accent-crimson)]/40 bg-[var(--accent-crimson-soft)] px-6 py-8 text-center"
+    >
+      <h2 className="font-display text-xl font-semibold text-[var(--accent-crimson)]">{title}</h2>
+      <p className="mt-2 text-sm text-[var(--text-primary)]">
+        {body ?? "Try again in a moment. If the problem continues, check Settings → Storage & Logs."}
+      </p>
+      {onRetry && (
+        <Button variant="danger" className="mt-5" onClick={onRetry}>
+          Try again
+        </Button>
+      )}
     </div>
   );
 }
 
 export function Skeleton({ className }) {
-  return <div aria-hidden className={cn("animate-pulse rounded-xl bg-slate-200/70", className)} />;
+  return <div aria-hidden className={cn("animate-pulse rounded-lg bg-[var(--bg-subtle)]", className)} />;
 }
 
 export function PageSkeleton() {
   return (
     <div role="status" aria-label="Loading" className="space-y-6">
-      <div className="space-y-3"><Skeleton className="h-4 w-32" /><Skeleton className="h-10 w-80 max-w-full" /></div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28" />)}</div>
-      <div className="grid gap-4 lg:grid-cols-3"><Skeleton className="h-72 lg:col-span-2" /><Skeleton className="h-72" /></div>
+      <div className="space-y-3">
+        <Skeleton className="h-4 w-32" />
+        <Skeleton className="h-9 w-72 max-w-full" />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
+          <Skeleton key={i} className="h-24" />
+        ))}
+      </div>
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Skeleton className="h-64 lg:col-span-2" />
+        <Skeleton className="h-64" />
+      </div>
       <span className="sr-only">Loading…</span>
     </div>
   );
 }
 
 export function Notice({ tone = "indigo", title, children }) {
-  const styles = { indigo: "border-indigo-200 bg-indigo-50 text-indigo-900", amber: "border-amber-200 bg-amber-50 text-amber-900", rose: "border-rose-200 bg-rose-50 text-rose-900", emerald: "border-emerald-200 bg-emerald-50 text-emerald-900" };
+  const styles = {
+    indigo: "border-[var(--accent-sage)]/40 bg-[var(--accent-sage-soft)] text-[var(--text-primary)]",
+    amber: "border-[var(--accent-ochre)]/50 bg-[var(--accent-ochre-soft)] text-[var(--text-primary)]",
+    rose: "border-[var(--accent-crimson)]/40 bg-[var(--accent-crimson-soft)] text-[var(--text-primary)]",
+    emerald: "border-[var(--accent-sage)]/50 bg-[var(--accent-sage-soft)] text-[var(--text-primary)]",
+  };
   return (
-    <div className={cn("rounded-xl border px-4 py-3 text-sm", styles[tone])}>
+    <div className={cn("rounded-lg border px-4 py-3 text-sm", styles[tone] ?? styles.indigo)}>
       {title && <p className="font-semibold">{title}</p>}
-      <div className={title ? "mt-0.5" : ""}>{children}</div>
+      <div className={title ? "mt-0.5 text-[var(--text-secondary)]" : ""}>{children}</div>
     </div>
   );
 }
