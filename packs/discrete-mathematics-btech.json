@@ -1,0 +1,1856 @@
+{
+  "format": 1,
+  "schemaVersion": "1.0.0",
+  "id": "discrete-mathematics-btech",
+  "version": "1.0.0",
+  "name": "Discrete Mathematics",
+  "description": "B.Tech CSE Discrete Mathematics: propositional & predicate logic, mathematical induction, sets, relations, Hasse posets & lattices, pigeonhole counting, recurrences, groups & Lagrange's theorem, Boolean algebra & K-maps, and graph theory.",
+  "reviewStatus": "official",
+  "provenance": {
+    "sourceType": "original-curated",
+    "curriculum": "Generic B.Tech CSE Discrete Structures Syllabus",
+    "verifiedBy": "mentiq engineering"
+  },
+  "audience": {
+    "level": "college",
+    "board": null,
+    "university": null,
+    "grade": null,
+    "course": "B.Tech",
+    "programme": "B.Tech",
+    "branch": "CSE",
+    "year": 2,
+    "semester": "3",
+    "language": "English"
+  },
+  "author": "Mentiq contributors",
+  "licence": "MIT",
+  "subject": {
+    "slug": "discrete-mathematics",
+    "name": "Discrete Mathematics",
+    "grade": null,
+    "curriculum": "B.Tech CSE · Discrete Structures & Logic",
+    "description": "Logic, proofs, sets, relations, posets, lattices, combinatorics, recurrences, groups, Boolean algebra, and graph theory."
+  },
+  "chapters": [
+    {
+      "slug": "dm-unit-1",
+      "name": "Unit 1 · Mathematical Logic & Proofs",
+      "description": "Propositional tautologies, quantifier negation, inference rules, and induction.",
+      "examWeightage": 20,
+      "estimatedMinutes": 170
+    },
+    {
+      "slug": "dm-unit-2",
+      "name": "Unit 2 · Sets, Relations & Posets",
+      "description": "Inclusion-exclusion, equivalence partitions, Hasse diagrams, and lattices.",
+      "examWeightage": 20,
+      "estimatedMinutes": 170
+    },
+    {
+      "slug": "dm-unit-3",
+      "name": "Unit 3 · Functions, Counting & Recurrences",
+      "description": "Bijections, Pigeonhole Principle, binomial counting, and solving recurrences.",
+      "examWeightage": 20,
+      "estimatedMinutes": 180
+    },
+    {
+      "slug": "dm-unit-4",
+      "name": "Unit 4 · Groups, Rings & Boolean Algebra",
+      "description": "Groups, Lagrange theorem, Boolean duality, Karnaugh maps & logic gates.",
+      "examWeightage": 20,
+      "estimatedMinutes": 180
+    },
+    {
+      "slug": "dm-unit-5",
+      "name": "Unit 5 · Graph Theory & Trees",
+      "description": "Handshaking lemma, Eulerian/Hamiltonian paths, planar graphs, and spanning trees.",
+      "examWeightage": 20,
+      "estimatedMinutes": 180
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "dm-propositional-logic",
+      "chapter": "dm-unit-1",
+      "topic": "Propositional Calculus",
+      "name": "Propositional Logic & Equivalences",
+      "d": 1,
+      "prereq": [],
+      "related": [
+        "dm-predicate-logic",
+        "dm-boolean-algebra"
+      ],
+      "summary": "Propositions combine via logical connectives governed by De Morgan laws, implication equivalence (P -> Q = not P or Q), and contraposition.",
+      "ideas": [
+        "Implication P -> Q is logically equivalent to (~P OR Q) and its Contrapositive (~Q -> ~P).",
+        "P -> Q is false ONLY when P is True and Q is False.",
+        "Converse (Q -> P) and Inverse (~P -> ~Q) are NOT equivalent to P -> Q."
+      ],
+      "formulas": [
+        "P -> Q <=> (~P v Q) <=> (~Q -> ~P)",
+        "~(P ^ Q) <=> (~P v ~Q)"
+      ],
+      "intuition": "'If it rains, the street gets wet' means whenever the street is dry (~Q), it could not be raining (~P).",
+      "subs": [
+        "Contrapositive vs converse",
+        "Tautologies & contradictions",
+        "De Morgan rules"
+      ],
+      "kw": [
+        "logic",
+        "implication",
+        "contrapositive",
+        "tautology",
+        "de morgan"
+      ],
+      "estimatedMinutes": 50
+    },
+    {
+      "slug": "dm-predicate-logic",
+      "chapter": "dm-unit-1",
+      "topic": "First-Order Logic",
+      "name": "Predicates & Nested Quantifiers",
+      "d": 2,
+      "prereq": [
+        "dm-propositional-logic"
+      ],
+      "related": [
+        "dm-proof-induction"
+      ],
+      "summary": "Quantifiers ∀ and ∃ extend logic over domains; negating quantifiers flips ∀ <-> ∃ cleanly across expressions.",
+      "ideas": [
+        "Negating ~(∀x P(x)) gives ∃x ~P(x); negating ~(∃x P(x)) gives ∀x ~P(x).",
+        "Order of unlike nested quantifiers matters strictly: ∃y ∀x Loves(x, y) is far stronger than ∀x ∃y Loves(x, y)."
+      ],
+      "formulas": [
+        "~(∀x P(x)) <=> ∃x ~P(x)",
+        "~(∃x P(x)) <=> ∀x ~P(x)"
+      ],
+      "intuition": "Saying 'there is one person loved by everyone' requires one single hero for all; 'everyone loves somebody' allows different favorites.",
+      "subs": [
+        "Universal vs existential",
+        "Quantifier negation",
+        "Modus Ponens & Tollens"
+      ],
+      "kw": [
+        "predicate",
+        "quantifier",
+        "negation",
+        "modus tollens"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "slug": "dm-proof-induction",
+      "chapter": "dm-unit-1",
+      "topic": "Proof Methods",
+      "name": "Contradiction & Mathematical Induction",
+      "d": 2,
+      "prereq": [
+        "dm-predicate-logic"
+      ],
+      "related": [
+        "dm-recurrences"
+      ],
+      "summary": "Mathematical induction proves P(n) for all integers >= base by proving base case P(0) and inductive step P(k) -> P(k+1).",
+      "ideas": [
+        "Weak induction assumes P(k) to derive P(k+1); Strong induction assumes P(0)...P(k) together.",
+        "Proof by contradiction assumes ~Q and derives a logical impossibility R ^ ~R."
+      ],
+      "formulas": [
+        "(P(b) ^ ∀k>=b (P(k) -> P(k+1))) => ∀n>=b P(n)"
+      ],
+      "intuition": "If the first domino falls AND every falling domino topples its neighbor, infinitely many dominoes must fall.",
+      "subs": [
+        "Base case & inductive hypothesis",
+        "Strong induction",
+        "Direct vs contrapositive vs contradiction"
+      ],
+      "kw": [
+        "induction",
+        "strong induction",
+        "contradiction",
+        "proof"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "slug": "dm-sets-counting",
+      "chapter": "dm-unit-2",
+      "topic": "Set Theory",
+      "name": "Sets, Power Sets & Inclusion-Exclusion",
+      "d": 1,
+      "prereq": [
+        "dm-propositional-logic"
+      ],
+      "related": [
+        "dm-relations"
+      ],
+      "summary": "A finite set of cardinality n has a power set of size 2^n; Inclusion-Exclusion eliminates overlap double counting across unions.",
+      "ideas": [
+        "|P(A)| = 2^|A| (including empty set and A itself).",
+        "2-set Inclusion-Exclusion: |A u B| = |A| + |B| - |A n B|.",
+        "3-set Inclusion-Exclusion adds triple intersections back after subtracting pairwise overlaps."
+      ],
+      "formulas": [
+        "|P(A)| = 2^n",
+        "|A u B u C| = |A|+|B|+|C| - |AnB| - |BnC| - |AnC| + |AnBnC|"
+      ],
+      "intuition": "When two clubs share 5 overlapping members, adding headcounts twice overcounts those 5 unless you subtract once.",
+      "subs": [
+        "Power set",
+        "Cartesian product",
+        "Principle of Inclusion-Exclusion (PIE)"
+      ],
+      "kw": [
+        "power set",
+        "inclusion exclusion",
+        "union",
+        "cardinality"
+      ],
+      "estimatedMinutes": 45
+    },
+    {
+      "slug": "dm-relations",
+      "chapter": "dm-unit-2",
+      "topic": "Relations",
+      "name": "Binary Relations & Equivalence Classes",
+      "d": 2,
+      "prereq": [
+        "dm-sets-counting"
+      ],
+      "related": [
+        "dm-posets-lattices"
+      ],
+      "summary": "Relations on A are subsets of A x A classified by Reflexive, Symmetric, Antisymmetric, and Transitive properties. Equivalence relations partition A.",
+      "ideas": [
+        "Equivalence relation = Reflexive + Symmetric + Transitive (e.g., congruence mod m).",
+        "Number of equivalence relations on n elements equals the n-th Bell number B_n.",
+        "Total binary relations on a set of size n is 2^(n^2); reflexive relations is 2^(n^2 - n)."
+      ],
+      "formulas": [
+        "Total relations = 2^(n^2)",
+        "Reflexive = 2^(n(n-1))",
+        "Symmetric = 2^(n(n+1)/2)"
+      ],
+      "intuition": "Equivalence cleanly chops a set into non-overlapping buckets where members inside any bucket look identical modulo the rule.",
+      "subs": [
+        "Reflexive / Irreflexive",
+        "Symmetric / Antisymmetric",
+        "Equivalence classes & partitions"
+      ],
+      "kw": [
+        "equivalence relation",
+        "reflexive",
+        "symmetric",
+        "antisymmetric",
+        "transitive",
+        "partition"
+      ],
+      "estimatedMinutes": 65
+    },
+    {
+      "slug": "dm-posets-lattices",
+      "chapter": "dm-unit-2",
+      "topic": "Order Theory",
+      "name": "Posets, Hasse Diagrams & Lattices",
+      "d": 3,
+      "prereq": [
+        "dm-relations"
+      ],
+      "related": [
+        "dm-boolean-algebra"
+      ],
+      "summary": "Partial Order = Reflexive + Antisymmetric + Transitive. Hasse diagrams drop self-loops and transitive edges. A Lattice ensures every pair has a unique LUB and GLB.",
+      "ideas": [
+        "Every finite totally ordered chain is a lattice, though not every poset has LUB/GLB for every pair.",
+        "Greatest element dominates ALL elements; Maximal element simply has nothing strictly above it.",
+        "In a Boolean Lattice, every element has a unique complement and join/meet distribute mutually."
+      ],
+      "formulas": [
+        "Partial Order: Reflexive + Antisymmetric + Transitive",
+        "Lattice: every {a, b} has join (a v b) and meet (a ^ b)"
+      ],
+      "intuition": "Divisibility `a | b` turns positive integers into a neat poset where LCM is join (LUB) and GCD is meet (GLB).",
+      "subs": [
+        "Hasse minimal vs least",
+        "Upper/lower bounds",
+        "Bounded & complemented lattices"
+      ],
+      "kw": [
+        "poset",
+        "hasse diagram",
+        "lattice",
+        "lub",
+        "glb",
+        "maximal",
+        "antisymmetric"
+      ],
+      "estimatedMinutes": 65
+    },
+    {
+      "slug": "dm-functions-pigeonhole",
+      "chapter": "dm-unit-3",
+      "topic": "Functions & Counting",
+      "name": "Bijections & Pigeonhole Principle",
+      "d": 2,
+      "prereq": [
+        "dm-sets-counting"
+      ],
+      "related": [
+        "dm-combinatorics"
+      ],
+      "summary": "Functions can be Injective (1-1), Surjective (onto), or Bijective (invertible). Pigeonhole guarantees collisions when objects outnumber containers.",
+      "ideas": [
+        "Generalized Pigeonhole: placing N items in k boxes guarantees at least one box contains >= ceil(N/k) items.",
+        "A finite map f: A -> B with |A| = |B| is injective iff it is surjective (both -> bijective)."
+      ],
+      "formulas": [
+        "Generalized PHP: min max bucket >= ceil(N / k)",
+        "Injections from m to n: n! / (n - m)! (m <= n)"
+      ],
+      "intuition": "Putting 13 people in a room guarantees at least two share a birth month because only 12 months exist.",
+      "subs": [
+        "Injective / Surjective / Bijective",
+        "Inverse functions",
+        "Generalized Pigeonhole"
+      ],
+      "kw": [
+        "pigeonhole",
+        "injection",
+        "surjection",
+        "bijection",
+        "function"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "slug": "dm-combinatorics",
+      "chapter": "dm-unit-3",
+      "topic": "Combinatorics",
+      "name": "Permutations, Combinations & Stars-and-Bars",
+      "d": 2,
+      "prereq": [
+        "dm-functions-pigeonhole"
+      ],
+      "related": [
+        "dm-recurrences"
+      ],
+      "summary": "Counting ordered arrangements P(n, r), unordered subsets C(n, r), and distributing identical items across labeled bins via C(n + r - 1, r).",
+      "ideas": [
+        "Number of non-negative integer solutions to x1 + x2 + ... + xk = n equals C(n + k - 1, k - 1).",
+        "Sum of row n in Pascal's triangle equals 2^n; alternating sum equals 0.",
+        "Derangements D_n count permutations leaving zero fixed points."
+      ],
+      "formulas": [
+        "C(n, r) = n! / (r! (n - r)!)",
+        "Stars & Bars (x_i >= 0): C(n + k - 1, k - 1)"
+      ],
+      "intuition": "Distributing n identical candies to k kids is identical to placing k - 1 dividers inside a row of n + k - 1 positions.",
+      "subs": [
+        "Binomial theorem",
+        "Circular permutations (n-1)!",
+        "Stars & Bars with lower bounds"
+      ],
+      "kw": [
+        "combination",
+        "permutation",
+        "stars and bars",
+        "binomial",
+        "derangement"
+      ],
+      "estimatedMinutes": 60
+    },
+    {
+      "slug": "dm-recurrences",
+      "chapter": "dm-unit-3",
+      "topic": "Recurrence Equations",
+      "name": "Linear Recurrences & Generating Functions",
+      "d": 3,
+      "prereq": [
+        "dm-combinatorics",
+        "dm-proof-induction"
+      ],
+      "related": [],
+      "summary": "Solve constant-coefficient linear homogeneous recurrences via characteristic polynomial roots cleanly and verify divide-and-conquer recurrences via the Master Theorem.",
+      "ideas": [
+        "Distinct roots r1, r2 yield closed form c1*(r1)^n + c2*(r2)^n.",
+        "Repeated root r of multiplicity 2 adds a factor n: (c1 + c2*n) * r^n.",
+        "Generating function G(x) turns recurrence shifts cleanly into algebraic rational functions."
+      ],
+      "formulas": [
+        "a_n = c1*a_{n-1} + c2*a_{n-2} => r^2 - c1*r - c2 = 0"
+      ],
+      "intuition": "Linear recurrences mirror differential equations: guess exponential r^n, find valid rates r, and match boundary constants.",
+      "subs": [
+        "Characteristic equations",
+        "Multiplicity roots",
+        "Tower of Hanoi / Fibonacci"
+      ],
+      "kw": [
+        "recurrence",
+        "characteristic root",
+        "generating function",
+        "fibonacci"
+      ],
+      "estimatedMinutes": 65
+    },
+    {
+      "slug": "dm-groups-rings",
+      "chapter": "dm-unit-4",
+      "topic": "Abstract Algebra",
+      "name": "Groups, Subgroups & Lagrange's Theorem",
+      "d": 3,
+      "prereq": [
+        "dm-relations"
+      ],
+      "related": [
+        "dm-boolean-algebra"
+      ],
+      "summary": "A Group (G, *) obeys Closure, Associativity, Identity, and Inverses. Lagrange's Theorem restricts every finite subgroup order to divide |G|.",
+      "ideas": [
+        "Abelian groups add commutativity (a * b = b * a).",
+        "Lagrange's Theorem: |H| cleanly divides |G| for any subgroup H <= G.",
+        "Any group of prime order p MUST be cyclic and Abelian."
+      ],
+      "formulas": [
+        "Group Axioms: Closure, Associativity, Identity, Inverse",
+        "Lagrange: |H| divides |G|"
+      ],
+      "intuition": "Since left cosets of a subgroup H partition G into identical-sized blocks of size |H|, |H| must divide |G| cleanly.",
+      "subs": [
+        "Semigroup, Monoid, Group, Abelian",
+        "Cyclic generators",
+        "Cosets & Lagrange's Theorem"
+      ],
+      "kw": [
+        "group",
+        "monoid",
+        "abelian",
+        "lagrange",
+        "cyclic group",
+        "subgroup"
+      ],
+      "estimatedMinutes": 65
+    },
+    {
+      "slug": "dm-boolean-algebra",
+      "chapter": "dm-unit-4",
+      "topic": "Boolean Systems",
+      "name": "Boolean Identities, Duality & Karnaugh Maps",
+      "d": 2,
+      "prereq": [
+        "dm-propositional-logic"
+      ],
+      "related": [
+        "dm-logic-gates"
+      ],
+      "summary": "Boolean algebra simplifies switching functions using absorption, consensus, duality, and graphical Karnaugh Map implicants (groups of 1, 2, 4, 8).",
+      "ideas": [
+        "Duality Principle swaps AND(.) <-> OR(+) and 0 <-> 1 inside every valid Boolean identity cleanly.",
+        "Absorption laws simplify A + A*B = A and A*(A + B) = A immediately.",
+        "K-Maps group adjacent 2^k cells (wrapping around edges via Gray code order) into minimal Prime Implicants."
+      ],
+      "formulas": [
+        "Absorption: A + AB = A",
+        "Consensus: AB + A'C + BC = AB + A'C"
+      ],
+      "intuition": "Adjacent squares in a K-Map differ in exactly ONE variable bit, so pairing them cancels that variable away cleanly.",
+      "subs": [
+        "SOP & POS canonical forms",
+        "Minterms & maxterms",
+        "2/3/4-variable K-maps",
+        "Essential prime implicants"
+      ],
+      "kw": [
+        "boolean algebra",
+        "karnaugh map",
+        "k-map",
+        "minterm",
+        "sop",
+        "pos",
+        "duality"
+      ],
+      "estimatedMinutes": 70
+    },
+    {
+      "slug": "dm-logic-gates",
+      "chapter": "dm-unit-4",
+      "topic": "Digital Logic",
+      "name": "Logic Gates & Functional Completeness",
+      "d": 2,
+      "prereq": [
+        "dm-boolean-algebra"
+      ],
+      "related": [],
+      "summary": "Both {NAND} alone and {NOR} alone are functionally complete (universal gates) capable of synthesizing NOT, AND, OR, and any Boolean circuit.",
+      "ideas": [
+        "NAND with tied inputs produces NOT(x); inverting NAND gives AND.",
+        "XOR detects odd parity / inequality (1 iff inputs differ); XNOR detects equality.",
+        "Any n-variable truth table implements up to 2^(2^n) distinct Boolean functions."
+      ],
+      "formulas": [
+        "Distinct n-input Boolean functions = 2^(2^n)",
+        "Universal gates: {NAND}, {NOR}"
+      ],
+      "intuition": "With just NAND gates sitting in stock, an engineer can still wire up ANY possible digital combinational chip.",
+      "subs": [
+        "Universal NAND/NOR",
+        "XOR/XNOR parity",
+        "Truth-table synthesis"
+      ],
+      "kw": [
+        "nand",
+        "nor",
+        "xor",
+        "logic gates",
+        "functional completeness"
+      ],
+      "estimatedMinutes": 50
+    },
+    {
+      "slug": "dm-graph-fundamentals",
+      "chapter": "dm-unit-5",
+      "topic": "Graph Basics",
+      "name": "Graph Terminology & Handshaking Lemma",
+      "d": 1,
+      "prereq": [
+        "dm-sets-counting"
+      ],
+      "related": [
+        "dm-euler-hamilton"
+      ],
+      "summary": "Summing all vertex degrees in an undirected graph equals twice the edge count (Handshaking Lemma), proving odd-degree vertices come strictly in even numbers.",
+      "ideas": [
+        "Sum_{v in V} deg(v) = 2|E|.",
+        "A complete undirected graph K_n has n(n - 1)/2 edges.",
+        "A graph is Bipartite iff it contains zero odd-length cycles."
+      ],
+      "formulas": [
+        "sum deg(v) = 2|E|",
+        "|E(K_n)| = n(n - 1)/2",
+        "Bipartite <=> 2-colorable <=> no odd cycles"
+      ],
+      "intuition": "Every edge contributes two hand-shakes—one at each endpoint—so total handshakes is guaranteed even.",
+      "subs": [
+        "Handshaking lemma",
+        "Complete & bipartite graphs",
+        "Graph isomorphism invariants"
+      ],
+      "kw": [
+        "handshaking lemma",
+        "bipartite",
+        "complete graph",
+        "degree sequence",
+        "isomorphism"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "slug": "dm-euler-hamilton",
+      "chapter": "dm-unit-5",
+      "topic": "Traversals",
+      "name": "Eulerian Circuits & Hamiltonian Cycles",
+      "d": 2,
+      "prereq": [
+        "dm-graph-fundamentals"
+      ],
+      "related": [
+        "dm-planar-coloring"
+      ],
+      "summary": "Euler circuits traverse every EDGE once (degree all even); Hamiltonian cycles visit every VERTEX once (NP-complete in general, sufficient conditions include Dirac).",
+      "ideas": [
+        "Connected graph has an Euler circuit iff EVERY vertex has EVEN degree.",
+        "Connected graph has an open Euler trail iff AT MOST TWO vertices have ODD degree (start/end).",
+        "Dirac's sufficient condition: simple graph on n >= 3 with deg(v) >= n/2 for all v has a Hamiltonian cycle."
+      ],
+      "formulas": [
+        "Euler Circuit <=> Connected & zero odd-degree vertices"
+      ],
+      "intuition": "To walk every street without repeating a block, whenever you walk INTO a corner you need an unused road to walk OUT (even degree).",
+      "subs": [
+        "Euler path vs circuit",
+        "Koenigsberg bridges",
+        "Hamiltonian Dirac/Ore theorems"
+      ],
+      "kw": [
+        "euler circuit",
+        "euler path",
+        "hamiltonian cycle",
+        "dirac"
+      ],
+      "estimatedMinutes": 60
+    },
+    {
+      "slug": "dm-planar-coloring",
+      "chapter": "dm-unit-5",
+      "topic": "Planarity & Coloring",
+      "name": "Planar Graphs, Euler Formula & Chromatic Number",
+      "d": 3,
+      "prereq": [
+        "dm-euler-hamilton"
+      ],
+      "related": [
+        "dm-trees-spanning"
+      ],
+      "summary": "Planar graphs draw in 2D without crossing edges, obeying Euler's Formula v - e + f = 2, Kuratowski obstructions (K_5, K_{3,3}), and the 4-Color Theorem.",
+      "ideas": [
+        "Connected planar graph: v - e + f = 2 (counting the outer unbounded region f).",
+        "Simple connected planar graph (v >= 3): e <= 3v - 6 (and e <= 2v - 4 if triangle-free).",
+        "Every planar graph is 4-colorable (and easily proved 5-colorable); K_5 and K_{3,3} are minimal non-planar."
+      ],
+      "formulas": [
+        "v - e + f = 2",
+        "Planar upper bound: e <= 3v - 6 (triangle-free: e <= 2v - 4)"
+      ],
+      "intuition": "Since K_{3,3} has 6 vertices, zero triangles, and 9 edges > 2(6)-4 = 8, it can never flatten cleanly onto paper.",
+      "subs": [
+        "Euler planar formula",
+        "K_5 and K_{3,3} proofs",
+        "Chromatic number chi(G)"
+      ],
+      "kw": [
+        "planar graph",
+        "euler formula",
+        "chromatic number",
+        "k5",
+        "k33",
+        "kuratowski"
+      ],
+      "estimatedMinutes": 65
+    },
+    {
+      "slug": "dm-trees-spanning",
+      "chapter": "dm-unit-5",
+      "topic": "Trees",
+      "name": "Trees, Spanning Trees & Cayley Formula",
+      "d": 2,
+      "prereq": [
+        "dm-graph-fundamentals"
+      ],
+      "related": [],
+      "summary": "A tree is a connected acyclic graph on n vertices with exactly n - 1 edges. A labeled complete graph K_n contains n^(n - 2) distinct spanning trees.",
+      "ideas": [
+        "Every tree on n >= 1 vertices has e = n - 1 edges; adding any edge creates a unique fundamental cycle.",
+        "In a full binary tree with i internal nodes: leaves L = i + 1 and total vertices n = 2i + 1.",
+        "Cayley's formula counts labeled spanning trees of K_n as n^(n - 2)."
+      ],
+      "formulas": [
+        "Tree edges e = n - 1",
+        "Labeled spanning trees of K_n = n^(n-2)",
+        "Full binary tree: L = i + 1"
+      ],
+      "intuition": "n - 1 bridges are the exact skeletal minimum to connect n islands cleanly with zero loops.",
+      "subs": [
+        "Equivalent tree characterizations",
+        "Minimum spanning tree cut property",
+        "Cayley n^(n-2)"
+      ],
+      "kw": [
+        "tree",
+        "spanning tree",
+        "cayley formula",
+        "full binary tree",
+        "acyclic"
+      ],
+      "estimatedMinutes": 55
+    }
+  ],
+  "questions": [
+    {
+      "code": "DM-U1-01",
+      "concept": "dm-propositional-logic",
+      "d": 1,
+      "type": "mcq",
+      "prompt": "Which statement is ALWAYS logically equivalent to the implication `P -> Q`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Q -> P (Converse)"
+        },
+        {
+          "id": "B",
+          "text": "~Q -> ~P (Contrapositive)"
+        },
+        {
+          "id": "C",
+          "text": "~P -> ~Q (Inverse)"
+        },
+        {
+          "id": "D",
+          "text": "P ^ Q"
+        }
+      ],
+      "answer": "B",
+      "explanation": "An implication shares the identical truth table with its contrapositive (~Q -> ~P), whereas converse and inverse may differ.",
+      "hints": [
+        "Test P=False, Q=True cleanly."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "An implication shares the identical truth table with its contrapositive (~Q -> ~P), whereas converse and inverse may differ.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U1-02",
+      "concept": "dm-propositional-logic",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "When is `(P ^ Q) -> R` FALSE?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only when P=T, Q=T, and R=F"
+        },
+        {
+          "id": "B",
+          "text": "Whenever R=F regardless of P and Q"
+        },
+        {
+          "id": "C",
+          "text": "Only when P=F and Q=F"
+        },
+        {
+          "id": "D",
+          "text": "Never (it is a tautology)"
+        }
+      ],
+      "answer": "A",
+      "explanation": "An implication A -> B is false solely when antecedent A is TRUE (requiring P=T, Q=T) and consequent R is FALSE.",
+      "hints": [
+        "False premise always makes implication true vacuously."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "An implication A -> B is false solely when antecedent A is TRUE (requiring P=T, Q=T) and consequent R is FALSE.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U1-03",
+      "concept": "dm-predicate-logic",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What is the exact negation of `∀x ∃y (x + y = 0)` over the integers?",
+      "options": [
+        {
+          "id": "A",
+          "text": "∃x ∀y (x + y != 0)"
+        },
+        {
+          "id": "B",
+          "text": "∀x ∃y (x + y != 0)"
+        },
+        {
+          "id": "C",
+          "text": "∃x ∃y (x + y != 0)"
+        },
+        {
+          "id": "D",
+          "text": "∀x ∀y (x + y != 0)"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Pulling ~ through ∀ becomes ∃, through ∃ becomes ∀, and negates the inner predicate cleanly.",
+      "hints": [
+        "Flip each quantifier one by one left-to-right."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Pulling ~ through ∀ becomes ∃, through ∃ becomes ∀, and negates the inner predicate cleanly.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U1-04",
+      "concept": "dm-predicate-logic",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "From `(P -> Q)` and `~Q`, which rule of inference validly concludes `~P`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Modus Ponens"
+        },
+        {
+          "id": "B",
+          "text": "Modus Tollens"
+        },
+        {
+          "id": "C",
+          "text": "Affirming the Consequent"
+        },
+        {
+          "id": "D",
+          "text": "Addition"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Modus Tollens combines (P -> Q) with ~Q to deduce ~P cleanly.",
+      "hints": [
+        "Contrapositive applied to evidence."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Modus Tollens combines (P -> Q) with ~Q to deduce ~P cleanly.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U1-05",
+      "concept": "dm-proof-induction",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "In an inductive proof showing `2^n > n` for integers n >= 1, what must you prove in the inductive step?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Assume 2^n > n holds for all n automatically"
+        },
+        {
+          "id": "B",
+          "text": "Assume 2^k > k holds for an arbitrary integer k >= 1, and prove 2^(k+1) > k + 1"
+        },
+        {
+          "id": "C",
+          "text": "Verify only n=1 and n=2"
+        },
+        {
+          "id": "D",
+          "text": "Set k = 0"
+        }
+      ],
+      "answer": "B",
+      "explanation": "An inductive step uses P(k) as the inductive hypothesis to derive P(k+1).",
+      "hints": [
+        "Show Base Case then P(k) -> P(k+1)."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "An inductive step uses P(k) as the inductive hypothesis to derive P(k+1).",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U1-06",
+      "concept": "dm-proof-induction",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "When does Strong Induction work cleanly while standard weak induction gets stuck?",
+      "options": [
+        {
+          "id": "A",
+          "text": "When proving P(k+1) relies on multiple earlier values such as P(k) AND P(k-1) or factors P(d) < k+1"
+        },
+        {
+          "id": "B",
+          "text": "Only for negative integers"
+        },
+        {
+          "id": "C",
+          "text": "Only when base cases don't exist"
+        },
+        {
+          "id": "D",
+          "text": "To skip the base case"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Recurrence proofs (Fibonacci, Fundamental Theorem of Arithmetic) depend on earlier values beyond just immediate k.",
+      "hints": [
+        "Think of prime factorization splitting n = a * b."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Recurrence proofs (Fibonacci, Fundamental Theorem of Arithmetic) depend on earlier values beyond just immediate k.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U2-01",
+      "concept": "dm-sets-counting",
+      "d": 1,
+      "type": "numerical",
+      "prompt": "In a class of 60 students, 35 study Python, 28 study C, and 12 study BOTH Python and C. How many students study NEITHER language?",
+      "answer": "9",
+      "tol": 0,
+      "explanation": "|Python u C| = 35 + 28 - 12 = 51. Students studying neither = 60 - 51 = 9.",
+      "hints": [
+        "Compute union first with PIE: |A| + |B| - |A n B|."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Apply 2-set Inclusion-Exclusion cleanly.",
+      "diag": true,
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U2-02",
+      "concept": "dm-sets-counting",
+      "d": 1,
+      "type": "numerical",
+      "prompt": "If set A = `{1, 2, 3, 4, 5}`, how many elements are inside the Power Set `P(A)`?",
+      "answer": "32",
+      "tol": 0,
+      "explanation": "Power set size = 2^|A| = 2^5 = 32 subsets.",
+      "hints": [
+        "Power set cardinality equals 2^n."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Compute power set cardinality.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U2-03",
+      "concept": "dm-relations",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "On non-empty set A = {1, 2}, consider relation R = `{(1,1), (2,2), (1,2), (2,1)}`. Which three properties satisfy Equivalence Relation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Reflexive, Antisymmetric, Transitive"
+        },
+        {
+          "id": "B",
+          "text": "Reflexive, Symmetric, Transitive"
+        },
+        {
+          "id": "C",
+          "text": "Irreflexive, Symmetric, Asymmetric"
+        },
+        {
+          "id": "D",
+          "text": "Reflexive only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "An equivalence relation is Reflexive, Symmetric, and Transitive (note R above is both reflexive, symmetric, and transitive on {1,2}).",
+      "hints": [
+        "Contrast Equivalence vs Partial Order."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "An equivalence relation is Reflexive, Symmetric, and Transitive (note R above is both reflexive, symmetric, and transitive on {1,2}).",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U2-04",
+      "concept": "dm-relations",
+      "d": 2,
+      "type": "numerical",
+      "prompt": "How many distinct reflexive binary relations exist on a 3-element set `{a, b, c}`?",
+      "answer": "64",
+      "tol": 0,
+      "explanation": "The 3 diagonal pairs (a,a),(b,b),(c,c) are forced in; the remaining 3^2 - 3 = 6 off-diagonal pairs are freely chosen -> 2^6 = 64.",
+      "hints": [
+        "Total matrix cells = n^2; n diagonal cells are fixed."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Count reflexive relations combinatorially.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U2-05",
+      "concept": "dm-posets-lattices",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "In the poset `(D_12, |)` ordered by divisibility (`D_12 = {1, 2, 3, 4, 6, 12}`), what are the Greatest Lower Bound (GLB) and Least Upper Bound (LUB) of `{4, 6}`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "GLB = 1, LUB = 12"
+        },
+        {
+          "id": "B",
+          "text": "GLB = 2, LUB = 12"
+        },
+        {
+          "id": "C",
+          "text": "GLB = 4, LUB = 6"
+        },
+        {
+          "id": "D",
+          "text": "GLB = 1, LUB = 24"
+        }
+      ],
+      "answer": "B",
+      "explanation": "In divisibility posets, GLB = GCD(4, 6) = 2 and LUB = LCM(4, 6) = 12.",
+      "hints": [
+        "Check divisors <= both and multiples >= both inside D_12."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "In divisibility posets, GLB = GCD(4, 6) = 2 and LUB = LCM(4, 6) = 12.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U2-06",
+      "concept": "dm-posets-lattices",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which relation property defines a Partial Order alongside Reflexivity and Transitivity?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Symmetry"
+        },
+        {
+          "id": "B",
+          "text": "Antisymmetry"
+        },
+        {
+          "id": "C",
+          "text": "Irreflexivity"
+        },
+        {
+          "id": "D",
+          "text": "Completeness"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A partial order requires Reflexive + Antisymmetric + Transitive (whereas equivalence uses Symmetric).",
+      "hints": [
+        "Think of `<=` or divisibility where a<=b and b<=a implies a=b."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "A partial order requires Reflexive + Antisymmetric + Transitive (whereas equivalence uses Symmetric).",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U3-01",
+      "concept": "dm-functions-pigeonhole",
+      "d": 2,
+      "type": "numerical",
+      "prompt": "How many cards must you draw from a standard 52-card deck (4 suits) to GUARANTEE at least 3 cards of the SAME suit?",
+      "answer": "9",
+      "tol": 0,
+      "explanation": "Worst case takes 2 of each of the 4 suits (8 cards). Drawing the 9th forces at least one suit to have 3 cards: 4*(3-1) + 1 = 9.",
+      "hints": [
+        "Compute worst-case distribution right before threshold: 2 * 4 = ?"
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Apply generalized Pigeonhole bounds.",
+      "diag": true,
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U3-02",
+      "concept": "dm-functions-pigeonhole",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "A function f: R -> R defined by f(x) = x^2 fails to be Injective (1-to-1) because:",
+      "options": [
+        {
+          "id": "A",
+          "text": "f is undefined at 0"
+        },
+        {
+          "id": "B",
+          "text": "Two distinct inputs like x = 2 and x = -2 map to the same output 4"
+        },
+        {
+          "id": "C",
+          "text": "Outputs include fractions"
+        },
+        {
+          "id": "D",
+          "text": "Codomain contains negatives"
+        }
+      ],
+      "answer": "B",
+      "explanation": "f(-2) = f(2) = 4 violates f(a) = f(b) => a = b.",
+      "hints": [
+        "Check distinct x values sharing an output."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "f(-2) = f(2) = 4 violates f(a) = f(b) => a = b.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U3-03",
+      "concept": "dm-combinatorics",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "How many non-negative integer solutions `(x >= 0)` exist for `x1 + x2 + x3 = 7`?",
+      "answer": "36",
+      "tol": 0,
+      "explanation": "By Stars & Bars, C(n + k - 1, k - 1) = C(7 + 3 - 1, 3 - 1) = C(9, 2) = 9 * 8 / 2 = 36.",
+      "hints": [
+        "Place 2 dividers among 7 + 2 = 9 total slots."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Apply Stars & Bars cleanly.",
+      "diag": true,
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U3-04",
+      "concept": "dm-combinatorics",
+      "d": 2,
+      "type": "numerical",
+      "prompt": "In how many distinct ways can 5 students sit around a CIRCULAR dinner table (rotations considered identical)?",
+      "answer": "24",
+      "tol": 0,
+      "explanation": "Circular permutations of n distinct items = (n - 1)! = 4! = 24.",
+      "hints": [
+        "Fix 1 seat as reference and permute the remaining 4."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Compute circular permutations cleanly.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U3-05",
+      "concept": "dm-recurrences",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "What are the characteristic roots of `a_n = 5*a_{n-1} - 6*a_{n-2}`, yielding closed form `c1*r1^n + c2*r2^n`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "r = 1 and r = 6"
+        },
+        {
+          "id": "B",
+          "text": "r = 2 and r = 3"
+        },
+        {
+          "id": "C",
+          "text": "r = -2 and r = -3"
+        },
+        {
+          "id": "D",
+          "text": "r = 5 only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Characteristic equation r^2 - 5r + 6 = 0 factors cleanly into (r - 2)(r - 3) = 0, giving roots 2 and 3.",
+      "hints": [
+        "Factor r^2 - 5r + 6 = 0."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Characteristic equation r^2 - 5r + 6 = 0 factors cleanly into (r - 2)(r - 3) = 0, giving roots 2 and 3.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U3-06",
+      "concept": "dm-recurrences",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "If a degree-2 recurrence has a single repeated characteristic root `r = 3` (multiplicity 2), what form takes the homogeneous solution?",
+      "options": [
+        {
+          "id": "A",
+          "text": "c1 * 3^n"
+        },
+        {
+          "id": "B",
+          "text": "(c1 + c2 * n) * 3^n"
+        },
+        {
+          "id": "C",
+          "text": "c1 * 3^n + c2 * 9^n"
+        },
+        {
+          "id": "D",
+          "text": "c1 * log(n) * 3^n"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A root of multiplicity m multiplies consecutive terms by polynomials of degree up to m - 1: (c1 + c2*n) * 3^n.",
+      "hints": [
+        "Standard repeated-root factor n."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "A root of multiplicity m multiplies consecutive terms by polynomials of degree up to m - 1: (c1 + c2*n) * 3^n.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U4-01",
+      "concept": "dm-groups-rings",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "A finite group G has order `|G| = 24`. By Lagrange's Theorem, which of these CANNOT be the order of a subgroup H of G?",
+      "options": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "9"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Lagrange's Theorem states |H| must divide |G|. Since 9 does not divide 24, no subgroup can have 9 elements.",
+      "hints": [
+        "Find the option not dividing 24 evenly."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Lagrange's Theorem states |H| must divide |G|. Since 9 does not divide 24, no subgroup can have 9 elements.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U4-02",
+      "concept": "dm-groups-rings",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Why must every group of prime order `p = 7` be cyclic (and therefore Abelian)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Its only possible subgroup orders dividing 7 are 1 and 7, so any non-identity element generates the entire group"
+        },
+        {
+          "id": "B",
+          "text": "All prime numbers are even"
+        },
+        {
+          "id": "C",
+          "text": "Subtraction fails on prime groups"
+        },
+        {
+          "id": "D",
+          "text": "Every non-identity element is its own inverse"
+        }
+      ],
+      "answer": "A",
+      "explanation": "By Lagrange, the cyclic subgroup generated by any non-identity element must have order dividing p cleanly -> order p -> whole group!",
+      "hints": [
+        "Apply Lagrange to <g> for g != e."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "By Lagrange, the cyclic subgroup generated by any non-identity element must have order dividing p cleanly -> order p -> whole group!",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U4-03",
+      "concept": "dm-boolean-algebra",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Simplify the Boolean expression `F(A, B) = A*B + A*B' + A'*B` maximally:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A * B"
+        },
+        {
+          "id": "B",
+          "text": "A + B"
+        },
+        {
+          "id": "C",
+          "text": "A' + B'"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A*B + A*B' = A*(B+B') = A; remaining A + A'*B simplifies by absorption-complement law to A + B.",
+      "hints": [
+        "Factor A from the first two terms first."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "A*B + A*B' = A*(B+B') = A; remaining A + A'*B simplifies by absorption-complement law to A + B.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U4-04",
+      "concept": "dm-boolean-algebra",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "What is the Dual of the Boolean identity `x + (x' * y) = x + y`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "x * (x' + y) = x * y"
+        },
+        {
+          "id": "B",
+          "text": "x' + (x * y') = x' + y'"
+        },
+        {
+          "id": "C",
+          "text": "x + (x' + y) = 1"
+        },
+        {
+          "id": "D",
+          "text": "x * y = 0"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Duality swaps OR (+) <-> AND (*) and 0 <-> 1 without complementing variables: `x * (x' + y) = x * y`.",
+      "hints": [
+        "Remember: do NOT complement variables when taking duals!"
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Duality swaps OR (+) <-> AND (*) and 0 <-> 1 without complementing variables: `x * (x' + y) = x * y`.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U4-05",
+      "concept": "dm-logic-gates",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which single gate set is functionally complete (able to build NOT, AND, OR, and any Boolean circuit)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "{AND}"
+        },
+        {
+          "id": "B",
+          "text": "{XOR}"
+        },
+        {
+          "id": "C",
+          "text": "{NAND} (or {NOR} alone)"
+        },
+        {
+          "id": "D",
+          "text": "{OR}"
+        }
+      ],
+      "answer": "C",
+      "explanation": "NAND and NOR are both individually universal gates; {AND} lacks negation and {XOR} is linear/affine.",
+      "hints": [
+        "Can you build NOT from just AND? No!"
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "NAND and NOR are both individually universal gates; {AND} lacks negation and {XOR} is linear/affine.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U4-06",
+      "concept": "dm-logic-gates",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "How many distinct 3-variable Boolean functions `f: {0,1}^3 -> {0,1}` exist in total?",
+      "answer": "256",
+      "tol": 0,
+      "explanation": "A 3-variable truth table has 2^3 = 8 rows, each independently 0 or 1, giving 2^8 = 256 distinct Boolean functions.",
+      "hints": [
+        "Count truth-table rows first: 2^n, then 2^(rows)."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Count n-variable Boolean functions cleanly.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U5-01",
+      "concept": "dm-graph-fundamentals",
+      "d": 1,
+      "type": "numerical",
+      "prompt": "A simple undirected graph has 6 vertices, all of degree 3 (3-regular). How many edges does the graph contain?",
+      "answer": "9",
+      "tol": 0,
+      "explanation": "By Handshaking Lemma: 2|E| = sum deg(v) = 6 * 3 = 18 => |E| = 9 edges.",
+      "hints": [
+        "2|E| = sum of all vertex degrees."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Apply the Handshaking Lemma cleanly.",
+      "diag": true,
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U5-02",
+      "concept": "dm-graph-fundamentals",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which characterization guarantees an undirected graph is Bipartite (2-colorable)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "All vertices have degree 4"
+        },
+        {
+          "id": "B",
+          "text": "The graph contains NO odd-length cycles"
+        },
+        {
+          "id": "C",
+          "text": "It contains a clique of size 3"
+        },
+        {
+          "id": "D",
+          "text": "Total vertices is even"
+        }
+      ],
+      "answer": "B",
+      "explanation": "König's theorem: a graph is bipartite iff it contains zero odd cycles.",
+      "hints": [
+        "A triangle (cycle length 3) needs 3 colors, breaking bipartition."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "König's theorem: a graph is bipartite iff it contains zero odd cycles.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U5-03",
+      "concept": "dm-euler-hamilton",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "A connected undirected graph possesses a closed Eulerian CIRCUIT iff:",
+      "options": [
+        {
+          "id": "A",
+          "text": "It has no cycles"
+        },
+        {
+          "id": "B",
+          "text": "Every vertex has EVEN degree"
+        },
+        {
+          "id": "C",
+          "text": "Every vertex has degree >= n/2"
+        },
+        {
+          "id": "D",
+          "text": "Exactly two vertices have odd degree"
+        }
+      ],
+      "answer": "B",
+      "explanation": "An Euler circuit uses each edge once and returns to start; every intermediate and start visit pairs entering and leaving edges, forcing even degrees everywhere.",
+      "hints": [
+        "Even everywhere = closed circuit; exactly two odd = open trail."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "An Euler circuit uses each edge once and returns to start; every intermediate and start visit pairs entering and leaving edges, forcing even",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U5-04",
+      "concept": "dm-euler-hamilton",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Why is checking whether an arbitrary graph contains a Hamiltonian Cycle fundamentally harder than checking an Euler Circuit?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Euler circuit is degree parity O(V+E), whereas Hamiltonian Cycle is NP-complete with no simple degree-parity characterization"
+        },
+        {
+          "id": "B",
+          "text": "Hamiltonian cycles only work on trees"
+        },
+        {
+          "id": "C",
+          "text": "Euler circuits cannot exist on planar graphs"
+        },
+        {
+          "id": "D",
+          "text": "Hamiltonian checks require floating-point numbers"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Degree parity determines Euler traversal in linear time, while Hamiltonian Cycle is a classic Karp NP-complete decision problem.",
+      "hints": [
+        "Contrast edge-traversal parity vs vertex-cycle NP-completeness."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Degree parity determines Euler traversal in linear time, while Hamiltonian Cycle is a classic Karp NP-complete decision problem.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U5-05",
+      "concept": "dm-planar-coloring",
+      "d": 2,
+      "type": "numerical",
+      "prompt": "A connected planar graph drawn without crossings has **10 vertices** and **17 edges**. Using Euler's Formula `v - e + f = 2`, how many faces (regions, including the outer unbounded face) does it partition the plane into?",
+      "answer": "9",
+      "tol": 0,
+      "explanation": "f = 2 - v + e = 2 - 10 + 17 = 9 faces.",
+      "hints": [
+        "Rearrange v - e + f = 2 to solve for f."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Solve Euler's planar region equation cleanly.",
+      "diag": true,
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U5-06",
+      "concept": "dm-planar-coloring",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "How do we prove `K_{3,3}` (6 vertices, 9 edges) is NON-planar using Euler bounds?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It has 6 > 4 vertices"
+        },
+        {
+          "id": "B",
+          "text": "Since K_{3,3} is bipartite (triangle-free), any planar embedding needs e <= 2v - 4 = 8, yet it has 9 > 8 edges"
+        },
+        {
+          "id": "C",
+          "text": "It has an odd cycle of length 3"
+        },
+        {
+          "id": "D",
+          "text": "It fails Handshaking Lemma"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Triangle-free planar graphs satisfy e <= 2v - 4; here v=6 gives bound 8, violated cleanly by 9 edges.",
+      "hints": [
+        "Apply triangle-free planar inequality e <= 2v - 4."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Triangle-free planar graphs satisfy e <= 2v - 4; here v=6 gives bound 8, violated cleanly by 9 edges.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U5-07",
+      "concept": "dm-trees-spanning",
+      "d": 2,
+      "type": "numerical",
+      "prompt": "Using Cayley's formula `n^(n-2)`, how many distinct labeled spanning trees does the complete graph `K_4` (4 labeled vertices) have?",
+      "answer": "16",
+      "tol": 0,
+      "explanation": "For n = 4 labeled vertices: 4^(4 - 2) = 4^2 = 16 labeled spanning trees.",
+      "hints": [
+        "Evaluate n^(n - 2) for n = 4."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Apply Cayley's formula for labeled spanning trees.",
+      "diag": true,
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DM-U5-08",
+      "concept": "dm-trees-spanning",
+      "d": 2,
+      "type": "numerical",
+      "prompt": "A forest (disconnected collection of trees) has 25 vertices and 18 edges. How many connected components (trees) compose this forest?",
+      "answer": "7",
+      "tol": 0,
+      "explanation": "A forest with n vertices, k components, and e edges obeys e = n - k => k = n - e = 25 - 18 = 7 trees.",
+      "hints": [
+        "Each tree contributes v_i - 1 edges, so total edges = V - components."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Compute tree components from vertices minus edges.",
+      "provenance": "original-exam-style"
+    }
+  ],
+  "misconceptions": [
+    {
+      "code": "M-DM-IMP-CONV",
+      "concept": "dm-propositional-logic",
+      "name": "Confusing Converse (Q -> P) with Contrapositive (~Q -> ~P)",
+      "description": "Assuming 'If P then Q' implies 'If Q then P'.",
+      "triggers": [
+        "converse.*equivalent",
+        "q -> p"
+      ],
+      "severity": 2,
+      "base": 0.85,
+      "correct": "P -> Q equals its contrapositive (~Q -> ~P), NOT its converse (Q -> P).",
+      "steps": [
+        "Test with 'If it rains, ground is wet': wet ground could come from a sprinkler (Q=T, P=F)."
+      ],
+      "related": [
+        "DM-U1-01"
+      ]
+    },
+    {
+      "code": "M-DM-DUAL-NOT",
+      "concept": "dm-boolean-algebra",
+      "name": "Complementing variables when constructing Boolean Duals",
+      "description": "Replacing x with x' when converting expression to its dual.",
+      "triggers": [
+        "complement.*dual",
+        "flip variables"
+      ],
+      "severity": 2,
+      "base": 0.85,
+      "correct": "Dual swaps AND<->OR and 0<->1 only; keep every literal (x or x') untouched!",
+      "steps": [
+        "Separate De Morgan negation from Duality swaps."
+      ],
+      "related": [
+        "DM-U4-04"
+      ]
+    },
+    {
+      "code": "M-DM-PLANAR-3V6",
+      "concept": "dm-planar-coloring",
+      "name": "Applying e <= 3v - 6 blindly to bipartite triangle-free graphs like K_{3,3}",
+      "description": "Testing 9 <= 3(6)-6 = 12 and mistakenly thinking K_{3,3} is planar.",
+      "triggers": [
+        "3v - 6",
+        "12 >= 9"
+      ],
+      "severity": 2,
+      "base": 0.85,
+      "correct": "K_{3,3} has zero cycles of length 3, so every face needs >= 4 edges, tightening the bound to e <= 2v - 4 = 8.",
+      "steps": [
+        "Check girth (minimum cycle length) before choosing 3v-6 vs 2v-4."
+      ],
+      "related": [
+        "DM-U5-06"
+      ]
+    }
+  ],
+  "exam": {
+    "title": "Discrete Mathematics Mock Exam",
+    "durationMinutes": 60,
+    "questionCount": 25,
+    "distribution": {
+      "1": 0.2,
+      "2": 0.45,
+      "3": 0.35,
+      "4": 0
+    },
+    "negativeMarking": 0.25,
+    "partialMarking": true
+  },
+  "notes": [
+    {
+      "concept": "dm-propositional-logic",
+      "title": "Unit 1 · Equivalences, Converse & Contrapositive",
+      "markdown": "# Implication Rules\n\n$$P \\to Q \\iff \\neg P \\lor Q \\iff \\neg Q \\to \\neg P$$\nWarning: **Converse** ($Q \\to P$) and **Inverse** ($\\neg P \\to \\neg Q$) are NOT logically equivalent to $P \\to Q$."
+    },
+    {
+      "concept": "dm-predicate-logic",
+      "title": "Unit 1 · Quantifier Order & Negation",
+      "markdown": "# Negating Quantifiers\n\n- $\\neg(\\forall x\\, P(x)) \\iff \\exists x\\, \\neg P(x)$\n- $\\neg(\\exists x\\, P(x)) \\iff \\forall x\\, \\neg P(x)$"
+    },
+    {
+      "concept": "dm-proof-induction",
+      "title": "Unit 1 · Weak vs Strong Mathematical Induction",
+      "markdown": "# Induction Blueprint\n\n1. Verify **Base Case(s)**.\n2. Assume **Inductive Hypothesis** $P(k)$ (or $P(b)\\dots P(k)$ for Strong).\n3. Derive $P(k+1)$ explicitly using hypothesis."
+    },
+    {
+      "concept": "dm-sets-counting",
+      "title": "Unit 2 · Power Sets & Inclusion-Exclusion",
+      "markdown": "# Cardinality Identities\n\n- $|\\mathcal{P}(A)| = 2^{|A|}$\n- $|A \\cup B \\cup C| = |A| + |B| + |C| - |A\\cap B| - |B\\cap C| - |A\\cap C| + |A\\cap B\\cap C|$"
+    },
+    {
+      "concept": "dm-relations",
+      "title": "Unit 2 · Equivalence Relations & Matrices",
+      "markdown": "# Binary Relations on Size n\n\n- **Equivalence** = Reflexive + Symmetric + Transitive.\n- Counts: Total $2^{n^2}$, Reflexive $2^{n(n-1)}$, Symmetric $2^{n(n+1)/2}$."
+    },
+    {
+      "concept": "dm-posets-lattices",
+      "title": "Unit 2 · Partial Orders, Hasse Diagrams & Lattices",
+      "markdown": "# Order Theory\n\n- **Partial Order** = Reflexive + Antisymmetric + Transitive.\n- In $(D_m, \\mid)$ divisibility posets: $\\text{GLB}(a,b) = \\gcd(a,b)$ and $\\text{LUB}(a,b) = \\operatorname{lcm}(a,b)$."
+    },
+    {
+      "concept": "dm-functions-pigeonhole",
+      "title": "Unit 3 · Functions & Generalized Pigeonhole",
+      "markdown": "# Pigeonhole Theorem\n\nPlacing $N$ objects in $k$ buckets guarantees at least one bucket receives at least $\\lceil N/k \\rceil$ items."
+    },
+    {
+      "concept": "dm-combinatorics",
+      "title": "Unit 3 · Stars-and-Bars & Circular Counting",
+      "markdown": "# Counting Cheat Sheet\n\n- Circular seatings of $n$: $(n - 1)!$\n- Non-negative integer sums $x_1 + \\dots + x_k = n$: $\\binom{n+k-1}{k-1}$"
+    },
+    {
+      "concept": "dm-recurrences",
+      "title": "Unit 3 · Characteristic Roots Method",
+      "markdown": "# Linear Homogeneous Recurrences\n\nConvert $a_n - c_1 a_{n-1} - c_2 a_{n-2} = 0$ to $r^2 - c_1 r - c_2 = 0$; multiply repeated roots by $1, n, n^2\\dots$"
+    },
+    {
+      "concept": "dm-groups-rings",
+      "title": "Unit 4 · Group Axioms & Lagrange's Theorem",
+      "markdown": "# Lagrange's Theorem\n\nFor any finite group $G$ and subgroup $H \\le G$: $|H|$ divides $|G|$. Hence prime-order groups are always cyclic."
+    },
+    {
+      "concept": "dm-boolean-algebra",
+      "title": "Unit 4 · Boolean Identities, Duality & Karnaugh Maps",
+      "markdown": "# Duality & K-Maps\n\n- **Duality:** Swap $+$ with $\\cdot$ and $0$ with $1$ leaving literals unchanged.\n- **K-Maps:** Group adjacent Gray-coded $2^k$ rectangles (wrapping edges cleanly) to drop paired literals.\n- Launch the interactive **Boolean & K-Map Lab** under **Toolkit** to inspect prime implicants visually."
+    },
+    {
+      "concept": "dm-logic-gates",
+      "title": "Unit 4 · Universal Gates ({NAND}, {NOR})",
+      "markdown": "# Functional Completeness\n\nBoth **NAND** alone and **NOR** alone synthesize all combinational logic functions. Distinct $n$-input Boolean functions $= 2^{2^n}$."
+    },
+    {
+      "concept": "dm-graph-fundamentals",
+      "title": "Unit 5 · Handshaking Lemma & Bipartite Graphs",
+      "markdown": "# Degree Sum Invariant\n\n$$\\sum_{v \\in V} \\deg(v) = 2|E|$$\nBipartite $\\iff$ 2-colorable $\\iff$ zero odd cycles."
+    },
+    {
+      "concept": "dm-euler-hamilton",
+      "title": "Unit 5 · Eulerian vs Hamiltonian Traversals",
+      "markdown": "# Euler vs Hamilton\n\n- **Euler Circuit** (every edge once): all degrees **even**.\n- **Euler Trail**: exactly **0 or 2** odd vertices.\n- **Hamiltonian Cycle** (every vertex once): NP-complete."
+    },
+    {
+      "concept": "dm-planar-coloring",
+      "title": "Unit 5 · Planar Formula & Chromatic Bounds",
+      "markdown": "# Euler Planar Relations\n\n- $v - e + f = 2$ (connected planar drawing).\n- Simple planar ($v \\ge 3$): $e \\le 3v - 6$. Triangle-free planar: $e \\le 2v - 4$."
+    },
+    {
+      "concept": "dm-trees-spanning",
+      "title": "Unit 5 · Trees & Cayley's Spanning Count",
+      "markdown": "# Trees Formula Sheet\n\n- Tree edges $e = n - 1$; forest with $k$ trees has $e = n - k$.\n- Labeled spanning trees of $K_n$: $n^{n-2}$."
+    }
+  ],
+  "links": [
+    {
+      "concept": "dm-propositional-logic",
+      "title": "Open Logic Project (Open-Source Textbooks on Logic & Proofs)",
+      "url": "https://openlogicproject.org/"
+    },
+    {
+      "concept": "dm-graph-fundamentals",
+      "title": "MIT OpenCourseWare — Mathematics for Computer Science (6.042J)",
+      "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "dm-propositional-logic",
+      "cardType": "formula",
+      "front": "Logical equivalent & contrapositive of P -> Q",
+      "back": "~P v Q and ~Q -> ~P (note Converse Q -> P is NOT equivalent).",
+      "hint": "Only False when P=T, Q=F"
+    },
+    {
+      "concept": "dm-predicate-logic",
+      "cardType": "formula",
+      "front": "Negate ∀x ∃y P(x, y)",
+      "back": "∃x ∀y ~P(x, y)",
+      "hint": "Flip quantifiers inward"
+    },
+    {
+      "concept": "dm-sets-counting",
+      "cardType": "formula",
+      "front": "Power set size |P(A)| for |A| = n",
+      "back": "2^n subsets (including empty set and A).",
+      "hint": "Binary choice per element"
+    },
+    {
+      "concept": "dm-relations",
+      "cardType": "definition",
+      "front": "Equivalence Relation vs Partial Order",
+      "back": "Both are Reflexive + Transitive; Equivalence adds Symmetric, Partial Order adds Antisymmetric.",
+      "hint": "Partitions vs hierarchies"
+    },
+    {
+      "concept": "dm-functions-pigeonhole",
+      "cardType": "formula",
+      "front": "Generalized Pigeonhole Principle",
+      "back": "Placing N objects in k boxes puts at least ceil(N/k) items into at least one box.",
+      "hint": "Worst-case uniform spread"
+    },
+    {
+      "concept": "dm-combinatorics",
+      "cardType": "formula",
+      "front": "Stars and Bars non-negative solutions count",
+      "back": "C(n + k - 1, k - 1) solutions to x1 + ... + xk = n (x_i >= 0).",
+      "hint": "n stars + (k-1) bars"
+    },
+    {
+      "concept": "dm-groups-rings",
+      "cardType": "viva",
+      "front": "State Lagrange's Theorem.",
+      "back": "For any finite group G and subgroup H <= G, the order |H| divides |G|.",
+      "hint": "Cosets have equal size"
+    },
+    {
+      "concept": "dm-boolean-algebra",
+      "cardType": "conceptual",
+      "front": "How do you form the Dual of a Boolean expression?",
+      "back": "Swap + with * and 0 with 1, leaving variables/complements untouched.",
+      "hint": "Do NOT flip literals"
+    },
+    {
+      "concept": "dm-graph-fundamentals",
+      "cardType": "formula",
+      "front": "Handshaking Lemma & Bipartite Cycle Check",
+      "back": "sum deg(v) = 2|E|; Graph is bipartite iff it contains zero odd-length cycles.",
+      "hint": "Each edge touches 2 endpoints"
+    },
+    {
+      "concept": "dm-planar-coloring",
+      "cardType": "formula",
+      "front": "Euler's Planar Formula & K_{3,3} Bound",
+      "back": "v - e + f = 2; triangle-free connected planar requires e <= 2v - 4.",
+      "hint": "Faces need >= 4 sides without triangles"
+    },
+    {
+      "concept": "dm-trees-spanning",
+      "cardType": "formula",
+      "front": "Cayley's Labeled Spanning Tree Count",
+      "back": "K_n has exactly n^(n - 2) labeled spanning trees.",
+      "hint": "K_4 -> 16, K_3 -> 3"
+    }
+  ]
+}

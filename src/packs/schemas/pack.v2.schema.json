@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mentiq.local/schemas/pack.v2.schema.json",
+  "title": "Mentiq Extended Archive Manifest (.mentiqpack v2)",
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "version",
+    "schemaVersion",
+    "name",
+    "description",
+    "audience",
+    "author",
+    "licence",
+    "subject"
+  ],
+  "properties": {
+    "format": { "const": 2 },
+    "schemaVersion": { "type": "string", "pattern": "^2\\.\\d+\\.\\d+$" },
+    "minAppVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,58}$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+    "reviewStatus": { "type": "string", "enum": ["official", "reviewed", "community", "personal"] },
+    "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "licence": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "audience": { "type": "object", "required": ["level"] },
+    "subject": {
+      "type": "object",
+      "required": ["slug", "name", "curriculum"]
+    },
+    "provenance": { "type": "object" },
+    "assets": { "type": "array", "items": { "type": "string", "maxLength": 240 } },
+    "overlays": { "type": "array", "items": { "type": "object" } }
+  },
+  "additionalProperties": true
+}

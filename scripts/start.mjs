@@ -40,6 +40,7 @@ if (!existsSync(nextBin)) {
   console.log("Installing dependencies (first run only)…");
   run(process.platform === "win32" ? "npm.cmd" : "npm", ["install", "--no-audit", "--no-fund"], { shell: process.platform === "win32" });
 }
+run(process.execPath, [path.join(root, "scripts", "sync-assets.mjs")]);
 
 const buildId = path.join(root, ".next", "BUILD_ID");
 const builtAt = existsSync(buildId) ? statSync(buildId).mtimeMs : 0;

@@ -1,14 +1,26 @@
 import Link from "next/link";
 
-export function Logo({ href = "/", light = false }) {
+export function Logo({ href = "/", compact = false }) {
   return (
-    <Link href={href} className="inline-flex items-center gap-2" aria-label="Mentiq home">
-      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden>
-        <rect width="32" height="32" rx="9" fill="#4f46e5" />
-        <path d="M8 22V10l8 8 8-8v12" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="16" cy="9" r="2.2" fill="#fbbf24" />
+    <Link href={href} className="inline-flex items-center gap-2.5" aria-label="mentiq home">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden className="shrink-0">
+        <rect width="32" height="32" rx="7" fill="var(--accent-forest)" />
+        <path
+          d="M8 22V10l8 7.5L24 10v12"
+          fill="none"
+          stroke="#F5F3ED"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="16" cy="8.5" r="2" fill="var(--accent-ochre)" />
       </svg>
-      <span className={`font-display text-xl font-semibold tracking-tight ${light ? "text-white" : "text-slate-900"}`}>Mentiq</span>
+      {!compact && (
+        <span className="flex flex-col leading-none">
+          <span className="font-display text-xl font-semibold tracking-tight text-[var(--text-primary)]">mentiq</span>
+          <span className="mt-0.5 text-[10px] tracking-wide text-[var(--text-muted)]">academic workspace</span>
+        </span>
+      )}
     </Link>
   );
 }

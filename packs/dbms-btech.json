@@ -1,0 +1,3074 @@
+{
+  "format": 1,
+  "schemaVersion": "1.0.0",
+  "id": "dbms-btech",
+  "version": "1.0.0",
+  "name": "Database Management Systems",
+  "description": "B.Tech CSE second-year Database Management Systems: ER design, relational algebra, SQL queries, functional dependencies, normalization (1NF–BCNF), B+ trees, ACID transactions, serializability, 2PL, and WAL recovery. Written for mentiq; compare unit order against your university syllabus.",
+  "reviewStatus": "official",
+  "provenance": {
+    "sourceType": "original-curated",
+    "curriculum": "Generic B.Tech CSE Database Management Systems Syllabus",
+    "verifiedBy": "mentiq engineering"
+  },
+  "audience": {
+    "level": "college",
+    "board": null,
+    "university": null,
+    "grade": null,
+    "course": "B.Tech",
+    "programme": "B.Tech",
+    "branch": "CSE",
+    "year": 2,
+    "semester": "4",
+    "language": "English"
+  },
+  "author": "Mentiq contributors",
+  "licence": "MIT",
+  "subject": {
+    "slug": "dbms",
+    "name": "Database Management Systems",
+    "grade": null,
+    "curriculum": "B.Tech CSE · Database Management Systems",
+    "description": "ER modeling, relational algebra, SQL, functional dependencies, normalization, B+ tree indexing, concurrency control, and WAL recovery."
+  },
+  "chapters": [
+    {
+      "slug": "dbms-unit-1",
+      "name": "Unit 1 · Data Models, Architecture & ER Design",
+      "description": "Three-schema abstraction, data independence, ER/EER diagrams, keys, weak entities, and relational mapping.",
+      "examWeightage": 20,
+      "estimatedMinutes": 180,
+      "learningObjectives": [
+        "Differentiate physical and logical data independence across external, conceptual, and internal schemas.",
+        "Model entities, weak entities, cardinality ratios, and participation constraints accurately.",
+        "Translate ER and EER schemas deterministically into normalized relational tables with foreign keys."
+      ]
+    },
+    {
+      "slug": "dbms-unit-2",
+      "name": "Unit 2 · Relational Algebra & SQL",
+      "description": "Relational operators, tuple relational calculus intuition, SQL joins, grouping, subqueries, and views.",
+      "examWeightage": 25,
+      "estimatedMinutes": 210,
+      "learningObjectives": [
+        "Write equivalent relational algebra expressions involving select, project, join, and division.",
+        "Trace SQL SELECT pipelines (FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY)."
+      ]
+    },
+    {
+      "slug": "dbms-unit-3",
+      "name": "Unit 3 · Normalization & Functional Dependencies",
+      "description": "Armstrong axioms, attribute closure, candidate key discovery, 1NF/2NF/3NF/BCNF, lossless-join & dependency preservation.",
+      "examWeightage": 20,
+      "estimatedMinutes": 200,
+      "learningObjectives": [
+        "Compute attribute closures X+ and identify all candidate keys of a relation schema.",
+        "Decompose relations into BCNF or 3NF while verifying lossless join and dependency preservation."
+      ]
+    },
+    {
+      "slug": "dbms-unit-4",
+      "name": "Unit 4 · Storage, Hashing & B+ Tree Indexing",
+      "description": "Ordered indexes, sparse vs dense indexes, dynamic extendible hashing, B-Trees and B+ Tree fanout calculations.",
+      "examWeightage": 15,
+      "estimatedMinutes": 160,
+      "learningObjectives": [
+        "Contrast dense, sparse, primary, clustering, and secondary indexes.",
+        "Compute B+ tree maximum order, leaf capacity, and height bounds for given block and pointer sizes."
+      ]
+    },
+    {
+      "slug": "dbms-unit-5",
+      "name": "Unit 5 · Transactions, Concurrency Control & Recovery",
+      "description": "ACID guarantees, schedules, conflict & view serializability, 2PL, timestamps, deadlocks, and WAL/ARIES recovery.",
+      "examWeightage": 20,
+      "estimatedMinutes": 210,
+      "learningObjectives": [
+        "Construct precedence graphs to determine conflict serializability of interleaved schedules.",
+        "Contrast Strict 2PL, Timestamp Ordering, MVCC, and Write-Ahead Logging recovery invariants."
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "dbms-three-schema",
+      "chapter": "dbms-unit-1",
+      "topic": "Architecture",
+      "name": "Three-Schema Architecture & Data Independence",
+      "d": 1,
+      "prereq": [],
+      "related": [
+        "dbms-er-modeling"
+      ],
+      "summary": "The ANSI/SPARC three-schema model isolates user views (external), the logical database structure (conceptual), and physical disk storage (internal).",
+      "ideas": [
+        "Logical data independence allows altering the conceptual schema without rewriting application views.",
+        "Physical data independence lets administrators add indexes or change disk storage without changing logical tables.",
+        "Metadata describing all schemas is stored in the DBMS system catalog (data dictionary)."
+      ],
+      "formulas": [
+        "Logical Independence: Conceptual <-> External mapping isolated",
+        "Physical Independence: Internal <-> Conceptual mapping isolated"
+      ],
+      "intuition": "Changing how files are shelved in a library basement (internal) shouldn't change the library catalog card (conceptual) or a reader's syllabus list (external).",
+      "subs": [
+        "External view level",
+        "Conceptual schema",
+        "Internal physical level",
+        "Logical vs physical independence"
+      ],
+      "kw": [
+        "three-schema",
+        "ansi-sparc",
+        "data independence",
+        "physical independence",
+        "logical independence",
+        "catalog"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Distinguish physical data independence from logical data independence."
+      ]
+    },
+    {
+      "slug": "dbms-er-modeling",
+      "chapter": "dbms-unit-1",
+      "topic": "Conceptual Design",
+      "name": "ER Modeling, Keys & Weak Entities",
+      "d": 1,
+      "prereq": [
+        "dbms-three-schema"
+      ],
+      "related": [
+        "dbms-er-to-relational"
+      ],
+      "summary": "Entity-Relationship modeling captures entity sets, composite/multivalued attributes, cardinality ratios (1:1, 1:N, M:N), total vs partial participation, and weak entities.",
+      "ideas": [
+        "A weak entity lacks a primary key of its own and depends on an identifying owner entity via a partial key (discriminator) and total participation.",
+        "Superkeys uniquely identify tuples; minimal superkeys are candidate keys; one candidate key is designated the primary key.",
+        "Participation constraint specifies whether every entity in a set must participate in a relationship (double line)."
+      ],
+      "formulas": [
+        "Primary Key = Candidate Key selected as primary identifier",
+        "Weak Entity Key = Owner PK + Partial Key (Discriminator)"
+      ],
+      "intuition": "A Dependents record (`Alice's child Ben`) makes sense only alongside an Employee (`Alice`), making Dependent a classic weak entity.",
+      "subs": [
+        "Strong vs weak entity",
+        "Cardinality & participation",
+        "Derived & multivalued attributes",
+        "Key hierarchy"
+      ],
+      "kw": [
+        "er model",
+        "weak entity",
+        "discriminator",
+        "cardinality",
+        "candidate key",
+        "superkey",
+        "total participation"
+      ],
+      "estimatedMinutes": 60,
+      "learningObjectives": [
+        "Identify weak entities, discriminators, and cardinality bounds in ER diagrams."
+      ]
+    },
+    {
+      "slug": "dbms-er-to-relational",
+      "chapter": "dbms-unit-1",
+      "topic": "Logical Design",
+      "name": "ER-to-Relational Schema Mapping",
+      "d": 2,
+      "prereq": [
+        "dbms-er-modeling"
+      ],
+      "related": [
+        "dbms-sql-queries"
+      ],
+      "summary": "Systematic 7-step transformation converts strong entities, weak entities, 1:1/1:N/M:N relationships, and multivalued attributes into minimal relational tables.",
+      "ideas": [
+        "Every M:N binary relationship requires its own junction table whose primary key combines both participating entity primary keys.",
+        "Every 1:N relationship merges the '1'-side primary key as a foreign key on the 'N'-side table (no extra table needed).",
+        "Multivalued attributes require a separate relation keyed by (Owner PK, Attribute value)."
+      ],
+      "formulas": [
+        "M:N Relationship R(E1, E2) -> Separate relation R(PK_1, PK_2, attr_R)",
+        "1:N Relationship R(E1, E2) -> Add PK_1 as FK into E2"
+      ],
+      "intuition": "Merging a foreign key on the single-valued ('N') side avoids NULL explosion while minimizing joins.",
+      "subs": [
+        "1:1 merge rule",
+        "1:N foreign key placement",
+        "M:N junction table",
+        "Weak entity table mapping"
+      ],
+      "kw": [
+        "er mapping",
+        "foreign key",
+        "junction table",
+        "relational reduction",
+        "referential integrity"
+      ],
+      "estimatedMinutes": 55,
+      "learningObjectives": [
+        "Minimize table count safely while preserving cardinality when reducing ER diagrams."
+      ]
+    },
+    {
+      "slug": "dbms-relational-algebra",
+      "chapter": "dbms-unit-2",
+      "topic": "Formal Query Languages",
+      "name": "Relational Algebra & Division",
+      "d": 2,
+      "prereq": [
+        "dbms-er-to-relational"
+      ],
+      "related": [
+        "dbms-sql-queries"
+      ],
+      "summary": "Procedural algebra over sets of tuples defining selection (sigma), projection (pi), union, set difference, Cartesian product, joins, and relational division.",
+      "ideas": [
+        "Selection filters rows horizontally; Projection selects columns vertically and eliminates duplicate tuples under set semantics.",
+        "Relational division A / B returns tuples in A associated with ALL tuples in B ('for every' queries).",
+        "Natural join matches attributes with identical names and removes duplicate join columns automatically."
+      ],
+      "formulas": [
+        "A ÷ B = π_{A-B}(A) - π_{A-B}((π_{A-B}(A) × B) - A)",
+        "|R ⋈ S| <= |R| × |S|"
+      ],
+      "intuition": "Division is the relational counterpart of universal quantification ('find students who passed EVERY core course').",
+      "subs": [
+        "Unary operators sigma/pi/rho",
+        "Set & Theta joins",
+        "Equijoin vs Natural join",
+        "Division operator"
+      ],
+      "kw": [
+        "relational algebra",
+        "selection",
+        "projection",
+        "natural join",
+        "division",
+        "theta join"
+      ],
+      "estimatedMinutes": 70,
+      "learningObjectives": [
+        "Express 'for all' queries using relational division or double negation."
+      ]
+    },
+    {
+      "slug": "dbms-sql-queries",
+      "chapter": "dbms-unit-2",
+      "topic": "SQL",
+      "name": "SQL Queries, Joins & Grouping",
+      "d": 2,
+      "prereq": [
+        "dbms-relational-algebra"
+      ],
+      "related": [
+        "dbms-nested-views"
+      ],
+      "summary": "Declarative query composition in SQL covering logical evaluation order, NULL three-valued logic, INNER/OUTER joins, GROUP BY, and HAVING.",
+      "ideas": [
+        "SQL evaluates logically as: FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> DISTINCT -> ORDER BY -> LIMIT.",
+        "COUNT(*) counts rows including NULLs, whereas COUNT(col) ignores NULL values.",
+        "HAVING filters grouped buckets after aggregation; WHERE filters individual rows before grouping."
+      ],
+      "formulas": [
+        "Logical Order: FROM/JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY"
+      ],
+      "intuition": "Think of WHERE as a bouncer before rows enter groups, and HAVING as an inspector checking the finished group summary.",
+      "subs": [
+        "Three-valued NULL logic",
+        "LEFT vs INNER JOIN",
+        "GROUP BY invariants",
+        "HAVING vs WHERE"
+      ],
+      "kw": [
+        "sql",
+        "group by",
+        "having",
+        "outer join",
+        "null",
+        "aggregate"
+      ],
+      "estimatedMinutes": 75,
+      "learningObjectives": [
+        "Predict exact SQL query output when LEFT JOINs, NULLs, and GROUP BY interact."
+      ]
+    },
+    {
+      "slug": "dbms-nested-views",
+      "chapter": "dbms-unit-2",
+      "topic": "Advanced SQL",
+      "name": "Correlated Subqueries, EXISTS & Views",
+      "d": 3,
+      "prereq": [
+        "dbms-sql-queries"
+      ],
+      "related": [
+        "dbms-normal-forms"
+      ],
+      "summary": "Subqueries referencing outer query rows, short-circuit EXISTS predicates, CTEs, and view updateability rules.",
+      "ideas": [
+        "NOT IN returns empty set if the inner subquery produces any NULL because x <> NULL yields UNKNOWN; NOT EXISTS handles NULLs safely.",
+        "Updatable views generally map 1-to-1 to rows of a single base table without GROUP BY, DISTINCT, or aggregates.",
+        "EXISTS terminates evaluation as soon as a single matching inner tuple is found."
+      ],
+      "formulas": [
+        "NOT IN (1, 2, NULL) evaluates to UNKNOWN for every x != 1, 2"
+      ],
+      "intuition": "Think of a correlated EXISTS as a nested loop per outer tuple checking whether at least one witness exists.",
+      "subs": [
+        "Correlated vs uncorrelated",
+        "EXISTS vs IN with NULLs",
+        "Common Table Expressions",
+        "Materialized vs logical views"
+      ],
+      "kw": [
+        "correlated subquery",
+        "exists",
+        "not in null trap",
+        "views",
+        "cte"
+      ],
+      "estimatedMinutes": 65,
+      "learningObjectives": [
+        "Avoid subtle NULL bugs with NOT IN by choosing NOT EXISTS safely."
+      ]
+    },
+    {
+      "slug": "dbms-functional-deps",
+      "chapter": "dbms-unit-3",
+      "topic": "Dependency Theory",
+      "name": "Functional Dependencies & Candidate Keys",
+      "d": 2,
+      "prereq": [
+        "dbms-er-to-relational"
+      ],
+      "related": [
+        "dbms-normal-forms"
+      ],
+      "summary": "An FD X -> Y holds if whenever two tuples agree on attribute set X, they must agree on Y. Armstrong axioms compute closures and candidate keys.",
+      "ideas": [
+        "Armstrong's three sound and complete rules are Reflexivity, Augmentation, and Transitivity.",
+        "An attribute absent from all RHSs of FDs must appear in EVERY candidate key.",
+        "Canonical (minimal) cover removes extraneous attributes and splits multi-attribute RHSs into singletons."
+      ],
+      "formulas": [
+        "Reflexivity: Y subseteq X => X -> Y",
+        "K is Candidate Key <=> K+ = R and no proper subset S of K has S+ = R"
+      ],
+      "intuition": "Compute X+ iteratively by adding RHS attributes whenever all LHS attributes are already inside your reachable set.",
+      "subs": [
+        "Armstrong axioms",
+        "Attribute closure X+",
+        "Minimal cover",
+        "Finding all candidate keys"
+      ],
+      "kw": [
+        "functional dependency",
+        "armstrong axioms",
+        "closure",
+        "candidate key",
+        "canonical cover"
+      ],
+      "estimatedMinutes": 70,
+      "learningObjectives": [
+        "Compute X+ cleanly and enumerate all candidate keys without missing composite keys."
+      ]
+    },
+    {
+      "slug": "dbms-normal-forms",
+      "chapter": "dbms-unit-3",
+      "topic": "Normalization",
+      "name": "Normal Forms (1NF, 2NF, 3NF & BCNF)",
+      "d": 3,
+      "prereq": [
+        "dbms-functional-deps"
+      ],
+      "related": [
+        "dbms-lossless-dep"
+      ],
+      "summary": "Progressive normal forms eliminate update, insertion, and deletion anomalies caused by partial and transitive functional dependencies.",
+      "ideas": [
+        "2NF bans partial dependencies where a proper subset of a candidate key determines a non-prime attribute.",
+        "3NF requires every non-trivial FD X -> A to have either X as a superkey OR A as a prime attribute.",
+        "BCNF strictly requires EVERY non-trivial FD X -> A to have X as a superkey."
+      ],
+      "formulas": [
+        "Strict containment: BCNF subseteq 3NF subseteq 2NF subseteq 1NF"
+      ],
+      "intuition": "Boyce-Codd says 'every determinant must be a key — nothing but the key'.",
+      "subs": [
+        "Partial dependency (2NF)",
+        "Transitive dependency (3NF)",
+        "Prime vs non-prime",
+        "BCNF anomaly check"
+      ],
+      "kw": [
+        "1nf",
+        "2nf",
+        "3nf",
+        "bcnf",
+        "normalization",
+        "prime attribute",
+        "update anomaly"
+      ],
+      "estimatedMinutes": 75,
+      "learningObjectives": [
+        "Identify the highest normal form satisfied by a schema and functional dependency set."
+      ]
+    },
+    {
+      "slug": "dbms-lossless-dep",
+      "chapter": "dbms-unit-3",
+      "topic": "Decomposition Properties",
+      "name": "Lossless Join & Dependency Preservation",
+      "d": 3,
+      "prereq": [
+        "dbms-normal-forms"
+      ],
+      "related": [],
+      "summary": "Binary decomposition R = (R1, R2) is lossless if the intersection (R1 intersect R2) is a superkey of either R1 or R2.",
+      "ideas": [
+        "Every relation can be decomposed losslessly AND dependency-preservingly into 3NF.",
+        "BCNF decomposition guarantees lossless joins, though some FDs may no longer stay within a single table.",
+        "Lossy decompositions generate spurious tuples when joining decomposed tables back together."
+      ],
+      "formulas": [
+        "Lossless binary test: (R1 ∩ R2) -> R1 OR (R1 ∩ R2) -> R2 holds in F+"
+      ],
+      "intuition": "If the shared join column isn't unique in at least one half, natural join creates bogus cross-matched rows.",
+      "subs": [
+        "Spurious tuples",
+        "Chase algorithm overview",
+        "3NF synthesis vs BCNF split"
+      ],
+      "kw": [
+        "lossless join",
+        "dependency preservation",
+        "spurious tuples",
+        "3nf synthesis",
+        "bcnf trade-off"
+      ],
+      "estimatedMinutes": 55,
+      "learningObjectives": [
+        "Verify lossless binary decomposition and recognize when BCNF sacrifices dependency preservation."
+      ]
+    },
+    {
+      "slug": "dbms-indexing-hashing",
+      "chapter": "dbms-unit-4",
+      "topic": "Physical Storage",
+      "name": "Ordered Indexes & Dynamic Hashing",
+      "d": 2,
+      "prereq": [
+        "dbms-three-schema"
+      ],
+      "related": [
+        "dbms-bplus-trees"
+      ],
+      "summary": "Ordered file indexes speed up disk lookups using dense or sparse blocks, while extendible hashing adapts bucket directory size dynamically without global rehash.",
+      "ideas": [
+        "Sparse indexes store one entry per data block and require records on disk to be physically sorted by the search key.",
+        "Secondary indexes on unclustered attributes MUST be dense with one pointer entry per record.",
+        "Extendible hashing uses a global depth directory of pointers to buckets with local depths."
+      ],
+      "formulas": [
+        "Sparse entries = Number of data blocks",
+        "Dense entries = Number of records"
+      ],
+      "intuition": "A dictionary edge thumb-index (one tab per page) is sparse; a back-of-book index listing every term is dense.",
+      "subs": [
+        "Primary vs clustering vs secondary",
+        "Dense vs sparse",
+        "Extendible hashing global/local depth"
+      ],
+      "kw": [
+        "sparse index",
+        "dense index",
+        "secondary index",
+        "extendible hashing",
+        "global depth"
+      ],
+      "estimatedMinutes": 55,
+      "learningObjectives": [
+        "Choose between sparse clustered and dense secondary indexes under sorting constraints."
+      ]
+    },
+    {
+      "slug": "dbms-bplus-trees",
+      "chapter": "dbms-unit-4",
+      "topic": "Tree Indexes",
+      "name": "B-Trees & B+ Tree Indexing",
+      "d": 3,
+      "prereq": [
+        "dbms-indexing-hashing"
+      ],
+      "related": [],
+      "summary": "Height-balanced multi-way search trees tuned to disk block sizes. B+ trees store record pointers exclusively in linked leaves, maximizing internal node fanout.",
+      "ideas": [
+        "B+ tree internal nodes hold only routing keys and block pointers — yielding much higher fanout and shorter tree height than B-trees.",
+        "B+ tree leaves are doubly/singly linked sequentially, making range scans WHERE k BETWEEN a AND b fast without revisiting internal nodes.",
+        "For internal node order p: p * P_block + (p - 1) * K_size <= Block_Size."
+      ],
+      "formulas": [
+        "Internal capacity: p * P_blk + (p - 1) * K <= B",
+        "Leaf capacity: n * (K + P_rec) + P_blk <= B"
+      ],
+      "intuition": "Omit data record pointers inside internal B+ tree pages so each 4 KB page directs hundreds of children instead of tens.",
+      "subs": [
+        "B-Tree vs B+ Tree",
+        "Internal fanout order p",
+        "Leaf order calculation",
+        "Range scan performance"
+      ],
+      "kw": [
+        "b+ tree",
+        "b-tree",
+        "order",
+        "fanout",
+        "range query",
+        "block pointer"
+      ],
+      "estimatedMinutes": 70,
+      "learningObjectives": [
+        "Calculate maximum internal order p and leaf key counts from byte specifications."
+      ]
+    },
+    {
+      "slug": "dbms-transactions-acid",
+      "chapter": "dbms-unit-5",
+      "topic": "Transactions",
+      "name": "Transactions & ACID Properties",
+      "d": 1,
+      "prereq": [
+        "dbms-sql-queries"
+      ],
+      "related": [
+        "dbms-serializability"
+      ],
+      "summary": "A transaction is an atomic logical unit of execution enforcing Atomicity, Consistency, Isolation, and Durability across concurrent access and failures.",
+      "ideas": [
+        "Atomicity guarantees either all operations commit or all effects are rolled back.",
+        "Durability guarantees committed updates survive power or crash failures via non-volatile logging.",
+        "Lost Update, Dirty Read (WR), Unrepeatable Read (RW), and Phantom Read are anomalies prevented at strict isolation levels."
+      ],
+      "formulas": [
+        "ACID = Atomicity + Consistency + Isolation + Durability"
+      ],
+      "intuition": "Transferring funds deducts from A and credits B: stopping halfway violates atomicity and leaves the total money invariant broken.",
+      "subs": [
+        "Transaction state diagram",
+        "Dirty vs unrepeatable reads",
+        "SQL isolation levels",
+        "Recoverable schedules"
+      ],
+      "kw": [
+        "acid",
+        "transaction",
+        "dirty read",
+        "lost update",
+        "atomicity",
+        "durability"
+      ],
+      "estimatedMinutes": 50,
+      "learningObjectives": [
+        "Classify read/write anomalies and map them to SQL isolation levels."
+      ]
+    },
+    {
+      "slug": "dbms-serializability",
+      "chapter": "dbms-unit-5",
+      "topic": "Concurrency Theory",
+      "name": "Conflict & View Serializability",
+      "d": 3,
+      "prereq": [
+        "dbms-transactions-acid"
+      ],
+      "related": [
+        "dbms-two-phase-locking"
+      ],
+      "summary": "Interleaved schedules are conflict-serializable iff swapping non-conflicting adjacent operations reduces them to a serial schedule, tested cleanly via an acyclic precedence graph.",
+      "ideas": [
+        "Two operations conflict iff they belong to different transactions, access the same item X, and at least one is a WRITE.",
+        "A schedule is conflict-serializable if and only if its precedence (serialization) graph contains zero directed cycles.",
+        "Every conflict-serializable schedule is view-serializable; view-serializable schedules without cycles or blind writes are identical."
+      ],
+      "formulas": [
+        "Conflict pairs on same X (i != j): (R_i, W_j), (W_i, R_j), (W_i, W_j)"
+      ],
+      "intuition": "Add a directed edge Ti -> Tj whenever Ti reads/writes X before Tj writes/reads X; cycles imply contradictory ordering.",
+      "subs": [
+        "Conflicting operations",
+        "Precedence graph cycle test",
+        "Blind writes & view equivalence",
+        "Cascadeless vs strict schedules"
+      ],
+      "kw": [
+        "serializability",
+        "conflict serializable",
+        "precedence graph",
+        "view serializable",
+        "blind write"
+      ],
+      "estimatedMinutes": 70,
+      "learningObjectives": [
+        "Construct exact precedence graphs and identify valid topological serial equivalents."
+      ]
+    },
+    {
+      "slug": "dbms-two-phase-locking",
+      "chapter": "dbms-unit-5",
+      "topic": "Lock Protocols",
+      "name": "Two-Phase Locking (2PL) & Deadlocks",
+      "d": 3,
+      "prereq": [
+        "dbms-serializability"
+      ],
+      "related": [
+        "dbms-timestamp-mvcc"
+      ],
+      "summary": "2PL enforces a Growing phase (acquire locks only) followed by a Shrinking phase (release locks only), guaranteeing conflict serializability.",
+      "ideas": [
+        "Basic 2PL guarantees conflict serializability, NOT freedom from deadlocks or cascading aborts.",
+        "Strict 2PL holds all exclusive (X) locks until commit/abort, preventing cascading rollbacks and ensuring strict recoverable schedules.",
+        "Wait-Die (non-preemptive, older waits) and Wound-Wait (preemptive, older aborts younger) use timestamps to prevent deadlocks."
+      ],
+      "formulas": [
+        "Strict 2PL = Basic 2PL + Release all X-locks only at Commit/Abort"
+      ],
+      "intuition": "Once a transaction hands back its very first lock key, 2PL forbids picking up any new lock keys forever.",
+      "subs": [
+        "Shared vs exclusive locks",
+        "Strict & Rigorous 2PL",
+        "Wait-for graph deadlock detection",
+        "Wait-Die vs Wound-Wait"
+      ],
+      "kw": [
+        "2pl",
+        "strict 2pl",
+        "deadlock",
+        "wait-die",
+        "wound-wait",
+        "cascading rollback"
+      ],
+      "estimatedMinutes": 65,
+      "learningObjectives": [
+        "Differentiate Basic, Strict, and Rigorous 2PL guarantees and trace Wait-Die/Wound-Wait rules."
+      ]
+    },
+    {
+      "slug": "dbms-timestamp-mvcc",
+      "chapter": "dbms-unit-5",
+      "topic": "Optimistic & MVCC",
+      "name": "Timestamp Ordering & MVCC",
+      "d": 3,
+      "prereq": [
+        "dbms-serializability"
+      ],
+      "related": [
+        "dbms-recovery-wal"
+      ],
+      "summary": "Lock-free concurrency protocols assign unique start timestamps so schedule serial order mirrors timestamp order, or maintain multiple snapshots so readers never block writers.",
+      "ideas": [
+        "In Basic Timestamp Ordering, a transaction gets rolled back if a younger transaction already read or wrote the item.",
+        "Thomas Write Rule ignores an obsolete write when a younger transaction has already written without needing an abort.",
+        "MVCC stores timestamped tuple versions so SELECT snapshot queries read consistent historical versions without acquiring S-locks."
+      ],
+      "formulas": [
+        "T_i writes X rejected if TS(T_i) < R-TS(X)"
+      ],
+      "intuition": "PostgreSQL's MVCC lets long analytics reports read committed yesterday's snapshot smoothly while transactions insert new rows.",
+      "subs": [
+        "R-TS and W-TS validation",
+        "Thomas Write Rule",
+        "MVCC snapshot isolation"
+      ],
+      "kw": [
+        "timestamp ordering",
+        "thomas write rule",
+        "mvcc",
+        "snapshot isolation"
+      ],
+      "estimatedMinutes": 55,
+      "learningObjectives": [
+        "Apply R-TS/W-TS validation rules and recognize when Thomas Write Rule discards stale writes safely."
+      ]
+    },
+    {
+      "slug": "dbms-recovery-wal",
+      "chapter": "dbms-unit-5",
+      "topic": "Recovery Systems",
+      "name": "Write-Ahead Logging & ARIES Recovery",
+      "d": 3,
+      "prereq": [
+        "dbms-transactions-acid"
+      ],
+      "related": [],
+      "summary": "Write-Ahead Logging forces log records to stable disk BEFORE modified dirty pages are flushed (UNDO safety) and before COMMIT completes (REDO durability).",
+      "ideas": [
+        "Steal/No-Force buffer policies yield top throughput and rely on WAL UNDO (for steal) and WAL REDO (for no-force).",
+        "Immediate-update requires both UNDO of uncommitted writes and REDO of committed writes after crash.",
+        "ARIES executes three passes on restart: Analysis (find dirty pages/active txns), Redo (repeat history), Undo (reverse losers using CLRs)."
+      ],
+      "formulas": [
+        "WAL Rule 1: Flush log record containing UNDO before flushing dirty page",
+        "WAL Rule 2: Flush all transaction log records before COMMIT returns"
+      ],
+      "intuition": "Write down your shopping receipt in an indelible ledger before changing inventory shelves so any power failure can replay or rewind cleanly.",
+      "subs": [
+        "Steal vs No-Force",
+        "Checkpoints & Fuzzy Checkpointing",
+        "ARIES Analysis/Redo/Undo"
+      ],
+      "kw": [
+        "wal",
+        "write-ahead logging",
+        "aries",
+        "redo",
+        "undo",
+        "checkpoint",
+        "steal no-force"
+      ],
+      "estimatedMinutes": 65,
+      "learningObjectives": [
+        "Determine UNDO/REDO sets from a crash log timeline and explain WAL buffer flush ordering."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "DBMS-U1-01",
+      "concept": "dbms-three-schema",
+      "d": 1,
+      "type": "mcq",
+      "prompt": "Which level of the ANSI/SPARC architecture protects user views when DBA adds a new column or merges two base tables?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Physical data independence"
+        },
+        {
+          "id": "B",
+          "text": "Logical data independence"
+        },
+        {
+          "id": "C",
+          "text": "Referential integrity independence"
+        },
+        {
+          "id": "D",
+          "text": "Storage allocation independence"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Logical data independence insulates external application views from changes in the conceptual schema.",
+      "hints": [
+        "Adding attributes alters the logical structure.",
+        "Compare internal vs conceptual level boundaries."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Logical data independence insulates external application views from changes in the conceptual schema.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U1-02",
+      "concept": "dbms-three-schema",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Reorganizing heap storage into a clustered B+ tree without rewriting application SQL illustrates:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Physical data independence"
+        },
+        {
+          "id": "B",
+          "text": "Logical data independence"
+        },
+        {
+          "id": "C",
+          "text": "Domain constraint normalization"
+        },
+        {
+          "id": "D",
+          "text": "View updateability"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Physical data independence hides changes in physical file organization and indexes behind the conceptual layer.",
+      "hints": [
+        "Does the table column list change?",
+        "Disk storage changes fall under internal schema."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Physical data independence hides changes in physical file organization and indexes behind the conceptual layer.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U1-03",
+      "concept": "dbms-three-schema",
+      "d": 1,
+      "type": "mcq",
+      "prompt": "Where does a relational DBMS store metadata describing tables, column types, and constraints?",
+      "options": [
+        {
+          "id": "A",
+          "text": "In the transaction undo log"
+        },
+        {
+          "id": "B",
+          "text": "Inside the write-ahead checkpoint buffer"
+        },
+        {
+          "id": "C",
+          "text": "In the system catalog (data dictionary)"
+        },
+        {
+          "id": "D",
+          "text": "Only in application source files"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The system catalog stores schemas, indexes, statistics, and privileges persistently.",
+      "hints": [
+        "Think of metadata tables like pg_class / information_schema."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "The system catalog stores schemas, indexes, statistics, and privileges persistently.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U1-04",
+      "concept": "dbms-three-schema",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Why is logical data independence generally harder to preserve than physical data independence?",
+      "options": [
+        {
+          "id": "A",
+          "text": "External views explicitly reference conceptual attributes and table meanings"
+        },
+        {
+          "id": "B",
+          "text": "Disk sectors must align to 512 bytes"
+        },
+        {
+          "id": "C",
+          "text": "Users always connect to the internal level directly"
+        },
+        {
+          "id": "D",
+          "text": "Indexes cannot be rebuilt online"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Because external schemas reference logical attributes and relationships directly, removing or changing conceptual meanings often forces view adjustments.",
+      "hints": [
+        "Think about renaming or deleting a column used in reports."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Because external schemas reference logical attributes and relationships directly, removing or changing conceptual meanings often forces view",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U1-05",
+      "concept": "dbms-er-modeling",
+      "d": 1,
+      "type": "mcq",
+      "prompt": "In an ER diagram, what is a minimal superkey called?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Foreign key"
+        },
+        {
+          "id": "B",
+          "text": "Candidate key"
+        },
+        {
+          "id": "C",
+          "text": "Partial key"
+        },
+        {
+          "id": "D",
+          "text": "Composite attribute"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A superkey with no redundant proper subset that remains a superkey is a candidate key.",
+      "hints": [
+        "Minimal means removing any attribute destroys uniqueness."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "A superkey with no redundant proper subset that remains a superkey is a candidate key.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U1-06",
+      "concept": "dbms-er-modeling",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which combination uniquely identifies tuples of a weak entity set?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Its partial key alone"
+        },
+        {
+          "id": "B",
+          "text": "Its owner entity's primary key alone"
+        },
+        {
+          "id": "C",
+          "text": "Owner primary key combined with its partial key (discriminator)"
+        },
+        {
+          "id": "D",
+          "text": "Any foreign key referenced by another table"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A weak entity borrows the identifying owner's primary key and combines it with its own partial key.",
+      "hints": [
+        "A dependent child named 'Leo' isn't globally unique without the parent Employee ID."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "A weak entity borrows the identifying owner's primary key and combines it with its own partial key.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U1-07",
+      "concept": "dbms-er-modeling",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "In an ER diagram, a double line connecting an Entity Set E to Relationship R signifies:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Partial participation"
+        },
+        {
+          "id": "B",
+          "text": "Total participation"
+        },
+        {
+          "id": "C",
+          "text": "Many-to-many cardinality"
+        },
+        {
+          "id": "D",
+          "text": "Derived attribute"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Double lines indicate total participation: every entity in E must participate in at least one instance of R.",
+      "hints": [
+        "Optional vs mandatory participation constraint."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Double lines indicate total participation: every entity in E must participate in at least one instance of R.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U1-08",
+      "concept": "dbms-er-modeling",
+      "d": 2,
+      "type": "true_false",
+      "prompt": "True or False: A relation can have more than one candidate key, even though only one is designated as the primary key.",
+      "answer": "true",
+      "explanation": "A table like Users(id, email, national_id) can have multiple minimal unique identifiers (candidate keys), with one selected as primary key.",
+      "hints": [
+        "Think about student_id vs university_email."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Recognize that multiple candidate keys can coexist in one relation.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U1-09",
+      "concept": "dbms-er-to-relational",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "How many relational tables are minimally produced when mapping two strong entities A and B linked by a 1:N relationship (with A on '1' side and B on 'N' side, no multivalued attributes)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1 table"
+        },
+        {
+          "id": "B",
+          "text": "2 tables (embed A's PK as foreign key inside B)"
+        },
+        {
+          "id": "C",
+          "text": "3 tables (separate junction table always required)"
+        },
+        {
+          "id": "D",
+          "text": "4 tables"
+        }
+      ],
+      "answer": "B",
+      "explanation": "For 1:N binary relationships, embedding the '1'-side primary key as a foreign key on the 'N'-side avoids creating a third relation.",
+      "hints": [
+        "An employee belongs to one department — store dept_id on Employee."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "For 1:N binary relationships, embedding the '1'-side primary key as a foreign key on the 'N'-side avoids creating a third relation.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U1-10",
+      "concept": "dbms-er-to-relational",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "When reducing a binary M:N relationship R(E1, E2) with a relationship attribute `hours`, what is the primary key of the new relation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only E1's primary key"
+        },
+        {
+          "id": "B",
+          "text": "Only hours"
+        },
+        {
+          "id": "C",
+          "text": "Composite primary key (PK(E1), PK(E2))"
+        },
+        {
+          "id": "D",
+          "text": "A nullable foreign key"
+        }
+      ],
+      "answer": "C",
+      "explanation": "An M:N mapping produces a relation whose primary key combines the primary keys of both participating entities.",
+      "hints": [
+        "A single worker can be on multiple projects and a project has multiple workers."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "An M:N mapping produces a relation whose primary key combines the primary keys of both participating entities.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U1-11",
+      "concept": "dbms-er-to-relational",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "An ER diagram has 3 strong entities, 1 weak entity, one 1:N binary relationship, one M:N binary relationship, and 1 strong entity possessing 1 multivalued attribute. Ignoring EER subclasses, what is the minimum number of relational tables required?",
+      "answer": "6",
+      "tol": 0,
+      "explanation": "Tables needed: 3 (strong entities) + 1 (weak entity) + 0 (1:N merges via FK) + 1 (M:N junction) + 1 (multivalued attribute) = 6 tables.",
+      "hints": [
+        "Strong + weak + M:N + multivalued = ?",
+        "1:N relationship merges into the N-side table."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Count relational tables resulting from an ER schema diagram.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U1-12",
+      "concept": "dbms-er-to-relational",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Why should a foreign key representing a 1:1 relationship with TOTAL participation on one side be placed on that total-participation table?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It prevents NULL values in the foreign key column"
+        },
+        {
+          "id": "B",
+          "text": "SQL forbids foreign keys on partial sides"
+        },
+        {
+          "id": "C",
+          "text": "To convert 1:1 into M:N"
+        },
+        {
+          "id": "D",
+          "text": "To eliminate the primary key"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Every row on the total-participation side necessarily matches an entity on the other side, avoiding NULL foreign keys.",
+      "hints": [
+        "Partial side might have entities without matches -> NULLs."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Every row on the total-participation side necessarily matches an entity on the other side, avoiding NULL foreign keys.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U2-01",
+      "concept": "dbms-relational-algebra",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which relational algebra operation directly answers 'Find students enrolled in EVERY course taught by Dept CS'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Natural Join (⋈)"
+        },
+        {
+          "id": "B",
+          "text": "Relational Division (÷)"
+        },
+        {
+          "id": "C",
+          "text": "Set Union (∪)"
+        },
+        {
+          "id": "D",
+          "text": "Projection (π)"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Relational division (A ÷ B) retrieves tuples in A paired with every tuple in divisor B.",
+      "hints": [
+        "Think of universal 'for every' queries."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Relational division (A ÷ B) retrieves tuples in A paired with every tuple in divisor B.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U2-02",
+      "concept": "dbms-relational-algebra",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Relation R has 4 rows and S has 5 rows (with compatible domains). What is the cardinality of Cartesian Product R × S?",
+      "options": [
+        {
+          "id": "A",
+          "text": "9 rows"
+        },
+        {
+          "id": "B",
+          "text": "20 rows"
+        },
+        {
+          "id": "C",
+          "text": "At most 5 rows"
+        },
+        {
+          "id": "D",
+          "text": "Depends on NULLs only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Cartesian product pairs every row of R with every row of S: |R × S| = 4 * 5 = 20 rows.",
+      "hints": [
+        "Cartesian product multiplies cardinalities."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Cartesian product pairs every row of R with every row of S: |R × S| = 4 * 5 = 20 rows.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U2-03",
+      "concept": "dbms-relational-algebra",
+      "d": 3,
+      "type": "multiple_select",
+      "prompt": "Select ALL fundamental (primitive) operators in Codd's classical relational algebra that CANNOT be derived from other operators:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Selection (σ)"
+        },
+        {
+          "id": "B",
+          "text": "Natural Join (⋈)"
+        },
+        {
+          "id": "C",
+          "text": "Set Difference (−)"
+        },
+        {
+          "id": "D",
+          "text": "Cartesian Product (×)"
+        }
+      ],
+      "answer": "A,C,D",
+      "explanation": "Selection, Projection, Union, Set Difference, Cartesian Product, and Rename form the minimal fundamental set; Natural Join derives from × + σ + π.",
+      "hints": [
+        "Natural Join can be written using Cartesian product followed by Selection and Projection."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Distinguish primitive from derived relational algebra operators.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U2-04",
+      "concept": "dbms-relational-algebra",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Unlike SQL SELECT (without DISTINCT), how does strict mathematical projection π_A(R) treat duplicate attribute values?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Preserves duplicates for performance"
+        },
+        {
+          "id": "B",
+          "text": "Automatically removes duplicates because relations are sets"
+        },
+        {
+          "id": "C",
+          "text": "Raises a primary key violation error"
+        },
+        {
+          "id": "D",
+          "text": "Replaces duplicates with NULL"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Pure relational algebra obeys set semantics: duplicate tuples resulting from projection are automatically eliminated.",
+      "hints": [
+        "Relations are sets, whereas SQL tables are multisets (bags)."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Pure relational algebra obeys set semantics: duplicate tuples resulting from projection are automatically eliminated.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U2-05",
+      "concept": "dbms-sql-queries",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Given `Scores(val)` containing `(10), (NULL), (20), (NULL)`, what does `SELECT COUNT(*), COUNT(val) FROM Scores;` return?",
+      "options": [
+        {
+          "id": "A",
+          "text": "4, 4"
+        },
+        {
+          "id": "B",
+          "text": "2, 2"
+        },
+        {
+          "id": "C",
+          "text": "4, 2"
+        },
+        {
+          "id": "D",
+          "text": "NULL, NULL"
+        }
+      ],
+      "answer": "C",
+      "explanation": "`COUNT(*)` counts all 4 rows; `COUNT(val)` skips NULLs and returns 2.",
+      "hints": [
+        "Only COUNT(*) includes NULL rows."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "`COUNT(*)` counts all 4 rows; `COUNT(val)` skips NULLs and returns 2.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U2-06",
+      "concept": "dbms-sql-queries",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "In logical SQL query evaluation, which clause runs immediately AFTER `GROUP BY`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "WHERE"
+        },
+        {
+          "id": "B",
+          "text": "HAVING"
+        },
+        {
+          "id": "C",
+          "text": "FROM"
+        },
+        {
+          "id": "D",
+          "text": "ORDER BY"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Logical evaluation runs FROM/JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY.",
+      "hints": [
+        "HAVING filters formed groups."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Logical evaluation runs FROM/JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U2-07",
+      "concept": "dbms-sql-queries",
+      "d": 3,
+      "type": "code_tracing",
+      "prompt": "Trace the output of:\n`SELECT dept, SUM(salary) FROM Emp WHERE salary > 20 GROUP BY dept HAVING COUNT(*) >= 2;`\ngiven Emp rows: `('CS', 50), ('CS', 10), ('EC', 40), ('EC', 30)`.",
+      "answer": "EC,70|EC 70|('EC',70)",
+      "keywords": [
+        [
+          "EC"
+        ],
+        [
+          "70"
+        ]
+      ],
+      "explanation": "WHERE removes ('CS', 10), leaving 1 CS row ('CS', 50) and 2 EC rows (40, 30). HAVING COUNT(*) >= 2 drops CS and retains ('EC', 70).",
+      "hints": [
+        "Check WHERE first! Only rows with salary > 20 reach GROUP BY.",
+        "Count remaining CS rows before applying HAVING."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Trace WHERE vs HAVING interaction cleanly on tabular data.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U2-08",
+      "concept": "dbms-sql-queries",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "When using `LEFT OUTER JOIN`, where should a filter on the RIGHT table go if you want unmatched LEFT rows to remain in the result?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Inside the WHERE clause"
+        },
+        {
+          "id": "B",
+          "text": "Inside the JOIN ... ON condition"
+        },
+        {
+          "id": "C",
+          "text": "Inside GROUP BY"
+        },
+        {
+          "id": "D",
+          "text": "Inside HAVING COUNT(*) = 0 only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Putting a right-table filter inside WHERE filters out the NULL-padded unmatched left rows, effectively turning LEFT JOIN into INNER JOIN. Placing it in ON preserves left rows.",
+      "hints": [
+        "WHERE runs after the OUTER JOIN pads unmatched right columns with NULL."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Putting a right-table filter inside WHERE filters out the NULL-padded unmatched left rows, effectively turning LEFT JOIN into INNER JOIN. Pl",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U2-09",
+      "concept": "dbms-nested-views",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Why can `WHERE col NOT IN (SELECT mgr_id FROM Dept)` unexpectedly return ZERO rows when one `mgr_id` is `NULL`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SQL treats `col != NULL` as FALSE/UNKNOWN for all comparisons, collapsing the AND chain"
+        },
+        {
+          "id": "B",
+          "text": "Subqueries fail to run if any row is NULL"
+        },
+        {
+          "id": "C",
+          "text": "IN requires sorted tables"
+        },
+        {
+          "id": "D",
+          "text": "NULL matches 0 numerically"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`x NOT IN (a, NULL)` expands to `x <> a AND x <> NULL` -> `AND UNKNOWN`, which can never evaluate to TRUE. Use `NOT EXISTS` instead.",
+      "hints": [
+        "Expand NOT IN using three-valued logic (TRUE, FALSE, UNKNOWN)."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "`x NOT IN (a, NULL)` expands to `x <> a AND x <> NULL` -> `AND UNKNOWN`, which can never evaluate to TRUE. Use `NOT EXISTS` instead.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U2-10",
+      "concept": "dbms-nested-views",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Which SQL construct avoids scanning the rest of an inner table once a single matching tuple is observed?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CARTESIAN PRODUCT"
+        },
+        {
+          "id": "B",
+          "text": "EXISTS (subquery)"
+        },
+        {
+          "id": "C",
+          "text": "ORDER BY ALL"
+        },
+        {
+          "id": "D",
+          "text": "UNION ALL"
+        }
+      ],
+      "answer": "B",
+      "explanation": "`EXISTS` evaluates to TRUE immediately on finding the first matching tuple in the subquery.",
+      "hints": [
+        "Short-circuit existential quantifier."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "`EXISTS` evaluates to TRUE immediately on finding the first matching tuple in the subquery.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U2-11",
+      "concept": "dbms-nested-views",
+      "d": 4,
+      "type": "mcq",
+      "prompt": "Under standard SQL rules, which view is generally NOT directly updatable?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A single-table projection retaining the primary key"
+        },
+        {
+          "id": "B",
+          "text": "A view with `WHERE dept = 'CSE'` on one base table"
+        },
+        {
+          "id": "C",
+          "text": "A summary view using `GROUP BY dept` and `AVG(gpa)`"
+        },
+        {
+          "id": "D",
+          "text": "A view renaming columns from one base table"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Aggregated / grouped views lose 1-to-1 row correspondence with base tuples, making INSERT/UPDATE ambiguous.",
+      "hints": [
+        "Which view merges multiple underlying rows into one output row?"
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Aggregated / grouped views lose 1-to-1 row correspondence with base tuples, making INSERT/UPDATE ambiguous.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U2-12",
+      "concept": "dbms-nested-views",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "In SQL, how is a correlated subquery distinguished from an ordinary nested subquery?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It references columns from the outer query block and re-evaluates logically per outer row"
+        },
+        {
+          "id": "B",
+          "text": "It always uses UNION"
+        },
+        {
+          "id": "C",
+          "text": "It cannot appear in SELECT"
+        },
+        {
+          "id": "D",
+          "text": "It requires a view first"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A correlated subquery depends on an outer alias/column, binding it conceptually per outer row.",
+      "hints": [
+        "Outer column referenced inside the inner WHERE."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "A correlated subquery depends on an outer alias/column, binding it conceptually per outer row.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U3-01",
+      "concept": "dbms-functional-deps",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "For R(A, B, C, D) with FDs {A -> B, B -> C, C -> D}, what is A+ and the sole candidate key?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A+ = {A, B}; key = AB"
+        },
+        {
+          "id": "B",
+          "text": "A+ = {A, B, C, D}; key = A"
+        },
+        {
+          "id": "C",
+          "text": "A+ = {A}; key = ABCD"
+        },
+        {
+          "id": "D",
+          "text": "A+ = {B, C, D}; key = D"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Applying transitivity from A gives B, then C, then D: A+ = {A, B, C, D}, so {A} alone determines R.",
+      "hints": [
+        "Trace reachable attributes starting from {A}."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Applying transitivity from A gives B, then C, then D: A+ = {A, B, C, D}, so {A} alone determines R.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U3-02",
+      "concept": "dbms-functional-deps",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "Given relation R(A, B, C, D) and FDs F = {AB -> C, C -> D, D -> A}. How many candidate keys does R have?",
+      "answer": "3",
+      "tol": 0,
+      "explanation": "Essential B must appear in every key (never on RHS). Checking pairs with B: (AB)+ = ABCD, (CB)+ -> C->D->A => ABCD, (DB)+ -> D->A => AB->C => ABCD. Hence 3 candidate keys: AB, BC, BD.",
+      "hints": [
+        "Which attribute NEVER appears on the right-hand side of any FD?",
+        "Check closures of AB, CB, and DB."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Count all candidate keys including composite keys via attribute closure.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U3-03",
+      "concept": "dbms-functional-deps",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which Armstrong axiom states: if X -> Y holds, then XZ -> YZ also holds?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Reflexivity"
+        },
+        {
+          "id": "B",
+          "text": "Augmentation"
+        },
+        {
+          "id": "C",
+          "text": "Pseudotransitivity"
+        },
+        {
+          "id": "D",
+          "text": "Decomposition"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Augmentation allows adding the same attribute set Z to both sides of a valid functional dependency.",
+      "hints": [
+        "Adding Z on both LHS and RHS."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Augmentation allows adding the same attribute set Z to both sides of a valid functional dependency.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U3-04",
+      "concept": "dbms-functional-deps",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "When computing a canonical (minimal) cover F_c, why do we eliminate extraneous attributes on the LHS before eliminating redundant FDs?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Reducing an LHS can expose previously hidden redundancies across rules"
+        },
+        {
+          "id": "B",
+          "text": "LHS attributes cannot be split"
+        },
+        {
+          "id": "C",
+          "text": "RHS attributes are ignored in BCNF"
+        },
+        {
+          "id": "D",
+          "text": "To convert candidate keys into foreign keys"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Wait — splitting multi-attribute RHSs into singletons first, removing extraneous LHS attributes, and then dropping redundant FDs ensures minimality.",
+      "hints": [
+        "Order of canonical cover steps prevents missed redundancies."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Wait — splitting multi-attribute RHSs into singletons first, removing extraneous LHS attributes, and then dropping redundant FDs ensures min",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U3-05",
+      "concept": "dbms-normal-forms",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Consider R(A, B, C) with candidate key {AB} and additional FD `C -> B`. What is the HIGHEST normal form satisfied by R?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1NF"
+        },
+        {
+          "id": "B",
+          "text": "2NF"
+        },
+        {
+          "id": "C",
+          "text": "3NF"
+        },
+        {
+          "id": "D",
+          "text": "BCNF"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Wait: B is a prime attribute (part of candidate key {AB}; note {AC} is also a key since C->B => AC+ = ABC). Neither C->B violates 3NF (RHS B is prime!). Wait: C is not a superkey, so BCNF is violated. Thus highest is 3NF.",
+      "hints": [
+        "Check prime attributes cleanly: {AB} and {AC} make A, B, C prime!"
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Wait: B is a prime attribute (part of candidate key {AB}; note {AC} is also a key since C->B => AC+ = ABC). Neither C->B violates 3NF (RHS B",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U3-06",
+      "concept": "dbms-normal-forms",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "A relation R in 2NF fails 3NF if:",
+      "options": [
+        {
+          "id": "A",
+          "text": "It contains atomic attributes only"
+        },
+        {
+          "id": "B",
+          "text": "A non-prime attribute transitively depends on a candidate key via another non-prime attribute"
+        },
+        {
+          "id": "C",
+          "text": "It has two candidate keys"
+        },
+        {
+          "id": "D",
+          "text": "A proper subset of a key determines a prime attribute"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Transitive FD Key -> NonPrime1 -> NonPrime2 violates 3NF because NonPrime1 is not a superkey and NonPrime2 is not prime.",
+      "hints": [
+        "Non-prime determining non-prime violates 3NF."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Transitive FD Key -> NonPrime1 -> NonPrime2 violates 3NF because NonPrime1 is not a superkey and NonPrime2 is not prime.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U3-07",
+      "concept": "dbms-normal-forms",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Which condition makes a relation BCNF?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Every non-trivial FD X -> Y has X as a superkey"
+        },
+        {
+          "id": "B",
+          "text": "Every attribute is prime"
+        },
+        {
+          "id": "C",
+          "text": "Every FD has only one attribute on the left"
+        },
+        {
+          "id": "D",
+          "text": "No foreign keys exist"
+        }
+      ],
+      "answer": "A",
+      "explanation": "BCNF forbids any non-trivial functional dependency whose determinant X is not a superkey.",
+      "hints": [
+        "Determinants must all be superkeys."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "BCNF forbids any non-trivial functional dependency whose determinant X is not a superkey.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U3-08",
+      "concept": "dbms-normal-forms",
+      "d": 3,
+      "type": "true_false",
+      "prompt": "True or False: Every relation schema with exactly two attributes R(A, B) is ALWAYS in BCNF.",
+      "answer": "true",
+      "explanation": "In a 2-attribute schema, non-trivial FDs can only be A -> B (so A is a key), B -> A (so B is a key), or neither (AB is the key). In every case the determinant is a superkey.",
+      "hints": [
+        "Try writing all possible non-trivial FDs over two attributes."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Prove why 2-attribute relations are unconditionally BCNF.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U3-09",
+      "concept": "dbms-lossless-dep",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Let R(A, B, C) with F = {A -> B, C -> B} be decomposed into R1(A, B) and R2(B, C). Is this decomposition lossless?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Yes, because intersection B -> A"
+        },
+        {
+          "id": "B",
+          "text": "No, because intersection {B} is not a superkey of either R1(A, B) or R2(B, C)"
+        },
+        {
+          "id": "C",
+          "text": "Yes, because every BCNF split is 1-to-1"
+        },
+        {
+          "id": "D",
+          "text": "Only if B has unique integers"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Intersection R1 ∩ R2 = {B}. Since neither B -> A nor B -> C holds in F+, joining R1 ⋈ R2 can generate spurious tuples!",
+      "hints": [
+        "Check (R1 ∩ R2)+ against R1 and R2."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Intersection R1 ∩ R2 = {B}. Since neither B -> A nor B -> C holds in F+, joining R1 ⋈ R2 can generate spurious tuples!",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U3-10",
+      "concept": "dbms-lossless-dep",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Which statement accurately compares 3NF and BCNF decomposition guarantees?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both always preserve all dependencies and lossless join"
+        },
+        {
+          "id": "B",
+          "text": "3NF always admits lossless + dependency-preserving decomposition; BCNF always allows lossless but may sacrifice dependency preservation"
+        },
+        {
+          "id": "C",
+          "text": "BCNF always preserves dependencies while 3NF sacrifices lossless join"
+        },
+        {
+          "id": "D",
+          "text": "Neither guarantees lossless join"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Bernstein's 3NF synthesis achieves both lossless join and dependency preservation; strict BCNF normalization cannot always preserve all FDs.",
+      "hints": [
+        "Recall the classic R(Street, City, Zip) dependency preservation conflict."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Bernstein's 3NF synthesis achieves both lossless join and dependency preservation; strict BCNF normalization cannot always preserve all FDs.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U3-11",
+      "concept": "dbms-lossless-dep",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What concrete problem occurs when a decomposition is LOSSY?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Rows disappear forever during selection"
+        },
+        {
+          "id": "B",
+          "text": "Natural joining the decomposed tables creates false spurious tuples not in the original table"
+        },
+        {
+          "id": "C",
+          "text": "Primary keys turn negative"
+        },
+        {
+          "id": "D",
+          "text": "SQL parser fails to compile views"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Lossy decomposition loses information precisely by producing extra spurious rows when re-joined.",
+      "hints": [
+        "Loss of information = inability to reconstruct the exact original relation."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Lossy decomposition loses information precisely by producing extra spurious rows when re-joined.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U3-12",
+      "concept": "dbms-lossless-dep",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "If R(A, B, C) has {A -> BC}, and we split into R1(A, B) and R2(A, C), is it lossless?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Yes, because intersection {A} is a superkey of both R1 and R2"
+        },
+        {
+          "id": "B",
+          "text": "No, because B and C are separated"
+        },
+        {
+          "id": "C",
+          "text": "Only if C -> A"
+        },
+        {
+          "id": "D",
+          "text": "Only when A is NULL"
+        }
+      ],
+      "answer": "A",
+      "explanation": "R1 ∩ R2 = {A}, and A -> AB holds (A -> AC too), making A a superkey of both fragments cleanly.",
+      "hints": [
+        "Intersection must determine at least one fragment completely."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "R1 ∩ R2 = {A}, and A -> AB holds (A -> AC too), making A a superkey of both fragments cleanly.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U4-01",
+      "concept": "dbms-indexing-hashing",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "When can a file have a SPARSE index built over search key K?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only when data records are physically ordered (clustered) by key K"
+        },
+        {
+          "id": "B",
+          "text": "For any secondary key in random disk order"
+        },
+        {
+          "id": "C",
+          "text": "Only if the table has fewer than 100 rows"
+        },
+        {
+          "id": "D",
+          "text": "Never on primary keys"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A sparse index stores one key pointer per disk block, which only works if all keys in a block fall monotonically between adjacent anchor entries.",
+      "hints": [
+        "Can binary search jump blocks if rows in blocks are unsorted?"
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "A sparse index stores one key pointer per disk block, which only works if all keys in a block fall monotonically between adjacent anchor ent",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U4-02",
+      "concept": "dbms-indexing-hashing",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "In a relation stored physically sorted on `emp_id`, how must a secondary index on `salary` be structured?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sparse with 1 entry per block"
+        },
+        {
+          "id": "B",
+          "text": "Dense with 1 index entry per record"
+        },
+        {
+          "id": "C",
+          "text": "Clustering without pointers"
+        },
+        {
+          "id": "D",
+          "text": "Hash-bucket zero depth"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Because rows with the same salary sit scattered across arbitrary blocks, a secondary index must be dense to point to every record.",
+      "hints": [
+        "Unordered attribute requires referencing every tuple."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Because rows with the same salary sit scattered across arbitrary blocks, a secondary index must be dense to point to every record.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U4-03",
+      "concept": "dbms-indexing-hashing",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "In extendible hashing, when a bucket with local depth `d_local < d_global` overflows, what happens?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The global directory immediately doubles"
+        },
+        {
+          "id": "B",
+          "text": "Only that bucket splits into two with local depth d_local + 1; directory pointers update without doubling directory"
+        },
+        {
+          "id": "C",
+          "text": "All buckets merge into one"
+        },
+        {
+          "id": "D",
+          "text": "Overflow pages link linearly forever"
+        }
+      ],
+      "answer": "B",
+      "explanation": "When d_local < d_global, multiple directory slots already point to the bucket, so splitting increments d_local and reassigns half of those directory pointers.",
+      "hints": [
+        "Directory only doubles when d_local equals d_global."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "When d_local < d_global, multiple directory slots already point to the bucket, so splitting increments d_local and reassigns half of those d",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U4-04",
+      "concept": "dbms-indexing-hashing",
+      "d": 2,
+      "type": "true_false",
+      "prompt": "True or False: A table can have at most one physical clustering (primary/ordering) key, while having multiple dense secondary indexes.",
+      "answer": "true",
+      "explanation": "Disk tuples can only be physically stored in one sort order, whereas any number of auxiliary secondary indexes can map other attributes to record locations.",
+      "hints": [
+        "How many physical orders can one file occupy on disk simultaneously?"
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Contrast physical clustered sorting with secondary indexes.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U4-05",
+      "concept": "dbms-bplus-trees",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Why do relational databases overwhelmingly prefer B+ Trees over standard B-Trees for disk indexes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Internal nodes hold no record pointers (higher fanout, shallower height) and leaves are sequentially linked for fast range scans"
+        },
+        {
+          "id": "B",
+          "text": "B-Trees cannot store integers"
+        },
+        {
+          "id": "C",
+          "text": "B+ Trees guarantee O(1) unsorted lookup"
+        },
+        {
+          "id": "D",
+          "text": "B+ Trees never need node splits"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Removing record pointers from internal nodes increases branching factor, reducing disk page reads per traversal, and leaf sibling pointers make range scans linear.",
+      "hints": [
+        "Think about internal fanout + sequential leaf pointers."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Removing record pointers from internal nodes increases branching factor, reducing disk page reads per traversal, and leaf sibling pointers m",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U4-06",
+      "concept": "dbms-bplus-trees",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "A B+ Tree block size is 512 bytes, key size is 12 bytes, and block pointer size is 8 bytes. What is the maximum internal node order p (number of block pointers) satisfying p*8 + (p-1)*12 <= 512?",
+      "answer": "26",
+      "tol": 0,
+      "explanation": "8p + 12(p - 1) <= 512 => 20p - 12 <= 512 => 20p <= 524 => p <= 26.2 => max integer p = 26.",
+      "hints": [
+        "Set up p * P_block + (p - 1) * K <= BlockSize.",
+        "Solve 20p <= 524 cleanly."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Compute exact B+ tree internal node order p from byte constraints.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U4-07",
+      "concept": "dbms-bplus-trees",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "For the leaf nodes of a B+ Tree with block size 512 bytes, key = 10 bytes, record pointer = 12 bytes, and 1 sibling block pointer = 8 bytes: what is the maximum number of `(key, record pointer)` pairs per leaf?",
+      "answer": "22",
+      "tol": 0,
+      "explanation": "n*(10 + 12) + 8 <= 512 => 22n <= 504 => n <= 22.9 => max n = 22 entries per leaf node.",
+      "hints": [
+        "Subtract sibling block pointer first: 512 - 8 = 504.",
+        "Divide by entry size (10 + 12 = 22)."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Compute leaf capacity n in a B+ tree page.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U4-08",
+      "concept": "dbms-bplus-trees",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "When inserting into a full leaf node in a B+ tree, what is copied into the parent internal node upon splitting?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The entire left leaf block"
+        },
+        {
+          "id": "B",
+          "text": "A copy of the middle dividing search key (keeping that key in the leaf too)"
+        },
+        {
+          "id": "C",
+          "text": "The first key is deleted permanently"
+        },
+        {
+          "id": "D",
+          "text": "Null sentinel"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Unlike B-trees (which move the middle key up out of the child), B+ trees retain ALL search keys in the leaves and copy the split key upward.",
+      "hints": [
+        "Every search key remains in the leaf layer."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Unlike B-trees (which move the middle key up out of the child), B+ trees retain ALL search keys in the leaves and copy the split key upward.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-01",
+      "concept": "dbms-transactions-acid",
+      "d": 1,
+      "type": "mcq",
+      "prompt": "Which ACID property ensures a transaction transforms the database from one valid invariant state to another valid state?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Atomicity"
+        },
+        {
+          "id": "B",
+          "text": "Consistency"
+        },
+        {
+          "id": "C",
+          "text": "Isolation"
+        },
+        {
+          "id": "D",
+          "text": "Durability"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Consistency ensures constraints, triggers, and application invariants hold after a committed transaction.",
+      "hints": [
+        "All-or-nothing is Atomicity; preserving invariants is Consistency."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Consistency ensures constraints, triggers, and application invariants hold after a committed transaction.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-02",
+      "concept": "dbms-transactions-acid",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Transaction T1 reads an uncommitted value modified by T2, and T2 subsequently rolls back. Which anomaly occurred?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Phantom read"
+        },
+        {
+          "id": "B",
+          "text": "Dirty read (WR conflict)"
+        },
+        {
+          "id": "C",
+          "text": "Lost update"
+        },
+        {
+          "id": "D",
+          "text": "Serial execution"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Reading an uncommitted value written by another active transaction is a dirty read.",
+      "hints": [
+        "Also called Read Uncommitted hazard."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Reading an uncommitted value written by another active transaction is a dirty read.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-03",
+      "concept": "dbms-transactions-acid",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which SQL isolation level guarantees immunity against dirty reads AND non-repeatable reads, though phantom rows may still appear in some implementations?",
+      "options": [
+        {
+          "id": "A",
+          "text": "READ UNCOMMITTED"
+        },
+        {
+          "id": "B",
+          "text": "READ COMMITTED"
+        },
+        {
+          "id": "C",
+          "text": "REPEATABLE READ"
+        },
+        {
+          "id": "D",
+          "text": "NONE"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Under ANSI SQL-92 definitions, REPEATABLE READ prevents dirty and non-repeatable reads; SERIALIZABLE additionally prevents phantoms.",
+      "hints": [
+        "ANSI SQL 4-level matrix."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Under ANSI SQL-92 definitions, REPEATABLE READ prevents dirty and non-repeatable reads; SERIALIZABLE additionally prevents phantoms.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-04",
+      "concept": "dbms-transactions-acid",
+      "d": 3,
+      "type": "multiple_select",
+      "prompt": "Select ALL statements true about a STRICT schedule:",
+      "options": [
+        {
+          "id": "A",
+          "text": "No transaction can read or overwrite an item written by T_i until T_i commits or aborts"
+        },
+        {
+          "id": "B",
+          "text": "Every strict schedule is cascadeless and recoverable"
+        },
+        {
+          "id": "C",
+          "text": "Strict schedules permit dirty reads by younger transactions"
+        },
+        {
+          "id": "D",
+          "text": "Abort recovery can restore simple before-images safely without cascading aborts"
+        }
+      ],
+      "answer": "A,B,D",
+      "explanation": "Strictness blocks both reads and writes on uncommitted dirty items, preventing dirty reads, dirty writes, and cascading aborts.",
+      "hints": [
+        "Strict > Cascadeless > Recoverable hierarchy."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Understand schedule recoverability hierarchy.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-05",
+      "concept": "dbms-serializability",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "How is Conflict Serializability of a schedule S determined in polynomial time?",
+      "options": [
+        {
+          "id": "A",
+          "text": "By counting total reads vs writes"
+        },
+        {
+          "id": "B",
+          "text": "By checking if the precedence (serialization) graph of S has zero directed cycles"
+        },
+        {
+          "id": "C",
+          "text": "By executing S backward"
+        },
+        {
+          "id": "D",
+          "text": "Only via blind-write inspection"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Draw directed edge Ti -> Tj for every pair of conflicting ops with Ti preceding Tj; S is conflict-serializable iff the graph is a DAG.",
+      "hints": [
+        " Precedence graph cycle test is O(V + E) + O(n^2) construction."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Draw directed edge Ti -> Tj for every pair of conflicting ops with Ti preceding Tj; S is conflict-serializable iff the graph is a DAG.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-06",
+      "concept": "dbms-serializability",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Consider schedule S: `R1(X), R2(X), W1(X), W2(X)`. What edges appear in its precedence graph?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No edges"
+        },
+        {
+          "id": "B",
+          "text": "T1 -> T2 only"
+        },
+        {
+          "id": "C",
+          "text": "Both T1 -> T2 and T2 -> T1 (cycle, NOT conflict-serializable)"
+        },
+        {
+          "id": "D",
+          "text": "T2 -> T1 only"
+        }
+      ],
+      "answer": "C",
+      "explanation": "R2(X) before W1(X) yields edge T2 -> T1; R1(X) before W2(X) yields edge T1 -> T2. That 2-cycle makes S non-conflict-serializable.",
+      "hints": [
+        "Check (R1, W2) and (R2, W1) pairs on X."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "R2(X) before W1(X) yields edge T2 -> T1; R1(X) before W2(X) yields edge T1 -> T2. That 2-cycle makes S non-conflict-serializable.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-07",
+      "concept": "dbms-serializability",
+      "d": 4,
+      "type": "mcq",
+      "prompt": "Schedule S1 has an edge cycle `T1 -> T2 -> T1`, yet involves a blind write `W3(X)` overwriting both without reading. Can S1 possibly be:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Conflict-serializable"
+        },
+        {
+          "id": "B",
+          "text": "View-serializable"
+        },
+        {
+          "id": "C",
+          "text": "Strictly ordered without edges"
+        },
+        {
+          "id": "D",
+          "text": "Illegal syntax"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Blind writes can allow a non-conflict-serializable schedule to remain view-serializable.",
+      "hints": [
+        "View serializability is strictly broader than conflict serializability when blind writes exist."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Blind writes can allow a non-conflict-serializable schedule to remain view-serializable.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-08",
+      "concept": "dbms-serializability",
+      "d": 2,
+      "type": "true_false",
+      "prompt": "True or False: Two read operations `R1(X)` and `R2(X)` by different transactions on the same data item X conflict with each other.",
+      "answer": "false",
+      "explanation": "Reads commute cleanly! At least one operation of a pair on the same data item by different transactions must be a WRITE to conflict.",
+      "hints": [
+        "Can two readers swap order without changing anything?"
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Verify definition of conflicting operations.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-09",
+      "concept": "dbms-two-phase-locking",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Does standard Basic Two-Phase Locking (2PL) guarantee freedom from deadlocks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Yes, always deadlock-free"
+        },
+        {
+          "id": "B",
+          "text": "No — deadlocks can occur when two transactions hold locks and request each other's items"
+        },
+        {
+          "id": "C",
+          "text": "Yes, because locks are released before growing"
+        },
+        {
+          "id": "D",
+          "text": "Deadlocks only occur in MVCC"
+        }
+      ],
+      "answer": "B",
+      "explanation": "2PL ensures conflict serializability, NOT deadlock freedom (for instance T1 locks X then waits for Y while T2 locks Y then waits for X).",
+      "hints": [
+        "Deadlock is an orthogonal property requiring detection or prevention like Wait-Die."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "2PL ensures conflict serializability, NOT deadlock freedom (for instance T1 locks X then waits for Y while T2 locks Y then waits for X).",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-10",
+      "concept": "dbms-two-phase-locking",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "How does Strict 2PL strengthen Basic 2PL?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It forbids shared read locks"
+        },
+        {
+          "id": "B",
+          "text": "It holds all exclusive (X) locks until the transaction commits or aborts, preventing cascading aborts"
+        },
+        {
+          "id": "C",
+          "text": "It sorts transactions alphabetically"
+        },
+        {
+          "id": "D",
+          "text": "It releases locks immediately after each SQL statement"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Holding X-locks until Commit/Abort ensures no sibling transaction can read or overwrite uncommitted data.",
+      "hints": [
+        "Prevents dirty reads and cascading rollbacks."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Holding X-locks until Commit/Abort ensures no sibling transaction can read or overwrite uncommitted data.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-11",
+      "concept": "dbms-two-phase-locking",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Under Wound-Wait deadlock prevention, T_older (`TS=10`) requests an item locked by T_younger (`TS=25`). What happens?",
+      "options": [
+        {
+          "id": "A",
+          "text": "T_older waits peacefully"
+        },
+        {
+          "id": "B",
+          "text": "T_younger is wounded (aborted and restarted with original TS=10/25); T_older takes the lock"
+        },
+        {
+          "id": "C",
+          "text": "T_older aborts immediately"
+        },
+        {
+          "id": "D",
+          "text": "Both transactions deadlock"
+        }
+      ],
+      "answer": "B",
+      "explanation": "In preemptive Wound-Wait, an older transaction wounds (forces rollback of) a younger holder rather than waiting.",
+      "hints": [
+        "Older preempts younger in Wound-Wait; older waits in Wait-Die."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "In preemptive Wound-Wait, an older transaction wounds (forces rollback of) a younger holder rather than waiting.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-12",
+      "concept": "dbms-two-phase-locking",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "If T1 acquires locks on A and B, releases A, and then attempts to lock C, which 2PL rule did T1 violate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A shrinking transaction cannot acquire any new locks after releasing a lock"
+        },
+        {
+          "id": "B",
+          "text": "Only one lock per table is allowed"
+        },
+        {
+          "id": "C",
+          "text": "Exclusive locks must release before shared locks"
+        },
+        {
+          "id": "D",
+          "text": "Transactions cannot lock 3 items"
+        }
+      ],
+      "answer": "A",
+      "explanation": "2PL divides execution strictly into Growing (acquires only) and Shrinking (releases only); releasing A starts shrinking.",
+      "hints": [
+        "Once any lock is released, no further locks may be acquired."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "2PL divides execution strictly into Growing (acquires only) and Shrinking (releases only); releasing A starts shrinking.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-13",
+      "concept": "dbms-timestamp-mvcc",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Under Thomas Write Rule, T_i (`TS=5`) attempts `W_i(X)` when `W-TS(X) = 12` and `R-TS(X) = 4`. What happens?",
+      "options": [
+        {
+          "id": "A",
+          "text": "T_i must abort because TS < W-TS(X)"
+        },
+        {
+          "id": "B",
+          "text": "The obsolete write W_i(X) is simply ignored cleanly without aborting T_i"
+        },
+        {
+          "id": "C",
+          "text": "W_i(X) overwrites W-TS=12 and deletes R-TS"
+        },
+        {
+          "id": "D",
+          "text": "Both commit in parallel with duplicate rows"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Since R-TS <= TS(T_i), no younger transaction missed T_i's value; since a younger write (TS=12) already superseded it, ignoring W_i(X) preserves view equivalence.",
+      "hints": [
+        "Check R-TS <= TS < W-TS condition."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Since R-TS <= TS(T_i), no younger transaction missed T_i's value; since a younger write (TS=12) already superseded it, ignoring W_i(X) prese",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-14",
+      "concept": "dbms-timestamp-mvcc",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Why is Basic Timestamp Ordering completely deadlock-free?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Older transactions wait forever in queues"
+        },
+        {
+          "id": "B",
+          "text": "Transactions never wait on locks — conflicts trigger immediate abort & restart with a fresh timestamp"
+        },
+        {
+          "id": "C",
+          "text": "Every query runs single-threaded"
+        },
+        {
+          "id": "D",
+          "text": "Timestamps delete rows"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Without lock-waiting cycles, circular waits (deadlocks) cannot arise, though starvation requires careful backoff.",
+      "hints": [
+        "Waiting vs aborting on conflict."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Without lock-waiting cycles, circular waits (deadlocks) cannot arise, though starvation requires careful backoff.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-15",
+      "concept": "dbms-timestamp-mvcc",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What key runtime advantage does MVCC provide for read-heavy workloads?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Readers never block writers and writers never block readers"
+        },
+        {
+          "id": "B",
+          "text": "Zero disk space is ever consumed"
+        },
+        {
+          "id": "C",
+          "text": "Foreign keys are skipped"
+        },
+        {
+          "id": "D",
+          "text": "B+ trees become O(1)"
+        }
+      ],
+      "answer": "A",
+      "explanation": "MVCC keeps snapshot versions of rows so SELECT queries read consistent historical versions lock-free.",
+      "hints": [
+        "Snapshot reads bypass write locks."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "MVCC keeps snapshot versions of rows so SELECT queries read consistent historical versions lock-free.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-16",
+      "concept": "dbms-recovery-wal",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What does the Write-Ahead Logging (WAL) protocol mandate BEFORE flushing a dirty buffer page to disk?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The transaction must have committed already"
+        },
+        {
+          "id": "B",
+          "text": "All UNDO log records corresponding to modifications on that page must be flushed to stable storage first"
+        },
+        {
+          "id": "C",
+          "text": "A checkpoint must erase older logs"
+        },
+        {
+          "id": "D",
+          "text": "All indexes must drop"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Flushing log records before dirty data ensures that if power fails immediately after the data page hits disk, recovery still finds the before-image to UNDO uncommitted changes.",
+      "hints": [
+        "Why 'Write-Ahead'? Log must precede data write."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Flushing log records before dirty data ensures that if power fails immediately after the data page hits disk, recovery still finds the befor",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-17",
+      "concept": "dbms-recovery-wal",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Under ARIES recovery after a sudden crash, which pass executes FIRST to identify active loser transactions and the Dirty Page Table?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Redo pass"
+        },
+        {
+          "id": "B",
+          "text": "Undo pass"
+        },
+        {
+          "id": "C",
+          "text": "Analysis pass"
+        },
+        {
+          "id": "D",
+          "text": "Vacuum pass"
+        }
+      ],
+      "answer": "C",
+      "explanation": "ARIES runs three passes strictly in order: Analysis -> Redo (repeating history) -> Undo (rolling back losers with CLRs).",
+      "hints": [
+        "Remember A-R-U: Analysis, Redo, Undo."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "ARIES runs three passes strictly in order: Analysis -> Redo (repeating history) -> Undo (rolling back losers with CLRs).",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "DBMS-U5-18",
+      "concept": "dbms-recovery-wal",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "With a `STEAL / NO-FORCE` buffer management policy, which log actions may be required after a system crash?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Neither UNDO nor REDO"
+        },
+        {
+          "id": "B",
+          "text": "UNDO only"
+        },
+        {
+          "id": "C",
+          "text": "REDO only"
+        },
+        {
+          "id": "D",
+          "text": "Both UNDO (for stolen uncommitted dirty pages) and REDO (for committed pages still in RAM)"
+        }
+      ],
+      "answer": "D",
+      "explanation": "STEAL requires UNDO; NO-FORCE requires REDO. Real high-performance DBMSs use STEAL/NO-FORCE with WAL.",
+      "hints": [
+        "Steal allows flushing dirty pages early; No-Force skips flushing all pages at commit."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "STEAL requires UNDO; NO-FORCE requires REDO. Real high-performance DBMSs use STEAL/NO-FORCE with WAL.",
+      "provenance": "original-exam-style"
+    }
+  ],
+  "misconceptions": [
+    {
+      "code": "M-DBMS-INDEPENDENCE",
+      "concept": "dbms-three-schema",
+      "name": "Confusing physical and logical data independence",
+      "description": "Mixing storage/index changes (physical) with schema table/column changes (logical).",
+      "triggers": [
+        "physical.*column",
+        "index.*logical"
+      ],
+      "severity": 2,
+      "base": 0.85,
+      "correct": "Physical = storage, files, indexes; Logical = tables, attributes, relationships.",
+      "steps": [
+        "Ask: did a table column or type change? If no (just an index/file layout), it's physical independence."
+      ],
+      "related": [
+        "DBMS-U1-01",
+        "DBMS-U1-02"
+      ]
+    },
+    {
+      "code": "M-DBMS-NULL-NOTIN",
+      "concept": "dbms-nested-views",
+      "name": "Assuming `x NOT IN (..., NULL)` filters out only matching non-null items",
+      "description": "Forgetting SQL three-valued logic collapses `x NOT IN` to zero rows whenever a NULL appears in the list.",
+      "triggers": [
+        "null.*match",
+        "ignores null in not in"
+      ],
+      "severity": 3,
+      "base": 0.9,
+      "correct": "In SQL three-valued logic, `x <> NULL` is UNKNOWN, making the whole conjunction UNKNOWN rather than TRUE.",
+      "steps": [
+        "Expand `x NOT IN (a, NULL)` as `x <> a AND x <> NULL` and choose `NOT EXISTS` cleanly."
+      ],
+      "related": [
+        "DBMS-U2-09"
+      ]
+    },
+    {
+      "code": "M-DBMS-2PL-DEADLOCK",
+      "concept": "dbms-two-phase-locking",
+      "name": "Assuming Two-Phase Locking prevents deadlocks",
+      "description": "Confusing conflict-serializability guarantees with deadlock freedom.",
+      "triggers": [
+        "2pl.*deadlock free",
+        "always prevents deadlock"
+      ],
+      "severity": 2,
+      "base": 0.85,
+      "correct": "2PL guarantees conflict serializability, NOT deadlock freedom; Wait-Die or Wound-Wait or wait-for graphs handle deadlocks.",
+      "steps": [
+        "Trace two transactions each holding 1 lock and requesting the other's item."
+      ],
+      "related": [
+        "DBMS-U5-09"
+      ]
+    }
+  ],
+  "exam": {
+    "title": "DBMS Full-Syllabus Mock Exam",
+    "durationMinutes": 60,
+    "questionCount": 25,
+    "distribution": {
+      "1": 0.2,
+      "2": 0.4,
+      "3": 0.3,
+      "4": 0.1
+    },
+    "negativeMarking": 0.25,
+    "partialMarking": true
+  },
+  "notes": [
+    {
+      "concept": "dbms-three-schema",
+      "title": "Unit 1 · ANSI/SPARC Three-Schema Architecture & Data Independence",
+      "markdown": "# Three-Schema Architecture\n\n- **External Schema (View Level):** Customized subsets for user groups.\n- **Conceptual Schema:** Logical tables, attributes, types, and integrity constraints.\n- **Internal Schema:** Disk pages, B+ trees, hashing, compression.\n\n> **Logical Data Independence** protects external views when the conceptual schema evolves; **Physical Data Independence** protects conceptual schemas when indexes or storage change."
+    },
+    {
+      "concept": "dbms-er-modeling",
+      "title": "Unit 1 · ER Modeling, Keys & Weak Entities",
+      "markdown": "# ER Keys & Constraints\n\n- **Superkey $\\supseteq$ Candidate Key $\\to$ Primary Key.**\n- **Weak Entity:** Double-rectangle entity lacking its own key; identified via `(Owner_PK, Partial_Key)` with total participation.\n- **1:N Binary Mapping:** Embed the 1-side primary key inside the N-side table.\n- **M:N Binary Mapping:** Create a dedicated junction table keyed by `(PK_1, PK_2)`."
+    },
+    {
+      "concept": "dbms-er-to-relational",
+      "title": "Unit 1 · Systematic ER-to-Relational Mapping Checklist",
+      "markdown": "# Schema Conversion Summary\n\n1. Strong entities $\\to$ relations with simple attributes.\n2. Weak entities $\\to$ relations adding owner PK as FK + discriminator as composite PK.\n3. $1:1$ relationships $\\to$ merge FK on the total-participation side.\n4. $1:N$ relationships $\\to$ add 1-side PK as FK on the N-side.\n5. $M:N$ relationships $\\to$ separate bridge table.\n6. Multivalued attributes $\\to$ separate table `(Owner_PK, Value)`."
+    },
+    {
+      "concept": "dbms-relational-algebra",
+      "title": "Unit 2 · Relational Algebra Operators & Division",
+      "markdown": "# Relational Algebra Cheat Sheet\n\n- **Minimal Basis:** Selection ($\\sigma$), Projection ($\\pi$), Union ($\\cup$), Set Difference ($-$), Cartesian Product ($\\times$), Rename ($\\rho$).\n- **Relational Division ($R \\div S$):** Returns values in $R$ paired with **every** tuple in $S$.\n$$R \\div S = \\pi_{R-S}(R) - \\pi_{R-S}\\big((\\pi_{R-S}(R) \\times S) - R\\big)$$"
+    },
+    {
+      "concept": "dbms-sql-queries",
+      "title": "Unit 2 · SQL Evaluation Order, NULLs & Grouping",
+      "markdown": "# SQL Pipeline & Three-Valued Logic\n\n```sql\nSELECT dept, COUNT(*) AS headcount, AVG(salary)\nFROM Employees\nWHERE active = TRUE\nGROUP BY dept\nHAVING COUNT(*) >= 3\nORDER BY headcount DESC;\n```\n\n1. **FROM / JOIN** -> 2. **WHERE** -> 3. **GROUP BY** -> 4. **HAVING** -> 5. **SELECT** -> 6. **ORDER BY**.\n- Remember: `COUNT(*)` counts NULLs; `COUNT(col)` ignores NULLs."
+    },
+    {
+      "concept": "dbms-nested-views",
+      "title": "Unit 2 · Correlated Subqueries & View Updateability",
+      "markdown": "# Safe Subqueries & Views\n\n- **Trap:** `x NOT IN (1, NULL)` evaluates to `UNKNOWN` for all non-matching values, returning 0 rows! Prefer `NOT EXISTS`:\n```sql\nSELECT s.name FROM Student s\nWHERE NOT EXISTS (SELECT 1 FROM Penalty p WHERE p.sid = s.sid);\n```"
+    },
+    {
+      "concept": "dbms-functional-deps",
+      "title": "Unit 3 · Armstrong Axioms & Key Discovery Algorithm",
+      "markdown": "# Computing Candidate Keys\n\n- Any attribute **never appearing on any RHS** MUST be in every candidate key.\n- Start with essentials $E$, compute $E^+$; if $E^+ = R$, $E$ is the sole key. Otherwise augment systematically with minimal attributes until closure reaches $R$."
+    },
+    {
+      "concept": "dbms-normal-forms",
+      "title": "Unit 3 · 1NF, 2NF, 3NF & BCNF Decision Rules",
+      "markdown": "# Normal Form Checklist\n\nFor every non-trivial FD $X \\to A$:\n- **2NF:** No proper subset of any candidate key determines a non-prime attribute.\n- **3NF:** Either $X$ is a superkey, **OR** $A$ is a prime attribute.\n- **BCNF:** $X$ **must** be a superkey."
+    },
+    {
+      "concept": "dbms-lossless-dep",
+      "title": "Unit 3 · Lossless Join & Dependency Preservation",
+      "markdown": "# Decomposition Trade-offs\n\n- Binary split $(R_1, R_2)$ is **lossless** iff $(R_1 \\cap R_2) \\to R_1$ or $(R_1 \\cap R_2) \\to R_2$ in $F^+$.\n- **3NF** always guarantees lossless join + dependency preservation.\n- **BCNF** guarantees lossless join + zero redundancy from FDs, but occasionally breaks dependency preservation."
+    },
+    {
+      "concept": "dbms-indexing-hashing",
+      "title": "Unit 4 · Ordered Disk Indexes & Extendible Hashing",
+      "markdown": "# Physical Indexes vs Dynamic Hashing\n\n- **Primary / Clustering Index:** Ordered physically on disk -> can be **sparse** (1 entry per block).\n- **Secondary Index:** Unclustered order -> must be **dense** (1 entry per record).\n- **Extendible Hashing:** Doubling only the pointer directory (`global depth`) avoids full table rehashing."
+    },
+    {
+      "concept": "dbms-bplus-trees",
+      "title": "Unit 4 · B+ Tree Fanout & Range Scan Advantage",
+      "markdown": "# B+ Tree Node Formulas\n\n- **Internal Node:** $p \\cdot P_{\\text{blk}} + (p - 1) \\cdot K \\le B$\n- **Leaf Node:** $n \\cdot (K + P_{\\text{rec}}) + P_{\\text{blk}} \\le B$\n- All actual keys and data record pointers sit in the **linked leaf layer**, yielding shallow depth and fast `BETWEEN` range scans."
+    },
+    {
+      "concept": "dbms-transactions-acid",
+      "title": "Unit 5 · ACID Properties & Isolation Anomalies",
+      "markdown": "# Isolation Levels & Hazards\n\n| Hazard | Read Uncommitted | Read Committed | Repeatable Read | Serializable |\n|---|---|---|---|---|\n| Dirty Read | Possible | Prevented | Prevented | Prevented |\n| Non-Repeatable Read | Possible | Possible | Prevented | Prevented |\n| Phantom Row | Possible | Possible | Possible (ANSI) | Prevented |"
+    },
+    {
+      "concept": "dbms-serializability",
+      "title": "Unit 5 · Conflict & View Serializability",
+      "markdown": "# Precedence Graph Construction\n\nTwo operations by $T_i \\ne T_j$ on the same item $X$ conflict if at least one is a **WRITE**:\n- Add edge $T_i \\to T_j$ if $T_i$'s op precedes $T_j$'s conflicting op.\n- **Acyclic Precedence Graph $\\iff$ Conflict Serializable.**"
+    },
+    {
+      "concept": "dbms-two-phase-locking",
+      "title": "Unit 5 · 2PL Variants & Deadlock Prevention",
+      "markdown": "# Locking Disciplines\n\n- **Basic 2PL:** Growing phase then Shrinking phase -> conflict-serializable, deadlocks possible.\n- **Strict 2PL:** Hold all X-locks until Commit/Abort -> prevents dirty writes & cascading aborts.\n- **Wound-Wait:** Older wounds younger; **Wait-Die:** Older waits, younger dies."
+    },
+    {
+      "concept": "dbms-timestamp-mvcc",
+      "title": "Unit 5 · Timestamp Protocols & MVCC",
+      "markdown": "# Lock-Free Concurrency\n\n- **Basic TS:** Rejects reads/writes colliding against newer timestamps.\n- **Thomas Write Rule:** Discards outdated writes cleanly when a newer write already committed ($W\\text{-}TS > TS \\ge R\\text{-}TS$).\n- **MVCC:** Maintains tuple snapshot versions so readers never block writers."
+    },
+    {
+      "concept": "dbms-recovery-wal",
+      "title": "Unit 5 · Write-Ahead Logging & ARIES",
+      "markdown": "# Recovery Principles\n\n1. **Steal / No-Force:** Best runtime speed; relies on **WAL UNDO** and **WAL REDO**.\n2. **WAL Rules:** Log UNDO before dirty disk write; log REDO before transaction COMMIT.\n3. **ARIES Passes:** **Analysis** $\\to$ **Redo** (repeat history) $\\to$ **Undo** (reverse losers via CLRs)."
+    }
+  ],
+  "links": [
+    {
+      "concept": "dbms-sql-queries",
+      "title": "PostgreSQL Official Documentation — SQL Queries",
+      "url": "https://www.postgresql.org/docs/current/queries.html"
+    },
+    {
+      "concept": "dbms-two-phase-locking",
+      "title": "PostgreSQL Concurrency Control & MVCC",
+      "url": "https://www.postgresql.org/docs/current/mvcc.html"
+    },
+    {
+      "concept": "dbms-recovery-wal",
+      "title": "PostgreSQL Write-Ahead Logging (WAL)",
+      "url": "https://www.postgresql.org/docs/current/wal-intro.html"
+    },
+    {
+      "concept": "dbms-bplus-trees",
+      "title": "CMU Database Systems (15-445) Public Lectures",
+      "url": "https://15445.courses.cs.cmu.edu/"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "dbms-three-schema",
+      "cardType": "definition",
+      "front": "Physical vs. Logical Data Independence",
+      "back": "Physical insulates logical tables from file/index storage changes; Logical insulates user views from schema alterations.",
+      "hint": "Internal <-> Conceptual vs Conceptual <-> External"
+    },
+    {
+      "concept": "dbms-er-modeling",
+      "cardType": "definition",
+      "front": "What identifies a Weak Entity?",
+      "back": "Its Owner Entity's Primary Key + its own Partial Key (Discriminator), paired with Total Participation.",
+      "hint": "Cannot exist without owner"
+    },
+    {
+      "concept": "dbms-relational-algebra",
+      "cardType": "formula",
+      "front": "Relational Division (R ÷ S)",
+      "back": "π_{R-S}(R) - π_{R-S}((π_{R-S}(R) × S) - R). Finds R rows matching ALL tuples in S.",
+      "hint": "'For all' quantifier"
+    },
+    {
+      "concept": "dbms-sql-queries",
+      "cardType": "conceptual",
+      "front": "COUNT(*) vs COUNT(col)",
+      "back": "COUNT(*) counts all rows including NULLs; COUNT(col) counts only non-NULL values.",
+      "hint": "NULL trap in aggregates"
+    },
+    {
+      "concept": "dbms-nested-views",
+      "cardType": "conceptual",
+      "front": "Why prefer NOT EXISTS over NOT IN?",
+      "back": "If the subquery yields even one NULL, NOT IN collapses to UNKNOWN (returning zero rows); NOT EXISTS handles NULLs safely.",
+      "hint": "Three-valued SQL logic"
+    },
+    {
+      "concept": "dbms-normal-forms",
+      "cardType": "formula",
+      "front": "3NF vs BCNF criterion for non-trivial X -> A",
+      "back": "3NF allows (X superkey) OR (A prime). BCNF strictly requires (X superkey).",
+      "hint": "Prime RHS exception in 3NF"
+    },
+    {
+      "concept": "dbms-lossless-dep",
+      "cardType": "formula",
+      "front": "Lossless Binary Decomposition Condition",
+      "back": "(R1 ∩ R2) -> R1 OR (R1 ∩ R2) -> R2 must follow from F+.",
+      "hint": "Common attribute must be a superkey of one half"
+    },
+    {
+      "concept": "dbms-indexing-hashing",
+      "cardType": "conceptual",
+      "front": "Sparse vs Dense Index Rule",
+      "back": "Sparse works ONLY if data records are physically sorted on the search key; Secondary indexes must be dense.",
+      "hint": "Clustered vs unclustered disk layout"
+    },
+    {
+      "concept": "dbms-bplus-trees",
+      "cardType": "formula",
+      "front": "B+ Tree Internal vs Leaf capacity",
+      "back": "Internal: p*P_blk + (p-1)*K <= B; Leaf: n*(K + P_rec) + P_blk <= B.",
+      "hint": "Leaves hold record pointers + next sibling pointer"
+    },
+    {
+      "concept": "dbms-serializability",
+      "cardType": "viva",
+      "front": "How do you test Conflict Serializability?",
+      "back": "Build the precedence graph with edges Ti -> Tj for conflicting ops on the same item; the schedule is conflict-serializable iff the graph is acyclic.",
+      "hint": "At least one Write on same item"
+    },
+    {
+      "concept": "dbms-two-phase-locking",
+      "cardType": "viva",
+      "front": "What does Strict 2PL add over Basic 2PL?",
+      "back": "Holds all Exclusive (X) locks until commit or abort, preventing dirty writes and cascading aborts.",
+      "hint": "Basic 2PL still permits cascading aborts"
+    },
+    {
+      "concept": "dbms-recovery-wal",
+      "cardType": "viva",
+      "front": "Name the 3 recovery passes of ARIES in order.",
+      "back": "1. Analysis (identify active txns/dirty pages) -> 2. Redo (repeat history) -> 3. Undo (roll back losers).",
+      "hint": "A-R-U"
+    }
+  ]
+}

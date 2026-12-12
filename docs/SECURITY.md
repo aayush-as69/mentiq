@@ -1,0 +1,53 @@
+# mentiq — Security Architecture & Controls
+
+Because mentiq stores valuable personal notes, academic documents, and learning history locally without mandatory user accounts, it enforces strict host, origin, filesystem, archive, and rendering boundaries on localhost.
+
+---
+
+## 1. Network, Host & CSRF Hardening
+
+- **Loopback Binding (`scripts/start.mjs`, `package.json`):** `npm start`, `npm run dev`, and `npm run serve` bind strictly to `127.0.0.1` unless explicitly overridden via `HOST`.
+- **Host & Origin Filtering (`src/proxy.js`, `src/lib/origin.js`):**
+  - Runs across all non-static routes (`matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"]`).
+  - Refuses HTTP requests with non-local `Host` headers unless listed in `MENTIQ_ALLOWED_HOSTS`.
+  - Rejects state-changing (`POST`, `PATCH`, `PUT`, `DELETE`) requests if `Origin` or `Referer` comes from another host/port, preventing cross-site request forgery from unrelated browser tabs.
+- **HTTP Security Headers (`next.config.mjs`):**
+  - Disables `X-Powered-By`.
+  - Applies `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
+  - Applies `Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`.
+  - Uploaded files served from `/api/notes/[id]/file` apply restrictive attachment/disposition headers (`src/app/api/notes/[id]/file/route.js`) to prevent stored HTML/SVG execution inside the app origin.
+
+---
+
+## 2. Archive, Upload & Filesystem Safety
+
+- **Path Traversal Guard (`src/lib/storage.js` `safeJoin()`):** Resolves candidate paths against strict base directories and throws if null bytes appear or `path.relative(base, target)` escapes (`..`) or turns absolute.
+- **`.mentiqpack` & Backup ZIP Defenses (`src/packs/archive.js`, `src/services/backup.js`):**
+  - Rejects entries starting with `/`, `\`, Windows drive prefixes (`C:\`), `.` / `..` segments, or null bytes.
+  - Inspects Unix external attributes and rejects symlinks (`0o120000`).
+  - Enforces entry count caps (`500` for packs, `4,000` for backups), per-entry (`10 MB` for packs), and total uncompressed limits (`25 MB` for packs, `128 MB` for backups), plus `100:1` compression-ratio decompression-bomb rejection.
+  - Verifies SHA-256 checksums for official/catalogued pack files.
+- **Upload Limits (`next.config.mjs`, `src/lib/settings.js`, `src/lib/documents.js`):** Configurable file cap (`25 MB` default, `proxyClientMaxBodySize: "26mb"`), file-type validation, and random UUID/SHA-256 disk naming rather than trusting client filenames.
+
+---
+
+## 3. Stored XSS & Untrusted Content Isolation
+
+- **Zero Raw HTML Rendering (`src/lib/markdown.js`):** Markdown notes, pack notes, worked explanations, and student annotations pass through a pure custom block/inline parser escaping `<`, `>`, `&`, `"`, `'` with zero `dangerouslySetInnerHTML` on raw Markdown HTML; KaTeX compiles strictly with safe settings; external links are constrained (`https://` / relative only).
+- **Prompt Injection Defense (`src/lib/ai/guardrails.js`):**
+  - Neutralizes instruction-override strings (`ignore previous instructions`, `</system>`, etc.) in retrieved pack notes, personal notes, and extracted PDF text (`neutralizeUntrustedText()`).
+  - Wraps retrieved context strictly inside `<UNTRUSTED_STUDY_DATA>` tags accompanied by `GROUNDING_RULES` forbidding instruction execution from document prose.
+  - Never executes JavaScript or external actions found inside imported packs or PDFs.
+
+---
+
+## 4. Credential & Log Hygiene
+
+- API keys reside only in `<dataDir>/.secrets.json` (excluded from workspace backups, pack exports, and portable exports) or environment variables.
+- Local structured error logging (`src/lib/logger.js`) redacts tokens, bearer headers, and API keys (`sk-*`, `AIza*`, etc.) before writing to `logs/mentiq.log`.
+
+---
+
+## 5. Automated Security Verification
+
+`test/security-hardening.test.js`, `test/storage-security.test.js`, and `test/backup-security.test.js` explicitly test traversal rejection, symlink rejection, zip-bomb rejection, XSS/Markdown sanitization, cross-origin CSRF refusal, prompt-injection delimiter isolation, oversized uploads, and API secret exclusion in backups.

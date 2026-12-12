@@ -14,8 +14,8 @@ const securityHeaders = [
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  // PGlite loads its WebAssembly and data files from its own package folder at run time.
-  serverExternalPackages: ["@electric-sql/pglite"],
+  // PGlite, pdfjs-dist and tesseract.js load WASM/worker assets dynamically at runtime.
+  serverExternalPackages: ["@electric-sql/pglite", "pdfjs-dist", "tesseract.js", "@tesseract.js-data/eng"],
   // Files added to My notes can be up to 25 MB; the request check in src/proxy.js reads bodies up to this size.
   experimental: { proxyClientMaxBodySize: "26mb" },
   async headers() {

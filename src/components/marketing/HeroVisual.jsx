@@ -61,8 +61,8 @@ export function HeroVisual() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      setM(END_M);
-      return undefined;
+      const f = requestAnimationFrame(() => setM(END_M));
+      return () => cancelAnimationFrame(f);
     }
     let frame;
     const begin = performance.now();

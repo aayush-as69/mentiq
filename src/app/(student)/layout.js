@@ -9,11 +9,16 @@ export default async function StudentLayout({ children }) {
   const user = await getLocalUser();
   const profile = await getStudentProfile(user.id);
   if (!profile?.onboardedAt) redirect("/onboarding");
-  // Every page here works on the open subject; with none installed, the Library is where to add one.
-  if (!profile.subjectId) redirect("/library");
-  const notifications = await getNotifications(user.id);
+  const notifications = profile.subjectId ? await getNotifications(user.id) : [];
   return (
-    <AppShell user={user} nav={STUDENT_NAV} notifications={notifications} area="learn" home="/dashboard" subjects={profile.enrolments} activeSubjectId={profile.subjectId}>
+    <AppShell
+      user={user}
+      nav={STUDENT_NAV}
+      notifications={notifications}
+      home="/dashboard"
+      subjects={profile.enrolments}
+      activeSubjectId={profile.subjectId}
+    >
       {children}
     </AppShell>
   );

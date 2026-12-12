@@ -1,0 +1,2463 @@
+{
+  "format": 1,
+  "schemaVersion": "1.0.0",
+  "id": "operating-systems-btech",
+  "version": "1.0.0",
+  "name": "Operating Systems",
+  "description": "B.Tech CSE second-year Operating Systems: dual-mode kernels, processes and threads, CPU scheduling, synchronization, deadlocks and Banker's algorithm, paging, TLB, virtual memory page replacement, file allocation, and disk scheduling.",
+  "reviewStatus": "official",
+  "provenance": {
+    "sourceType": "original-curated",
+    "curriculum": "Generic B.Tech CSE Operating Systems Syllabus",
+    "verifiedBy": "mentiq engineering"
+  },
+  "audience": {
+    "level": "college",
+    "board": null,
+    "university": null,
+    "grade": null,
+    "course": "B.Tech",
+    "programme": "B.Tech",
+    "branch": "CSE",
+    "year": 2,
+    "semester": "4",
+    "language": "English"
+  },
+  "author": "Mentiq contributors",
+  "licence": "MIT",
+  "subject": {
+    "slug": "operating-systems",
+    "name": "Operating Systems",
+    "grade": null,
+    "curriculum": "B.Tech CSE · Operating Systems",
+    "description": "Processes, threads, CPU scheduling, semaphores, deadlocks, paging, virtual memory, and storage systems."
+  },
+  "chapters": [
+    {
+      "slug": "os-unit-1",
+      "name": "Unit 1 · OS Architecture, Processes & Threads",
+      "description": "Dual-mode kernel protection, traps/system calls, PCB context switches, fork/exec, and user vs kernel threads.",
+      "examWeightage": 20,
+      "estimatedMinutes": 170,
+      "learningObjectives": [
+        "Explain user vs kernel mode transitions across interrupts and system calls.",
+        "Trace `fork()` process trees and contrast thread resource sharing."
+      ]
+    },
+    {
+      "slug": "os-unit-2",
+      "name": "Unit 2 · CPU Scheduling Algorithms",
+      "description": "Throughput, turnaround, waiting and response times across FCFS, SJF, SRTF, Priority, and Round Robin.",
+      "examWeightage": 20,
+      "estimatedMinutes": 170,
+      "learningObjectives": [
+        "Calculate turnaround, waiting, and response times on Gantt charts cleanly.",
+        "Evaluate starvation risks and quantum sizing trade-offs in Round Robin."
+      ]
+    },
+    {
+      "slug": "os-unit-3",
+      "name": "Unit 3 · Process Synchronization & Deadlocks",
+      "description": "Race conditions, mutual exclusion, Peterson's solution, semaphores, classic synchronization problems, and Banker's deadlock avoidance.",
+      "examWeightage": 25,
+      "estimatedMinutes": 220,
+      "learningObjectives": [
+        "Verify critical-section guarantees across synchronization primitives.",
+        "Execute Banker's safety check to verify safe vs unsafe allocation states."
+      ]
+    },
+    {
+      "slug": "os-unit-4",
+      "name": "Unit 4 · Memory Management & Virtual Memory",
+      "description": "Contiguous fragmentation, paging, TLB effective access time, demand paging, page replacement (FIFO, Optimal, LRU), and thrashing.",
+      "examWeightage": 20,
+      "estimatedMinutes": 210,
+      "learningObjectives": [
+        "Compute TLB effective access times and page-table address breakdowns.",
+        "Trace FIFO, LRU, and Optimal page faults including Belady's anomaly."
+      ]
+    },
+    {
+      "slug": "os-unit-5",
+      "name": "Unit 5 · File Systems, I/O & Disk Scheduling",
+      "description": "Contiguous/linked/indexed allocation, Unix inodes, seek-time scheduling (SSTF, SCAN, C-SCAN), RAID levels, and DMA.",
+      "examWeightage": 15,
+      "estimatedMinutes": 150,
+      "learningObjectives": [
+        "Compute total head movement across SSTF, SCAN, and C-SCAN queues.",
+        "Contrast direct, single-indirect, and double-indirect inode file capacities."
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "os-architecture",
+      "chapter": "os-unit-1",
+      "topic": "Kernel Fundamentals",
+      "name": "Dual-Mode Operation & System Calls",
+      "d": 1,
+      "prereq": [],
+      "related": [
+        "os-processes-pcb"
+      ],
+      "summary": "Hardware enforces a mode bit distinguishing User Mode (restricted instructions) from Kernel Mode (privileged I/O, page tables, interrupt dispatch).",
+      "ideas": [
+        "Privileged instructions trap into Kernel Mode if executed in User Mode.",
+        "A system call raises a software trap switching the mode bit to Kernel (0) cleanly at validated entry points.",
+        "Monolithic kernels run FS/drivers in kernel space; microkernels run minimal IPC/scheduling in kernel space and drivers in user servers."
+      ],
+      "formulas": [
+        "User Mode (bit=1) --[syscall trap / interrupt]--> Kernel Mode (bit=0)"
+      ],
+      "intuition": "Think of Kernel Mode as a bank vault manager: tellers (user apps) submit syscall slips rather than walking into the vault directly.",
+      "subs": [
+        "User vs kernel mode bit",
+        "Traps vs hardware interrupts",
+        "Monolithic vs microkernel"
+      ],
+      "kw": [
+        "kernel mode",
+        "system call",
+        "trap",
+        "dual mode",
+        "privileged instruction"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Trace hardware mode transitions during system calls and page faults."
+      ]
+    },
+    {
+      "slug": "os-processes-pcb",
+      "chapter": "os-unit-1",
+      "topic": "Processes",
+      "name": "Process States, PCB & Context Switching",
+      "d": 1,
+      "prereq": [
+        "os-architecture"
+      ],
+      "related": [
+        "os-threads-ipc"
+      ],
+      "summary": "A process is a running program tracked by a Process Control Block (PCB) across New, Ready, Running, Waiting (Blocked), and Terminated states.",
+      "ideas": [
+        "Context switching saves registers, program counter, and memory descriptors of P1 into PCB1 and loads PCB2.",
+        "An I/O operation transitions Running -> Waiting (Blocked), NOT Ready.",
+        "In Unix, n consecutive forks spawn 2^n total processes."
+      ],
+      "formulas": [
+        "n sequential fork() calls => 2^n total processes (including parent)"
+      ],
+      "intuition": "A suspended reader inserts a bookmark (PCB) noting the exact page and train of thought before helping someone else.",
+      "subs": [
+        "5-state / 7-state transitions",
+        "PCB contents",
+        "fork() and wait() trees",
+        "Orphan vs zombie processes"
+      ],
+      "kw": [
+        "process",
+        "pcb",
+        "context switch",
+        "fork",
+        "zombie",
+        "orphan"
+      ],
+      "estimatedMinutes": 60,
+      "learningObjectives": [
+        "Trace process state transitions and predict POSIX fork() process counts accurately."
+      ]
+    },
+    {
+      "slug": "os-threads-ipc",
+      "chapter": "os-unit-1",
+      "topic": "Concurrency Units",
+      "name": "Threads & Inter-Process Communication",
+      "d": 2,
+      "prereq": [
+        "os-processes-pcb"
+      ],
+      "related": [
+        "os-critical-section"
+      ],
+      "summary": "Threads share code, data heap, and open files within a process while maintaining private registers and stack pointers.",
+      "ideas": [
+        "Threads of the same process share heap memory and open FDs, but NEVER share stack memory or CPU registers.",
+        "User-level (Many-to-One) threads switch fast in user space, but one blocking syscall blocks the whole process and cannot exploit multiple cores.",
+        "Shared memory IPC is fastest after setup; message passing avoids explicit user memory aliasing."
+      ],
+      "formulas": [
+        "Thread-private: PC + Registers + Stack",
+        "Process-shared: Text (Code) + Data/Heap + Open Files"
+      ],
+      "intuition": "Threads are workers sharing the same kitchen counter (heap/files), each holding their own clipboard (stack) and pencil (PC).",
+      "subs": [
+        "Thread shared vs private state",
+        "Many-to-One vs One-to-One",
+        "Pipes vs shared memory"
+      ],
+      "kw": [
+        "thread",
+        "stack",
+        "heap",
+        "user-level thread",
+        "ipc",
+        "shared memory"
+      ],
+      "estimatedMinutes": 55,
+      "learningObjectives": [
+        "Identify shared vs per-thread resources and user/kernel multithreading trade-offs."
+      ]
+    },
+    {
+      "slug": "os-cpu-metrics",
+      "chapter": "os-unit-2",
+      "topic": "Scheduling Theory",
+      "name": "Scheduling Metrics & Preemption",
+      "d": 1,
+      "prereq": [
+        "os-processes-pcb"
+      ],
+      "related": [
+        "os-scheduling-algos"
+      ],
+      "summary": "CPU schedulers optimize Turnaround Time (CT - AT), Waiting Time (TAT - BT), Response Time, Throughput, and CPU Utilization.",
+      "ideas": [
+        "Turnaround Time = Completion Time - Arrival Time.",
+        "Waiting Time = Turnaround Time - Burst Time.",
+        "Response Time matters interactively (First CPU Run - Arrival Time) rather than total completion."
+      ],
+      "formulas": [
+        "TAT = CT - AT",
+        "WT = TAT - BT",
+        "RT = First_Dispatch - AT"
+      ],
+      "intuition": "Waiting time sums every idle second spent sitting in the Ready queue waiting for CPU slices.",
+      "subs": [
+        "Arrival/Burst/Completion times",
+        "Convoy effect",
+        "Preemptive vs non-preemptive"
+      ],
+      "kw": [
+        "turnaround time",
+        "waiting time",
+        "response time",
+        "preemption",
+        "throughput"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Compute CT, TAT, WT, and RT unambiguously from Gantt schedules."
+      ]
+    },
+    {
+      "slug": "os-scheduling-algos",
+      "chapter": "os-unit-2",
+      "topic": "Schedulers",
+      "name": "FCFS, SJF, SRTF, Priority & Round Robin",
+      "d": 2,
+      "prereq": [
+        "os-cpu-metrics"
+      ],
+      "related": [
+        "os-critical-section"
+      ],
+      "summary": "Core scheduling disciplines balance minimum average wait time (SJF/SRTF) against interactive fairness (Round Robin) and starvation protection (Aging).",
+      "ideas": [
+        "SJF and preemptive SRTF achieve mathematically minimal average waiting time among ready-queue schedulers.",
+        "FCFS suffers from the Convoy Effect when one CPU-bound process stalls short I/O-bound jobs behind it.",
+        "Aging gradually raises the priority of long-waiting processes to cure starvation in Priority Scheduling."
+      ],
+      "formulas": [
+        "Round Robin overhead rises if quantum q <= context-switch time; degrades to FCFS as q -> infinity"
+      ],
+      "intuition": "Serving short 2-item shoppers first clears queue lines fast, though huge carts risk starving without aging.",
+      "subs": [
+        "Convoy effect in FCFS",
+        "Optimal SJF/SRTF",
+        "Round Robin time quantum",
+        "Aging vs priority inversion"
+      ],
+      "kw": [
+        "fcfs",
+        "sjf",
+        "srtf",
+        "round robin",
+        "starvation",
+        "aging",
+        "convoy effect"
+      ],
+      "estimatedMinutes": 75,
+      "learningObjectives": [
+        "Compute average waiting & turnaround times for SRTF and Round Robin schedules."
+      ]
+    },
+    {
+      "slug": "os-critical-section",
+      "chapter": "os-unit-3",
+      "topic": "Synchronization Basics",
+      "name": "Critical Section, Peterson's & Hardware Locks",
+      "d": 2,
+      "prereq": [
+        "os-threads-ipc"
+      ],
+      "related": [
+        "os-semaphores-monitors"
+      ],
+      "summary": "Valid critical-section solutions must guarantee Mutual Exclusion, Progress, and Bounded Waiting across arbitrary thread interleavings.",
+      "ideas": [
+        "Peterson's two-process algorithm satisfies Mutual Exclusion, Progress, and Bounded Waiting assuming sequential memory consistency.",
+        "Disabling interrupts works on single-core kernels only and fails across multicore CPUs.",
+        "Atomic Test-and-Set / Compare-and-Swap spinlocks provide hardware mutual exclusion without sleeping, burning CPU while busy-waiting."
+      ],
+      "formulas": [
+        "3 Critical Section Requirements: Mutual Exclusion + Progress + Bounded Waiting"
+      ],
+      "intuition": "If two people write 'I want to enter' AND yield turn to the other first, whoever yields last wins the tie symmetrically.",
+      "subs": [
+        "Race conditions",
+        "Mutual exclusion vs progress vs bounded waiting",
+        "Peterson's solution",
+        "Atomic CAS spinlocks"
+      ],
+      "kw": [
+        "critical section",
+        "peterson",
+        "mutual exclusion",
+        "bounded waiting",
+        "race condition",
+        "compare and swap"
+      ],
+      "estimatedMinutes": 65,
+      "learningObjectives": [
+        "Evaluate synchronization code snippets for Mutual Exclusion, Progress, and Bounded Waiting violations."
+      ]
+    },
+    {
+      "slug": "os-semaphores-monitors",
+      "chapter": "os-unit-3",
+      "topic": "Synchronization Primitives",
+      "name": "Semaphores, Mutexes & Monitors",
+      "d": 2,
+      "prereq": [
+        "os-critical-section"
+      ],
+      "related": [
+        "os-classic-sync"
+      ],
+      "summary": "Semaphores provide integer counters updated atomically via wait(P) and signal(V); Monitors bundle shared state with automatic single-entry locking and condition variables.",
+      "ideas": [
+        "Blocking semaphores move processes onto a waiting queue rather than spinning CPU cycles.",
+        "Unlike a semaphore, a Mutex embodies lock ownership — only the thread that locked it may unlock it.",
+        "Inside monitors, condition variable wait() always releases the monitor lock atomically while sleeping."
+      ],
+      "formulas": [
+        "S_final = S_initial + #V_calls - #completed_P_calls"
+      ],
+      "intuition": "A semaphore counts open keys on a rack; a Mutex is a key tagged exclusively to the person who took it.",
+      "subs": [
+        "Counting vs binary semaphores",
+        "Spinlock vs sleep semaphore",
+        "Mutex ownership",
+        "Mesa vs Hoare monitors"
+      ],
+      "kw": [
+        "semaphore",
+        "mutex",
+        "monitor",
+        "condition variable",
+        "deadlock semaphore"
+      ],
+      "estimatedMinutes": 60,
+      "learningObjectives": [
+        "Compute net semaphore counts and spot swapped P/V deadlock hazards."
+      ]
+    },
+    {
+      "slug": "os-classic-sync",
+      "chapter": "os-unit-3",
+      "topic": "Concurrency Patterns",
+      "name": "Producer-Consumer, Readers-Writers & Dining Philosophers",
+      "d": 3,
+      "prereq": [
+        "os-semaphores-monitors"
+      ],
+      "related": [
+        "os-deadlocks"
+      ],
+      "summary": "Classic concurrency benchmarks demonstrate resource counting (`empty`, `full`), mutual exclusion (`mutex`), and asymmetric starvation/deadlock fixes.",
+      "ideas": [
+        "In Bounded-Buffer Producer-Consumer, acquiring `wait(mutex)` BEFORE `wait(empty)` causes instant deadlock when buffer fills.",
+        "Dining Philosophers breaks circular deadlock via asymmetric chopstick pickup or picking both up inside a monitor.",
+        "Basic Readers-Preference Readers-Writers may starve waiting Writers."
+      ],
+      "formulas": [
+        "Initial Producer-Consumer semaphores: mutex = 1, empty = N, full = 0"
+      ],
+      "intuition": "Always wait on the counting resource slot (`empty`/`full`) BEFORE grabbing the inner `mutex` lock.",
+      "subs": [
+        "Bounded buffer order of waits",
+        "Reader vs Writer starvation",
+        "Asymmetric deadlock breaking"
+      ],
+      "kw": [
+        "producer consumer",
+        "readers writers",
+        "dining philosophers",
+        "bounded buffer"
+      ],
+      "estimatedMinutes": 60,
+      "learningObjectives": [
+        "Identify safe vs deadlocking wait() orderings in bounded buffer solutions."
+      ]
+    },
+    {
+      "slug": "os-deadlocks",
+      "chapter": "os-unit-3",
+      "topic": "Deadlocks",
+      "name": "Deadlock Conditions & Banker's Algorithm",
+      "d": 3,
+      "prereq": [
+        "os-classic-sync"
+      ],
+      "related": [],
+      "summary": "Deadlocks arise only when Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait all hold simultaneously. Banker's checks safe sequences before granting resources.",
+      "ideas": [
+        "Breaking ANY one of the 4 Coffman conditions prevents deadlocks altogether.",
+        "If each resource type has only ONE instance, a cycle in the Resource Allocation Graph is necessary AND sufficient for deadlock.",
+        "An unsafe state does not imply immediate deadlock, only that deadlock could arise if worst-case requests arrive."
+      ],
+      "formulas": [
+        "Need[i] = Max[i] - Allocation[i]",
+        "Safe iff Work + Allocation finishes all processes"
+      ],
+      "intuition": "A conservative banker never lends cash unless enough reserves remain to finish at least one customer's full project cleanly.",
+      "subs": [
+        "Four Coffman conditions",
+        "Single vs multi-instance RAG",
+        "Banker's safety sequence",
+        "Prevention vs avoidance vs detection"
+      ],
+      "kw": [
+        "deadlock",
+        "coffman",
+        "banker's algorithm",
+        "safe state",
+        "circular wait",
+        "resource allocation graph"
+      ],
+      "estimatedMinutes": 75,
+      "learningObjectives": [
+        "Verify Need matrices and find safe allocation sequences using Banker's algorithm."
+      ]
+    },
+    {
+      "slug": "os-contiguous-paging",
+      "chapter": "os-unit-4",
+      "topic": "Memory Allocation",
+      "name": "Contiguous Allocation, Paging & TLB",
+      "d": 2,
+      "prereq": [
+        "os-processes-pcb"
+      ],
+      "related": [
+        "os-page-tables"
+      ],
+      "summary": "Paging eliminates external fragmentation by mapping fixed-size logical pages to arbitrary physical frames via a page table and hardware TLB cache.",
+      "ideas": [
+        "Paging suffers small internal fragmentation (on average half of the last page per segment), and ZERO external fragmentation.",
+        "A logical address splits cleanly into `(p bits = log2(pages), d bits = log2(page_size))`.",
+        "With TLB hit ratio alpha, lookup time t_tlb, and memory cycle m: EMAT = alpha*(t_tlb + m) + (1 - alpha)*(t_tlb + 2m)."
+      ],
+      "formulas": [
+        "Page offset bits d = log2(Page_Size)",
+        "EMAT = a*(t_tlb + m) + (1-a)*(t_tlb + 2*m)"
+      ],
+      "intuition": "TLB is a sticky note on your monitor holding your 64 most-used room keys so you skip walking to the page directory.",
+      "subs": [
+        "Internal vs external fragmentation",
+        "First/Best/Worst fit",
+        "Logical to physical translation",
+        "TLB Effective Access Time"
+      ],
+      "kw": [
+        "paging",
+        "tlb",
+        "fragmentation",
+        "effective memory access time",
+        "page size",
+        "frame"
+      ],
+      "estimatedMinutes": 70,
+      "learningObjectives": [
+        "Calculate exact EMAT, physical address bits, and page table sizes cleanly."
+      ]
+    },
+    {
+      "slug": "os-page-tables",
+      "chapter": "os-unit-4",
+      "topic": "Address Translation",
+      "name": "Hierarchical, Hashed & Inverted Page Tables",
+      "d": 3,
+      "prereq": [
+        "os-contiguous-paging"
+      ],
+      "related": [
+        "os-virtual-memory"
+      ],
+      "summary": "64-bit address spaces cannot hold flat contiguous page tables per process, necessitating multi-level radix trees, hashed tables, or single-system inverted tables.",
+      "ideas": [
+        "Multi-level paging omits page tables for unallocated virtual regions, saving vast RAM at the cost of extra memory lookups per TLB miss.",
+        "Inverted Page Tables maintain exactly ONE entry per physical RAM frame globally instead of one entry per virtual page per process.",
+        "ASIDs (Address Space Identifiers) prevent flushing the entire TLB on every context switch."
+      ],
+      "formulas": [
+        "Inverted table entries = Total Physical Frames (independent of process count)"
+      ],
+      "intuition": "Instead of printing one giant blank index per customer, an inverted table puts one label on each actual physical locker.",
+      "subs": [
+        "Two-level & four-level page tables",
+        "Inverted page table trade-offs",
+        "TLB ASID tagging"
+      ],
+      "kw": [
+        "multi-level paging",
+        "inverted page table",
+        "asid",
+        "64-bit address"
+      ],
+      "estimatedMinutes": 55,
+      "learningObjectives": [
+        "Calculate multi-level page table entry counts and explain inverted table scaling."
+      ]
+    },
+    {
+      "slug": "os-virtual-memory",
+      "chapter": "os-unit-4",
+      "topic": "Virtual Memory",
+      "name": "Demand Paging, Page Faults & Copy-on-Write",
+      "d": 3,
+      "prereq": [
+        "os-page-tables"
+      ],
+      "related": [
+        "os-page-replacement"
+      ],
+      "summary": "Demand paging loads pages lazily on first Valid-Invalid fault trap; Copy-on-Write makes `fork()` share read-only pages until either process mutates them.",
+      "ideas": [
+        "Even a tiny page fault rate p heavily dominates Effective Access Time because disk/SSD fault service time takes milliseconds vs nanoseconds in RAM.",
+        "Copy-on-Write shares frame mappings read-only after `fork()`, duplicating only modified pages lazily.",
+        "The OS sets the Valid-Invalid bit to Invalid on pages swapped to backing store."
+      ],
+      "formulas": [
+        "EAT = (1 - p) * ma + p * Page_Fault_Time"
+      ],
+      "intuition": "Because a disk read is ~100,000x slower than RAM, even 1 page fault in 1,000 references drastically slows average memory speed.",
+      "subs": [
+        "Valid-invalid bit",
+        "Page fault handling steps",
+        "Demand-paged EAT",
+        "Copy-on-Write fork"
+      ],
+      "kw": [
+        "demand paging",
+        "page fault",
+        "copy-on-write",
+        "virtual memory",
+        "effective access time"
+      ],
+      "estimatedMinutes": 60,
+      "learningObjectives": [
+        "Compute exact EAT given page-fault service latency and keep miss rate budgets tiny."
+      ]
+    },
+    {
+      "slug": "os-page-replacement",
+      "chapter": "os-unit-4",
+      "topic": "Replacement Policies",
+      "name": "Page Replacement (FIFO, Optimal, LRU) & Thrashing",
+      "d": 3,
+      "prereq": [
+        "os-virtual-memory"
+      ],
+      "related": [],
+      "summary": "When RAM frames fill, replacement selects a victim frame: Optimal evicts farthest-future use, LRU approximates it using history, and FIFO risks Belady's anomaly.",
+      "ideas": [
+        "FIFO suffers from Belady's Anomaly where increasing physical frames can paradoxically INCREASE page faults.",
+        "Stack algorithms (LRU and Optimal) strictly satisfy inclusion and NEVER suffer Belady's anomaly.",
+        "Thrashing occurs when summed working sets exceed physical frames, collapsing CPU utilization while processes swap continuously."
+      ],
+      "formulas": [
+        "Stack property: Pages(k frames) subseteq Pages(k+1 frames) -> immune to Belady's Anomaly"
+      ],
+      "intuition": "LRU assumes code that mattered a millisecond ago stays hot; thrashing means every worker spends 99% of time swapping tools instead of building.",
+      "subs": [
+        "FIFO & Belady's anomaly",
+        "Optimal (OPT) baseline",
+        "LRU & Clock second-chance",
+        "Working-set model & thrashing"
+      ],
+      "kw": [
+        "lru",
+        "fifo",
+        "optimal",
+        "belady's anomaly",
+        "thrashing",
+        "working set",
+        "page fault"
+      ],
+      "estimatedMinutes": 75,
+      "learningObjectives": [
+        "Count exact page faults across FIFO/LRU/Optimal reference strings and explain thrashing fixes."
+      ]
+    },
+    {
+      "slug": "os-file-systems",
+      "chapter": "os-unit-5",
+      "topic": "File Systems",
+      "name": "File Allocation Methods & Unix Inodes",
+      "d": 2,
+      "prereq": [
+        "os-contiguous-paging"
+      ],
+      "related": [
+        "os-disk-scheduling"
+      ],
+      "summary": "Disk allocation maps files via Contiguous extents, Linked FAT chains, or Indexed Unix inodes balancing random access speed with external fragmentation freedom.",
+      "ideas": [
+        "Contiguous allocation gives optimal sequential & direct access speed, but invites external fragmentation and hard file-growth.",
+        "Linked allocation removes external fragmentation, though O(n) block hops break fast random seeking unless FAT stays cached in RAM.",
+        "Unix inodes pack direct pointers alongside single, double, and triple indirect block trees to combine tiny-file speed with huge max file sizes."
+      ],
+      "formulas": [
+        "Pointers per indirect block k = Block_Size / Pointer_Size",
+        "Max blocks = Direct + k + k^2 + k^3"
+      ],
+      "intuition": "Tiny 2 KB scripts fit directly in 12 inode slots with zero extra tree hops, while multi-GB datasets fan out cleanly via indirect blocks.",
+      "subs": [
+        "Contiguous vs Linked vs Indexed",
+        "FAT tables",
+        "Unix inode math",
+        "Hard vs symbolic links"
+      ],
+      "kw": [
+        "inode",
+        "file allocation",
+        "fat",
+        "indirect block",
+        "contiguous allocation",
+        "hard link"
+      ],
+      "estimatedMinutes": 60,
+      "learningObjectives": [
+        "Calculate maximum file size addressed by Unix inode direct + indirect levels."
+      ]
+    },
+    {
+      "slug": "os-disk-scheduling",
+      "chapter": "os-unit-5",
+      "topic": "Secondary Storage",
+      "name": "Disk Seek Scheduling (FCFS, SSTF, SCAN, C-SCAN)",
+      "d": 2,
+      "prereq": [
+        "os-file-systems"
+      ],
+      "related": [
+        "os-io-protection"
+      ],
+      "summary": "HDD head movement across cylinders dominates seek latency; SSTF picks nearest requests, while SCAN/C-SCAN sweep systematically to eliminate directional starvation.",
+      "ideas": [
+        "SCAN (elevator) reverses at disk edges (0 and Max-1) before sweeping back.",
+        "C-SCAN jumps back to cylinder 0 cleanly on return without servicing reverse requests, making wait variance far more uniform.",
+        "LOOK / C-LOOK stop at the highest/lowest queued track instead of needlessly traveling to empty disk ends."
+      ],
+      "formulas": [
+        "Total seek = sum |track_{i+1} - track_i| across actual arm transitions"
+      ],
+      "intuition": "C-SCAN treats an elevator sweeping upward from floor 1 to 100 and returning express to 1 so edge floors aren't penalized.",
+      "subs": [
+        "Seek + rotational latency + transfer",
+        "FCFS vs SSTF starvation",
+        "SCAN vs C-SCAN vs LOOK"
+      ],
+      "kw": [
+        "disk scheduling",
+        "sstf",
+        "scan",
+        "c-scan",
+        "look",
+        "seek time"
+      ],
+      "estimatedMinutes": 55,
+      "learningObjectives": [
+        "Trace exact cylinder sequences and compute total seek distance cleanly."
+      ]
+    },
+    {
+      "slug": "os-io-protection",
+      "chapter": "os-unit-5",
+      "topic": "I/O & RAID",
+      "name": "DMA, Interrupts & RAID Levels",
+      "d": 2,
+      "prereq": [
+        "os-architecture"
+      ],
+      "related": [],
+      "summary": "Direct Memory Access (DMA) offloads bulk I/O byte transfers from CPU registers; RAID stripes and mirrors data across drives for speed or fault tolerance.",
+      "ideas": [
+        "DMA raises a CPU interrupt ONLY when an entire block/buffer transfer finishes rather than per byte.",
+        "RAID 0 stripes for speed (zero redundancy); RAID 1 mirrors cleanly (50% usable); RAID 5 distributes parity tolerating 1 drive failure cleanly.",
+        "RAID 5 usable capacity across N identical disks is (N - 1) * Disk_Size."
+      ],
+      "formulas": [
+        "RAID 5 usable capacity = (N - 1) * C (tolerates 1 disk failure)",
+        "RAID 1 usable = C (for 2 disks)"
+      ],
+      "intuition": "DMA lets a moving company unload an entire truck directly into your room and ring the doorbell once when finished.",
+      "subs": [
+        "Programmed I/O vs DMA",
+        "Interrupt-driven I/O",
+        "RAID 0, 1, 5, 6 trade-offs"
+      ],
+      "kw": [
+        "dma",
+        "raid",
+        "raid 5",
+        "interrupts",
+        "parity"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Select appropriate RAID levels and compute usable capacity vs fault-tolerance."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "OS-U1-01",
+      "concept": "os-architecture",
+      "d": 1,
+      "type": "mcq",
+      "prompt": "Why does executing an I/O port instruction directly in User Mode fail on modern CPUs?",
+      "options": [
+        {
+          "id": "A",
+          "text": "User processes lack cache memory"
+        },
+        {
+          "id": "B",
+          "text": "Hardware mode bit = 1 causes privileged instructions to trigger a protection trap to Kernel Mode"
+        },
+        {
+          "id": "C",
+          "text": "Only compiled assembly can access files"
+        },
+        {
+          "id": "D",
+          "text": "CPUs disable RAM in user mode"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Privileged hardware instructions execute only when the processor mode bit equals 0 (Kernel Mode).",
+      "hints": [
+        "Check dual-mode protection rules."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Privileged hardware instructions execute only when the processor mode bit equals 0 (Kernel Mode).",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U1-02",
+      "concept": "os-architecture",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "How does a user program legitimately invoke OS kernel services such as `read()` or `open()`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Direct jump to a random kernel address"
+        },
+        {
+          "id": "B",
+          "text": "Executing a trap/syscall instruction that switches hardware safely to Kernel Mode via the interrupt descriptor table"
+        },
+        {
+          "id": "C",
+          "text": "Disabling CPU timers from user code"
+        },
+        {
+          "id": "D",
+          "text": "Writing straight to disk DMA registers"
+        }
+      ],
+      "answer": "B",
+      "explanation": "System calls raise a synchronous software trap entering vetted kernel syscall vector handlers.",
+      "hints": [
+        "Software trap validates syscall arguments safely."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "System calls raise a synchronous software trap entering vetted kernel syscall vector handlers.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U1-03",
+      "concept": "os-architecture",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What distinguishes a Microkernel from a traditional Monolithic Kernel?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Microkernels cannot spawn threads"
+        },
+        {
+          "id": "B",
+          "text": "Microkernels keep only minimal IPC, address space, and scheduling inside kernel mode, moving drivers/FS to user space"
+        },
+        {
+          "id": "C",
+          "text": "Monolithic kernels run everything over HTTP"
+        },
+        {
+          "id": "D",
+          "text": "Microkernels eliminate context switches"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Microkernels isolate drivers and file servers into unprivileged user servers communicating via IPC.",
+      "hints": [
+        "Kernel attack surface size vs IPC messaging overhead."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Microkernels isolate drivers and file servers into unprivileged user servers communicating via IPC.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U1-04",
+      "concept": "os-architecture",
+      "d": 2,
+      "type": "true_false",
+      "prompt": "True or False: Switching from User Mode to Kernel Mode happens automatically on hardware timer interrupts as well as explicit system calls.",
+      "answer": "true",
+      "explanation": "Both synchronous traps (syscalls, divide-by-zero, page faults) and asynchronous hardware interrupts transition the CPU cleanly into Kernel Mode.",
+      "hints": [
+        "How does preemptive scheduling regain CPU control?"
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Recognize all events entering Kernel Mode.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U1-05",
+      "concept": "os-processes-pcb",
+      "d": 1,
+      "type": "mcq",
+      "prompt": "A Running process calls blocking `read()` on a slow disk file. What state does it transition to immediately?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ready"
+        },
+        {
+          "id": "B",
+          "text": "Waiting (Blocked)"
+        },
+        {
+          "id": "C",
+          "text": "New"
+        },
+        {
+          "id": "D",
+          "text": "Terminated"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A process awaiting external I/O completion moves to Waiting/Blocked, NOT Ready, until the I/O interrupt wakes it.",
+      "hints": [
+        "Only preempted or freshly woken processes go to Ready."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "A process awaiting external I/O completion moves to Waiting/Blocked, NOT Ready, until the I/O interrupt wakes it.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U1-06",
+      "concept": "os-processes-pcb",
+      "d": 2,
+      "type": "code_tracing",
+      "prompt": "In C on Linux, how many TOTAL processes exist (including the initial parent) after running three sequential `fork();` statements without errors?\n```c\nfork();\nfork();\nfork();\n```",
+      "answer": "8",
+      "explanation": "Each executed fork() doubles living processes: 1 -> 2 -> 4 -> 8 total processes.",
+      "hints": [
+        "Remember EVERY existing process clones at the next fork()!"
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Count exponential POSIX fork() process creation.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U1-07",
+      "concept": "os-processes-pcb",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What is a Zombie process in Unix/Linux?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A parent that crashed while children keep running"
+        },
+        {
+          "id": "B",
+          "text": "A terminated child whose exit status has not yet been reaped via `wait()` by its parent"
+        },
+        {
+          "id": "C",
+          "text": "A process stuck waiting on RAM swap"
+        },
+        {
+          "id": "D",
+          "text": "An idle kernel daemon"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A zombie remains in the process table holding only its PID and exit code until its parent reads it with wait()/waitpid().",
+      "hints": [
+        "Compare orphaned vs unreaped terminated children."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "A zombie remains in the process table holding only its PID and exit code until its parent reads it with wait()/waitpid().",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U1-08",
+      "concept": "os-processes-pcb",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which component is saved inside a Process Control Block (PCB) during a context switch?",
+      "options": [
+        {
+          "id": "A",
+          "text": "All blocks stored on hard disk"
+        },
+        {
+          "id": "B",
+          "text": "CPU registers, Program Counter, process state, and memory-management pointers"
+        },
+        {
+          "id": "C",
+          "text": "Compiled C source code comments"
+        },
+        {
+          "id": "D",
+          "text": "Keyboard driver binary"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The PCB records execution context needed to resume the process transparently later.",
+      "hints": [
+        "What registers must survive pause/resume?"
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "The PCB records execution context needed to resume the process transparently later.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U1-09",
+      "concept": "os-threads-ipc",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which items are PRIVATE to each thread within the same multi-threaded process?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Heap memory and global variables"
+        },
+        {
+          "id": "B",
+          "text": "Open file descriptors and code segment"
+        },
+        {
+          "id": "C",
+          "text": "Thread stack, CPU register state, and Program Counter"
+        },
+        {
+          "id": "D",
+          "text": "Working directory"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Sibling threads share text, heap, globals, and open FDs, while each needs its own stack and register set.",
+      "hints": [
+        "Local call frames belong to each individual execution thread."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Sibling threads share text, heap, globals, and open FDs, while each needs its own stack and register set.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U1-10",
+      "concept": "os-threads-ipc",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "What major limitation affects pure Many-to-One (user-level only) thread libraries?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Creating threads requires kernel traps"
+        },
+        {
+          "id": "B",
+          "text": "If one user thread makes a blocking syscall, the entire process blocks on the kernel"
+        },
+        {
+          "id": "C",
+          "text": "Stack pointers corrupt globals"
+        },
+        {
+          "id": "D",
+          "text": "Threads cannot share heap"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The kernel sees only 1 schedulable task, so blocking calls stall all sibling user threads and multi-core parallelism is unavailable.",
+      "hints": [
+        "How does a kernel unaware of user threads react to read()?"
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "The kernel sees only 1 schedulable task, so blocking calls stall all sibling user threads and multi-core parallelism is unavailable.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U1-11",
+      "concept": "os-threads-ipc",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Why is POSIX shared-memory IPC typically faster than message queues once established?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data transfers avoid repeated OS kernel copy syscalls after mapping pages cleanly into both processes"
+        },
+        {
+          "id": "B",
+          "text": "Shared memory deletes pointers automatically"
+        },
+        {
+          "id": "C",
+          "text": "It runs only on GPUs"
+        },
+        {
+          "id": "D",
+          "text": "No synchronization is ever needed"
+        }
+      ],
+      "answer": "A",
+      "explanation": "After initial `shm_open`/`mmap`, reads and writes happen at regular user RAM speed without copying messages through the kernel every turn.",
+      "hints": [
+        "Does shared memory require user synchronization? Yes! Does data pass through kernel each write? No!"
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "After initial `shm_open`/`mmap`, reads and writes happen at regular user RAM speed without copying messages through the kernel every turn.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U2-01",
+      "concept": "os-cpu-metrics",
+      "d": 1,
+      "type": "mcq",
+      "prompt": "How is Turnaround Time (TAT) defined for a process?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Burst Time + Context Switch Overhead"
+        },
+        {
+          "id": "B",
+          "text": "Completion Time − Arrival Time"
+        },
+        {
+          "id": "C",
+          "text": "First Run − Completion Time"
+        },
+        {
+          "id": "D",
+          "text": "Arrival Time + Waiting Time only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Turnaround Time measures total wall-clock elapsed time from submission (Arrival) to finished completion.",
+      "hints": [
+        "TAT = CT - AT."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Turnaround Time measures total wall-clock elapsed time from submission (Arrival) to finished completion.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U2-02",
+      "concept": "os-cpu-metrics",
+      "d": 2,
+      "type": "numerical",
+      "prompt": "A process arrives at t = 3 ms, gets its first CPU slice at t = 5 ms, experiences 4 ms waiting later, and finishes at t = 14 ms with a CPU burst of 7 ms. What is its Turnaround Time (in ms)?",
+      "answer": "11",
+      "tol": 0,
+      "unit": "ms",
+      "explanation": "TAT = Completion Time - Arrival Time = 14 - 3 = 11 ms. (Check: WT = TAT - BT = 11 - 7 = 4 ms.)",
+      "hints": [
+        "Ignore intermediate waits: TAT depends solely on Completion and Arrival."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Apply TAT = CT - AT cleanly.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U2-03",
+      "concept": "os-cpu-metrics",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which metric best measures interactive responsiveness in a desktop text editor?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Response Time"
+        },
+        {
+          "id": "B",
+          "text": "Maximum Burst Time"
+        },
+        {
+          "id": "C",
+          "text": "Total I/O queue count"
+        },
+        {
+          "id": "D",
+          "text": "Idle time"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Response Time tracks delay from user event arrival until the first visible reaction/CPU execution begins.",
+      "hints": [
+        "Waiting for full batch finish vs first response."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Response Time tracks delay from user event arrival until the first visible reaction/CPU execution begins.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U2-04",
+      "concept": "os-scheduling-algos",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which scheduling policy achieves the minimum theoretically possible average waiting time for a given set of ready processes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "FCFS"
+        },
+        {
+          "id": "B",
+          "text": "SRTF (Shortest Remaining Time First)"
+        },
+        {
+          "id": "C",
+          "text": "Round Robin with q = 1 ms"
+        },
+        {
+          "id": "D",
+          "text": "Random selection"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Preemptive SRTF (and non-preemptive SJF for fixed ready sets) provably minimizes average waiting time.",
+      "hints": [
+        "Completing short bursts early cuts every following job's wait time."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Preemptive SRTF (and non-preemptive SJF for fixed ready sets) provably minimizes average waiting time.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U2-05",
+      "concept": "os-scheduling-algos",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "Compute AVERAGE Waiting Time (in ms) under non-preemptive SJF for processes: P1(AT=0, BT=7), P2(AT=2, BT=4), P3(AT=4, BT=1), P4(AT=5, BT=4). Answer cleanly (e.g. `4`).",
+      "answer": "4",
+      "tol": 0.01,
+      "unit": "ms",
+      "explanation": "At t=0 only P1 is ready: runs [0..7] -> CT=7, WT=0. At t=7 all P2,P3,P4 ready: P3(BT=1) runs [7..8] -> WT=8-4-1=3; then P2(BT=4, earlier AT) runs [8..12] -> WT=12-2-4=6; then P4 runs [12..16] -> WT=16-5-4=7. Avg WT = (0 + 6 + 3 + 7)/4 = 16/4 = 4 ms.",
+      "hints": [
+        "Careful: at t=0 ONLY P1 has arrived!",
+        "Since SJF is non-preemptive, P1 finishes cleanly at t=7 before picking P3."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Compute exact average wait time on staggered arrival non-preemptive SJF.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U2-06",
+      "concept": "os-scheduling-algos",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What is the 'Convoy Effect' associated with FCFS scheduling?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Multiple short I/O-bound processes get stuck behind one long CPU-bound process, lowering CPU and device utilization"
+        },
+        {
+          "id": "B",
+          "text": "Short jobs overtake long jobs starving them"
+        },
+        {
+          "id": "C",
+          "text": "Timers stop ticking"
+        },
+        {
+          "id": "D",
+          "text": "Processes multiply context switches exponentially"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A single long CPU hog holds the CPU until completion while quick I/O tasks pile up idly behind it.",
+      "hints": [
+        "Think of slow trucks blocking single-lane traffic."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "A single long CPU hog holds the CPU until completion while quick I/O tasks pile up idly behind it.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U2-07",
+      "concept": "os-scheduling-algos",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "How does an OS prevent low-priority tasks from starving indefinitely in strict Priority Scheduling?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Turn priorities negative"
+        },
+        {
+          "id": "B",
+          "text": "Aging — gradually increasing the priority of waiting processes over time"
+        },
+        {
+          "id": "C",
+          "text": "Switch to FCFS permanently"
+        },
+        {
+          "id": "D",
+          "text": "Decrease time quantum to zero"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Aging guarantees every ready process eventually reaches high enough priority to execute.",
+      "hints": [
+        "Ensure wait time boosts priority over long queues."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Aging guarantees every ready process eventually reaches high enough priority to execute.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U3-01",
+      "concept": "os-critical-section",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What are the three mandatory properties of a valid Critical Section solution?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mutual Exclusion, Progress, Bounded Waiting"
+        },
+        {
+          "id": "B",
+          "text": "FIFO, Deadlock, Spinlocks"
+        },
+        {
+          "id": "C",
+          "text": "Atomicity, Buffering, Throttling"
+        },
+        {
+          "id": "D",
+          "text": "Preemption, Paging, Allocation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Only solutions satisfying Mutual Exclusion, Progress (no blocking by outside threads), and Bounded Waiting prevent races and starvation.",
+      "hints": [
+        "Remember safety + liveness + fairness."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Only solutions satisfying Mutual Exclusion, Progress (no blocking by outside threads), and Bounded Waiting prevent races and starvation.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U3-02",
+      "concept": "os-critical-section",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Why is disabling hardware interrupts NOT a safe Mutual Exclusion mechanism for general multi-core user applications?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It disables RAM refresh"
+        },
+        {
+          "id": "B",
+          "text": "Disabling interrupts on Core 0 does not halt threads executing on Core 1, and user code cannot safely disable system interrupts"
+        },
+        {
+          "id": "C",
+          "text": "Compilers disallow interrupts in C"
+        },
+        {
+          "id": "D",
+          "text": "It turns threads into zombie processes"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Other cores keep running concurrently with shared memory, and granting interrupt-disable power to user apps could freeze the entire machine.",
+      "hints": [
+        "Single-core vs SMP multiprocessor kernels."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Other cores keep running concurrently with shared memory, and granting interrupt-disable power to user apps could freeze the entire machine.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U3-03",
+      "concept": "os-critical-section",
+      "d": 2,
+      "type": "true_false",
+      "prompt": "True or False: Under atomic Test-and-Set hardware spinlocks, threads wait without voluntarily releasing the CPU (busy waiting).",
+      "answer": "true",
+      "explanation": "Spinlocks loop checking the lock word atomically until free, which is ideal for microsecond kernel critical sections on multicore machines.",
+      "hints": [
+        "Why is it called a *spin* lock?"
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Distinguish busy-waiting hardware spinlocks from sleeping OS locks.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U3-04",
+      "concept": "os-semaphores-monitors",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "A counting semaphore is initialized to `S = 7`. Then `20` wait(`P`) operations and `15` signal(`V`) operations complete successfully on `S`. What is the final integer value of `S`?",
+      "answer": "2",
+      "tol": 0,
+      "explanation": "Final S = 7 - 20 + 15 = 2.",
+      "hints": [
+        "P decrements by 1; V increments by 1."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Calculate net semaphore value after balanced P/V sequences.",
+      "diag": true,
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U3-05",
+      "concept": "os-semaphores-monitors",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What happens semantically when a thread invokes `cond.wait()` inside a Monitor?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It keeps holding the monitor lock while sleeping forever"
+        },
+        {
+          "id": "B",
+          "text": "It atomically releases the monitor entry lock and suspends on `cond`'s queue until signaled"
+        },
+        {
+          "id": "C",
+          "text": "It resets all local stack frames"
+        },
+        {
+          "id": "D",
+          "text": "It skips mutual exclusion permanently"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Releasing the monitor mutex atomically when waiting lets another thread enter the monitor to fix the condition and call signal().",
+      "hints": [
+        "If the monitor stayed locked, no producer could ever enter to signal!"
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Releasing the monitor mutex atomically when waiting lets another thread enter the monitor to fix the condition and call signal().",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U3-06",
+      "concept": "os-semaphores-monitors",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What ownership rule differentiates a Mutex from a general Binary Semaphore?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A semaphore cannot initialize to 1"
+        },
+        {
+          "id": "B",
+          "text": "A Mutex can only be unlocked by the exact thread that acquired it, whereas any thread may signal a semaphore"
+        },
+        {
+          "id": "C",
+          "text": "Mutexes spin infinitely across processes only"
+        },
+        {
+          "id": "D",
+          "text": "Binary semaphores support 64 bits"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Ownership allows priority-inheritance mitigations inside kernels for Mutexes.",
+      "hints": [
+        "Producer signals consumer's semaphore across threads cleanly; mutexes lock ownership."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Ownership allows priority-inheritance mitigations inside kernels for Mutexes.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U3-07",
+      "concept": "os-classic-sync",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "In Bounded-Buffer Producer-Consumer, what breaks if the Producer executes `wait(mutex)` BEFORE `wait(empty)`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Buffer overflow on the first write"
+        },
+        {
+          "id": "B",
+          "text": "Deadlock occurs once the buffer fills: Producer sleeps holding `mutex`, preventing Consumer from calling `wait(mutex)` to empty a slot"
+        },
+        {
+          "id": "C",
+          "text": "Consumer reads uninitialized zeros only"
+        },
+        {
+          "id": "D",
+          "text": "Throughput doubles cleanly"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Always call `wait(empty)`/`wait(full)` outside `wait(mutex)` so a stalled Producer never locks Consumers out.",
+      "hints": [
+        "Classic lock-order inversion inside bounded buffers."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Always call `wait(empty)`/`wait(full)` outside `wait(mutex)` so a stalled Producer never locks Consumers out.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U3-08",
+      "concept": "os-classic-sync",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "How can Dining Philosophers prevent circular deadlock while still using semaphores?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Give every philosopher a larger table"
+        },
+        {
+          "id": "B",
+          "text": "Have even-numbered philosophers pick left-then-right while odd philosophers pick right-then-left (breaking Circular Wait)"
+        },
+        {
+          "id": "C",
+          "text": "Let philosophers hold forks without eating"
+        },
+        {
+          "id": "D",
+          "text": "Remove all mutexes cleanly"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Asymmetric ordering breaks symmetry and guarantees the circular wait condition never forms.",
+      "hints": [
+        "Think of breaking the symmetry around the cycle."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Asymmetric ordering breaks symmetry and guarantees the circular wait condition never forms.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U3-09",
+      "concept": "os-deadlocks",
+      "d": 2,
+      "type": "multiple_select",
+      "prompt": "Select ALL FOUR Coffman necessary conditions required simultaneously for deadlock:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mutual Exclusion"
+        },
+        {
+          "id": "B",
+          "text": "Hold and Wait"
+        },
+        {
+          "id": "C",
+          "text": "Preemptive Priority Aging"
+        },
+        {
+          "id": "D",
+          "text": "No Preemption & Circular Wait (both combined in deadlock cycles)"
+        }
+      ],
+      "answer": "A,B,D",
+      "explanation": "Deadlock requires Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait simultaneously; Aging cures starvation, not Coffman deadlock.",
+      "hints": [
+        "Which option belongs to CPU starvation rather than resource deadlock?"
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Recall the 4 necessary conditions for deadlock.",
+      "diag": true,
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U3-10",
+      "concept": "os-deadlocks",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Under Banker's Algorithm, if the system enters an UNSAFE state, what does that strictly mean?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deadlock has already occurred on all processes"
+        },
+        {
+          "id": "B",
+          "text": "Deadlock is NOT guaranteed yet, but the OS can no longer guarantee a safe completion order if processes claim their remaining Max"
+        },
+        {
+          "id": "C",
+          "text": "RAM is 100% exhausted"
+        },
+        {
+          "id": "D",
+          "text": "CPU scheduling stopped"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Every deadlocked state is unsafe, though some unsafe states avoid deadlock if processes release early instead of demanding Max.",
+      "hints": [
+        "Unsafe means guarantee of safety is lost, not immediate freeze."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Every deadlocked state is unsafe, though some unsafe states avoid deadlock if processes release early instead of demanding Max.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U3-11",
+      "concept": "os-deadlocks",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "Three processes P0, P1, P2 share 12 identical tape drives. Currently allocated drives are [5, 2, 2] and their Max claims are [10, 4, 9]. What is the `Need` of P2?",
+      "answer": "7",
+      "tol": 0,
+      "explanation": "Need[P2] = Max[P2] - Allocation[P2] = 9 - 2 = 7. Currently Available = 12 - (5+2+2) = 3, allowing P1 (Need=2) to finish cleanly first -> P0 -> P2 (safe!).",
+      "hints": [
+        "Need[i] = Max[i] - Allocation[i]."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Compute Need row in Banker's state verification.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U4-01",
+      "concept": "os-contiguous-paging",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Does standard fixed-size Paging suffer from external fragmentation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Yes, severely after random frees"
+        },
+        {
+          "id": "B",
+          "text": "No — any free physical frame fits any logical page cleanly"
+        },
+        {
+          "id": "C",
+          "text": "Only when TLB misses happen"
+        },
+        {
+          "id": "D",
+          "text": "Only on 32-bit CPUs"
+        }
+      ],
+      "answer": "B",
+      "explanation": "All frames and pages share identical power-of-2 size, completely eliminating external holes between allocations (leaving small internal fragmentation in the final frame).",
+      "hints": [
+        "Can any free frame hold any logical page?"
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "All frames and pages share identical power-of-2 size, completely eliminating external holes between allocations (leaving small internal frag",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U4-02",
+      "concept": "os-contiguous-paging",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "A system has TLB lookup time `10 ns`, main RAM access `100 ns`, and TLB hit ratio `90%` (`0.9`). What is the Effective Memory Access Time (in ns)?",
+      "answer": "120",
+      "tol": 0.1,
+      "unit": "ns",
+      "explanation": "EMAT = 0.9*(10 + 100) + 0.1*(10 + 100 + 100) = 0.9*110 + 0.1*210 = 99 + 21 = 120 ns.",
+      "hints": [
+        "On TLB miss: 10ns TLB + 100ns page table in RAM + 100ns data access."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Compute TLB Effective Memory Access Time.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U4-03",
+      "concept": "os-contiguous-paging",
+      "d": 2,
+      "type": "numerical",
+      "prompt": "A virtual address is 32 bits wide and the page size is `4 KB` (`4096` bytes). How many bits represent the Page Offset?",
+      "answer": "12",
+      "tol": 0,
+      "unit": "bits",
+      "explanation": "4 KB = 4096 = 2^12 bytes, so the lower 12 bits specify the offset inside the page (leaving 20 bits for page number).",
+      "hints": [
+        "Offset bits = log2(page size in bytes)."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Split virtual addresses into page number vs offset bits.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U4-04",
+      "concept": "os-page-tables",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "What property makes an Inverted Page Table dramatically smaller on multi-process 64-bit servers?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It keeps one global entry per PHYSICAL frame instead of per virtual page per process"
+        },
+        {
+          "id": "B",
+          "text": "It compresses addresses using Huffman codes"
+        },
+        {
+          "id": "C",
+          "text": "It drops page offset bits cleanly"
+        },
+        {
+          "id": "D",
+          "text": "It restricts processes to 1 page"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Physical RAM frame counts are far smaller than $N \\times 2^{52}$ virtual spaces, bounding table memory strictly to RAM size.",
+      "hints": [
+        "Entries track physical frames globally rather than virtual addresses per process."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Physical RAM frame counts are far smaller than $N \\times 2^{52}$ virtual spaces, bounding table memory strictly to RAM size.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U4-05",
+      "concept": "os-page-tables",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "How do ASIDs (Address Space Identifiers) inside TLB entries improve context-switch performance?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They avoid flushing all cached TLB translations whenever switching processes"
+        },
+        {
+          "id": "B",
+          "text": "They double RAM clock speed"
+        },
+        {
+          "id": "C",
+          "text": "They allow skipping Kernel Mode"
+        },
+        {
+          "id": "D",
+          "text": "They turn inverted tables into contiguous ones"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Tagging TLB lines with each process's ASID prevents sibling processes from matching another process's virtual address while preserving warm TLB hits.",
+      "hints": [
+        "Why wouldn't flushing the TLB be necessary with ASID tags?"
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Tagging TLB lines with each process's ASID prevents sibling processes from matching another process's virtual address while preserving warm ",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U4-06",
+      "concept": "os-page-tables",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "What is the performance trade-off of deep 4-level hierarchical page tables when a TLB miss occurs?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Up to 4 sequential page-table RAM reads are required before reading the target data word (without page-walk caches)"
+        },
+        {
+          "id": "B",
+          "text": "Zero external fragmentation occurs only in 1-level tables"
+        },
+        {
+          "id": "C",
+          "text": "Inverted lookups fail entirely"
+        },
+        {
+          "id": "D",
+          "text": "Pages shrink to 1 byte"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Walking each radix level costs an extra memory reference on TLB misses unless intermediate walk caches accelerate it.",
+      "hints": [
+        "Walk depth adds memory accesses on TLB misses."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Walking each radix level costs an extra memory reference on TLB misses unless intermediate walk caches accelerate it.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U4-07",
+      "concept": "os-virtual-memory",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Why does `fork()` scale nearly instantaneously on Linux/BSD using Copy-on-Write (CoW)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It skips copying physical data frames at `fork()`, sharing read-only parent pages and duplicating only frames actually modified later"
+        },
+        {
+          "id": "B",
+          "text": "It deletes the child's stack"
+        },
+        {
+          "id": "C",
+          "text": "It keeps child processes permanently in Waiting state"
+        },
+        {
+          "id": "D",
+          "text": "It shares CPU registers"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Wait-free sharing read-only until write faults saves copying megabytes of RAM before `exec()`.",
+      "hints": [
+        "Copy happens lazily on write protection traps."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Wait-free sharing read-only until write faults saves copying megabytes of RAM before `exec()`.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U4-08",
+      "concept": "os-virtual-memory",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "When accessing a virtual page whose Valid-Invalid bit is Invalid (`disk swap`), who catches the trap and brings the page into RAM?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The compiler linker"
+        },
+        {
+          "id": "B",
+          "text": "The OS Kernel Page Fault Handler via interrupt/trap"
+        },
+        {
+          "id": "C",
+          "text": "User thread user-mode helper"
+        },
+        {
+          "id": "D",
+          "text": "The BIOS CMOS chip"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Hardware traps on Invalid page-table entries to the OS kernel page-fault handler, which loads the missing page, updates the table to Valid, and restarts the instruction.",
+      "hints": [
+        "MMU traps to kernel on missing Valid bit."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Hardware traps on Invalid page-table entries to the OS kernel page-fault handler, which loads the missing page, updates the table to Valid, ",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U4-09",
+      "concept": "os-page-replacement",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "Count the total PAGE FAULTS for the reference string `7, 0, 1, 2, 0, 3, 0, 4, 2, 3` using **3 RAM frames** (initially empty) under **FIFO** replacement.",
+      "answer": "9",
+      "tol": 0,
+      "explanation": "Trace FIFO (oldest evicted): 7[miss], 0[miss], 1[miss], 2(evicts 7)[miss], 0[hit], 3(evicts 0)[miss], 0(evicts 1)[miss], 4(evicts 2)[miss], 2(evicts 3)[miss], 3(evicts 0)[miss]. Total hits=1 (at second '0'), total faults=9!",
+      "hints": [
+        "Carefully evict oldest inserted frame cleanly step by step.",
+        "Track FIFO queue of size 3 at each of the 10 references."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Trace exact FIFO page fault counts.",
+      "diag": true,
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U4-10",
+      "concept": "os-page-replacement",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which replacement policy suffers from Belady's Anomaly (more frames causing more page faults)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "LRU"
+        },
+        {
+          "id": "B",
+          "text": "Optimal (OPT)"
+        },
+        {
+          "id": "C",
+          "text": "FIFO"
+        },
+        {
+          "id": "D",
+          "text": "Stack Clock"
+        }
+      ],
+      "answer": "C",
+      "explanation": "FIFO does not satisfy the stack inclusion property and can exhibit more faults with 4 frames than with 3 on certain strings (e.g., 1,2,3,4,1,2,5,1,2,3,4,5).",
+      "hints": [
+        "Non-stack algorithms fail inclusion."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "FIFO does not satisfy the stack inclusion property and can exhibit more faults with 4 frames than with 3 on certain strings (e.g., 1,2,3,4,1",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U4-11",
+      "concept": "os-page-replacement",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "What root symptom indicates a system has entered Thrashing?",
+      "options": [
+        {
+          "id": "A",
+          "text": "High CPU utilization with zero disk activity"
+        },
+        {
+          "id": "B",
+          "text": "Excessive paging I/O causing CPU utilization to plummet because working sets exceed allocated RAM frames"
+        },
+        {
+          "id": "C",
+          "text": "Page tables dropping to zero bytes"
+        },
+        {
+          "id": "D",
+          "text": "Disk heads parking cleanly"
+        }
+      ],
+      "answer": "B",
+      "explanation": "During thrashing, processes swap pages continuously so ready queues empty onto the swap device, collapsing useful CPU throughput.",
+      "hints": [
+        "Swapping exceeds computing; fixed by working-set / PFF throttling."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "During thrashing, processes swap pages continuously so ready queues empty onto the swap device, collapsing useful CPU throughput.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U5-01",
+      "concept": "os-file-systems",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which disk allocation strategy gives optimal direct/random-access read speed for static read-only files yet suffers external fragmentation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Linked List Allocation"
+        },
+        {
+          "id": "B",
+          "text": "Contiguous Allocation"
+        },
+        {
+          "id": "C",
+          "text": "Triple Indirect Inode"
+        },
+        {
+          "id": "D",
+          "text": "Log-Structured FAT"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Contiguous extent `start + offset` finds any byte in O(1) seek calculations, though fragmentation restricts file growth.",
+      "hints": [
+        "Calculate block offset directly: base + block_idx."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Contiguous extent `start + offset` finds any byte in O(1) seek calculations, though fragmentation restricts file growth.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U5-02",
+      "concept": "os-file-systems",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "A Unix inode has 10 direct pointers and 1 single-indirect pointer. Disk block size is `1024 bytes` and each block address is `4 bytes`. What is the maximum number of data blocks this inode can address (excluding double/triple indirect)?",
+      "answer": "266",
+      "tol": 0,
+      "explanation": "Pointers per block = 1024 / 4 = 256. Total blocks = 10 (direct) + 256 (single indirect) = 266 blocks.",
+      "hints": [
+        "Indirect pointers inside 1 block = 1024 / 4."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Compute Unix inode addressable block limits.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U5-03",
+      "concept": "os-file-systems",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Deleting a file's original name when another HARD link points to the same inode results in:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Immediate data loss for both names"
+        },
+        {
+          "id": "B",
+          "text": "Link count decrements cleanly; data stays intact until the last hard link count hits zero and all open FDs close"
+        },
+        {
+          "id": "C",
+          "text": "Conversion into a broken symlink automatically"
+        },
+        {
+          "id": "D",
+          "text": "Formatting the partition"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Hard links reference the exact inode directly (`st_nlink`), keeping disk blocks alive until nlink reaches 0.",
+      "hints": [
+        "Inode reference count controls deallocation."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Hard links reference the exact inode directly (`st_nlink`), keeping disk blocks alive until nlink reaches 0.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U5-04",
+      "concept": "os-disk-scheduling",
+      "d": 2,
+      "type": "numerical",
+      "prompt": "A disk queue has requests at cylinders `[98, 183, 37, 122, 14, 124, 65, 67]` with the arm starting at cylinder `53`. Using **FCFS**, what is the TOTAL head movement in cylinders?",
+      "answer": "640",
+      "tol": 0,
+      "explanation": "|53-98|+|98-183|+|183-37|+|37-122|+|122-14|+|14-124|+|124-65|+|65-67| = 45+85+146+85+108+110+59+2 = 640 cylinders.",
+      "hints": [
+        "Sum absolute cylinder jumps strictly in arrival order starting at 53."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Compute exact FCFS seek cylinder total.",
+      "diag": true,
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U5-05",
+      "concept": "os-disk-scheduling",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "How does C-SCAN behave differently from SCAN once the disk head reaches the upper cylinder boundary?",
+      "options": [
+        {
+          "id": "A",
+          "text": "C-SCAN sweeps backward servicing every pending cylinder immediately"
+        },
+        {
+          "id": "B",
+          "text": "C-SCAN returns immediately to cylinder 0 without servicing requests during return, yielding more uniform wait times"
+        },
+        {
+          "id": "C",
+          "text": "C-SCAN locks at the outer edge permanently"
+        },
+        {
+          "id": "D",
+          "text": "C-SCAN behaves like FCFS"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Circular SCAN treats disk cylinders like a wraparound ring sweeping strictly in one direction.",
+      "hints": [
+        "Uniform wait across middle vs edge tracks."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Circular SCAN treats disk cylinders like a wraparound ring sweeping strictly in one direction.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U5-06",
+      "concept": "os-disk-scheduling",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which scheduling policy picks the closest queued cylinder next, minimizing average seek locally at the risk of starving distant edge requests?",
+      "options": [
+        {
+          "id": "A",
+          "text": "FCFS"
+        },
+        {
+          "id": "B",
+          "text": "SSTF (Shortest Seek Time First)"
+        },
+        {
+          "id": "C",
+          "text": "Round Robin"
+        },
+        {
+          "id": "D",
+          "text": "Random Queue"
+        }
+      ],
+      "answer": "B",
+      "explanation": "SSTF acts greedily by nearest track distance; distant inner/outer tracks can starve if central requests arrive continuously.",
+      "hints": [
+        "Greedy nearest-track heuristic."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "SSTF acts greedily by nearest track distance; distant inner/outer tracks can starve if central requests arrive continuously.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U5-07",
+      "concept": "os-io-protection",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Why does Direct Memory Access (DMA) cut CPU I/O overhead drastically compared to Programmed I/O?",
+      "options": [
+        {
+          "id": "A",
+          "text": "DMA transfers entire memory blocks cleanly between device controller and RAM, interrupting the CPU once per block instead of every byte"
+        },
+        {
+          "id": "B",
+          "text": "DMA deletes disk sectors"
+        },
+        {
+          "id": "C",
+          "text": "DMA bypasses RAM completely"
+        },
+        {
+          "id": "D",
+          "text": "DMA forces user threads into spinlocks"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The DMA controller steals bus cycles autonomously and raises a single completion interrupt at transfer end.",
+      "hints": [
+        "Once per block vs once per word."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "The DMA controller steals bus cycles autonomously and raises a single completion interrupt at transfer end.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "OS-U5-08",
+      "concept": "os-io-protection",
+      "d": 2,
+      "type": "numerical",
+      "prompt": "You build a **RAID 5** array out of **5** identical `2 TB` hard drives. How many **TB** of usable storage capacity remain after distributed parity?",
+      "answer": "8",
+      "tol": 0,
+      "unit": "TB",
+      "explanation": "RAID 5 usable capacity = (N - 1) * C = (5 - 1) * 2 TB = 8 TB, tolerating any single disk failure.",
+      "hints": [
+        "RAID 5 consumes 1 drive worth of distributed parity across N drives."
+      ],
+      "mis": [],
+      "dm": {},
+      "obj": "Compute RAID 5 usable storage space.",
+      "provenance": "original-exam-style"
+    }
+  ],
+  "misconceptions": [
+    {
+      "code": "M-OS-FORK-COUNT",
+      "concept": "os-processes-pcb",
+      "name": "Adding fork counts linearly instead of exponentially",
+      "description": "Assuming n fork() calls spawn n+1 processes instead of 2^n total.",
+      "triggers": [
+        "linear",
+        "n \\+ 1",
+        "4 processes"
+      ],
+      "severity": 2,
+      "base": 0.85,
+      "correct": "Remember BOTH parent and every already-created child execute subsequent `fork()` calls, doubling total count on each line (`2^n`).",
+      "steps": [
+        "Draw a binary process tree level by level for each fork()."
+      ],
+      "related": [
+        "OS-U1-06"
+      ]
+    },
+    {
+      "code": "M-OS-DEADLOCK-THREAD",
+      "concept": "os-threads-ipc",
+      "name": "Assuming threads share stacks",
+      "description": "Believing sibling threads inside a process share the call stack as well as heap.",
+      "triggers": [
+        "share stack",
+        "common stack"
+      ],
+      "severity": 2,
+      "base": 0.85,
+      "correct": "Threads share Code/Text, Data/Heap, and open FDs, while each thread keeps a private Stack, Registers, and PC.",
+      "steps": [
+        "Ask: can two functions run concurrently inside one thread stack? No — each thread needs its own frames."
+      ],
+      "related": [
+        "OS-U1-09"
+      ]
+    },
+    {
+      "code": "M-OS-BELADY",
+      "concept": "os-page-replacement",
+      "name": "Assuming LRU suffers Belady's anomaly",
+      "description": "Confusing FIFO's non-stack behavior with stack-based algorithms like LRU and Optimal.",
+      "triggers": [
+        "lru.*belady",
+        "all policies.*anomaly"
+      ],
+      "severity": 2,
+      "base": 0.85,
+      "correct": "FIFO suffers Belady's anomaly; LRU and Optimal are stack algorithms satisfying inclusion and never exhibit it.",
+      "steps": [
+        "Check whether M(k) frames always stays a subset of M(k+1) frames."
+      ],
+      "related": [
+        "OS-U4-10"
+      ]
+    }
+  ],
+  "exam": {
+    "title": "Operating Systems Mock Exam",
+    "durationMinutes": 60,
+    "questionCount": 25,
+    "distribution": {
+      "1": 0.2,
+      "2": 0.45,
+      "3": 0.35,
+      "4": 0
+    },
+    "negativeMarking": 0.25,
+    "partialMarking": true
+  },
+  "notes": [
+    {
+      "concept": "os-architecture",
+      "title": "Unit 1 · Dual-Mode Protection & System Calls",
+      "markdown": "# User vs Kernel Mode\n\n- **Mode Bit = 1 (User):** Safe arithmetic, user RAM.\n- **Mode Bit = 0 (Kernel):** Privileged I/O, interrupt vector updates, MMU page table bases.\n- Traps, exceptions, and hardware interrupts are the **only** valid gates into Kernel Mode."
+    },
+    {
+      "concept": "os-processes-pcb",
+      "title": "Unit 1 · Process Lifecycle & `fork()` Trees",
+      "markdown": "# Process States & PCB\n\n- **Running $\\to$ Waiting (Blocked):** Triggered only by blocking I/O or sleep/wait.\n- **Waiting $\\to$ Ready:** I/O completes (never jumps straight to Running unless immediately preempting).\n- $n$ unconditional `fork()` calls create $2^n - 1$ new children ($2^n$ total processes)."
+    },
+    {
+      "concept": "os-threads-ipc",
+      "title": "Unit 1 · Thread Sharing Model",
+      "markdown": "# Shared vs Thread-Private State\n\n| Shared Process-Wide | Private Per Thread |\n|---|---|\n| Text (Code), Heap, Globals | Program Counter |\n| Open File Descriptors | CPU Registers & Call Stack |"
+    },
+    {
+      "concept": "os-cpu-metrics",
+      "title": "Unit 2 · CPU Scheduling Formulas",
+      "markdown": "# Key Metrics\n\n- $\\text{Turnaround Time (TAT)} = \\text{Completion} - \\text{Arrival}$\n- $\\text{Waiting Time (WT)} = \\text{TAT} - \\text{Burst}$\n- $\\text{Response Time (RT)} = \\text{First Dispatch} - \\text{Arrival}$"
+    },
+    {
+      "concept": "os-scheduling-algos",
+      "title": "Unit 2 · Scheduling Trade-offs & Aging",
+      "markdown": "# Algorithms Summary\n\n- **FCFS:** Non-preemptive, simple, prone to **Convoy Effect**.\n- **SJF / SRTF:** Provably minimal average waiting time; requires burst prediction.\n- **Round Robin:** Interactive time quantum $q$; small $q$ increases context switches.\n- **Priority + Aging:** Gradually elevates waiting priority to cure starvation."
+    },
+    {
+      "concept": "os-critical-section",
+      "title": "Unit 3 · Critical Section Requirements & Peterson's",
+      "markdown": "# Critical Section Criteria\n\n1. **Mutual Exclusion** (at most one thread inside at once).\n2. **Progress** (idle entry decision cannot be delayed indefinitely).\n3. **Bounded Waiting** (finite bound on others entering before a waiting thread)."
+    },
+    {
+      "concept": "os-semaphores-monitors",
+      "title": "Unit 3 · Semaphores, Mutexes & Monitors",
+      "markdown": "# Synchronization Primitives\n\n- **Counting Semaphore:** Atomic `wait(P)` decrements; `signal(V)` increments.\n- **Mutex:** Enforces **ownership** (only locker unlocks).\n- **Monitor:** Encapsulates shared state + implicit entry mutex + condition queues."
+    },
+    {
+      "concept": "os-classic-sync",
+      "title": "Unit 3 · Safe Lock Ordering in Bounded Buffers",
+      "markdown": "# Producer-Consumer Invariant\n\n```c\nwait(empty); // check space BEFORE mutex\nwait(mutex);\npush(item);\nsignal(mutex);\nsignal(full);\n```\nSwapping `wait(empty)` and `wait(mutex)` risks sleeping inside `mutex` -> **deadlock**!"
+    },
+    {
+      "concept": "os-deadlocks",
+      "title": "Unit 3 · Coffman Conditions & Banker's Algorithm",
+      "markdown": "# Deadlock Conditions & Safety\n\n- Four necessary Coffman conditions: **Mutual Exclusion**, **Hold & Wait**, **No Preemption**, **Circular Wait**.\n- **Banker's:** Compute $\\text{Need}[i] = \\text{Max}[i] - \\text{Alloc}[i]$ and iteratively finish any process with $\\text{Need}[i] \\le \\text{Work}$."
+    },
+    {
+      "concept": "os-contiguous-paging",
+      "title": "Unit 4 · Paging Splits & TLB Latency",
+      "markdown": "# Address Split & TLB Formula\n\n- Offset width: $d = \\log_2(\\text{Page Size})$.\n- Page table frames need zero contiguous disk blocks (zero external fragmentation).\n$$\\text{EMAT} = \\alpha(t_{\\text{TLB}} + m) + (1 - \\alpha)(t_{\\text{TLB}} + 2m)$$"
+    },
+    {
+      "concept": "os-page-tables",
+      "title": "Unit 4 · Scaling Page Tables to 64-Bit Spaces",
+      "markdown": "# Hierarchical & Inverted Tables\n\n- **Multi-level Radix Trees:** Skip unmapped virtual subtrees.\n- **Inverted Page Table:** One entry per physical RAM frame globally.\n- **ASIDs:** Preserve multi-process TLB entries across context switches."
+    },
+    {
+      "concept": "os-virtual-memory",
+      "title": "Unit 4 · Demand Paging & Copy-on-Write",
+      "markdown": "# Demand Paging EAT\n\n$$\\text{EAT} = (1 - p)\\cdot \\text{ma} + p \\cdot \\text{Page Fault Time}$$\n**Copy-on-Write:** Parent and child share frames read-only upon `fork()` until a write triggers page cloning."
+    },
+    {
+      "concept": "os-page-replacement",
+      "title": "Unit 4 · FIFO, LRU, Optimal & Thrashing",
+      "markdown": "# Page Replacement & Stack Inclusion\n\n- **FIFO:** May trigger **Belady's Anomaly** (more frames = more faults).\n- **LRU & Optimal:** Satisfy inclusion property -> immune to Belady's anomaly.\n- **Thrashing:** Total working sets > physical RAM -> cure by suspending processes or allocating frames cleanly."
+    },
+    {
+      "concept": "os-file-systems",
+      "title": "Unit 5 · Unix Inodes & File Allocation",
+      "markdown": "# Unix Inode Addressing\n\nIf block size $= B$ and address size $= P$, each indirect block holds $k = B/P$ pointers:\n$$\\text{Max Data Blocks} = \\text{Direct} + k + k^2 + k^3$$"
+    },
+    {
+      "concept": "os-disk-scheduling",
+      "title": "Unit 5 · Disk Seek Optimization",
+      "markdown": "# Seek Policies\n\n- **FCFS:** Fair, large arm swings.\n- **SSTF:** Minimum local jump, risks edge starvation.\n- **SCAN (Elevator):** Sweeps end-to-end cleanly.\n- **C-SCAN:** Express return prevents middle tracks getting twice the visits."
+    },
+    {
+      "concept": "os-io-protection",
+      "title": "Unit 5 · DMA Transfers & RAID Parity",
+      "markdown": "# DMA & RAID Summary\n\n- **DMA:** Transfers whole buffers straight to RAM, raising 1 interrupt at completion.\n- **RAID 0:** Pure striping (fast, 0 redundancy).\n- **RAID 1:** Mirroring (50% usable).\n- **RAID 5:** Distributed single parity ($(N-1)C$ usable, tolerates 1 disk failure)."
+    }
+  ],
+  "links": [
+    {
+      "concept": "os-processes-pcb",
+      "title": "OSTEP Free Textbook (Arpaci-Dusseau) — Processes & Concurrency",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    },
+    {
+      "concept": "os-semaphores-monitors",
+      "title": "Linux man7 — pthreads & POSIX synchronization",
+      "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "os-architecture",
+      "cardType": "definition",
+      "front": "How does a user program enter Kernel Mode safely?",
+      "back": "Via a hardware trap / system call vector (or external hardware interrupt), switching the hardware mode bit cleanly to Kernel (0).",
+      "hint": "Restricted gate"
+    },
+    {
+      "concept": "os-processes-pcb",
+      "cardType": "formula",
+      "front": "Process count after n sequential fork() calls",
+      "back": "2^n total processes (2^n - 1 children plus original parent).",
+      "hint": "Doubles each step"
+    },
+    {
+      "concept": "os-threads-ipc",
+      "cardType": "conceptual",
+      "front": "What does every thread own privately within a process?",
+      "back": "Its own Call Stack, CPU Registers, and Program Counter (while sharing Heap, Text/Code, and Open FDs).",
+      "hint": "Call frames cannot collide"
+    },
+    {
+      "concept": "os-cpu-metrics",
+      "cardType": "formula",
+      "front": "Turnaround Time (TAT) & Waiting Time (WT)",
+      "back": "TAT = Completion - Arrival; WT = TAT - Burst Time.",
+      "hint": "Wall-clock total vs ready-queue wait"
+    },
+    {
+      "concept": "os-scheduling-algos",
+      "cardType": "viva",
+      "front": "Why does FCFS experience the Convoy Effect?",
+      "back": "One long CPU-bound process holds the processor until finished while many short I/O-bound processes queue idly behind it.",
+      "hint": "Single slow job delays everyone"
+    },
+    {
+      "concept": "os-deadlocks",
+      "cardType": "conceptual",
+      "front": "List the 4 Coffman conditions necessary for deadlock.",
+      "back": "Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait.",
+      "hint": "Break any one to prevent deadlock"
+    },
+    {
+      "concept": "os-contiguous-paging",
+      "cardType": "formula",
+      "front": "TLB Effective Memory Access Time (EMAT)",
+      "back": "alpha*(t_tlb + m) + (1 - alpha)*(t_tlb + 2*m) for hit ratio alpha.",
+      "hint": "Miss fetches page table AND data in RAM"
+    },
+    {
+      "concept": "os-page-replacement",
+      "cardType": "viva",
+      "front": "Which policy suffers Belady's Anomaly and why doesn't LRU?",
+      "back": "FIFO suffers Belady's Anomaly because it violates stack inclusion; LRU & Optimal guarantee more frames never increase faults.",
+      "hint": "Inclusion property"
+    },
+    {
+      "concept": "os-file-systems",
+      "cardType": "formula",
+      "front": "Unix Inode indirect block capacity",
+      "back": "k = BlockSize / PointerSize; Single indirect adds k blocks, Double adds k^2, Triple adds k^3.",
+      "hint": "Fanout power"
+    },
+    {
+      "concept": "os-io-protection",
+      "cardType": "formula",
+      "front": "RAID 5 usable capacity across N disks of size C",
+      "back": "(N - 1) * C, tolerating 1 drive failure cleanly via distributed parity.",
+      "hint": "One disk equivalent for parity"
+    }
+  ]
+}

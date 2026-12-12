@@ -21,3 +21,8 @@ coverage/
 
 # local Mentiq data (your learner profile and progress)
 data/
+test-results/
+playwright-report/
+dist-desktop/
+public/ocr/
+public/pdf.worker.min.mjs

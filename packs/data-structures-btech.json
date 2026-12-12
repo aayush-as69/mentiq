@@ -50,6 +50,82 @@
  ],
  "concepts": [
   {
+   "slug": "ds-adt",
+   "chapter": "ds-unit-1",
+   "topic": "Foundations",
+   "name": "Abstract Data Types (ADTs)",
+   "d": 1,
+   "prereq": [],
+   "related": [
+    "ds-arrays",
+    "ds-linked-lists",
+    "ds-stacks",
+    "ds-queues"
+   ],
+   "summary": "An Abstract Data Type (ADT) specifies what operations a data structure supports and what rules they obey, independent of how memory or algorithms implement them.",
+   "ideas": [
+    "An ADT defines the logical interface (operations + preconditions/postconditions), hiding representation details.",
+    "A concrete data structure (array, linked list) implements an ADT with specific time/space trade-offs.",
+    "Examples: List ADT, Stack ADT (LIFO), Queue ADT (FIFO), Priority Queue ADT, Map/Dictionary ADT."
+   ],
+   "formulas": [
+    "ADT = Domain of values + Set of operations + Behavioral axioms"
+   ],
+   "intuition": "Think of an ADT as the specification of a TV remote (what buttons exist and what they do), while the concrete data structure is the circuit board inside.",
+   "subs": [
+    "Interface vs implementation",
+    "List, Stack, Queue, Map ADTs",
+    "Representation independence"
+   ],
+   "kw": [
+    "adt",
+    "abstract data type",
+    "encapsulation",
+    "interface",
+    "implementation",
+    "data abstraction"
+   ]
+  },
+  {
+   "slug": "ds-strings",
+   "chapter": "ds-unit-1",
+   "topic": "Strings",
+   "name": "Strings and Pattern Matching",
+   "d": 2,
+   "prereq": [
+    "ds-arrays"
+   ],
+   "related": [
+    "ds-complexity",
+    "ds-hashing"
+   ],
+   "summary": "Strings are character sequences stored in contiguous memory (null-terminated char arrays in C, immutable objects in Python). Efficient pattern matching (KMP, Rabin-Karp) avoids re-scanning characters.",
+   "ideas": [
+    "In C, a string of length n requires n + 1 bytes because of the terminating '\\0' character.",
+    "Naive substring matching takes O(n · m) worst-case time; KMP preprocesses a prefix table (LPS) to run in O(n + m).",
+    "Repeated string concatenation inside a loop with immutable strings takes O(k²) total time unless buffered."
+   ],
+   "formulas": [
+    "Naive pattern search: O(n · m) worst-case",
+    "KMP (Knuth-Morris-Pratt): O(n + m) time, O(m) auxiliary space"
+   ],
+   "intuition": "When a mismatch occurs in KMP, the Longest Prefix Suffix (LPS) array tells you how far to shift the pattern without moving the text pointer backwards.",
+   "subs": [
+    "Null-terminated vs length-prefixed strings",
+    "Immutable string concatenation trap",
+    "Naive vs KMP matching"
+   ],
+   "kw": [
+    "string",
+    "strings",
+    "kmp",
+    "pattern matching",
+    "null terminator",
+    "substring",
+    "lps"
+   ]
+  },
+  {
    "slug": "ds-complexity",
    "chapter": "ds-unit-1",
    "topic": "Analysis",
@@ -3420,6 +3496,126 @@
    "sub": "Priority queues",
    "obj": "State delete-max complexity",
    "secs": 46
+  },
+  {
+   "code": "DS-ADT-01",
+   "concept": "ds-adt",
+   "d": 1,
+   "type": "conceptual",
+   "diag": true,
+   "prompt": "Which statement best distinguishes an Abstract Data Type (ADT) from a concrete data structure?",
+   "options": [
+    {
+     "id": "A",
+     "text": "An ADT defines supported operations and behaviour; a data structure chooses the memory layout and algorithms to implement them."
+    },
+    {
+     "id": "B",
+     "text": "An ADT can only be implemented using pointers, whereas a data structure uses arrays."
+    },
+    {
+     "id": "C",
+     "text": "An ADT always runs in O(1) time regardless of implementation."
+    },
+    {
+     "id": "D",
+     "text": "An ADT is a feature exclusive to C++, not C or Python."
+    }
+   ],
+   "answer": "A",
+   "explanation": "An ADT separates the logical contract (what operations exist and how they behave) from the concrete storage layout (e.g., array vs linked nodes implementing a Stack ADT).",
+   "hints": [
+    "Think about interface vs implementation.",
+    "Can both an array and a linked list implement the same Stack ADT?"
+   ],
+   "obj": "Distinguish logical ADT specification from concrete data-structure representation."
+  },
+  {
+   "code": "DS-ADT-02",
+   "concept": "ds-adt",
+   "d": 2,
+   "type": "mcq",
+   "prompt": "Which pair correctly separates an ADT from two concrete implementations of it?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Priority Queue (ADT) -> Binary Heap or Sorted Array (implementations)"
+    },
+    {
+     "id": "B",
+     "text": "Array (ADT) -> Stack or Queue (implementations)"
+    },
+    {
+     "id": "C",
+     "text": "Pointer (ADT) -> Integer or Float (implementations)"
+    },
+    {
+     "id": "D",
+     "text": "Bubble Sort (ADT) -> Quick Sort or Merge Sort (implementations)"
+    }
+   ],
+   "answer": "A",
+   "explanation": "A Priority Queue is an ADT (insert, extract-max/min); a binary heap or sorted array are concrete implementations with different time complexities.",
+   "obj": "Identify valid ADT-to-implementation pairs."
+  },
+  {
+   "code": "DS-STR-01",
+   "concept": "ds-strings",
+   "d": 1,
+   "type": "numerical",
+   "diag": true,
+   "prompt": "In C, how many bytes are required to store the string literal \"MENTIQ\" using standard ASCII encoding (1 byte per char) including the null terminator?",
+   "answer": "7",
+   "tol": 0,
+   "unit": "bytes",
+   "explanation": "\"MENTIQ\" has 6 characters plus 1 byte for the terminating '\\0' null byte, making 7 bytes total.",
+   "hints": [
+    "Count each letter in MENTIQ.",
+    "Remember C strings end with '\\0'."
+   ],
+   "obj": "Account for null-termination overhead in C character arrays."
+  },
+  {
+   "code": "DS-STR-02",
+   "concept": "ds-strings",
+   "d": 2,
+   "type": "algorithm_analysis",
+   "prompt": "What is the worst-case time complexity of the Knuth-Morris-Pratt (KMP) substring search algorithm for a text of length n and pattern of length m?",
+   "answer": "O(n+m)",
+   "explanation": "KMP builds the prefix/LPS table in O(m) time and scans the text without backtracking in O(n) time, giving O(n + m) overall.",
+   "hints": [
+    "Does the text pointer ever move backwards in KMP?",
+    "Combine preprocessing time O(m) with search time O(n)."
+   ],
+   "obj": "State the worst-case asymptotic time complexity of KMP pattern matching."
+  },
+  {
+   "code": "DS-STR-03",
+   "concept": "ds-strings",
+   "d": 3,
+   "type": "code_tracing",
+   "prompt": "In Python, what is the time complexity of building a string of length n by executing `s = ''; for c in chars: s += c` inside a loop of n single-character appends (assuming no special optimization)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(n²)"
+    },
+    {
+     "id": "B",
+     "text": "O(n)"
+    },
+    {
+     "id": "C",
+     "text": "O(log n)"
+    },
+    {
+     "id": "D",
+     "text": "O(1)"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Because strings are immutable, creating a new copy of size 1 + 2 + ... + n costs n(n + 1)/2 = O(n²). Using `''.join(chars)` reduces this to O(n).",
+   "obj": "Analyze complexity implications of immutable string concatenation."
   }
  ],
  "misconceptions": [
@@ -3798,6 +3994,16 @@
    "concept": "ds-heaps",
    "title": "Heaps and priority queues",
    "markdown": "## Heap property\nMax-heap: every parent ≥ its children. A heap is a complete binary tree, stored in an array. It is **not** sorted.\n\n## Array indices\n- Root at 1: children of i are 2i and 2i + 1, parent is ⌊i/2⌋.\n- Root at 0: children are 2i + 1 and 2i + 2, parent is ⌊(i − 1)/2⌋.\n\n## Costs\n- Insert (sift up): O(log n)\n- Delete max (sift down): O(log n)\n- Build a heap bottom-up: **O(n)**\n- Heap sort: O(n log n)"
+  },
+  {
+   "concept": "ds-adt",
+   "title": "Abstract Data Types (ADTs)",
+   "markdown": "## What is an ADT?\n\nAn **Abstract Data Type (ADT)** defines a data model purely by its behaviour from the user's point of view — specifically, the domain of values and the operations permitted on them.\n\n### Interface vs Implementation (Stack ADT)\n```c\n/* Logical interface */\nvoid push(Stack *s, int x);\nint  pop(Stack *s);\nint  peek(const Stack *s);\n```\n\n```python\n# In Python, a list or collections.deque can back the Stack ADT:\nstack = []\nstack.append(10)  # push\ntop = stack.pop() # pop\n```\n\nChoosing between an array and a linked list changes **space overhead and resize cost**, while the Stack ADT contract remains identical."
+  },
+  {
+   "concept": "ds-strings",
+   "title": "Strings, Immutability & Pattern Matching",
+   "markdown": "## Memory Representation\n\n- **C:** Null-terminated character array `char s[] = \"DATA\";` occupies **5 bytes** (`'D','A','T','A','\\0'`).\n- **Python:** Strings are **immutable** Unicode sequences; use `\"\".join(parts)` instead of repeated `+=` in loops.\n\n## Pattern Matching Complexity\n| Algorithm | Preprocessing | Search Worst-Case | Space |\n|---|---|---|---|\n| Naive | $O(1)$ | $O(n \\cdot m)$ | $O(1)$ |\n| KMP | $O(m)$ | $O(n + m)$ | $O(m)$ |\n| Rabin-Karp | $O(m)$ | $O(n \\cdot m)$ worst / $O(n + m)$ avg | $O(1)$ |"
   }
  ],
  "links": [
@@ -3900,6 +4106,76 @@
    "concept": "ds-heaps",
    "title": "Binary heap (Wikipedia)",
    "url": "https://en.wikipedia.org/wiki/Binary_heap"
+  }
+ ],
+ "schemaVersion": "1.0.0",
+ "minAppVersion": "2.0.0",
+ "reviewStatus": "official",
+ "provenance": {
+  "sourceType": "curated-original",
+  "curriculum": "Generic B.Tech CSE 2nd Year Data Structures",
+  "notes": "Original explanatory notes, C and Python examples, complexity sheets, and exam-style practice questions. Not affiliated with or copied from any university question paper."
+ },
+ "flashcards": [
+  {
+   "concept": "ds-adt",
+   "cardType": "definition",
+   "front": "What distinguishes an Abstract Data Type (ADT) from a concrete data structure?",
+   "back": "An ADT specifies the logical operations and invariants; a data structure specifies the memory representation and algorithms implementing those operations."
+  },
+  {
+   "concept": "ds-complexity",
+   "cardType": "formula",
+   "front": "Order these complexities from fastest to slowest growth: $O(n \\log n), O(1), O(n^2), O(\\log n), O(2^n), O(n)$",
+   "back": "$O(1) < O(\\log n) < O(n) < O(n \\log n) < O(n^2) < O(2^n)$"
+  },
+  {
+   "concept": "ds-arrays",
+   "cardType": "formula",
+   "front": "Row-major address formula for $A[i][j]$ in $A[0..R-1][0..C-1]$ with element size $w$",
+   "back": "$\\text{Base} + (i \\cdot C + j) \\cdot w$"
+  },
+  {
+   "concept": "ds-linked-lists",
+   "cardType": "conceptual",
+   "front": "Why is random access $O(n)$ in a singly linked list vs $O(1)$ in an array?",
+   "back": "Linked list nodes are non-contiguous in memory, so reaching index $k$ requires traversing $k$ `next` pointers sequentially."
+  },
+  {
+   "concept": "ds-stacks",
+   "cardType": "viva",
+   "front": "Name three classic applications of a Stack ADT.",
+   "back": "Function call stack / recursion, balanced parenthesis checking, infix-to-postfix conversion & evaluation, undo history."
+  },
+  {
+   "concept": "ds-queues",
+   "cardType": "formula",
+   "front": "Circular queue element count and next rear index for capacity $N$",
+   "back": "Next: `(rear + 1) % N`. Full condition (when leaving 1 empty slot): `(rear + 1) % N == front`."
+  },
+  {
+   "concept": "ds-sorting-fast",
+   "cardType": "basic",
+   "front": "Compare Merge Sort vs Quick Sort worst-case time & space.",
+   "back": "Merge Sort: $O(n \\log n)$ guaranteed time, $O(n)$ extra space, stable. Quick Sort: $O(n^2)$ worst-case time ($O(n \\log n)$ avg), $O(\\log n)$ avg stack space, not stable."
+  },
+  {
+   "concept": "ds-avl",
+   "cardType": "definition",
+   "front": "What is the balance factor invariant of every node in an AVL tree?",
+   "back": "$\\text{BF} = \\text{height}(\\text{left}) - \\text{height}(\\text{right}) \\in \\{-1, 0, +1\\}$."
+  },
+  {
+   "concept": "ds-heaps",
+   "cardType": "viva",
+   "front": "For a 0-indexed binary heap array, what are the parent and child indices of node $i$?",
+   "back": "Parent: $\\lfloor(i - 1)/2\\rfloor$; Left child: $2i + 1$; Right child: $2i + 2$."
+  },
+  {
+   "concept": "ds-graph-traversal",
+   "cardType": "viva",
+   "front": "Which auxiliary data structure drives BFS vs DFS, and what problem does BFS uniquely solve on unweighted graphs?",
+   "back": "BFS uses a Queue and finds shortest paths (minimum edges) in unweighted graphs; DFS uses a Stack / recursion."
   }
  ]
 }

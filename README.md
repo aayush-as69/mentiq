@@ -1,80 +1,120 @@
-<div align="center">
+# mentiq
 
-# 🧠 Mentiq
+**Your syllabus. Your resources. Your pace.**
 
-### AI that learns how you learn
+> A free, private, curriculum-aware academic operating system that runs on your own computer.
 
-A study app that runs on your own computer, with no account. Install **study packs** for what you study (a B.Tech CSE student picks Data Structures, a Class 10 student picks Physics), keep **your own college or school notes, files and links** next to them, and practise with an adaptive tutor built around a **living learner model** that tracks what you know, why you get things wrong, and what to practise next.
+mentiq replaces fragmented study setups—disjointed note apps, static flashcard decks, random question PDFs, and cloud-locked dashboards—with a single local-first academic workspace built in JavaScript and JSX. Students can organize personal notes and PDFs alongside validated curriculum study packs, trace prerequisite graphs, practice adaptively, capture and resolve mistakes, schedule FSRS spaced revision, sit timed mock exams with autosave recovery, plan semesters, and optionally attach local or BYOK AI tutors—with zero mandatory accounts, zero cloud sync, and zero telemetry.
 
-Comes with two packs: **Data Structures (B.Tech CSE, year 2)** and **Class 10 Physics (CBSE / NCERT)**. Anyone can write more.
-
-[![CI](https://github.com/aayush-as69/mentiq/actions/workflows/ci.yml/badge.svg)](https://github.com/aayush-as69/mentiq/actions/workflows/ci.yml)
-![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![PGlite](https://img.shields.io/badge/Postgres-PGlite%20%2B%20Drizzle-336791?logo=postgresql&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38BDF8?logo=tailwindcss&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-green)
-
-</div>
+[![Next.js](https://img.shields.io/badge/Next.js-16.4-black?logo=nextdotjs)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-20232A?logo=react)](https://react.dev/)
+[![PGlite](https://img.shields.io/badge/Postgres-PGlite%20%2B%20Drizzle-336791?logo=postgresql)](https://pglite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38BDF8?logo=tailwindcss)](https://tailwindcss.com/)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ---
 
-## ✨ Features
+## Screenshots
 
-### 📚 Library and My notes
-- **Study packs** – one JSON file per subject: topics, practice questions, common mistakes, a mock exam, short notes and links to free material. Pick packs when you set up, add more in the Library, switch between subjects from the top bar
-- **Get packs three ways** – the ones bundled with Mentiq (no internet needed), the online catalogue (only when you press the button; set `MENTIQ_CATALOG_URL=off` to turn it off), or a `.json` file from a friend or teacher. Export any installed pack to share it
-- **My notes** – write notes (simple Markdown), add files (PDFs, photos of handwritten notes, slides; up to 25 MB each) and save links. File them under a subject and topic, tag them, and search across your notes and your packs at once
-- **Topic pages** – each topic joins the pack's notes and links, your own notes for it, your progress, and a button to practise it. Notes pages print cleanly
+| Today Command Centre | Interactive Concept Atlas |
+|---|---|
+| ![Today Command Centre](docs/screenshots/today.png) | ![Interactive Concept Atlas](docs/screenshots/concept-atlas.png) |
 
-### 🎓 Learn
-- **Check-up** – a short quiz per subject that seeds the learner model across its syllabus
-- **Adaptive practice** – the next question is chosen from mastery, difficulty calibration and known misconceptions
-- **Progressive hints & feedback** – three-level hints, explanations and reasoning analysis on every answer
-- **Misconception tracking** – detects *why* an answer was wrong (e.g. “forgot to convert cm → m”), not just that it was
-- **Spaced repetition** – a review queue that brings back concepts right before they fade
-- **Mock exams** – timed full-syllabus exams with a detailed result breakdown
-- **Learner model, study plan & progress** – strengths, weak spots and a prioritised plan
-- **Tutor** – ask questions in plain language; rule-based offline, AI-assisted if you add your own API key
+| Adaptive Practice & Formula Workspace | Engineering DSA Visualizers |
+|---|---|
+| ![Adaptive Practice](docs/screenshots/practice.png) | ![Engineering Toolkit](docs/screenshots/toolkit.png) |
 
-### 👩‍🏫 Class view
-- A **sample class of 42 synthetic students** (join code `10A-PHY`) shows how class analytics, common misconceptions and per-student drill-down look. You can join it from onboarding to see yourself next to them, or turn it off with `MENTIQ_SAMPLE_CLASS=false`.
+| Pack Studio Authoring Environment | Privacy, Offline & Backups |
+|---|---|
+| ![Pack Studio](docs/screenshots/studio.png) | ![Settings and Privacy](docs/screenshots/settings.png) |
 
-### 🛠️ Content
-- Browse the syllabus and question bank, and mark questions validated or not.
+| Multi-Facet Pack Library | SQL Query Practice Sandbox |
+|---|---|
+| ![Study Pack Library](docs/screenshots/library.png) | ![SQL Query Sandbox](docs/screenshots/sql-sandbox.png) |
+
+| Boolean Algebra & K-Map Lab | |
+|---|---|
+| ![Boolean Algebra & K-Map Lab](docs/screenshots/boolean-kmap.png) | |
 
 ---
 
-## 🏗️ Architecture
+## Product Philosophy
 
-```
-answer → grade → reasoning analysis → mastery update → spaced-review update
-       → misconception tracking → learner-model refresh → next-question selection
-```
+- **100% Local-First & Private:** All student profiles, syllabus data, mastery history, mistakes, flashcards, personal notes, annotations, and uploaded PDFs live on your own machine inside the workspace data folder (`./data` by default, or OS AppData with `MENTIQ_USE_APPDATA=1`).
+- **Offline by Design:** Fonts (`@fontsource/inter`, `@fontsource/source-serif-4`, `@fontsource/jetbrains-mono`), mathematical typesetting (`katex`), PDF rendering (`pdfjs-dist`), database execution (`@electric-sql/pglite`), full-text search (PostgreSQL `GIN` FTS), and the deterministic learning engine all bundle locally and work without internet access.
+- **Zero Mandatory Accounts or Keys:** No login screen, no telemetry, no advertising, and no required AI API keys. Cloud features (optional catalogue sync and bring-your-own-key AI) remain off until explicitly enabled, and a global **Offline Mode** kill-switch blocks all outbound requests.
+- **Preserve & Ground Learning Intelligence:** Grading, mastery estimation, misconception detection, FSRS recall scheduling, and study planning run deterministically in pure JavaScript (`src/engine/`). Passive reading never inflates mastery; mistakes only clear upon verified reassessment.
 
-| Layer | Location | Notes |
+---
+
+## Integrated Modules
+
+| Module | Route | Purpose |
 |---|---|---|
-| **Packs** | `packs/`, `src/packs` | One JSON file per subject, checked by `src/packs/schema.js` before anything reaches the database. `packs/catalog.json` lists them with checksums |
-| **My notes** | `src/services/notes.js` | Your notes, files and links. Files live in `data/files/` under random names |
-| **Engine** (pure, deterministic) | `src/engine` | mastery, spaced repetition, difficulty calibration, grading, misconception detection, question selection, plan, class insights |
-| **Services** | `src/services` | DB orchestration: answer pipeline, learner snapshot, exams, analytics, class view, content |
-| **Database** | `src/db`, `drizzle/` | Postgres via [PGlite](https://pglite.dev) (Postgres compiled to WebAssembly), stored in `./data`; SQL migrations in `drizzle/` run on start |
-| **API** | `src/app/api` | REST handlers wrapped by `lib/http.js` (local user, same-origin check, zod validation) |
-| **AI layer** | `src/lib/ai` | Pluggable provider (OpenAI / Anthropic) + guardrails. Every AI feature has a deterministic fallback |
-| **UI** | `src/app`, `src/components` | Next.js App Router, Tailwind CSS |
+| **Today** | `/dashboard` | Evidence-explained daily priorities, weak concepts, due reviews, upcoming exams, quick note capture, and study activity |
+| **Subjects** | `/subjects/[slug]` | Subject-isolated syllabus overview, unit progress, mastery vs. coverage vs. retention breakdown, and Formula Vault (`#formulas`) |
+| **Library** | `/library` | Multi-facet catalogue filters (`level`, `institution`, `branch`, `language`, `tier`), HTTP `Range` resumable downloads, Ed25519 signature verification & key pinning, install/update/rollback/export `.mentiqpack` & `.json` |
+| **Knowledge** | `/notes` | Local Markdown notes (`[[links]]`, backlinks, checklists, tables, KaTeX math), collections, version history, trash/restore, SHA-256 deduplication, DOCX/PPTX XML extraction, PDF.js canvas reader, and offline Tesseract OCR |
+| **Topic Study** | `/topics/[slug]` | Split-screen study mode combining pack notes, personal notes, formulas, code examples, worked examples, flashcards, and practice per concept |
+| **Concept Atlas** | `/concepts` | Interactive zoom/pan prerequisite & related-concept graph (`ConceptAtlas.jsx`), dependency focus chains, accessible list view toggle, and evidence-strength inspection |
+| **Practice** | `/practice` | Adaptive, topic, weak-area, mistake-recovery, exam-style, challenge, quick, and custom drills across 13 question types (`mcq`, `multiple_select`, `numerical`, `short_answer`, `fill_blank`, `matching`, `ordering`, `true_false`, `code_tracing`, `algorithm_analysis`, etc.) |
+| **Mistakes** | `/mistakes` | Automatic capture of wrong/flawed answers with evidence-based classification, personal annotations, bookmarking, FSRS deck forwarding, and reassessment-gated resolution |
+| **Revision** | `/reviews` | Unified FSRS-4.5 spaced repetition deck (flashcards, formulas, conceptual cards, note-generated cards), daily limits, 7-day workload forecast, postpone, and Anki TSV export |
+| **Exams** | `/exam` | Timed full mock, unit, sectional, and custom blueprint exams with negative/partial marking, autosave crash recovery, printable papers/keys, and detailed post-exam reports |
+| **Planner** | `/plan` | Syllabus-aware scheduling for exam dates, deadlines, class timetables, realistic workload/capacity warnings, missed-task rescheduling, and `.ics` calendar export |
+| **Focus Mode** | `/focus` | Distraction-free session timer with breaks, session goals, persistent notes, and subject-scoped session history |
+| **Tutor** | `/tutor` | 3-level grounded tutor: Level 1 offline retrieval with citations, Level 2 local Ollama/llama.cpp, Level 3 opt-in Cloud BYOK (Gemini, OpenAI, Anthropic, Compatible) with prompt-injection guards |
+| **Insights** | `/progress`, `/learner-model` | Subject-isolated mastery timelines, confidence/consistency metrics, active misconceptions, and difficulty calibration |
+| **Toolkit** | `/toolkit` | Interactive DSA step visualizers, isolated in-memory PostgreSQL **SQL Query Sandbox**, and Quine-McCluskey **Boolean Algebra & K-Map Lab** |
+| **Pack Studio** | `/studio` | Visual authoring studio to create or fork packs, edit units/concepts/prereqs/notes/questions/flashcards/blueprints, run live Ajv+DAG validation, and export `.json` / `.mentiqpack` |
+| **Settings** | `/settings` | Privacy dashboard, Offline Mode kill-switch, storage breakdown, integrity checker, secret-free `.zip` backup/restore, portable data export, and theme/accessibility controls |
 
-**Design principles**
-- The learning engine is **pure and deterministic** – no LLM is needed for grading or mastery.
-- AI only *enhances* (explanations, tutoring); the app works fully without an API key.
-- Content is data, so new subjects are a pack file, not code.
+*Legacy compatibility views preserved at `/teacher` (synthetic 42-student classroom demo `10A-PHY` for Class 10 Physics) and `/admin`.*
 
 ---
 
-## 🚀 Run it on your computer
+## Architecture
 
-Mentiq runs entirely on your own computer. There are no accounts and no login, and you don't need to install a database.
+```mermaid
+flowchart TB
+  UI["Editorial React 19 UI (src/app, src/components)\nCmd+K Palette · Paper/Forest Light & Dark Themes · Accessible Landmarks"]
+  API["Next.js App Router & Route Handlers (src/app/api/*)\nLoopback Proxy Guard · Origin/Host CSRF · Zod Body Validation"]
+  SVC["Modular Services Layer (src/services/*)\nSubject-Isolated Learner, Practice, Mistakes, Revision, Exam, Notes, Planner, Tutor, Backup"]
+  ENG["Deterministic Learning Engine (src/engine/*)\nElo Mastery · Grading · Reasoning · Adaptive Selector · FSRS-4.5 · SM-2"]
+  PACK["Universal Study Pack Engine (src/packs/*)\nAjv v1/v2 Schemas · Cycle Detector · Safe Staging (.mentiqpack ZIP) · Curriculum Overlays"]
+  AI["Optional Grounded AI Layer (src/lib/ai/*)\nLevel 1 Offline Citations · Level 2 Ollama/llama.cpp · Level 3 BYOK Cloud"]
+  DB["Embedded PostgreSQL (@electric-sql/pglite) + Drizzle ORM\n36 Normalized Tables · PostgreSQL GIN Full-Text Search · Startup Recovery"]
+  FS["Local Filesystem (data/ or OS AppData)\ndatabase/ · packs/ · library/ · backups/ · exports/ · logs/ · settings.json · .secrets.json"]
 
-**You need:** [Node.js](https://nodejs.org) 20.9 or newer (the LTS download is fine) and git.
+  UI --> API
+  UI --> SVC
+  API --> SVC
+  SVC --> ENG
+  SVC --> PACK
+  SVC --> AI
+  SVC --> DB
+  PACK --> FS
+  DB --> FS
+```
+
+Further technical details are documented in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+---
+
+## Technology Stack
+
+- **Language:** 100% JavaScript & JSX (`type: "module"`, zero `.ts` or `.tsx` files)
+- **Framework:** Next.js `16.4.6` (App Router, Turbopack), React `19.2.6`, Tailwind CSS `4.1.17`
+- **Database:** Embedded WebAssembly PostgreSQL (`@electric-sql/pglite` `0.6.3`) + Drizzle ORM (`0.45.2`)
+- **Validation & Packaging:** `ajv` + `ajv-formats` (Draft-07 JSON Schema), `zod`, `yauzl`, `yazl`
+- **Academic & OCR Rendering:** `katex` (math notation), `pdfjs-dist` (local canvas PDF viewer & text extraction), `tesseract.js` + `@tesseract.js-data/eng` (bundled offline WASM OCR), `electron` + `electron-builder` (desktop app wrapper & installers)
+- **Testing:** Node.js built-in test runner (`node --test`), custom HTTP smoke runner (`scripts/smoke.mjs`), Playwright (`@playwright/test`)
+
+---
+
+## Quick Start (One-Command Local Startup)
+
+**Prerequisites:** [Node.js](https://nodejs.org/) `>= 20.9` and Git. No PostgreSQL install or API keys required.
 
 ```bash
 git clone https://github.com/aayush-as69/mentiq.git
@@ -82,89 +122,92 @@ cd mentiq
 npm start
 ```
 
-The first `npm start` installs dependencies and builds the app, which takes a minute or two. After that it starts in seconds. Open <http://127.0.0.1:3000>, say what you study, pick your packs, and take a short check-up. Press **Ctrl+C** in the terminal to stop it.
+`npm start` executes `scripts/start.mjs`, installing dependencies if missing, building if the source changed, and starting the server bound strictly to `http://127.0.0.1:3000`. Open that URL in your browser to complete flexible academic setup (or skip straight into an empty workspace).
 
-`npm start` rebuilds by itself when the code has changed (for example after `git pull`).
+### Bundled Official Study Packs
 
-### Your data
+| Pack ID | Subject | Coverage | Size |
+|---|---|---|---|
+| `class10-physics` | Class 10 Physics (CBSE / NCERT) | 4 chapters, 27 concepts, 86 questions, 20 notes, 10 flashcards | ~133 KB |
+| `data-structures-btech` | Data Structures (B.Tech CSE Year 2) | 5 units, 21 concepts, 93 questions, 22 notes, 10 flashcards | ~124 KB |
+| `dbms-btech` | Database Management Systems (B.Tech CSE) | 5 units, 16 concepts, 62 questions, 16 notes, 12 flashcards | ~111 KB |
+| `operating-systems-btech` | Operating Systems (B.Tech CSE) | 5 units, 16 concepts, 48 questions, 16 notes, 10 flashcards | ~91 KB |
+| `discrete-mathematics-btech` | Discrete Mathematics (B.Tech CSE) | 5 units, 16 concepts, 32 questions, 16 notes, 11 flashcards | ~63 KB |
 
-- Everything is stored in the `data/` folder next to `package.json`: your profile, installed packs, answers, mastery, exam history, and the notes and files you add. Nothing is sent anywhere unless you turn on the optional AI layer or press the button to look at the online pack catalogue.
-- Removing a pack deletes your progress in it but keeps your own notes and files.
-- To back up your progress, stop Mentiq and copy the `data/` folder.
-- To start over, run `npm run reset` (it asks before deleting anything).
-- Only one Mentiq can use a data folder at a time. A second copy stops with a clear message instead of corrupting it.
+---
 
-### Safety notes
+## Development Commands
 
-Because there is no login, Mentiq only listens on `127.0.0.1` (this computer). It also refuses requests whose `Host` isn't localhost and writes that come from another website, so a web page you visit can't read or change your Mentiq data. If you deliberately serve it to other devices with `HOST=0.0.0.0`, anyone on that network can use it; add the address you'll use to `MENTIQ_ALLOWED_HOSTS`.
-
-### Settings (all optional)
-
-Copy `.env.example` to `.env` to change any of these.
-
-| Variable | Default | Description |
-|---|---|---|
-| `PORT` / `HOST` | `3000` / `127.0.0.1` | Where `npm start` serves the app |
-| `MENTIQ_DATA_DIR` | `./data` | Where your data is kept |
-| `MENTIQ_SAMPLE_CLASS` | `true` | Set to `false` to install Class 10 Physics without the 42-student sample class |
-| `MENTIQ_CATALOG_URL` | this repo's `packs/catalog.json` | Where the Library's online catalogue comes from (https only). `off` turns the catalogue off |
-| `MENTIQ_ALLOWED_HOSTS` | – | Extra host names allowed when serving beyond this computer |
-| `AI_PROVIDER` | – | `openai` or `anthropic` |
-| `AI_API_KEY` | – | Your own provider key (leave unset to stay fully offline) |
-| `AI_MODEL` | – | Model name |
-| `AI_BASE_URL` | – | Custom endpoint (OpenAI-compatible) |
-
-### Scripts
-
-| Command | What it does |
+| Command | Purpose |
 |---|---|
-| `npm start` | Install if needed, build if needed, and serve on 127.0.0.1 |
-| `npm run dev` | Development server with hot reload (127.0.0.1) |
-| `npm run reset` | Delete the local data folder and start fresh |
-| `npm test` | Unit tests for the learning engine, the pack format and the notes renderer (`node --test`) |
-| `npm run packs` | Check every pack in `packs/` and rewrite `packs/catalog.json` (`-- --check` only checks) |
-| `npm run smoke` | End-to-end check against a running app (`BASE=http://127.0.0.1:3000`) |
-| `npm run lint` / `npm run typecheck` | ESLint / `tsc --noEmit` |
-| `npm run db:generate` | After changing `src/db/schema.js`, write a new SQL migration into `drizzle/` |
+| `npm run dev` | Start hot-reloading Next.js development server on `127.0.0.1:3000` |
+| `npm start` | Auto-build if needed and launch production server on `127.0.0.1:3000` |
+| `npm run serve` | Serve prebuilt production bundle (`next start -H 127.0.0.1`) |
+| `npm test` | Run all 16 unit, integration, and security suites (`node --test test/*.test.js`) |
+| `npm run packs` | Validate packs in `packs/` and regenerate `packs/catalog.json` |
+| `npm run packs -- --check` | Strict CI check verifying packs match `packs/catalog.json` checksums |
+| `node scripts/validate-pack.mjs packs` | Standalone JSON Schema + DAG cycle + ZIP safety + Ed25519 signature validator for `.json` and `.mentiqpack` files |
+| `npm run smoke` | Run 41 HTTP end-to-end assertions against a running server (`BASE=http://127.0.0.1:3000`) |
+| `npx playwright test` | Run headless Chromium browser end-to-end journeys (`test/e2e/academic-os.spec.js`) |
+| `npm run electron` | Launch mentiq inside the Electron desktop shell with `.mentiqpack` file association hooks |
+| `npm run desktop:dist` | Build Next.js production bundle and package Electron installers via `electron-builder` |
+| `npm run lint` | Run ESLint across the repository |
+| `npm run typecheck` | Run TypeScript path-alias verification (`checkJs: false`, 0 `.ts`/`.tsx` files) |
+| `npm run db:generate` | Generate Drizzle SQL migrations after `src/db/schema.js` updates |
+| `npm run reset` | Interactive confirmation prompt to delete local workspace data |
 
 ---
 
-## 📁 Project structure
+## Privacy, Storage & Backups
 
-```
-mentiq/
-├── drizzle/                 # SQL migrations, applied automatically on start
-├── packs/                   # bundled study packs + catalog.json
-├── scripts/                 # start launcher, reset, smoke test, pack catalogue builder
-├── src/
-│   ├── app/                 # routes: (student) learn area, (shelf) library, notes, topics; teacher, admin, api
-│   ├── components/          # admin, layout, marketing, student, teacher, ui
-│   ├── db/                  # Drizzle schema, client, seed
-│   ├── engine/              # pure learning engine
-│   ├── lib/                 # local user, http, origin checks, Markdown, AI provider + guardrails
-│   ├── packs/               # pack format, checks and installer
-│   ├── proxy.js             # localhost-only Host and Origin checks
-│   └── services/            # DB orchestration
-├── test/                    # node:test unit tests
-└── .github/workflows/       # CI
-```
+- **Loopback Isolation:** Binds to `127.0.0.1` by default. `src/proxy.js` and `src/lib/origin.js` reject untrusted `Host` headers and cross-site write `Origin`/`Referer` headers.
+- **Directory Separation:** Data is stored outside source code (`./data` or `$APPDATA/mentiq` / `~/Library/Application Support/mentiq` / `~/.local/share/mentiq` when `MENTIQ_USE_APPDATA=1`), organized into `database/`, `packs/`, `library/`, `catalogue/`, `exports/`, `backups/`, `logs/`, `settings.json`, and `.secrets.json`.
+- **Secret Isolation:** Cloud AI keys live exclusively in `.secrets.json` (or process env) and are stripped automatically from settings exports, study packs, and portable workspace backups.
+- **Backups & Portability:** Visit **Settings (`/settings`)** to inspect storage usage, toggle strict **Offline Mode**, run DB/disk integrity checks, create retention-managed `.zip` workspace snapshots, preview and restore backups, or download a human-portable ZIP (`notes/*.md`, `documents/*`, `academic-plan.ics`, `learning-history.json`).
+
+Detailed guides:
+- [Privacy Model](docs/PRIVACY.md)
+- [Security Controls](docs/SECURITY.md)
+- [Backup & Recovery](docs/BACKUP_AND_RECOVERY.md)
 
 ---
 
-## 🗺️ Roadmap
+## Study Pack Authoring & AI Configuration
 
-- [ ] More packs (DBMS, Operating Systems, Maths, Class 9 / 11 / 12), and updating a pack while keeping progress
-- [ ] Refactor remaining React-hooks lint warnings in the exam / practice / diagnostic components
-- [ ] More automated tests (services, UI)
-- [ ] Parent view and weekly progress reports
-- [ ] Text search inside PDFs you add to My notes
+- Author custom study packs visually without editing JSON via **Pack Studio (`/studio`)**, fork existing packs into personal editable copies, attach institutional curriculum overlays (`src/packs/overlays.js`), and export shareable `.mentiqpack` archives.
+- Read [docs/STUDY_PACK_SPEC.md](docs/STUDY_PACK_SPEC.md) and [docs/CONTENT_GUIDELINES.md](docs/CONTENT_GUIDELINES.md) for manifest/schema rules and submission validation (`node scripts/validate-pack.mjs <file>`).
+- Read [docs/AI_PROVIDERS.md](docs/AI_PROVIDERS.md) to configure Level 2 local models (Ollama, llama.cpp) or opt-in Level 3 cloud providers (Gemini, OpenAI, Anthropic, or OpenAI-compatible endpoints).
 
 ---
 
-## 🤝 Contributing
+## Documentation Index
 
-Contributions are welcome, and a new study pack is the easiest one: copy a file in `packs/`, change it, and run `npm run packs` to check it and update the catalogue. Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` before opening a pull request; CI runs them and checks the catalogue.
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Study Pack Specification (v1 & v2 `.mentiqpack`)](docs/STUDY_PACK_SPEC.md)
+- [Deterministic Learner Model & FSRS](docs/LEARNER_MODEL.md)
+- [Content & Community Pack Guidelines](docs/CONTENT_GUIDELINES.md)
+- [Security Architecture](docs/SECURITY.md)
+- [Privacy & Offline Mode](docs/PRIVACY.md)
+- [Backup & Recovery](docs/BACKUP_AND_RECOVERY.md)
+- [AI Providers & Grounding Guardrails](docs/AI_PROVIDERS.md)
+- [Testing & Performance Verification](docs/TESTING.md)
+- [Implementation Plan](docs/IMPLEMENTATION_PLAN.md)
+- [Implementation Status](docs/IMPLEMENTATION_STATUS.md)
+- [Contributing Guide](docs/CONTRIBUTING.md)
+- [Roadmap & Known Limitations](docs/ROADMAP.md)
 
-## 📄 License
+---
+
+## Known Limitations
+
+- **Offline OCR Scope:** Bundled offline Tesseract WASM supports English printed documents (`eng.traineddata.gz`); non-English scripts or stylized handwriting require additional traineddata files or manual note entry.
+- **Desktop Installer Signing:** `npm run electron` and `electron-builder` packaging configs (`electron-builder.json`) ship cleanly; publisher Authenticode / Apple Gatekeeper certificates are configured during release signing CI.
+- **Sandboxed Execution Scope:** DSA Visualizers and SQL Query Sandbox execute deterministically in JS and an ephemeral volatile PGlite instance rather than executing arbitrary native C/Python shell binaries.
+
+---
+
+## Contributing & License
+
+Contributions are welcome — see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 Released under the [MIT License](LICENSE).

@@ -1,6 +1,6 @@
 import { ConceptMasteryTree } from "@/components/student/ConceptMasteryTree";
 import { DiagnosticFlow } from "@/components/student/DiagnosticFlow";
-import { ButtonLink, Card, Notice, PageHeader } from "@/components/ui/primitives";
+import { ButtonLink, Card, EmptyState, Notice, PageHeader } from "@/components/ui/primitives";
 import { getLocalUser } from "@/lib/localUser";
 import { getDiagnosticQuestions } from "@/services/diagnostic";
 import { getLearnerSnapshot } from "@/services/learner";
@@ -12,6 +12,19 @@ export default async function DiagnosticPage({ searchParams }) {
   const user = await getLocalUser();
   const params = await searchParams;
   const snapshot = await getLearnerSnapshot(user.id);
+
+  if (!snapshot.subject) {
+    return (
+      <>
+        <PageHeader eyebrow="Diagnostic" title="Subject check-up" />
+        <EmptyState
+          title="No active subject"
+          body="Install a study pack from the Library before taking a diagnostic assessment."
+          action={<ButtonLink href="/library">Open Library</ButtonLink>}
+        />
+      </>
+    );
+  }
 
   if (snapshot.profile?.diagnosticCompletedAt && !params.retake) {
     const syllabus = await getSyllabus(snapshot.subject.id);

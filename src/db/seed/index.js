@@ -56,7 +56,7 @@ async function insertStudentHistory(tx, userId, history, misconceptionEntries, c
   });
   const newestFirst = [...history.attempts].sort((a, b) => b.createdAt - a.createdAt).map((a) => ({ ...a, conceptSlug: slugById[a.conceptId] }));
   const summary = summarizeModel({ concepts: modelConcepts, attempts: newestFirst });
-  await tx.insert(t.learnerModels).values({ userId, ...summary, updatedAt: history.lastActiveAt });
+  await tx.insert(t.learnerModels).values({ userId, subjectId: syllabusRows.subjectRow.id, ...summary, updatedAt: history.lastActiveAt });
 }
 
 /** The sample class is built for the Class 10 Physics pack: its classmates' mastery is tuned to that pack's concepts. */

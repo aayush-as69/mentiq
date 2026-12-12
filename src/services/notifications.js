@@ -16,8 +16,11 @@ export const getNotifications = cache(async (userId) => {
     db.select({ id: t.examAttempts.id }).from(t.examAttempts).where(and(eq(t.examAttempts.userId, userId), eq(t.examAttempts.status, "in_progress"))).limit(1),
   ]);
   const list = [];
+  if (!snapshot.profile?.subjectId || !snapshot.subject) {
+    return [{ id: "library", kind: "plan", title: "Install a study pack", body: "Browse the Library to install a pack or import a .mentiqpack file.", href: "/library" }];
+  }
   if (!snapshot.profile?.diagnosticCompletedAt) {
-    return [{ id: "diagnostic", kind: "plan", title: "Build your learner model", body: "Take the diagnostic so Mentiq can personalise everything.", href: "/diagnostic" }];
+    return [{ id: "diagnostic", kind: "plan", title: "Optional: take the diagnostic", body: "Map your baseline mastery across concepts, or jump straight into Practice.", href: "/diagnostic" }];
   }
 
   if (openExam) list.push({ id: "exam", kind: "session", title: "Unfinished mock exam", body: "Your timer is still running — pick up where you left off.", href: `/exam/${openExam.id}` });
