@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BooleanKmapVisualizer } from "@/components/toolkit/BooleanKmapVisualizer";
 import { ControlChemistryLab } from "@/components/toolkit/ControlChemistryLab";
 import { DsaVisualizers } from "@/components/toolkit/DsaVisualizers";
+import { MlMetricsLab } from "@/components/toolkit/MlMetricsLab";
 import { NumericalPlotter } from "@/components/toolkit/NumericalPlotter";
 import { OsTimelineVisualizer } from "@/components/toolkit/OsTimelineVisualizer";
 import { SignalsBodeLab } from "@/components/toolkit/SignalsBodeLab";
@@ -20,7 +21,8 @@ const LABS = [
   { id: "network", label: "IPv4 CIDR & Routing Lab", desc: "Subnet mask slicing, VLSM host blocks & Bellman-Ford relaxation" },
   { id: "numerical", label: "Numerical Methods Plotter", desc: "Safe formula parser, Bisection, Newton-Raphson & Simpson quadrature" },
   { id: "signals", label: "Signals, DFT & Bode Lab", desc: "Multi-tone DFT spectra, Nyquist aliasing & 1st/2nd-order Bode plots" },
-  { id: "stem", label: "Control & Chemistry Lab", desc: "2nd-order step response, Routh-Hurwitz & chemical equation balancer" },
+  { id: "stem", label: "Control & Chemistry Lab", desc: "2nd-order step response, PID tuner, Routh-Hurwitz & equation balancer" },
+  { id: "ml", label: "Machine Learning Lab", desc: "Gradient descent MSE convergence, Ridge L2 & Confusion Matrix F1" },
 ];
 
 const LAB_TITLES = {
@@ -31,6 +33,7 @@ const LAB_TITLES = {
   numerical: "Numerical Methods Root & Integral Plotter",
   signals: "Signals, DFT Spectrum & Bode Response Lab",
   stem: "Control Systems & Stoichiometry STEM Lab",
+  ml: "Machine Learning Gradient Descent & Metrics Lab",
   dsa: "Data Structures & Algorithms Interactive Lab",
 };
 
@@ -48,7 +51,7 @@ export default async function ToolkitPage({ searchParams }) {
         actions={<ButtonLink href="/practice" variant="secondary">Practise related questions →</ButtonLink>}
       />
 
-      <nav aria-label="Toolkit modules" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+      <nav aria-label="Toolkit modules" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         {LABS.map((lab) => (
           <Link
             key={lab.id}
@@ -82,6 +85,8 @@ export default async function ToolkitPage({ searchParams }) {
         <SignalsBodeLab />
       ) : activeLab === "stem" ? (
         <ControlChemistryLab />
+      ) : activeLab === "ml" ? (
+        <MlMetricsLab />
       ) : (
         <DsaVisualizers initialModule={mod} />
       )}

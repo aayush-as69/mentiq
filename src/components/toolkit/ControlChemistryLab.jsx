@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Badge, Card, Notice } from "@/components/ui/primitives";
 import { balanceChemicalEquation, computeMolarMass } from "@/engine/chemistryBalancer";
-import { routhHurwitzTable, simulateSecondOrderStep } from "@/engine/controlSystems";
+import { routhHurwitzTable, simulatePidLoop, simulateSecondOrderStep } from "@/engine/controlSystems";
 
 const EQ_PRESETS = [
   "Fe + O2 -> Fe2O3",
@@ -16,11 +16,15 @@ export function ControlChemistryLab() {
   const [wn, setWn] = useState(4);
   const [zeta, setZeta] = useState(0.35);
   const [coeffsInput, setCoeffsInput] = useState("1, 3, 2, 1");
+  const [kp, setKp] = useState(1.8);
+  const [ki, setKi] = useState(1.2);
+  const [kd, setKd] = useState(0.25);
 
   const [eqInput, setEqInput] = useState("Fe + O2 -> Fe2O3");
   const [formulaInput, setFormulaInput] = useState("H2SO4");
 
   const stepSim = useMemo(() => simulateSecondOrderStep(wn, zeta, 5, 61), [wn, zeta]);
+  const pidSim = useMemo(() => simulatePidLoop({ kp, ki, kd, wn, zeta }), [kp, ki, kd, wn, zeta]);
   const routh = useMemo(() => {
     try {
       return { ok: true, data: routhHurwitzTable(coeffsInput) };
@@ -135,6 +139,35 @@ export function ControlChemistryLab() {
                 </table>
               </div>
             )}
+          </div>
+        </div>
+
+        {/* Interactive Closed-Loop PID Tuner */}
+        <div className="border-t border-[var(--border-subtle)] pt-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+              Closed-Loop PID Controller Tuner
+            </p>
+            <div className="flex flex-wrap gap-2 text-xs">
+              <Badge tone={pidSim.steadyStateError < 0.02 ? "emerald" : "amber"}>
+                Steady-State Error: {pidSim.steadyStateError}
+              </Badge>
+              <Badge tone="sky">PID Peak Overshoot: {pidSim.peakOvershootPct}%</Badge>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-4 text-xs">
+            <label className="flex items-center gap-2">
+              K_p:
+              <input type="number" step="0.2" min="0" max="15" value={kp} onChange={(e) => setKp(e.target.value)} className="w-20 rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-1 font-mono" />
+            </label>
+            <label className="flex items-center gap-2">
+              K_i:
+              <input type="number" step="0.2" min="0" max="15" value={ki} onChange={(e) => setKi(e.target.value)} className="w-20 rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-1 font-mono" />
+            </label>
+            <label className="flex items-center gap-2">
+              K_d:
+              <input type="number" step="0.05" min="0" max="5" value={kd} onChange={(e) => setKd(e.target.value)} className="w-20 rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-1 font-mono" />
+            </label>
           </div>
         </div>
       </Card>

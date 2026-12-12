@@ -1,0 +1,1486 @@
+{
+  "format": 1,
+  "id": "class12-biology",
+  "version": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "reviewStatus": "official",
+  "name": "Class 12 Biology (CBSE / NCERT)",
+  "description": "Reproduction & embryology, Mendelian & molecular genetics, DNA replication & Lac operon, recombinant biotechnology, and ecology.",
+  "audience": {
+    "level": "school",
+    "board": "CBSE",
+    "grade": 12,
+    "language": "en"
+  },
+  "author": "mentiq Curriculum Team",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "sourceType": "original",
+    "curriculum": "CBSE / NCERT Class 12 Biology",
+    "notes": "Original study notes, diagrams prose, and practice bank."
+  },
+  "subject": {
+    "slug": "class12-biology",
+    "name": "Class 12 Biology",
+    "grade": 12,
+    "curriculum": "CBSE / NCERT Class 12 Biology",
+    "description": "Reproduction, genetics, molecular biology, biotechnology, and ecosystems."
+  },
+  "chapters": [
+    {
+      "slug": "b12-u1",
+      "name": "Unit 1: Reproduction",
+      "description": "Angiosperm double fertilization, gametogenesis, and reproductive health.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "b12-u2",
+      "name": "Unit 2: Genetics & Evolution",
+      "description": "Mendelian crosses, linkage, chromosomal disorders, and Hardy-Weinberg equilibrium.",
+      "examWeightage": 22,
+      "estimatedMinutes": 110
+    },
+    {
+      "slug": "b12-u3",
+      "name": "Unit 3: Molecular Basis of Inheritance",
+      "description": "Semi-conservative replication, transcription, genetic code, and Lac operon.",
+      "examWeightage": 22,
+      "estimatedMinutes": 115
+    },
+    {
+      "slug": "b12-u4",
+      "name": "Unit 4: Biotechnology & Applications",
+      "description": "Restriction enzymes, PCR amplification, cloning vectors, and Bt cotton.",
+      "examWeightage": 18,
+      "estimatedMinutes": 95
+    },
+    {
+      "slug": "b12-u5",
+      "name": "Unit 5: Ecology & Environment",
+      "description": "Population growth curves, ecological pyramids, and biodiversity hotspots.",
+      "examWeightage": 18,
+      "estimatedMinutes": 90
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "b12-double-fertilization",
+      "chapter": "b12-u1",
+      "topic": "Plant Reproduction",
+      "name": "Double Fertilization & Endosperm",
+      "d": 1,
+      "summary": "Syngamy (n + n -> 2n zygote) plus triple fusion (n + 2n polar nuclei -> 3n PEN).",
+      "ideas": [
+        "Unique hallmark of angiosperms.",
+        "Primary Endosperm Nucleus (3n) nourishes the developing embryo."
+      ],
+      "formulas": [],
+      "intuition": "Flowering plants pair embryo creation with dedicated triploid food storage simultaneously.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "syngamy",
+        "triple-fusion"
+      ],
+      "kw": [
+        "fertilization",
+        "endosperm"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Explain syngamy, triple fusion, and ploidy of endosperm."
+      ]
+    },
+    {
+      "slug": "b12-gametogenesis",
+      "chapter": "b12-u1",
+      "topic": "Human Reproduction",
+      "name": "Spermatogenesis, Oogenesis & Hormonal Control",
+      "d": 2,
+      "summary": "LH acts on Leydig cells (testosterone); FSH acts on Sertoli cells; LH surge triggers ovulation.",
+      "ideas": [
+        "One primary spermatocyte yields 4 haploid sperm; one primary oocyte yields 1 ovum + polar bodies.",
+        "Corpus luteum secretes progesterone to maintain endometrium."
+      ],
+      "formulas": [],
+      "intuition": "Anterior pituitary gonadotropins coordinate gamete maturation and uterine readiness.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "ovulation",
+        "hormones"
+      ],
+      "kw": [
+        "gametogenesis",
+        "lh",
+        "fsh"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Trace meiotic outputs and LH/FSH roles."
+      ]
+    },
+    {
+      "slug": "b12-mendelian-crosses",
+      "chapter": "b12-u2",
+      "topic": "Classical Genetics",
+      "name": "Mendelian Inheritance, Incomplete Dominance & Co-dominance",
+      "d": 1,
+      "summary": "Monohybrid 3:1 vs 1:2:1 (Mirabilis jalapa), dihybrid 9:3:3:1, and ABO co-dominance.",
+      "ideas": [
+        "Test cross crosses F1 with homozygous recessive parent to determine genotype.",
+        "ABO blood group shows both multiple allelism (I^A, I^B, i) and co-dominance."
+      ],
+      "formulas": [],
+      "intuition": "Test crosses unmask hidden recessive alleles immediately.",
+      "prereq": [],
+      "related": [
+        "b12-linkage-hardy"
+      ],
+      "subs": [
+        "test-cross",
+        "codominance"
+      ],
+      "kw": [
+        "mendel",
+        "genetics"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Solve monohybrid, dihybrid, and ABO genotype ratios."
+      ]
+    },
+    {
+      "slug": "b12-linkage-hardy",
+      "chapter": "b12-u2",
+      "topic": "Linkage & Population Genetics",
+      "name": "Linkage, Recombination & Hardy-Weinberg Law",
+      "d": 2,
+      "summary": "Tightly linked genes lower recombination; equilibrium maintains p + q = 1 and p^2 + 2pq + q^2 = 1.",
+      "ideas": [
+        "Morgan showed recombination frequency maps relative gene distance on chromosomes.",
+        "Gene flow, genetic drift, mutation, recombination, and natural selection disturb Hardy-Weinberg."
+      ],
+      "formulas": [
+        "$p + q = 1$",
+        "$p^2 + 2pq + q^2 = 1$"
+      ],
+      "intuition": "Without evolutionary forces shuffling allele pools, allele frequencies stay constant indefinitely.",
+      "prereq": [
+        "b12-mendelian-crosses"
+      ],
+      "related": [],
+      "subs": [
+        "hardy-weinberg",
+        "linkage"
+      ],
+      "kw": [
+        "linkage",
+        "hardy-weinberg"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute heterozygote carrier frequencies via Hardy-Weinberg."
+      ]
+    },
+    {
+      "slug": "b12-chromosomal-disorders",
+      "chapter": "b12-u2",
+      "topic": "Genetic Disorders",
+      "name": "Mendelian vs Chromosomal Disorders",
+      "d": 2,
+      "summary": "Point-mutation disorders (Sickle-cell, Phenylketonuria) vs aneuploidy (Down 47,+21, Klinefelter XXY, Turner XO).",
+      "ideas": [
+        "Down syndrome is trisomy of chromosome 21.",
+        "Hemophilia and colour blindness are X-linked recessive traits."
+      ],
+      "formulas": [],
+      "intuition": "Single-gene point errors follow pedigree ratios; nondisjunction changes whole chromosome counts.",
+      "prereq": [
+        "b12-mendelian-crosses"
+      ],
+      "related": [],
+      "subs": [
+        "trisomy",
+        "x-linked"
+      ],
+      "kw": [
+        "down-syndrome",
+        "hemophilia"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Distinguish autosomal/X-linked Mendelian disorders from aneuploidies."
+      ]
+    },
+    {
+      "slug": "b12-dna-replication",
+      "chapter": "b12-u3",
+      "topic": "Molecular Biology",
+      "name": "DNA Structure & Semi-Conservative Replication",
+      "d": 2,
+      "summary": "Antiparallel 5'->3' synthesis by DNA Polymerase III (leading continuous, lagging Okazaki fragments).",
+      "ideas": [
+        "Meselson and Stahl proved semi-conservative replication using 15N/14N density gradient.",
+        "Chargaff's rule: [A] = [T] and [G] = [C] in dsDNA."
+      ],
+      "formulas": [
+        "$\\text{A} + \\text{G} = \\text{T} + \\text{C}$"
+      ],
+      "intuition": "Each parent strand acts as an exact template for a new complementary daughter strand.",
+      "prereq": [],
+      "related": [
+        "b12-transcription-code"
+      ],
+      "subs": [
+        "okazaki",
+        "chargaff"
+      ],
+      "kw": [
+        "dna",
+        "replication"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Explain Meselson-Stahl experiment and leading/lagging synthesis."
+      ]
+    },
+    {
+      "slug": "b12-transcription-code",
+      "chapter": "b12-u3",
+      "topic": "Gene Expression",
+      "name": "Transcription, Splicing & Genetic Code",
+      "d": 2,
+      "summary": "mRNA synthesis 5'->3', intron removal (splicing), and degenerate non-overlapping triplet codons.",
+      "ideas": [
+        "AUG serves as start codon (Methionine); UAA, UAG, UGA are stop codons.",
+        "In eukaryotes, RNA Pol II transcribes hnRNA which undergoes 5' capping, splicing, and 3' poly-A tailing."
+      ],
+      "formulas": [],
+      "intuition": "64 triplet codons cover 20 amino acids cleanly with built-in wobble redundancy.",
+      "prereq": [
+        "b12-dna-replication"
+      ],
+      "related": [
+        "b12-lac-operon"
+      ],
+      "subs": [
+        "codons",
+        "splicing"
+      ],
+      "kw": [
+        "transcription",
+        "codon"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Decode mRNA codons and eukaryotic post-transcriptional processing."
+      ]
+    },
+    {
+      "slug": "b12-lac-operon",
+      "chapter": "b12-u3",
+      "topic": "Gene Regulation",
+      "name": "Lac Operon Inducible Regulation",
+      "d": 3,
+      "summary": "Lactose (allolactose) binds repressor protein, freeing operator for RNA polymerase to express z, y, a genes.",
+      "ideas": [
+        "lacZ encodes beta-galactosidase; lacY permease; lacA transacetylase.",
+        "Negative regulation keeps operon OFF by default when lactose is absent."
+      ],
+      "formulas": [],
+      "intuition": "Bacteria conserve energy by building lactose-digesting enzymes only when lactose arrives.",
+      "prereq": [
+        "b12-transcription-code"
+      ],
+      "related": [],
+      "subs": [
+        "operon",
+        "inducer"
+      ],
+      "kw": [
+        "lac-operon",
+        "regulation"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Trace Lac operon ON/OFF states with and without lactose."
+      ]
+    },
+    {
+      "slug": "b12-rdna-tools",
+      "chapter": "b12-u4",
+      "topic": "Biotechnology",
+      "name": "Restriction Endonucleases & Plasmid Vectors",
+      "d": 2,
+      "summary": "Palindromic sticky-end cuts (e.g., EcoRI 5'-GAATTC-3'), DNA ligase, ori, and selectable markers.",
+      "ideas": [
+        "Insertional inactivation of lacZ turns recombinant colonies white vs non-recombinant blue.",
+        "Electrophoresis separates DNA fragments by size toward the positive anode."
+      ],
+      "formulas": [],
+      "intuition": "Molecular scissors cut matching sticky ends so ligase can paste foreign genes into plasmids.",
+      "prereq": [
+        "b12-dna-replication"
+      ],
+      "related": [
+        "b12-pcr-biotech"
+      ],
+      "subs": [
+        "ecori",
+        "plasmid"
+      ],
+      "kw": [
+        "biotech",
+        "restriction",
+        "plasmid"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Explain palindromic cuts, ori, and blue-white selection."
+      ]
+    },
+    {
+      "slug": "b12-pcr-biotech",
+      "chapter": "b12-u4",
+      "topic": "Biotech Applications",
+      "name": "PCR Cycles, Bt Cotton & RNAi",
+      "d": 2,
+      "summary": "Denaturation (~94 C), Annealing, Extension via thermostable Taq polymerase (2^n amplification).",
+      "ideas": [
+        "Thermus aquaticus (Taq) survives 94 C denaturation cycles.",
+        "Bt cry genes encode protoxins activated specifically in alkaline insect midgut."
+      ],
+      "formulas": [
+        "$\\text{Copies} = 2^n$"
+      ],
+      "intuition": "Repeated heating-cooling cycles double target DNA exponentially every round.",
+      "prereq": [
+        "b12-rdna-tools"
+      ],
+      "related": [],
+      "subs": [
+        "pcr",
+        "bt-cotton"
+      ],
+      "kw": [
+        "pcr",
+        "taq",
+        "biotech"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Identify PCR thermal steps and transgenic crop mechanisms."
+      ]
+    },
+    {
+      "slug": "b12-ecology-growth",
+      "chapter": "b12-u5",
+      "topic": "Population Ecology",
+      "name": "Exponential vs Logistic Growth (dN/dt)",
+      "d": 2,
+      "summary": "Unlimited J-curve dN/dt = rN vs carrying-capacity K limited Verhulst-Pearl S-curve.",
+      "ideas": [
+        "Logistic rate peaks at N = K / 2.",
+        "Mutualism (+,+), Commensalism (+,0), Parasitism (+,-), Competition (-,-)."
+      ],
+      "formulas": [
+        "$\\frac{dN}{dt} = rN\\left(\\frac{K - N}{K}\\right)$"
+      ],
+      "intuition": "Finite resources push fast exponential growth to level off smoothly at carrying capacity K.",
+      "prereq": [],
+      "related": [
+        "b12-pyramids-biodiv"
+      ],
+      "subs": [
+        "carrying-capacity",
+        "interactions"
+      ],
+      "kw": [
+        "ecology",
+        "logistic"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Interpret logistic equations and species interactions."
+      ]
+    },
+    {
+      "slug": "b12-pyramids-biodiv",
+      "chapter": "b12-u5",
+      "topic": "Ecosystems",
+      "name": "10% Energy Law, Ecological Pyramids & Biodiversity",
+      "d": 1,
+      "summary": "Upright energy pyramid (~10% trophic transfer) and species-area log S = log C + Z log A.",
+      "ideas": [
+        "Pyramid of energy is ALWAYS upright because heat dissipates at every trophic step.",
+        "Ex-situ (cryopreservation, seed banks) vs In-situ (national parks, hotspots) conservation."
+      ],
+      "formulas": [
+        "$S = C A^Z$"
+      ],
+      "intuition": "Energy degrades as heat at every meal, restricting food chains to 4-5 levels.",
+      "prereq": [
+        "b12-ecology-growth"
+      ],
+      "related": [],
+      "subs": [
+        "trophic",
+        "biodiversity"
+      ],
+      "kw": [
+        "energy-pyramid",
+        "biodiversity"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Contrast upright energy pyramids with inverted aquatic biomass pyramids."
+      ]
+    },
+    {
+      "slug": "b12-immunity-vaccines",
+      "chapter": "b12-u4",
+      "topic": "Human Health",
+      "name": "Innate vs Adaptive Immunity & Antibodies",
+      "d": 1,
+      "summary": "B-cells (humoral antibodies H2L2), T-cells (cell-mediated graft rejection), and active vaccination memory.",
+      "ideas": [
+        "Colostrum IgA provides natural passive immunity to newborns.",
+        "Memory B/T cells mount rapid secondary anamnestic responses."
+      ],
+      "formulas": [],
+      "intuition": "Vaccines train memory cells safely on harmless antigens before real pathogens attack.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "antibodies",
+        "immunity"
+      ],
+      "kw": [
+        "immunity",
+        "vaccine"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Distinguish active vs passive immunity and Ig classes."
+      ]
+    },
+    {
+      "slug": "b12-microbes-welfare",
+      "chapter": "b12-u4",
+      "topic": "Applied Biology",
+      "name": "Sewage BOD & Bioactive Microbes",
+      "d": 1,
+      "summary": "Higher Biochemical Oxygen Demand (BOD) indicates greater organic pollution; cyclosporin A & statins.",
+      "ideas": [
+        "Secondary biological treatment lowers sewage BOD drastically via aerobic flocs.",
+        "Monascus purpureus produces blood-cholesterol-lowering statins."
+      ],
+      "formulas": [],
+      "intuition": "Microbes consume dissolved oxygen while breaking down organic waste, making BOD a pollution gauge.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "bod",
+        "statins"
+      ],
+      "kw": [
+        "bod",
+        "microbes"
+      ],
+      "estimatedMinutes": 25,
+      "learningObjectives": [
+        "Relate sewage BOD to water pollution and microbial products."
+      ]
+    },
+    {
+      "slug": "b12-dna-fingerprinting",
+      "chapter": "b12-u3",
+      "topic": "Genomics",
+      "name": "VNTRs & DNA Fingerprinting (Jeffreys)",
+      "d": 2,
+      "summary": "Polymorphic satellite minisatellite repeats separated by Southern blotting for forensic/paternity ID.",
+      "ideas": [
+        "99.9% human DNA is identical; VNTR tandem repeats create unique banding.",
+        "PCR amplifies trace DNA samples cleanly prior to probing."
+      ],
+      "formulas": [],
+      "intuition": "Repeat-length variations act like genetic barcodes unique to every individual (except identical twins).",
+      "prereq": [
+        "b12-dna-replication"
+      ],
+      "related": [],
+      "subs": [
+        "vntr",
+        "southern-blot"
+      ],
+      "kw": [
+        "fingerprinting",
+        "vntr"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Explain VNTR polymorphism in DNA fingerprinting."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "concept": "b12-double-fertilization",
+      "title": "Double Fertilization & Endosperm — Revision Notes",
+      "markdown": "## Double Fertilization & Endosperm\n\nSyngamy (n + n -> 2n zygote) plus triple fusion (n + 2n polar nuclei -> 3n PEN).\n\n### Key Concepts\n- Unique hallmark of angiosperms.\n- Primary Endosperm Nucleus (3n) nourishes the developing embryo.\n\n### Biological Intuition\nFlowering plants pair embryo creation with dedicated triploid food storage simultaneously."
+    },
+    {
+      "concept": "b12-gametogenesis",
+      "title": "Spermatogenesis, Oogenesis & Hormonal Control — Revision Notes",
+      "markdown": "## Spermatogenesis, Oogenesis & Hormonal Control\n\nLH acts on Leydig cells (testosterone); FSH acts on Sertoli cells; LH surge triggers ovulation.\n\n### Key Concepts\n- One primary spermatocyte yields 4 haploid sperm; one primary oocyte yields 1 ovum + polar bodies.\n- Corpus luteum secretes progesterone to maintain endometrium.\n\n### Biological Intuition\nAnterior pituitary gonadotropins coordinate gamete maturation and uterine readiness."
+    },
+    {
+      "concept": "b12-mendelian-crosses",
+      "title": "Mendelian Inheritance, Incomplete Dominance & Co-dominance — Revision Notes",
+      "markdown": "## Mendelian Inheritance, Incomplete Dominance & Co-dominance\n\nMonohybrid 3:1 vs 1:2:1 (Mirabilis jalapa), dihybrid 9:3:3:1, and ABO co-dominance.\n\n### Key Concepts\n- Test cross crosses F1 with homozygous recessive parent to determine genotype.\n- ABO blood group shows both multiple allelism (I^A, I^B, i) and co-dominance.\n\n### Biological Intuition\nTest crosses unmask hidden recessive alleles immediately."
+    },
+    {
+      "concept": "b12-linkage-hardy",
+      "title": "Linkage, Recombination & Hardy-Weinberg Law — Revision Notes",
+      "markdown": "## Linkage, Recombination & Hardy-Weinberg Law\n\nTightly linked genes lower recombination; equilibrium maintains p + q = 1 and p^2 + 2pq + q^2 = 1.\n\n### Key Concepts\n- Morgan showed recombination frequency maps relative gene distance on chromosomes.\n- Gene flow, genetic drift, mutation, recombination, and natural selection disturb Hardy-Weinberg.\n\n### Biological Intuition\nWithout evolutionary forces shuffling allele pools, allele frequencies stay constant indefinitely."
+    },
+    {
+      "concept": "b12-chromosomal-disorders",
+      "title": "Mendelian vs Chromosomal Disorders — Revision Notes",
+      "markdown": "## Mendelian vs Chromosomal Disorders\n\nPoint-mutation disorders (Sickle-cell, Phenylketonuria) vs aneuploidy (Down 47,+21, Klinefelter XXY, Turner XO).\n\n### Key Concepts\n- Down syndrome is trisomy of chromosome 21.\n- Hemophilia and colour blindness are X-linked recessive traits.\n\n### Biological Intuition\nSingle-gene point errors follow pedigree ratios; nondisjunction changes whole chromosome counts."
+    },
+    {
+      "concept": "b12-dna-replication",
+      "title": "DNA Structure & Semi-Conservative Replication — Revision Notes",
+      "markdown": "## DNA Structure & Semi-Conservative Replication\n\nAntiparallel 5'->3' synthesis by DNA Polymerase III (leading continuous, lagging Okazaki fragments).\n\n### Key Concepts\n- Meselson and Stahl proved semi-conservative replication using 15N/14N density gradient.\n- Chargaff's rule: [A] = [T] and [G] = [C] in dsDNA.\n\n### Biological Intuition\nEach parent strand acts as an exact template for a new complementary daughter strand."
+    },
+    {
+      "concept": "b12-transcription-code",
+      "title": "Transcription, Splicing & Genetic Code — Revision Notes",
+      "markdown": "## Transcription, Splicing & Genetic Code\n\nmRNA synthesis 5'->3', intron removal (splicing), and degenerate non-overlapping triplet codons.\n\n### Key Concepts\n- AUG serves as start codon (Methionine); UAA, UAG, UGA are stop codons.\n- In eukaryotes, RNA Pol II transcribes hnRNA which undergoes 5' capping, splicing, and 3' poly-A tailing.\n\n### Biological Intuition\n64 triplet codons cover 20 amino acids cleanly with built-in wobble redundancy."
+    },
+    {
+      "concept": "b12-lac-operon",
+      "title": "Lac Operon Inducible Regulation — Revision Notes",
+      "markdown": "## Lac Operon Inducible Regulation\n\nLactose (allolactose) binds repressor protein, freeing operator for RNA polymerase to express z, y, a genes.\n\n### Key Concepts\n- lacZ encodes beta-galactosidase; lacY permease; lacA transacetylase.\n- Negative regulation keeps operon OFF by default when lactose is absent.\n\n### Biological Intuition\nBacteria conserve energy by building lactose-digesting enzymes only when lactose arrives."
+    },
+    {
+      "concept": "b12-rdna-tools",
+      "title": "Restriction Endonucleases & Plasmid Vectors — Revision Notes",
+      "markdown": "## Restriction Endonucleases & Plasmid Vectors\n\nPalindromic sticky-end cuts (e.g., EcoRI 5'-GAATTC-3'), DNA ligase, ori, and selectable markers.\n\n### Key Concepts\n- Insertional inactivation of lacZ turns recombinant colonies white vs non-recombinant blue.\n- Electrophoresis separates DNA fragments by size toward the positive anode.\n\n### Biological Intuition\nMolecular scissors cut matching sticky ends so ligase can paste foreign genes into plasmids."
+    },
+    {
+      "concept": "b12-pcr-biotech",
+      "title": "PCR Cycles, Bt Cotton & RNAi — Revision Notes",
+      "markdown": "## PCR Cycles, Bt Cotton & RNAi\n\nDenaturation (~94 C), Annealing, Extension via thermostable Taq polymerase (2^n amplification).\n\n### Key Concepts\n- Thermus aquaticus (Taq) survives 94 C denaturation cycles.\n- Bt cry genes encode protoxins activated specifically in alkaline insect midgut.\n\n### Biological Intuition\nRepeated heating-cooling cycles double target DNA exponentially every round."
+    },
+    {
+      "concept": "b12-ecology-growth",
+      "title": "Exponential vs Logistic Growth (dN/dt) — Revision Notes",
+      "markdown": "## Exponential vs Logistic Growth (dN/dt)\n\nUnlimited J-curve dN/dt = rN vs carrying-capacity K limited Verhulst-Pearl S-curve.\n\n### Key Concepts\n- Logistic rate peaks at N = K / 2.\n- Mutualism (+,+), Commensalism (+,0), Parasitism (+,-), Competition (-,-).\n\n### Biological Intuition\nFinite resources push fast exponential growth to level off smoothly at carrying capacity K."
+    },
+    {
+      "concept": "b12-pyramids-biodiv",
+      "title": "10% Energy Law, Ecological Pyramids & Biodiversity — Revision Notes",
+      "markdown": "## 10% Energy Law, Ecological Pyramids & Biodiversity\n\nUpright energy pyramid (~10% trophic transfer) and species-area log S = log C + Z log A.\n\n### Key Concepts\n- Pyramid of energy is ALWAYS upright because heat dissipates at every trophic step.\n- Ex-situ (cryopreservation, seed banks) vs In-situ (national parks, hotspots) conservation.\n\n### Biological Intuition\nEnergy degrades as heat at every meal, restricting food chains to 4-5 levels."
+    },
+    {
+      "concept": "b12-immunity-vaccines",
+      "title": "Innate vs Adaptive Immunity & Antibodies — Revision Notes",
+      "markdown": "## Innate vs Adaptive Immunity & Antibodies\n\nB-cells (humoral antibodies H2L2), T-cells (cell-mediated graft rejection), and active vaccination memory.\n\n### Key Concepts\n- Colostrum IgA provides natural passive immunity to newborns.\n- Memory B/T cells mount rapid secondary anamnestic responses.\n\n### Biological Intuition\nVaccines train memory cells safely on harmless antigens before real pathogens attack."
+    },
+    {
+      "concept": "b12-microbes-welfare",
+      "title": "Sewage BOD & Bioactive Microbes — Revision Notes",
+      "markdown": "## Sewage BOD & Bioactive Microbes\n\nHigher Biochemical Oxygen Demand (BOD) indicates greater organic pollution; cyclosporin A & statins.\n\n### Key Concepts\n- Secondary biological treatment lowers sewage BOD drastically via aerobic flocs.\n- Monascus purpureus produces blood-cholesterol-lowering statins.\n\n### Biological Intuition\nMicrobes consume dissolved oxygen while breaking down organic waste, making BOD a pollution gauge."
+    },
+    {
+      "concept": "b12-dna-fingerprinting",
+      "title": "VNTRs & DNA Fingerprinting (Jeffreys) — Revision Notes",
+      "markdown": "## VNTRs & DNA Fingerprinting (Jeffreys)\n\nPolymorphic satellite minisatellite repeats separated by Southern blotting for forensic/paternity ID.\n\n### Key Concepts\n- 99.9% human DNA is identical; VNTR tandem repeats create unique banding.\n- PCR amplifies trace DNA samples cleanly prior to probing.\n\n### Biological Intuition\nRepeat-length variations act like genetic barcodes unique to every individual (except identical twins)."
+    }
+  ],
+  "links": [
+    {
+      "concept": "b12-dna-replication",
+      "title": "NCERT Class 12 Biology Textbooks",
+      "url": "https://ncert.nic.in/textbook.php"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "b12-double-fertilization",
+      "cardType": "conceptual",
+      "front": "Core mechanism & significance of Double Fertilization & Endosperm?",
+      "back": "Syngamy (n + n -> 2n zygote) plus triple fusion (n + 2n polar nuclei -> 3n PEN). — Flowering plants pair embryo creation with dedicated triploid food storage simultaneously."
+    },
+    {
+      "concept": "b12-gametogenesis",
+      "cardType": "conceptual",
+      "front": "Core mechanism & significance of Spermatogenesis, Oogenesis & Hormonal Control?",
+      "back": "LH acts on Leydig cells (testosterone); FSH acts on Sertoli cells; LH surge triggers ovulation. — Anterior pituitary gonadotropins coordinate gamete maturation and uterine readiness."
+    },
+    {
+      "concept": "b12-mendelian-crosses",
+      "cardType": "conceptual",
+      "front": "Core mechanism & significance of Mendelian Inheritance, Incomplete Dominance & Co-dominance?",
+      "back": "Monohybrid 3:1 vs 1:2:1 (Mirabilis jalapa), dihybrid 9:3:3:1, and ABO co-dominance. — Test crosses unmask hidden recessive alleles immediately."
+    },
+    {
+      "concept": "b12-linkage-hardy",
+      "cardType": "conceptual",
+      "front": "Core mechanism & significance of Linkage, Recombination & Hardy-Weinberg Law?",
+      "back": "Tightly linked genes lower recombination; equilibrium maintains p + q = 1 and p^2 + 2pq + q^2 = 1. — Without evolutionary forces shuffling allele pools, allele frequencies stay constant indefinitely."
+    },
+    {
+      "concept": "b12-chromosomal-disorders",
+      "cardType": "conceptual",
+      "front": "Core mechanism & significance of Mendelian vs Chromosomal Disorders?",
+      "back": "Point-mutation disorders (Sickle-cell, Phenylketonuria) vs aneuploidy (Down 47,+21, Klinefelter XXY, Turner XO). — Single-gene point errors follow pedigree ratios; nondisjunction changes whole chromosome counts."
+    },
+    {
+      "concept": "b12-dna-replication",
+      "cardType": "conceptual",
+      "front": "Core mechanism & significance of DNA Structure & Semi-Conservative Replication?",
+      "back": "Antiparallel 5'->3' synthesis by DNA Polymerase III (leading continuous, lagging Okazaki fragments). — Each parent strand acts as an exact template for a new complementary daughter strand."
+    },
+    {
+      "concept": "b12-transcription-code",
+      "cardType": "conceptual",
+      "front": "Core mechanism & significance of Transcription, Splicing & Genetic Code?",
+      "back": "mRNA synthesis 5'->3', intron removal (splicing), and degenerate non-overlapping triplet codons. — 64 triplet codons cover 20 amino acids cleanly with built-in wobble redundancy."
+    },
+    {
+      "concept": "b12-lac-operon",
+      "cardType": "conceptual",
+      "front": "Core mechanism & significance of Lac Operon Inducible Regulation?",
+      "back": "Lactose (allolactose) binds repressor protein, freeing operator for RNA polymerase to express z, y, a genes. — Bacteria conserve energy by building lactose-digesting enzymes only when lactose arrives."
+    },
+    {
+      "concept": "b12-rdna-tools",
+      "cardType": "conceptual",
+      "front": "Core mechanism & significance of Restriction Endonucleases & Plasmid Vectors?",
+      "back": "Palindromic sticky-end cuts (e.g., EcoRI 5'-GAATTC-3'), DNA ligase, ori, and selectable markers. — Molecular scissors cut matching sticky ends so ligase can paste foreign genes into plasmids."
+    },
+    {
+      "concept": "b12-pcr-biotech",
+      "cardType": "conceptual",
+      "front": "Core mechanism & significance of PCR Cycles, Bt Cotton & RNAi?",
+      "back": "Denaturation (~94 C), Annealing, Extension via thermostable Taq polymerase (2^n amplification). — Repeated heating-cooling cycles double target DNA exponentially every round."
+    }
+  ],
+  "misconceptions": [],
+  "questions": [
+    {
+      "code": "B12-Q01",
+      "concept": "b12-double-fertilization",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify ploidy of angiosperm endosperm",
+      "prompt": "In angiosperms, triple fusion produces the Primary Endosperm Nucleus (PEN), which is typically:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Haploid (n)"
+        },
+        {
+          "id": "B",
+          "text": "Diploid (2n)"
+        },
+        {
+          "id": "C",
+          "text": "Triploid (3n)"
+        },
+        {
+          "id": "D",
+          "text": "Tetraploid (4n)"
+        }
+      ],
+      "answer": "C",
+      "explanation": "One haploid male gamete (n) fuses with two polar nuclei (n + n) forming 3n PEN.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q02",
+      "concept": "b12-gametogenesis",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify ovulation hormone",
+      "prompt": "Which pituitary hormone surge mid-menstrual cycle triggers rupture of the Graafian follicle (ovulation)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Progesterone"
+        },
+        {
+          "id": "B",
+          "text": "LH (Luteinizing Hormone)"
+        },
+        {
+          "id": "C",
+          "text": "Oxytocin"
+        },
+        {
+          "id": "D",
+          "text": "Prolactin"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A sharp LH surge induces ovulation around day 14.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q03",
+      "concept": "b12-mendelian-crosses",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify test cross purpose",
+      "prompt": "To determine whether a tall pea plant is homozygous (TT) or heterozygous (Tt), Mendel crossed it with:",
+      "options": [
+        {
+          "id": "A",
+          "text": "TT"
+        },
+        {
+          "id": "B",
+          "text": "Tt"
+        },
+        {
+          "id": "C",
+          "text": "tt (homozygous recessive)"
+        },
+        {
+          "id": "D",
+          "text": "Any F2 plant"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Crossing with tt immediately reveals heterozygotes via a 1:1 tall:dwarf ratio.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q04",
+      "concept": "b12-linkage-hardy",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Calculate Hardy-Weinberg heterozygote frequency",
+      "prompt": "In a Hardy-Weinberg population, allele frequency p = 0.7 and q = 0.3. What is the frequency of heterozygotes (2pq)?",
+      "answer": "0.42",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "2 * p * q = 2 * 0.7 * 0.3 = 0.42.",
+      "hints": [
+        "Substitute the numbers carefully into the governing equation."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q05",
+      "concept": "b12-chromosomal-disorders",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify Down syndrome karyotype",
+      "prompt": "Down syndrome is caused by:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Monosomy X (45, XO)"
+        },
+        {
+          "id": "B",
+          "text": "Trisomy of chromosome 21"
+        },
+        {
+          "id": "C",
+          "text": "XXY sex chromosome addition"
+        },
+        {
+          "id": "D",
+          "text": "Point mutation in beta-globin"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Nondisjunction during meiosis produces an extra copy of chromosome 21.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q06",
+      "concept": "b12-dna-replication",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Apply Chargaff base-pairing rule",
+      "prompt": "In a double-stranded DNA sample, 22% of bases are Adenine (A). What percentage of bases are Guanine (G)?",
+      "answer": "28",
+      "tol": 0.1,
+      "unit": "%",
+      "explanation": "A = T = 22% (44% total), leaving 56% for G + C, so G = 28%.",
+      "hints": [
+        "Substitute the numbers carefully into the governing equation."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q07",
+      "concept": "b12-transcription-code",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify start codon",
+      "prompt": "Which codon initiates protein translation and codes for Methionine in eukaryotes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UAA"
+        },
+        {
+          "id": "B",
+          "text": "UAG"
+        },
+        {
+          "id": "C",
+          "text": "AUG"
+        },
+        {
+          "id": "D",
+          "text": "UGA"
+        }
+      ],
+      "answer": "C",
+      "explanation": "AUG is the dual-role start codon (UAA, UAG, UGA are stop codons).",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q08",
+      "concept": "b12-lac-operon",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Explain Lac operon induction",
+      "prompt": "In the E. coli Lac operon, when lactose is added to the medium, allolactose acts as an inducer by:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Activating DNA polymerase"
+        },
+        {
+          "id": "B",
+          "text": "Binding to the repressor protein so it cannot block the operator"
+        },
+        {
+          "id": "C",
+          "text": "Degrading lacZ mRNA"
+        },
+        {
+          "id": "D",
+          "text": "Destroying RNA polymerase"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Allolactose inactivates the repressor, allowing RNA polymerase to transcribe lacZ, lacY, lacA.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "B12-Q09",
+      "concept": "b12-rdna-tools",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify EcoRI recognition sequence",
+      "prompt": "Which 6-bp palindromic sequence is recognized and cut by EcoRI?",
+      "options": [
+        {
+          "id": "A",
+          "text": "5'-GGATCC-3'"
+        },
+        {
+          "id": "B",
+          "text": "5'-GAATTC-3'"
+        },
+        {
+          "id": "C",
+          "text": "5'-AAGCTT-3'"
+        },
+        {
+          "id": "D",
+          "text": "5'-CTGCAG-3'"
+        }
+      ],
+      "answer": "B",
+      "explanation": "EcoRI cuts between G and A on 5'-GAATTC-3' leaving sticky ends.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q10",
+      "concept": "b12-pcr-biotech",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Calculate PCR DNA amplification",
+      "prompt": "Starting with 1 copy of target dsDNA, how many copies are present after 6 ideal PCR cycles?",
+      "answer": "64",
+      "tol": 0.01,
+      "unit": "copies",
+      "explanation": "Copies = 2^6 = 64.",
+      "hints": [
+        "Substitute the numbers carefully into the governing equation."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q11",
+      "concept": "b12-pcr-biotech",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Select thermostable PCR enzyme",
+      "prompt": "Why is Taq DNA polymerase used in PCR instead of E. coli DNA polymerase?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It works without primers"
+        },
+        {
+          "id": "B",
+          "text": "It stays active at 94 C DNA denaturation temperatures"
+        },
+        {
+          "id": "C",
+          "text": "It synthesizes RNA"
+        },
+        {
+          "id": "D",
+          "text": "It cuts plasmids"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Isolated from Thermus aquaticus, Taq resists heat denaturation at ~94 C.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q12",
+      "concept": "b12-ecology-growth",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Interpret logistic growth equation",
+      "prompt": "In the Verhulst-Pearl logistic growth equation dN/dt = rN((K-N)/K), population growth rate hits zero when:",
+      "options": [
+        {
+          "id": "A",
+          "text": "N = K / 2"
+        },
+        {
+          "id": "B",
+          "text": "N = K"
+        },
+        {
+          "id": "C",
+          "text": "N = 0.1 K"
+        },
+        {
+          "id": "D",
+          "text": "r = 1"
+        }
+      ],
+      "answer": "B",
+      "explanation": "When population N reaches carrying capacity K, (K-N)/K = 0.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q13",
+      "concept": "b12-pyramids-biodiv",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify always-upright ecological pyramid",
+      "prompt": "Which ecological pyramid is ALWAYS upright in every natural ecosystem?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pyramid of numbers"
+        },
+        {
+          "id": "B",
+          "text": "Pyramid of biomass"
+        },
+        {
+          "id": "C",
+          "text": "Pyramid of energy"
+        },
+        {
+          "id": "D",
+          "text": "Pyramid of decomposers"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Energy dissipates as heat (~90% loss per trophic transfer), so energy always decreases upward.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q14",
+      "concept": "b12-immunity-vaccines",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Classify colostrum antibody immunity",
+      "prompt": "Protection of a newborn infant via IgA antibodies in mother's colostrum is an example of:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Artificial active immunity"
+        },
+        {
+          "id": "B",
+          "text": "Natural passive immunity"
+        },
+        {
+          "id": "C",
+          "text": "Cell-mediated autoimmunity"
+        },
+        {
+          "id": "D",
+          "text": "Artificial passive immunity"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Preformed antibodies transferred naturally from mother provide natural passive immunity.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q15",
+      "concept": "b12-microbes-welfare",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Interpret high BOD in water",
+      "prompt": "High Biochemical Oxygen Demand (BOD) in a river sample indicates:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Very pure drinking water"
+        },
+        {
+          "id": "B",
+          "text": "Heavy organic pollution consuming dissolved oxygen via microbes"
+        },
+        {
+          "id": "C",
+          "text": "High dissolved oxygen saturation"
+        },
+        {
+          "id": "D",
+          "text": "Zero bacterial count"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Higher organic waste causes microbes to consume more oxygen, raising BOD.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q16",
+      "concept": "b12-dna-fingerprinting",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify basis of DNA fingerprinting",
+      "prompt": "Alec Jeffreys' DNA fingerprinting relies primarily on polymorphism in:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Coding exons only"
+        },
+        {
+          "id": "B",
+          "text": "VNTR (Variable Number of Tandem Repeats) minisatellite DNA"
+        },
+        {
+          "id": "C",
+          "text": "Ribosomal rRNA only"
+        },
+        {
+          "id": "D",
+          "text": "Histone amino acids"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Hypervariable tandem repeat lengths yield unique DNA banding patterns.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q17",
+      "concept": "b12-mendelian-crosses",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify ABO blood group inheritance",
+      "prompt": "Human ABO blood grouping (I^A, I^B, i) demonstrates both:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Linkage and epistasis"
+        },
+        {
+          "id": "B",
+          "text": "Multiple allelism and co-dominance"
+        },
+        {
+          "id": "C",
+          "text": "Polygenic inheritance only"
+        },
+        {
+          "id": "D",
+          "text": "Sex-linked lethality"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Three alleles exist in the population, and I^A with I^B express equally in AB individuals.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q18",
+      "concept": "b12-gametogenesis",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Count mature spermatozoa from primary spermatocytes",
+      "prompt": "How many haploid spermatozoa are formed from 5 primary spermatocytes?",
+      "answer": "20",
+      "tol": 0.01,
+      "unit": "sperm",
+      "explanation": "Each primary spermatocyte produces 4 haploid spermatozoa -> 5 * 4 = 20.",
+      "hints": [
+        "Substitute the numbers carefully into the governing equation."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q19",
+      "concept": "b12-transcription-code",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify wobble/degeneracy property",
+      "prompt": "More than one codon specifying the same amino acid is termed:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ambiguity"
+        },
+        {
+          "id": "B",
+          "text": "Degeneracy of the genetic code"
+        },
+        {
+          "id": "C",
+          "text": "Colinearity"
+        },
+        {
+          "id": "D",
+          "text": "Frameshift"
+        }
+      ],
+      "answer": "B",
+      "explanation": "61 sense codons encoding 20 amino acids makes the genetic code degenerate (redundant).",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q20",
+      "concept": "b12-rdna-tools",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Explain gel electrophoresis migration",
+      "prompt": "In agarose gel electrophoresis, negatively charged DNA fragments migrate toward:",
+      "options": [
+        {
+          "id": "A",
+          "text": "The negative cathode, largest fragments moving fastest"
+        },
+        {
+          "id": "B",
+          "text": "The positive anode, smallest fragments moving fastest"
+        },
+        {
+          "id": "C",
+          "text": "The negative cathode, smallest fastest"
+        },
+        {
+          "id": "D",
+          "text": "Remain stationary in wells"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Phosphate backbones carry negative charge toward the positive anode, with smaller fragments sieving faster.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q21",
+      "concept": "b12-pyramids-biodiv",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Apply 10% trophic energy rule",
+      "prompt": "If producers capture 10,000 J of energy, how many Joules reach tertiary consumers (3rd trophic transfer: Producer -> Primary -> Secondary -> Tertiary)?",
+      "answer": "10",
+      "tol": 0.1,
+      "unit": "J",
+      "explanation": "10,000 -> 1,000 -> 100 -> 10 J.",
+      "hints": [
+        "Substitute the numbers carefully into the governing equation."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q22",
+      "concept": "b12-chromosomal-disorders",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify Turner syndrome karyotype",
+      "prompt": "Turner syndrome in females results from:",
+      "options": [
+        {
+          "id": "A",
+          "text": "47, XXY"
+        },
+        {
+          "id": "B",
+          "text": "45, XO (monosomy of X)"
+        },
+        {
+          "id": "C",
+          "text": "47, +21"
+        },
+        {
+          "id": "D",
+          "text": "46, XY"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Absence of one X chromosome gives 45, XO karyotype.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q23",
+      "concept": "b12-double-fertilization",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify pollen grain cell count",
+      "prompt": "In over 60% of angiosperms, pollen grains are shed at which stage?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Single-celled microspore"
+        },
+        {
+          "id": "B",
+          "text": "2-celled stage (vegetative + generative cell)"
+        },
+        {
+          "id": "C",
+          "text": "4-celled stage"
+        },
+        {
+          "id": "D",
+          "text": "8-nucleate embryo sac"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Most angiosperms shed pollen at the 2-celled stage.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q24",
+      "concept": "b12-immunity-vaccines",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify T-cell graft rejection role",
+      "prompt": "Rejection of mismatched organ transplants is mediated predominantly by:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Humoral IgE antibodies"
+        },
+        {
+          "id": "B",
+          "text": "Cell-mediated immunity (T-lymphocytes)"
+        },
+        {
+          "id": "C",
+          "text": "Neutrophil phagocytosis alone"
+        },
+        {
+          "id": "D",
+          "text": "Platelets"
+        }
+      ],
+      "answer": "B",
+      "explanation": "T-lymphocytes distinguish self from non-self MHC antigens in cell-mediated rejection.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "B12-Q25",
+      "concept": "b12-dna-replication",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify lagging strand synthesis enzyme",
+      "prompt": "Short Okazaki fragments on the lagging DNA strand are joined continuously by:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Helicase"
+        },
+        {
+          "id": "B",
+          "text": "Primase"
+        },
+        {
+          "id": "C",
+          "text": "DNA Ligase"
+        },
+        {
+          "id": "D",
+          "text": "Topoisomerase"
+        }
+      ],
+      "answer": "C",
+      "explanation": "DNA Ligase seals phosphodiester nicks between adjacent Okazaki fragments.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    }
+  ],
+  "exam": {
+    "title": "Class 12 Biology Mock Examination",
+    "durationMinutes": 45,
+    "questionCount": 12,
+    "distribution": {
+      "1": 0.25,
+      "2": 0.5,
+      "3": 0.25,
+      "4": 0
+    },
+    "negativeMarking": 0,
+    "partialMarking": false
+  }
+}

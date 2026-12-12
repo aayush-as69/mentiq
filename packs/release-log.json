@@ -168,6 +168,30 @@
       "keyId": null,
       "timestamp": "2026-12-12T16:54:51.846Z",
       "entryHash": "ad3f2e090d5284269e325ea66c1e38fe8877018379d2b61eb8bbadaca089e2bf"
+    },
+    {
+      "index": 14,
+      "prevHash": "ad3f2e090d5284269e325ea66c1e38fe8877018379d2b61eb8bbadaca089e2bf",
+      "packId": "class12-biology",
+      "version": "1.0.0",
+      "sha256": "8a6587ef36d76f6c7744d8611350947d286de6ed6ad482110510f4c6f0a3ab13",
+      "reviewStatus": "official",
+      "author": "mentiq Curriculum Team",
+      "keyId": null,
+      "timestamp": "2026-12-12T17:09:41.494Z",
+      "entryHash": "46cd97c31e5620354030b4a6a542d4b2bfe2f23b01e09de9b3fbfe17f4706e13"
+    },
+    {
+      "index": 15,
+      "prevHash": "46cd97c31e5620354030b4a6a542d4b2bfe2f23b01e09de9b3fbfe17f4706e13",
+      "packId": "machine-learning-btech",
+      "version": "1.0.0",
+      "sha256": "bea6c8c25669c1e57aac2eb13ed4f163ce5378440140173624ece07c80e618e7",
+      "reviewStatus": "official",
+      "author": "mentiq Curriculum Team",
+      "keyId": null,
+      "timestamp": "2026-12-12T17:09:41.496Z",
+      "entryHash": "920aef6750ba8698b869e7bfd31d24985f36bdd232695c209dd54afa45fd6a42"
     }
   ]
 }

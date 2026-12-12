@@ -82,3 +82,49 @@ export function routhHurwitzTable(coeffsInput = [1, 3, 2, 1]) {
     rows: rows.map((r, i) => ({ power: n - i, values: r.map((v) => Math.round(v * 1000) / 1000) })),
   };
 }
+
+/**
+ * Discrete-time PID closed-loop unit-step simulation around a 2nd-order plant:
+ *   y'' + 2*zeta*wn*y' + wn^2*y = wn^2*u
+ */
+export function simulatePidLoop({ kp = 1.5, ki = 0.8, kd = 0.2, wn = 3, zeta = 0.5, duration = 6, dt = 0.02 } = {}) {
+  const Kp = Math.max(0, Math.min(20, Number(kp) || 0));
+  const Ki = Math.max(0, Math.min(20, Number(ki) || 0));
+  const Kd = Math.max(0, Math.min(10, Number(kd) || 0));
+  const w = Math.max(0.5, Math.min(20, Number(wn) || 3));
+  const z = Math.max(0.05, Math.min(2, Number(zeta) || 0.5));
+  const step = Math.max(0.005, Math.min(0.05, Number(dt) || 0.02));
+  const steps = Math.min(600, Math.floor((Number(duration) || 6) / step));
+
+  let y = 0;
+  let yd = 0;
+  let integral = 0;
+  let prevErr = 1;
+  let peak = 0;
+  const points = [];
+
+  for (let i = 0; i <= steps; i += 1) {
+    const t = i * step;
+    const err = 1 - y;
+    integral = Math.max(-50, Math.min(50, integral + err * step));
+    const deriv = i === 0 ? 0 : (err - prevErr) / step;
+    prevErr = err;
+
+    const u = Math.max(-25, Math.min(25, Kp * err + Ki * integral + Kd * deriv));
+    const ydd = w * w * u - 2 * z * w * yd - w * w * y;
+    yd += ydd * step;
+    y += yd * step;
+    if (y > peak) peak = y;
+
+    if (i % 5 === 0 || i === steps) {
+      points.push({ t: Math.round(t * 100) / 100, y: Math.round(y * 10000) / 10000 });
+    }
+  }
+
+  const finalY = points[points.length - 1]?.y ?? 0;
+  return {
+    points,
+    steadyStateError: Math.round(Math.abs(1 - finalY) * 1000) / 1000,
+    peakOvershootPct: Math.round(Math.max(0, peak - 1) * 10000) / 100,
+  };
+}

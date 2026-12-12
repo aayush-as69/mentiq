@@ -29,6 +29,31 @@
       }
     },
     {
+      "id": "class12-biology",
+      "version": "1.0.0",
+      "name": "Class 12 Biology (CBSE / NCERT)",
+      "description": "Reproduction & embryology, Mendelian & molecular genetics, DNA replication & Lac operon, recombinant biotechnology, and ecology.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "school",
+        "board": "CBSE",
+        "grade": 12,
+        "language": "en"
+      },
+      "author": "mentiq Curriculum Team",
+      "licence": "CC-BY-4.0",
+      "file": "class12-biology.json",
+      "sha256": "8a6587ef36d76f6c7744d8611350947d286de6ed6ad482110510f4c6f0a3ab13",
+      "bytes": 51170,
+      "counts": {
+        "chapters": 5,
+        "concepts": 15,
+        "questions": 25,
+        "notes": 15,
+        "flashcards": 10
+      }
+    },
+    {
       "id": "class12-chemistry",
       "version": "1.0.0",
       "name": "Class 12 Chemistry (CBSE / NCERT)",
@@ -324,6 +349,32 @@
       "file": "engineering-mathematics-btech.json",
       "sha256": "2e1ee01a6b9f70e28d0d527ca0cd44212b09cef2b734e2ad3fe7066b764e2407",
       "bytes": 48725,
+      "counts": {
+        "chapters": 5,
+        "concepts": 15,
+        "questions": 25,
+        "notes": 15,
+        "flashcards": 10
+      }
+    },
+    {
+      "id": "machine-learning-btech",
+      "version": "1.0.0",
+      "name": "Machine Learning Foundations",
+      "description": "Supervised regression, gradient descent & regularization, classification metrics, decision trees & ensembles, neural networks, and PCA/k-means.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "university",
+        "programme": "B.Tech",
+        "branch": "CSE / AI / DS",
+        "semester": "Semester 5-6",
+        "language": "en"
+      },
+      "author": "mentiq Curriculum Team",
+      "licence": "CC-BY-4.0",
+      "file": "machine-learning-btech.json",
+      "sha256": "bea6c8c25669c1e57aac2eb13ed4f163ce5378440140173624ece07c80e618e7",
+      "bytes": 49322,
       "counts": {
         "chapters": 5,
         "concepts": 15,

@@ -1,0 +1,1461 @@
+{
+  "format": 1,
+  "id": "machine-learning-btech",
+  "version": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "reviewStatus": "official",
+  "name": "Machine Learning Foundations",
+  "description": "Supervised regression, gradient descent & regularization, classification metrics, decision trees & ensembles, neural networks, and PCA/k-means.",
+  "audience": {
+    "level": "university",
+    "programme": "B.Tech",
+    "branch": "CSE / AI / DS",
+    "semester": "Semester 5-6",
+    "language": "en"
+  },
+  "author": "mentiq Curriculum Team",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "sourceType": "original",
+    "curriculum": "Generic B.Tech Machine Learning",
+    "notes": "Original study notes, worked numericals, and practice bank."
+  },
+  "subject": {
+    "slug": "machine-learning",
+    "name": "Machine Learning Foundations",
+    "curriculum": "B.Tech ML Foundations",
+    "description": "Statistical learning, optimization, generalization, and neural models."
+  },
+  "chapters": [
+    {
+      "slug": "ml-u1",
+      "name": "Unit 1: Supervised Regression & Optimization",
+      "description": "Linear regression, MSE, gradient descent, and normal equation.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "ml-u2",
+      "name": "Unit 2: Regularization & Bias-Variance",
+      "description": "Overfitting, Ridge (L2), Lasso (L1), and cross-validation.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "ml-u3",
+      "name": "Unit 3: Classification & Evaluation Metrics",
+      "description": "Logistic regression, cross-entropy, precision/recall/F1, and ROC-AUC.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "ml-u4",
+      "name": "Unit 4: Trees, Ensembles & SVMs",
+      "description": "Entropy/Gini split impurity, bagging vs boosting, and max-margin hyperplanes.",
+      "examWeightage": 20,
+      "estimatedMinutes": 105
+    },
+    {
+      "slug": "ml-u5",
+      "name": "Unit 5: Neural Networks & Unsupervised Learning",
+      "description": "Activations, backpropagation, k-means clustering, and PCA.",
+      "examWeightage": 20,
+      "estimatedMinutes": 105
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "ml-linear-regression",
+      "chapter": "ml-u1",
+      "topic": "Regression",
+      "name": "Linear Regression & Normal Equation",
+      "d": 1,
+      "summary": "Fitting y_hat = w^T x + b by minimizing mean squared error (MSE).",
+      "ideas": [
+        "Closed-form Normal Equation solves (X^T X)^-1 X^T y in O(d^3).",
+        "Feature scaling prevents ill-conditioned curvature."
+      ],
+      "formulas": [
+        "$\\theta = (X^T X)^{-1} X^T y$"
+      ],
+      "intuition": "Least squares projects target vector y orthogonally onto the column space of features X.",
+      "prereq": [],
+      "related": [
+        "ml-gradient-descent"
+      ],
+      "subs": [
+        "mse",
+        "normal-equation"
+      ],
+      "kw": [
+        "regression",
+        "mse"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Formulate MSE and apply the Normal Equation."
+      ]
+    },
+    {
+      "slug": "ml-gradient-descent",
+      "chapter": "ml-u1",
+      "topic": "Optimization",
+      "name": "Batch, Stochastic & Mini-Batch Gradient Descent",
+      "d": 2,
+      "summary": "Iterative step theta <- theta - alpha grad J(theta) down the loss surface.",
+      "ideas": [
+        "Too large learning rate alpha diverges; too small converges slowly.",
+        "SGD adds gradient variance that helps escape shallow saddles."
+      ],
+      "formulas": [
+        "$\\theta_{t+1} = \\theta_t - \\alpha \\nabla J(\\theta_t)$"
+      ],
+      "intuition": "Following the negative gradient takes the steepest local downhill step.",
+      "prereq": [
+        "ml-linear-regression"
+      ],
+      "related": [],
+      "subs": [
+        "learning-rate",
+        "sgd"
+      ],
+      "kw": [
+        "gradient-descent",
+        "optimization"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Execute gradient descent updates and diagnose learning rate divergence."
+      ]
+    },
+    {
+      "slug": "ml-bias-variance",
+      "chapter": "ml-u2",
+      "topic": "Generalization",
+      "name": "Bias-Variance Tradeoff & Cross-Validation",
+      "d": 2,
+      "summary": "Expected test error = Bias^2 + Variance + Irreducible Noise.",
+      "ideas": [
+        "Underfitting exhibits high training and validation error (high bias).",
+        "Overfitting exhibits near-zero training error but high validation error (high variance)."
+      ],
+      "formulas": [
+        "$\\text{Error} = \\text{Bias}^2 + \\text{Variance} + \\sigma^2$"
+      ],
+      "intuition": "Complex models chase random noise (variance); overly rigid models miss true structure (bias).",
+      "prereq": [
+        "ml-linear-regression"
+      ],
+      "related": [
+        "ml-regularization"
+      ],
+      "subs": [
+        "overfitting",
+        "k-fold"
+      ],
+      "kw": [
+        "bias",
+        "variance",
+        "cv"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Diagnose bias vs variance from train/validation curves."
+      ]
+    },
+    {
+      "slug": "ml-regularization",
+      "chapter": "ml-u2",
+      "topic": "Regularization",
+      "name": "Ridge (L2) & Lasso (L1) Regularization",
+      "d": 2,
+      "summary": "Penalizing weight norms to shrink variance; L1 induces sparse exact-zero weights.",
+      "ideas": [
+        "Ridge adds lambda ||w||_2^2 keeping all features shrunk smoothly.",
+        "Lasso adds lambda ||w||_1 yielding automatic feature sparsity via diamond constraint corners."
+      ],
+      "formulas": [
+        "$J_{\\text{Ridge}} = \\text{MSE} + \\lambda \\|w\\|_2^2$"
+      ],
+      "intuition": "Charging a penalty per unit of weight forces models to rely only on genuinely predictive features.",
+      "prereq": [
+        "ml-bias-variance"
+      ],
+      "related": [],
+      "subs": [
+        "ridge",
+        "lasso",
+        "sparsity"
+      ],
+      "kw": [
+        "l1",
+        "l2",
+        "regularization"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Contrast Ridge L2 shrinkage with Lasso L1 sparsity."
+      ]
+    },
+    {
+      "slug": "ml-logistic-regression",
+      "chapter": "ml-u3",
+      "topic": "Probabilistic Classification",
+      "name": "Logistic Regression & Binary Cross-Entropy",
+      "d": 2,
+      "summary": "Mapping linear logits z = w^T x + b through sigmoid sigma(z) = 1 / (1 + e^-z).",
+      "ideas": [
+        "MSE on sigmoid probabilities is non-convex; log-loss (binary cross-entropy) is convex.",
+        "Decision boundary is linear where w^T x + b = 0."
+      ],
+      "formulas": [
+        "$\\sigma(z) = \\frac{1}{1 + e^{-z}}$"
+      ],
+      "intuition": "Sigmoid squashes unbounded real log-odds cleanly into valid [0, 1] probabilities.",
+      "prereq": [
+        "ml-gradient-descent"
+      ],
+      "related": [
+        "ml-confusion-metrics"
+      ],
+      "subs": [
+        "sigmoid",
+        "log-loss"
+      ],
+      "kw": [
+        "logistic",
+        "cross-entropy"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute sigmoid probabilities and binary cross-entropy loss."
+      ]
+    },
+    {
+      "slug": "ml-confusion-metrics",
+      "chapter": "ml-u3",
+      "topic": "Evaluation",
+      "name": "Confusion Matrix, Precision, Recall, F1 & ROC-AUC",
+      "d": 2,
+      "summary": "Measuring imbalanced classifiers via TP/(TP+FP), TP/(TP+FN), and harmonic mean F1.",
+      "ideas": [
+        "Accuracy misleads on skewed imbalanced classes.",
+        "F1 = 2 * Precision * Recall / (Precision + Recall)."
+      ],
+      "formulas": [
+        "$F_1 = \\frac{2 P R}{P + R}$"
+      ],
+      "intuition": "Precision checks how clean positive alarms are; Recall checks how few true positives slipped past.",
+      "prereq": [
+        "ml-logistic-regression"
+      ],
+      "related": [],
+      "subs": [
+        "precision",
+        "recall",
+        "f1"
+      ],
+      "kw": [
+        "confusion",
+        "f1",
+        "roc"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Compute Precision, Recall, Specificity, and F1 from confusion counts."
+      ]
+    },
+    {
+      "slug": "ml-decision-trees",
+      "chapter": "ml-u4",
+      "topic": "Tree Models",
+      "name": "Information Gain, Entropy & Gini Impurity",
+      "d": 2,
+      "summary": "Greedy recursive splitting maximizing purity reduction at each node.",
+      "ideas": [
+        "Pure node has Entropy = 0 and Gini = 0.",
+        "Max Gini for binary classes at p = 0.5 is 0.5 (Entropy = 1 bit)."
+      ],
+      "formulas": [
+        "$H(S) = -\\sum p_i \\log_2 p_i$",
+        "$G = 1 - \\sum p_i^2$"
+      ],
+      "intuition": "Good splits sort mixed labels cleanly into homogeneous child buckets.",
+      "prereq": [
+        "ml-confusion-metrics"
+      ],
+      "related": [
+        "ml-ensembles"
+      ],
+      "subs": [
+        "gini",
+        "entropy"
+      ],
+      "kw": [
+        "decision-tree",
+        "gini",
+        "entropy"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Calculate Gini impurity and Information Gain."
+      ]
+    },
+    {
+      "slug": "ml-ensembles",
+      "chapter": "ml-u4",
+      "topic": "Ensembles",
+      "name": "Bagging (Random Forest) vs Gradient Boosting",
+      "d": 3,
+      "summary": "Parallel bootstrap averaging cuts variance; sequential residual fitting cuts bias.",
+      "ideas": [
+        "Random Forest decorrelates trees using bootstrap sampling + random feature subsets.",
+        "Gradient Boosting trains each new tree on negative loss gradients (residuals)."
+      ],
+      "formulas": [],
+      "intuition": "Averaging independent noisy trees cancels variance; boosting corrects prior mistakes step-by-step.",
+      "prereq": [
+        "ml-decision-trees"
+      ],
+      "related": [],
+      "subs": [
+        "random-forest",
+        "boosting"
+      ],
+      "kw": [
+        "bagging",
+        "boosting"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Contrast bagging variance reduction against boosting bias reduction."
+      ]
+    },
+    {
+      "slug": "ml-svm-kernels",
+      "chapter": "ml-u4",
+      "topic": "Margin Classifiers",
+      "name": "Support Vector Machines & Kernel Trick",
+      "d": 3,
+      "summary": "Maximizing geometric margin 2 / ||w|| determined solely by support vectors.",
+      "ideas": [
+        "Kernel K(x, z) = phi(x)^T phi(z) computes inner products in high-dim space implicitly.",
+        "Slack penalty C trades wider margin against training violations."
+      ],
+      "formulas": [
+        "$\\text{Margin} = \\frac{2}{\\|w\\|}$"
+      ],
+      "intuition": "Only boundary-hugging support vectors pin the widest separating street.",
+      "prereq": [
+        "ml-logistic-regression"
+      ],
+      "related": [],
+      "subs": [
+        "margin",
+        "kernel"
+      ],
+      "kw": [
+        "svm",
+        "kernel"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute geometric margin and explain the kernel trick."
+      ]
+    },
+    {
+      "slug": "ml-neural-backprop",
+      "chapter": "ml-u5",
+      "topic": "Deep Learning",
+      "name": "MLP Activations & Backpropagation",
+      "d": 3,
+      "summary": "Non-linear ReLU/tanh layers trained via reverse-mode chain rule.",
+      "ideas": [
+        "Without non-linear activations, stacked linear layers collapse to one linear map.",
+        "ReLU avoids positive-region gradient saturation unlike sigmoid."
+      ],
+      "formulas": [
+        "$\\text{ReLU}(z) = \\max(0, z)$"
+      ],
+      "intuition": "Backprop sends error credit backwards layer by layer using exact chain-rule products.",
+      "prereq": [
+        "ml-gradient-descent",
+        "ml-logistic-regression"
+      ],
+      "related": [],
+      "subs": [
+        "relu",
+        "backprop"
+      ],
+      "kw": [
+        "neural",
+        "backprop",
+        "relu"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Trace forward/backward passes and activation properties."
+      ]
+    },
+    {
+      "slug": "ml-kmeans",
+      "chapter": "ml-u5",
+      "topic": "Unsupervised Clustering",
+      "name": "K-Means Clustering & Elbow Method",
+      "d": 1,
+      "summary": "Alternating nearest-centroid assignment and centroid mean recomputation.",
+      "ideas": [
+        "Monotonically decreases within-cluster sum of squares (WCSS).",
+        "Sensitive to initialization (mitigated by k-means++)."
+      ],
+      "formulas": [],
+      "intuition": "Points pull centroids to cluster centers until assignments stop shifting.",
+      "prereq": [],
+      "related": [
+        "ml-pca"
+      ],
+      "subs": [
+        "clustering",
+        "wcss"
+      ],
+      "kw": [
+        "kmeans",
+        "clustering"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Trace K-Means steps and interpret WCSS elbow curves."
+      ]
+    },
+    {
+      "slug": "ml-pca",
+      "chapter": "ml-u5",
+      "topic": "Dimensionality Reduction",
+      "name": "Principal Component Analysis (PCA)",
+      "d": 3,
+      "summary": "Orthogonal projection onto top eigenvectors of centered covariance matrix.",
+      "ideas": [
+        "Principal components are mutually orthogonal directions of maximum variance.",
+        "Explained variance ratio = lambda_i / sum(lambda)."
+      ],
+      "formulas": [
+        "$\\Sigma v_i = \\lambda_i v_i$"
+      ],
+      "intuition": "PCA rotates axes to align with the widest spreads in your point cloud.",
+      "prereq": [
+        "ml-kmeans"
+      ],
+      "related": [],
+      "subs": [
+        "covariance",
+        "eigenvectors"
+      ],
+      "kw": [
+        "pca",
+        "dimensionality"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute explained variance ratio from covariance eigenvalues."
+      ]
+    },
+    {
+      "slug": "ml-naive-bayes",
+      "chapter": "ml-u3",
+      "topic": "Generative Models",
+      "name": "Naive Bayes & Laplace Smoothing",
+      "d": 2,
+      "summary": "Applying conditional feature independence P(x|y) = prod P(x_i|y) with +1 smoothing.",
+      "ideas": [
+        "Laplace smoothing prevents zero probabilities for unseen test words.",
+        "Works remarkably well in high-dimensional text classification."
+      ],
+      "formulas": [],
+      "intuition": "Assuming features vote independently makes posterior inference linear and fast.",
+      "prereq": [
+        "ml-confusion-metrics"
+      ],
+      "related": [],
+      "subs": [
+        "smoothing",
+        "generative"
+      ],
+      "kw": [
+        "naive-bayes"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Apply Laplace smoothing in Naive Bayes."
+      ]
+    },
+    {
+      "slug": "ml-data-leakage",
+      "chapter": "ml-u2",
+      "topic": "ML Engineering",
+      "name": "Train/Val/Test Hygiene & Data Leakage",
+      "d": 1,
+      "summary": "Fitting scalers, imputers, and feature selectors strictly on training folds only.",
+      "ideas": [
+        "Computing normalization stats on full dataset leaks test distribution into training.",
+        "Never tune hyperparameters on the held-out test set."
+      ],
+      "formulas": [],
+      "intuition": "Test data must remain unseen until final single-shot evaluation.",
+      "prereq": [
+        "ml-bias-variance"
+      ],
+      "related": [],
+      "subs": [
+        "leakage",
+        "scaling"
+      ],
+      "kw": [
+        "leakage",
+        "split"
+      ],
+      "estimatedMinutes": 25,
+      "learningObjectives": [
+        "Prevent scaling and target leakage in ML pipelines."
+      ]
+    },
+    {
+      "slug": "ml-knn",
+      "chapter": "ml-u3",
+      "topic": "Instance Learning",
+      "name": "k-Nearest Neighbors & Curse of Dimensionality",
+      "d": 1,
+      "summary": "Non-parametric majority voting over k closest training points in feature space.",
+      "ideas": [
+        "Small k=1 yields low bias, high variance; larger k smooths boundaries.",
+        "High dimensions dilute Euclidean distances unless irrelevant features are pruned."
+      ],
+      "formulas": [],
+      "intuition": "Birds of a feather flock together—unless too many irrelevant dimensions scatter neighbors apart.",
+      "prereq": [
+        "ml-data-leakage"
+      ],
+      "related": [],
+      "subs": [
+        "knn",
+        "distance"
+      ],
+      "kw": [
+        "knn"
+      ],
+      "estimatedMinutes": 25,
+      "learningObjectives": [
+        "Analyze k selection and distance scaling in k-NN."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "concept": "ml-linear-regression",
+      "title": "Linear Regression & Normal Equation — Study Notes",
+      "markdown": "## Linear Regression & Normal Equation\n\nFitting y_hat = w^T x + b by minimizing mean squared error (MSE).\n\n### Key Concepts\n- Closed-form Normal Equation solves (X^T X)^-1 X^T y in O(d^3).\n- Feature scaling prevents ill-conditioned curvature.\n\n### Intuition\nLeast squares projects target vector y orthogonally onto the column space of features X."
+    },
+    {
+      "concept": "ml-gradient-descent",
+      "title": "Batch, Stochastic & Mini-Batch Gradient Descent — Study Notes",
+      "markdown": "## Batch, Stochastic & Mini-Batch Gradient Descent\n\nIterative step theta <- theta - alpha grad J(theta) down the loss surface.\n\n### Key Concepts\n- Too large learning rate alpha diverges; too small converges slowly.\n- SGD adds gradient variance that helps escape shallow saddles.\n\n### Intuition\nFollowing the negative gradient takes the steepest local downhill step."
+    },
+    {
+      "concept": "ml-bias-variance",
+      "title": "Bias-Variance Tradeoff & Cross-Validation — Study Notes",
+      "markdown": "## Bias-Variance Tradeoff & Cross-Validation\n\nExpected test error = Bias^2 + Variance + Irreducible Noise.\n\n### Key Concepts\n- Underfitting exhibits high training and validation error (high bias).\n- Overfitting exhibits near-zero training error but high validation error (high variance).\n\n### Intuition\nComplex models chase random noise (variance); overly rigid models miss true structure (bias)."
+    },
+    {
+      "concept": "ml-regularization",
+      "title": "Ridge (L2) & Lasso (L1) Regularization — Study Notes",
+      "markdown": "## Ridge (L2) & Lasso (L1) Regularization\n\nPenalizing weight norms to shrink variance; L1 induces sparse exact-zero weights.\n\n### Key Concepts\n- Ridge adds lambda ||w||_2^2 keeping all features shrunk smoothly.\n- Lasso adds lambda ||w||_1 yielding automatic feature sparsity via diamond constraint corners.\n\n### Intuition\nCharging a penalty per unit of weight forces models to rely only on genuinely predictive features."
+    },
+    {
+      "concept": "ml-logistic-regression",
+      "title": "Logistic Regression & Binary Cross-Entropy — Study Notes",
+      "markdown": "## Logistic Regression & Binary Cross-Entropy\n\nMapping linear logits z = w^T x + b through sigmoid sigma(z) = 1 / (1 + e^-z).\n\n### Key Concepts\n- MSE on sigmoid probabilities is non-convex; log-loss (binary cross-entropy) is convex.\n- Decision boundary is linear where w^T x + b = 0.\n\n### Intuition\nSigmoid squashes unbounded real log-odds cleanly into valid [0, 1] probabilities."
+    },
+    {
+      "concept": "ml-confusion-metrics",
+      "title": "Confusion Matrix, Precision, Recall, F1 & ROC-AUC — Study Notes",
+      "markdown": "## Confusion Matrix, Precision, Recall, F1 & ROC-AUC\n\nMeasuring imbalanced classifiers via TP/(TP+FP), TP/(TP+FN), and harmonic mean F1.\n\n### Key Concepts\n- Accuracy misleads on skewed imbalanced classes.\n- F1 = 2 * Precision * Recall / (Precision + Recall).\n\n### Intuition\nPrecision checks how clean positive alarms are; Recall checks how few true positives slipped past."
+    },
+    {
+      "concept": "ml-decision-trees",
+      "title": "Information Gain, Entropy & Gini Impurity — Study Notes",
+      "markdown": "## Information Gain, Entropy & Gini Impurity\n\nGreedy recursive splitting maximizing purity reduction at each node.\n\n### Key Concepts\n- Pure node has Entropy = 0 and Gini = 0.\n- Max Gini for binary classes at p = 0.5 is 0.5 (Entropy = 1 bit).\n\n### Intuition\nGood splits sort mixed labels cleanly into homogeneous child buckets."
+    },
+    {
+      "concept": "ml-ensembles",
+      "title": "Bagging (Random Forest) vs Gradient Boosting — Study Notes",
+      "markdown": "## Bagging (Random Forest) vs Gradient Boosting\n\nParallel bootstrap averaging cuts variance; sequential residual fitting cuts bias.\n\n### Key Concepts\n- Random Forest decorrelates trees using bootstrap sampling + random feature subsets.\n- Gradient Boosting trains each new tree on negative loss gradients (residuals).\n\n### Intuition\nAveraging independent noisy trees cancels variance; boosting corrects prior mistakes step-by-step."
+    },
+    {
+      "concept": "ml-svm-kernels",
+      "title": "Support Vector Machines & Kernel Trick — Study Notes",
+      "markdown": "## Support Vector Machines & Kernel Trick\n\nMaximizing geometric margin 2 / ||w|| determined solely by support vectors.\n\n### Key Concepts\n- Kernel K(x, z) = phi(x)^T phi(z) computes inner products in high-dim space implicitly.\n- Slack penalty C trades wider margin against training violations.\n\n### Intuition\nOnly boundary-hugging support vectors pin the widest separating street."
+    },
+    {
+      "concept": "ml-neural-backprop",
+      "title": "MLP Activations & Backpropagation — Study Notes",
+      "markdown": "## MLP Activations & Backpropagation\n\nNon-linear ReLU/tanh layers trained via reverse-mode chain rule.\n\n### Key Concepts\n- Without non-linear activations, stacked linear layers collapse to one linear map.\n- ReLU avoids positive-region gradient saturation unlike sigmoid.\n\n### Intuition\nBackprop sends error credit backwards layer by layer using exact chain-rule products."
+    },
+    {
+      "concept": "ml-kmeans",
+      "title": "K-Means Clustering & Elbow Method — Study Notes",
+      "markdown": "## K-Means Clustering & Elbow Method\n\nAlternating nearest-centroid assignment and centroid mean recomputation.\n\n### Key Concepts\n- Monotonically decreases within-cluster sum of squares (WCSS).\n- Sensitive to initialization (mitigated by k-means++).\n\n### Intuition\nPoints pull centroids to cluster centers until assignments stop shifting."
+    },
+    {
+      "concept": "ml-pca",
+      "title": "Principal Component Analysis (PCA) — Study Notes",
+      "markdown": "## Principal Component Analysis (PCA)\n\nOrthogonal projection onto top eigenvectors of centered covariance matrix.\n\n### Key Concepts\n- Principal components are mutually orthogonal directions of maximum variance.\n- Explained variance ratio = lambda_i / sum(lambda).\n\n### Intuition\nPCA rotates axes to align with the widest spreads in your point cloud."
+    },
+    {
+      "concept": "ml-naive-bayes",
+      "title": "Naive Bayes & Laplace Smoothing — Study Notes",
+      "markdown": "## Naive Bayes & Laplace Smoothing\n\nApplying conditional feature independence P(x|y) = prod P(x_i|y) with +1 smoothing.\n\n### Key Concepts\n- Laplace smoothing prevents zero probabilities for unseen test words.\n- Works remarkably well in high-dimensional text classification.\n\n### Intuition\nAssuming features vote independently makes posterior inference linear and fast."
+    },
+    {
+      "concept": "ml-data-leakage",
+      "title": "Train/Val/Test Hygiene & Data Leakage — Study Notes",
+      "markdown": "## Train/Val/Test Hygiene & Data Leakage\n\nFitting scalers, imputers, and feature selectors strictly on training folds only.\n\n### Key Concepts\n- Computing normalization stats on full dataset leaks test distribution into training.\n- Never tune hyperparameters on the held-out test set.\n\n### Intuition\nTest data must remain unseen until final single-shot evaluation."
+    },
+    {
+      "concept": "ml-knn",
+      "title": "k-Nearest Neighbors & Curse of Dimensionality — Study Notes",
+      "markdown": "## k-Nearest Neighbors & Curse of Dimensionality\n\nNon-parametric majority voting over k closest training points in feature space.\n\n### Key Concepts\n- Small k=1 yields low bias, high variance; larger k smooths boundaries.\n- High dimensions dilute Euclidean distances unless irrelevant features are pruned.\n\n### Intuition\nBirds of a feather flock together—unless too many irrelevant dimensions scatter neighbors apart."
+    }
+  ],
+  "links": [
+    {
+      "concept": "ml-gradient-descent",
+      "title": "Stanford CS229 Machine Learning Notes",
+      "url": "https://cs229.stanford.edu/"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "ml-linear-regression",
+      "cardType": "conceptual",
+      "front": "Core equation & intuition for Linear Regression & Normal Equation?",
+      "back": "Fitting y_hat = w^T x + b by minimizing mean squared error (MSE). — Least squares projects target vector y orthogonally onto the column space of features X."
+    },
+    {
+      "concept": "ml-gradient-descent",
+      "cardType": "conceptual",
+      "front": "Core equation & intuition for Batch, Stochastic & Mini-Batch Gradient Descent?",
+      "back": "Iterative step theta <- theta - alpha grad J(theta) down the loss surface. — Following the negative gradient takes the steepest local downhill step."
+    },
+    {
+      "concept": "ml-bias-variance",
+      "cardType": "conceptual",
+      "front": "Core equation & intuition for Bias-Variance Tradeoff & Cross-Validation?",
+      "back": "Expected test error = Bias^2 + Variance + Irreducible Noise. — Complex models chase random noise (variance); overly rigid models miss true structure (bias)."
+    },
+    {
+      "concept": "ml-regularization",
+      "cardType": "conceptual",
+      "front": "Core equation & intuition for Ridge (L2) & Lasso (L1) Regularization?",
+      "back": "Penalizing weight norms to shrink variance; L1 induces sparse exact-zero weights. — Charging a penalty per unit of weight forces models to rely only on genuinely predictive features."
+    },
+    {
+      "concept": "ml-logistic-regression",
+      "cardType": "conceptual",
+      "front": "Core equation & intuition for Logistic Regression & Binary Cross-Entropy?",
+      "back": "Mapping linear logits z = w^T x + b through sigmoid sigma(z) = 1 / (1 + e^-z). — Sigmoid squashes unbounded real log-odds cleanly into valid [0, 1] probabilities."
+    },
+    {
+      "concept": "ml-confusion-metrics",
+      "cardType": "conceptual",
+      "front": "Core equation & intuition for Confusion Matrix, Precision, Recall, F1 & ROC-AUC?",
+      "back": "Measuring imbalanced classifiers via TP/(TP+FP), TP/(TP+FN), and harmonic mean F1. — Precision checks how clean positive alarms are; Recall checks how few true positives slipped past."
+    },
+    {
+      "concept": "ml-decision-trees",
+      "cardType": "conceptual",
+      "front": "Core equation & intuition for Information Gain, Entropy & Gini Impurity?",
+      "back": "Greedy recursive splitting maximizing purity reduction at each node. — Good splits sort mixed labels cleanly into homogeneous child buckets."
+    },
+    {
+      "concept": "ml-ensembles",
+      "cardType": "conceptual",
+      "front": "Core equation & intuition for Bagging (Random Forest) vs Gradient Boosting?",
+      "back": "Parallel bootstrap averaging cuts variance; sequential residual fitting cuts bias. — Averaging independent noisy trees cancels variance; boosting corrects prior mistakes step-by-step."
+    },
+    {
+      "concept": "ml-svm-kernels",
+      "cardType": "conceptual",
+      "front": "Core equation & intuition for Support Vector Machines & Kernel Trick?",
+      "back": "Maximizing geometric margin 2 / ||w|| determined solely by support vectors. — Only boundary-hugging support vectors pin the widest separating street."
+    },
+    {
+      "concept": "ml-neural-backprop",
+      "cardType": "conceptual",
+      "front": "Core equation & intuition for MLP Activations & Backpropagation?",
+      "back": "Non-linear ReLU/tanh layers trained via reverse-mode chain rule. — Backprop sends error credit backwards layer by layer using exact chain-rule products."
+    }
+  ],
+  "misconceptions": [],
+  "questions": [
+    {
+      "code": "ML-Q01",
+      "concept": "ml-linear-regression",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Understand Normal Equation scaling",
+      "prompt": "Which drawback limits the Normal Equation (X^T X)^-1 X^T y on 100,000 features?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It is non-convex"
+        },
+        {
+          "id": "B",
+          "text": "Inverting a d x d matrix costs O(d^3) memory/time"
+        },
+        {
+          "id": "C",
+          "text": "It requires learning rate tuning"
+        },
+        {
+          "id": "D",
+          "text": "It cannot fit intercepts"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Matrix inversion scales cubically with feature count d, whereas gradient descent scales linearly per step.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q02",
+      "concept": "ml-gradient-descent",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Execute single gradient descent step",
+      "prompt": "Current weight w = 4.0, gradient dJ/dw = 5.0, learning rate alpha = 0.1. What is the updated weight w_next?",
+      "answer": "3.5",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "w_next = 4.0 - 0.1 * 5.0 = 3.5.",
+      "hints": [
+        "Substitute the numbers carefully into the governing equation."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q03",
+      "concept": "ml-bias-variance",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Diagnose overfitting",
+      "prompt": "A model achieves 99.5% training accuracy but only 62% validation accuracy. Which condition dominates?",
+      "options": [
+        {
+          "id": "A",
+          "text": "High bias (underfitting)"
+        },
+        {
+          "id": "B",
+          "text": "High variance (overfitting)"
+        },
+        {
+          "id": "C",
+          "text": "Bayes optimal generalization"
+        },
+        {
+          "id": "D",
+          "text": "Feature scaling failure only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Large gap between near-perfect training fit and poor validation performance signals high variance.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q04",
+      "concept": "ml-regularization",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Compare L1 vs L2 penalties",
+      "prompt": "Which regularizer tends to drive irrelevant feature weights to EXACT zero?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ridge (L2)"
+        },
+        {
+          "id": "B",
+          "text": "Lasso (L1)"
+        },
+        {
+          "id": "C",
+          "text": "Batch Normalization"
+        },
+        {
+          "id": "D",
+          "text": "Early stopping"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The L1 diamond constraint corners intersect loss contours on coordinate axes, yielding sparse exact zeros.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q05",
+      "concept": "ml-logistic-regression",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Evaluate sigmoid at zero logit",
+      "prompt": "For logistic regression logit z = w^T x + b = 0, what probability sigma(0) does the model output?",
+      "answer": "0.5",
+      "tol": 0.005,
+      "unit": "",
+      "explanation": "sigma(0) = 1 / (1 + e^0) = 1 / 2 = 0.5.",
+      "hints": [
+        "Substitute the numbers carefully into the governing equation."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q06",
+      "concept": "ml-confusion-metrics",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Calculate Precision",
+      "prompt": "A classifier predicts 40 True Positives and 10 False Positives. What is Precision in percent (%)?",
+      "answer": "80",
+      "tol": 0.1,
+      "unit": "%",
+      "explanation": "Precision = TP / (TP + FP) = 40 / 50 = 80%.",
+      "hints": [
+        "Substitute the numbers carefully into the governing equation."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q07",
+      "concept": "ml-confusion-metrics",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Calculate F1 Score",
+      "prompt": "If Precision = 0.80 and Recall = 0.80, what is the F1 score?",
+      "answer": "0.8",
+      "tol": 0.005,
+      "unit": "",
+      "explanation": "Harmonic mean of equal numbers equals 0.80: 2*(0.8*0.8)/(0.8+0.8) = 0.80.",
+      "hints": [
+        "Substitute the numbers carefully into the governing equation."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q08",
+      "concept": "ml-decision-trees",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute binary Gini impurity",
+      "prompt": "A decision tree node contains 50% Class A and 50% Class B samples. What is its Gini impurity?",
+      "answer": "0.5",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "G = 1 - (0.5^2 + 0.5^2) = 1 - 0.5 = 0.5.",
+      "hints": [
+        "Substitute the numbers carefully into the governing equation."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q09",
+      "concept": "ml-ensembles",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Contrast bagging and boosting",
+      "prompt": "How does Gradient Boosting differ fundamentally from Random Forest?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Boosting trains trees in parallel independently"
+        },
+        {
+          "id": "B",
+          "text": "Boosting builds trees sequentially to correct residual gradients (reducing bias)"
+        },
+        {
+          "id": "C",
+          "text": "Random Forest requires sequential dependencies"
+        },
+        {
+          "id": "D",
+          "text": "Boosting uses only linear models"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Random Forest averages parallel bootstrap trees to cut variance; Gradient Boosting fits residual gradients sequentially.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "ML-Q10",
+      "concept": "ml-svm-kernels",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute SVM geometric margin",
+      "prompt": "A linear SVM hyperplane has ||w|| = 4. What is the full street width (margin = 2 / ||w||)?",
+      "answer": "0.5",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "Margin = 2 / 4 = 0.5.",
+      "hints": [
+        "Substitute the numbers carefully into the governing equation."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q11",
+      "concept": "ml-neural-backprop",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Explain necessity of non-linear activations",
+      "prompt": "If every hidden layer in a 10-layer neural network used linear activation f(z) = z, the network could only represent:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Arbitrary universal functions"
+        },
+        {
+          "id": "B",
+          "text": "A single linear transformation"
+        },
+        {
+          "id": "C",
+          "text": "Exponential decision boundaries"
+        },
+        {
+          "id": "D",
+          "text": "Exact decision trees"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Compositions of linear matrices collapse algebraically into one linear matrix.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q12",
+      "concept": "ml-kmeans",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify K-Means objective",
+      "prompt": "Each iteration of Lloyd's K-Means algorithm minimizes which objective?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cross-entropy loss"
+        },
+        {
+          "id": "B",
+          "text": "Within-cluster sum of squared Euclidean distances (WCSS)"
+        },
+        {
+          "id": "C",
+          "text": "Hinge margin loss"
+        },
+        {
+          "id": "D",
+          "text": "Determinant of covariance"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Assigning nearest centroids and updating cluster means monotonically reduces WCSS.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q13",
+      "concept": "ml-pca",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute PCA explained variance ratio",
+      "prompt": "A 3D covariance matrix has eigenvalues [6, 3, 1]. What fraction (0 to 1) of total variance does the 1st principal component explain?",
+      "answer": "0.6",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "6 / (6 + 3 + 1) = 6 / 10 = 0.60.",
+      "hints": [
+        "Substitute the numbers carefully into the governing equation."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q14",
+      "concept": "ml-naive-bayes",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Explain Laplace smoothing",
+      "prompt": "Why does Naive Bayes add +1 to word counts (Laplace smoothing)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To speed up matrix inversion"
+        },
+        {
+          "id": "B",
+          "text": "To avoid multiplying the entire likelihood by 0 when an unseen word appears"
+        },
+        {
+          "id": "C",
+          "text": "To normalize variance to 1"
+        },
+        {
+          "id": "D",
+          "text": "To drop stop words"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A single zero conditional probability wipes out the entire product unless smoothed.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q15",
+      "concept": "ml-data-leakage",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Prevent preprocessing data leakage",
+      "prompt": "When using StandardScaler with 5-fold cross-validation, you should:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Fit scaler once on the entire dataset before splitting"
+        },
+        {
+          "id": "B",
+          "text": "Fit scaler separately inside each training fold and transform its validation fold"
+        },
+        {
+          "id": "C",
+          "text": "Fit scaler on the test set only"
+        },
+        {
+          "id": "D",
+          "text": "Never normalize numeric features"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Fitting on validation/test samples leaks distribution statistics into training.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q16",
+      "concept": "ml-knn",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Analyze k-NN bias-variance",
+      "prompt": "Decreasing k in k-NN from k = 25 down to k = 1 generally:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increases bias and decreases variance"
+        },
+        {
+          "id": "B",
+          "text": "Decreases bias and increases variance (jagged boundaries)"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates noise sensitivity"
+        },
+        {
+          "id": "D",
+          "text": "Makes training slower"
+        }
+      ],
+      "answer": "B",
+      "explanation": "k = 1 memorizes individual noisy training points (low bias, high variance).",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q17",
+      "concept": "ml-logistic-regression",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Select convex loss for logistic regression",
+      "prompt": "Why is binary cross-entropy preferred over MSE for training logistic regression?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MSE is unbounded"
+        },
+        {
+          "id": "B",
+          "text": "Binary cross-entropy is convex with respect to weights, whereas sigmoid+MSE is non-convex"
+        },
+        {
+          "id": "C",
+          "text": "Cross-entropy needs no gradients"
+        },
+        {
+          "id": "D",
+          "text": "MSE only works for integers"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Log-loss guarantees a single global minimum bowl for linear logits.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q18",
+      "concept": "ml-decision-trees",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify pure node Gini",
+      "prompt": "When all samples in a leaf node belong to a single class, Entropy and Gini equal:",
+      "options": [
+        {
+          "id": "A",
+          "text": "1 and 0.5"
+        },
+        {
+          "id": "B",
+          "text": "0 and 0"
+        },
+        {
+          "id": "C",
+          "text": "0.5 and 1"
+        },
+        {
+          "id": "D",
+          "text": "Infinity"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Zero impurity yields 0 entropy and 0 Gini.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q19",
+      "concept": "ml-svm-kernels",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify support vectors",
+      "prompt": "Moving a correctly classified training point far away from the SVM street:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Rotates the hyperplane sharply"
+        },
+        {
+          "id": "B",
+          "text": "Does not change the optimal hyperplane at all"
+        },
+        {
+          "id": "C",
+          "text": "Invalidates the kernel"
+        },
+        {
+          "id": "D",
+          "text": "Doubles ||w||"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Only support vectors on/inside the margin determine the max-margin hyperplane.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q20",
+      "concept": "ml-pca",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Describe PCA principal axes",
+      "prompt": "Successive principal components produced by PCA are always:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Correlated"
+        },
+        {
+          "id": "B",
+          "text": "Mutually orthogonal"
+        },
+        {
+          "id": "C",
+          "text": "Parallel to input axes"
+        },
+        {
+          "id": "D",
+          "text": "Unit-norm target labels"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Symmetric covariance eigenvectors for distinct eigenvalues are mutually orthogonal.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q21",
+      "concept": "ml-confusion-metrics",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Calculate Recall",
+      "prompt": "Out of 50 actual positive cases, a model detects 35 True Positives and misses 15 False Negatives. What is Recall in percent (%)?",
+      "answer": "70",
+      "tol": 0.1,
+      "unit": "%",
+      "explanation": "Recall = TP / (TP + FN) = 35 / 50 = 70%.",
+      "hints": [
+        "Substitute the numbers carefully into the governing equation."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q22",
+      "concept": "ml-gradient-descent",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify diverging learning rate symptom",
+      "prompt": "If training MSE oscillates upward and explodes to NaN across epochs, the first fix is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increase learning rate alpha 10x"
+        },
+        {
+          "id": "B",
+          "text": "Decrease learning rate alpha"
+        },
+        {
+          "id": "C",
+          "text": "Remove L2 regularization"
+        },
+        {
+          "id": "D",
+          "text": "Use k = 1 in k-NN"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Steps overshooting the valley minimum explode when alpha is too large.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q23",
+      "concept": "ml-regularization",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Tune regularization lambda",
+      "prompt": "Setting Ridge penalty lambda = 0 reduces Ridge Regression directly to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Lasso Regression"
+        },
+        {
+          "id": "B",
+          "text": "Ordinary Least Squares Linear Regression"
+        },
+        {
+          "id": "C",
+          "text": "k-Means"
+        },
+        {
+          "id": "D",
+          "text": "Decision Tree"
+        }
+      ],
+      "answer": "B",
+      "explanation": "With lambda = 0, the penalty vanishes cleanly leaving plain MSE.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q24",
+      "concept": "ml-neural-backprop",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Compute ReLU derivative",
+      "prompt": "For input z = -3.5, what are ReLU(z) and its gradient?",
+      "options": [
+        {
+          "id": "A",
+          "text": "3.5 and 1"
+        },
+        {
+          "id": "B",
+          "text": "0 and 0"
+        },
+        {
+          "id": "C",
+          "text": "-3.5 and -1"
+        },
+        {
+          "id": "D",
+          "text": "0 and 1"
+        }
+      ],
+      "answer": "B",
+      "explanation": "For z < 0, max(0, z) = 0 with slope 0.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "ML-Q25",
+      "concept": "ml-bias-variance",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Explain irreducible error",
+      "prompt": "Even an ideal Bayes-optimal model cannot push expected test error below:",
+      "options": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "Irreducible noise variance sigma^2"
+        },
+        {
+          "id": "C",
+          "text": "Training MSE"
+        },
+        {
+          "id": "D",
+          "text": "Number of classes"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Random label/measurement noise sigma^2 cannot be predicted from features.",
+      "hints": [
+        "Review the core principle, biological/statistical definition, or formula."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    }
+  ],
+  "exam": {
+    "title": "Machine Learning Mock Examination",
+    "durationMinutes": 45,
+    "questionCount": 12,
+    "distribution": {
+      "1": 0.25,
+      "2": 0.5,
+      "3": 0.25,
+      "4": 0
+    },
+    "negativeMarking": 0.25,
+    "partialMarking": false
+  }
+}

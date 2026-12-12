@@ -236,6 +236,9 @@ export default async function TopicPage({ params }) {
       if (slug.includes("ipv4") || slug.includes("cidr") || slug.includes("nat") || slug.includes("rout")) return "network";
       return null;
     }
+    if (subj.includes("machine-learning") || slug.startsWith("ml-")) {
+      return "ml";
+    }
     if (subj.includes("control-systems") || slug.startsWith("cs-")) {
       if (slug.includes("routh") || slug.includes("step") || slug.includes("pid") || slug.includes("stabil")) return "stem";
       return null;

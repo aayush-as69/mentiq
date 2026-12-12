@@ -311,6 +311,8 @@ test("Complete 20-journey Academic OS verification across onboarding, Concept At
   await expect(page.locator("main").getByRole("link", { name: "Class 12 Chemistry (CBSE / NCERT)" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Control Systems" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Class 12 Mathematics (CBSE / NCERT)" }).first()).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Machine Learning Foundations" }).first()).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Class 12 Biology (CBSE / NCERT)" }).first()).toBeVisible();
   await expect(page.getByText(/Transparency Log Verified/i)).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "library.png"), fullPage: false });
 
@@ -355,9 +357,16 @@ test("Complete 20-journey Academic OS verification across onboarding, Concept At
 
   await page.goto(`${BASE_URL}/toolkit?module=stem`);
   await expect(page.getByRole("heading", { name: /2nd-Order Step Response & Routh-Hurwitz Stability/i })).toBeVisible();
+  await expect(page.getByText(/Closed-Loop PID Controller Tuner/i)).toBeVisible();
   await expect(page.getByText("4 Fe + 3 O2 -> 2 Fe2O3")).toBeVisible();
   await expect(page.getByText(/98\.07 g\/mol/)).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "stem-lab.png"), fullPage: false });
+
+  await page.goto(`${BASE_URL}/toolkit?module=ml`);
+  await expect(page.getByRole("heading", { name: /Gradient Descent & Ridge L₂ Regression Lab/i })).toBeVisible();
+  await expect(page.getByText(/Final MSE:/i)).toBeVisible();
+  await expect(page.getByText(/F₁ Score:/i)).toBeVisible();
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, "ml-lab.png"), fullPage: false });
 
   // Journey 16: Full process restart persistence check
   await stopServer();

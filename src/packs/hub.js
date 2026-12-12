@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { buildMentiqArchive } from "./archive.js";
+import { buildMentiqArchive, cleanStagingDir, unpackMentiqArchive } from "./archive.js";
 import { parsePack, validatePackReport } from "./schema.js";
-import { appendReleaseLogEntry } from "./transparency.js";
+import { appendReleaseLogEntry, verifyReleaseLog } from "./transparency.js";
 
 function escapeHtml(s) {
   return String(s ?? "")
@@ -98,5 +98,45 @@ export async function buildStaticCommunityHub(sourcePacksDir, outDir, { baseUrl 
     packCount: catalogEntries.length,
     releaseEntries: releaseLog.entries.length,
     headHash: releaseLog.entries[releaseLog.entries.length - 1]?.entryHash ?? null,
+  };
+}
+
+/**
+ * Verifies a static hub mirror directory: release-log hash chain, catalog SHA-256 digests, and .mentiqpack archive integrity.
+ */
+export async function verifyStaticCommunityHub(hubDir) {
+  const catalogPath = path.join(hubDir, "catalog.json");
+  const logPath = path.join(hubDir, "release-log.json");
+  if (!existsSync(catalogPath) || !existsSync(logPath)) {
+    throw new Error("Hub directory must contain catalog.json and release-log.json.");
+  }
+  const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
+  const log = JSON.parse(readFileSync(logPath, "utf8"));
+  const logCheck = verifyReleaseLog(log);
+  if (!logCheck.valid) {
+    throw new Error(`Hub release-log invalid: ${logCheck.errors[0]}`);
+  }
+
+  for (const entry of catalog.packs ?? []) {
+    const archivePath = path.join(hubDir, "packs", entry.file);
+    if (!existsSync(archivePath)) {
+      throw new Error(`Missing hub archive: ${entry.file}`);
+    }
+    const bytes = readFileSync(archivePath);
+    const sha = createHash("sha256").update(bytes).digest("hex");
+    if (sha !== entry.sha256) {
+      throw new Error(`SHA-256 mismatch for hub archive ${entry.file}.`);
+    }
+    if (logCheck.verifiedPackMap[`${entry.id}@${entry.version}`]?.sha256 !== sha) {
+      throw new Error(`Hub release-log does not match ${entry.id}@${entry.version}.`);
+    }
+    const unpacked = await unpackMentiqArchive(bytes);
+    cleanStagingDir(unpacked.stagingDir);
+  }
+
+  return {
+    valid: true,
+    packCount: (catalog.packs ?? []).length,
+    headHash: logCheck.headHash,
   };
 }
