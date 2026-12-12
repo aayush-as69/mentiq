@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { CombinationalCircuitLab } from "@/components/toolkit/CombinationalCircuitLab";
+import { SequentialTimingLab } from "@/components/toolkit/SequentialTimingLab";
 import { Badge, Button, Card } from "@/components/ui/primitives";
 import { GRAY_2, GRAY_4, evalLogicGate, evaluateSopToTruthTable, simplifyKmap } from "@/engine/booleanKmap";
 import { cn } from "@/lib/format";
@@ -287,6 +288,7 @@ export function BooleanKmapVisualizer() {
         </aside>
       </div>
       <CombinationalCircuitLab />
+      <SequentialTimingLab />
     </div>
   );
 }

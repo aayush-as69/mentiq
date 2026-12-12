@@ -40,6 +40,10 @@ mentiq replaces fragmented study setups—disjointed note apps, static flashcard
 |---|---|
 | ![IPv4 CIDR & Routing Lab](docs/screenshots/subnet-lab.png) | ![Numerical Methods Plotter](docs/screenshots/numerical-plotter.png) |
 
+| Signals, DFT & Bode Lab | |
+|---|---|
+| ![Signals, DFT & Bode Lab](docs/screenshots/signals-bode.png) | |
+
 ---
 
 ## Product Philosophy
@@ -69,7 +73,7 @@ mentiq replaces fragmented study setups—disjointed note apps, static flashcard
 | **Focus Mode** | `/focus` | Distraction-free session timer with breaks, session goals, persistent notes, and subject-scoped session history |
 | **Tutor** | `/tutor` | 3-level grounded tutor: Level 1 offline retrieval with citations, Level 2 local Ollama/llama.cpp, Level 3 opt-in Cloud BYOK (Gemini, OpenAI, Anthropic, Compatible) with prompt-injection guards |
 | **Insights** | `/progress`, `/learner-model` | Subject-isolated mastery timelines, confidence/consistency metrics, active misconceptions, and difficulty calibration |
-| **Toolkit** | `/toolkit` | Interactive DSA step visualizers, OS CPU scheduling & page-replacement timelines (`OsTimelineVisualizer`), IPv4 CIDR/Bellman-Ford router lab (`SubnetRoutingLab`), safe recursive-descent Numerical Plotter (`NumericalPlotter`), isolated PostgreSQL **SQL Query Sandbox**, and Quine-McCluskey **Boolean K-Map & SVG Combinational Circuit Lab** |
+| **Toolkit** | `/toolkit` | Interactive DSA step visualizers, OS CPU scheduling & page-replacement timelines (`OsTimelineVisualizer`), IPv4 CIDR/Bellman-Ford router lab (`SubnetRoutingLab`), safe recursive-descent Numerical Plotter (`NumericalPlotter`), multi-tone **DFT Spectrum & Bode Plotter** (`SignalsBodeLab`), isolated PostgreSQL **SQL Query Sandbox**, and Quine-McCluskey **Boolean K-Map, Combinational SVG Circuits & Sequential Timing Diagrams** |
 | **Pack Studio** | `/studio` | Visual authoring studio to create or fork packs, edit units/concepts/prereqs/notes/questions/flashcards/blueprints, generate sealed Ed25519 signing identities, run live Ajv+DAG validation, and export signed or unsigned `.mentiqpack` & `.json` |
 | **Settings** | `/settings` | Privacy dashboard, AES-256-GCM `.secrets.json` seal readout, `requireSignedPacks` Strict Signature Policy toggle, Offline Mode kill-switch, storage breakdown, integrity checker, secret-free `.zip` backup/restore, portable data export, and theme/accessibility controls |
 
@@ -134,6 +138,7 @@ npm start
 |---|---|---|---|
 | `class10-physics` | Class 10 Physics (CBSE / NCERT) | 4 chapters, 27 concepts, 86 questions, 20 notes, 10 flashcards | ~130 KB |
 | `class12-physics` | Class 12 Physics (CBSE / NCERT) | 5 chapters, 15 concepts, 25 questions, 15 notes, 10 flashcards | ~48 KB |
+| `class12-chemistry` | Class 12 Chemistry (CBSE / NCERT) | 5 chapters, 15 concepts, 25 questions, 15 notes, 10 flashcards | ~49 KB |
 | `data-structures-btech` | Data Structures (B.Tech CSE Year 2) | 5 units, 21 concepts, 93 questions, 22 notes, 10 flashcards | ~121 KB |
 | `dbms-btech` | Database Management Systems (B.Tech CSE) | 5 units, 16 concepts, 62 questions, 16 notes, 12 flashcards | ~109 KB |
 | `operating-systems-btech` | Operating Systems (B.Tech CSE) | 5 units, 16 concepts, 48 questions, 16 notes, 10 flashcards | ~89 KB |
@@ -142,6 +147,7 @@ npm start
 | `compiler-design-btech` | Compiler Design (B.Tech CSE) | 5 units, 14 concepts, 22 questions, 14 notes, 10 flashcards | ~55 KB |
 | `computer-architecture-btech` | Computer Organisation & Architecture (B.Tech CSE) | 5 units, 15 concepts, 25 questions, 15 notes, 10 flashcards | ~48 KB |
 | `engineering-mathematics-btech` | Engineering Mathematics (B.Tech) | 5 units, 15 concepts, 25 questions, 15 notes, 10 flashcards | ~48 KB |
+| `signals-systems-btech` | Signals & Systems (B.Tech ECE / CSE) | 5 units, 15 concepts, 25 questions, 15 notes, 10 flashcards | ~47 KB |
 
 ---
 
@@ -157,6 +163,7 @@ npm start
 | `npm run packs -- --check` | Strict CI check verifying packs match `packs/catalog.json` checksums |
 | `node scripts/validate-pack.mjs packs` | Standalone JSON Schema + DAG cycle + ZIP safety + Ed25519 signature validator for `.json` and `.mentiqpack` files |
 | `node scripts/verify-release-log.mjs` | Verify append-only SHA-256 hash chain in `packs/release-log.json` against `packs/catalog.json` |
+| `node scripts/build-community-hub.mjs` | Generate static `index.html`, `catalog.json`, `release-log.json`, and signed `.mentiqpack` files for GitHub Pages/CDN hosting |
 | `node scripts/sign-pack.mjs <pack.json>` | Sign a validated study pack into an Ed25519 signed `.mentiqpack` archive |
 | `npm run smoke` | Run 41 HTTP end-to-end assertions against a running server (`BASE=http://127.0.0.1:3000`) |
 | `npx playwright test` | Run headless Chromium browser end-to-end journeys (`test/e2e/academic-os.spec.js`) |

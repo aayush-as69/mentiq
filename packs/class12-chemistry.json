@@ -1,0 +1,1468 @@
+{
+  "format": 1,
+  "id": "class12-chemistry",
+  "version": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "reviewStatus": "official",
+  "name": "Class 12 Chemistry (CBSE / NCERT)",
+  "description": "Solutions & colligative properties, electrochemistry & Nernst equation, chemical kinetics, coordination chemistry, and biomolecules.",
+  "audience": {
+    "level": "school",
+    "board": "CBSE",
+    "grade": 12,
+    "language": "en"
+  },
+  "author": "mentiq Curriculum Team",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "sourceType": "original",
+    "curriculum": "CBSE / NCERT Class 12 Chemistry",
+    "notes": "Original explanatory notes, equations, and practice problems."
+  },
+  "subject": {
+    "slug": "class12-chemistry",
+    "name": "Class 12 Chemistry",
+    "grade": 12,
+    "curriculum": "CBSE / NCERT Class 12 Chemistry",
+    "description": "Physical, inorganic, and organic chemistry foundations for senior secondary exams."
+  },
+  "chapters": [
+    {
+      "slug": "c12-u1",
+      "name": "Unit 1: Solutions & Colligative Properties",
+      "description": "Henry's law, Raoult's law, elevation in boiling point, osmotic pressure, and van 't Hoff factor.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "c12-u2",
+      "name": "Unit 2: Electrochemistry",
+      "description": "Galvanic cells, Nernst equation, Kohlrausch's law, and Faraday's electrolysis.",
+      "examWeightage": 22,
+      "estimatedMinutes": 110
+    },
+    {
+      "slug": "c12-u3",
+      "name": "Unit 3: Chemical Kinetics",
+      "description": "Order vs molecularity, integrated first-order rate law, half-life, and Arrhenius equation.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "c12-u4",
+      "name": "Unit 4: d/f-Block & Coordination Compounds",
+      "description": "Werner's theory, IUPAC naming, crystal field splitting, and magnetic moments.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "c12-u5",
+      "name": "Unit 5: Organic Reactions & Biomolecules",
+      "description": "SN1/SN2 mechanisms, Aldol/Cannizzaro reactions, carbohydrates, and nucleic acids.",
+      "examWeightage": 18,
+      "estimatedMinutes": 95
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "c12-raoult-henry",
+      "chapter": "c12-u1",
+      "topic": "Vapour Pressure",
+      "name": "Henry's Law & Raoult's Law",
+      "d": 1,
+      "summary": "Gas solubility p = K_H x and ideal solution vapour pressure p_A = p_A^0 x_A.",
+      "ideas": [
+        "Higher K_H implies lower gas solubility at fixed pressure.",
+        "Positive deviation from Raoult's law occurs when A-B attractions are weaker than A-A/B-B."
+      ],
+      "formulas": [
+        "$p = K_H x$",
+        "$p_A = p_A^0 x_A$"
+      ],
+      "intuition": "Volatile components escape into vapour proportionally to their surface mole fraction.",
+      "prereq": [],
+      "related": [
+        "c12-colligative"
+      ],
+      "subs": [
+        "ideal-solution",
+        "azeotrope"
+      ],
+      "kw": [
+        "raoult",
+        "henry"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Apply Henry's and Raoult's laws to solution mixtures."
+      ]
+    },
+    {
+      "slug": "c12-colligative",
+      "chapter": "c12-u1",
+      "topic": "Colligative Effects",
+      "name": "Boiling Point Elevation, Osmotic Pressure & van 't Hoff Factor",
+      "d": 2,
+      "summary": "Properties depending strictly on solute particle count (Delta T_b = i K_b m, pi = i C R T).",
+      "ideas": [
+        "Osmotic pressure gives accurate molar mass for polymers/proteins near room temp.",
+        "Dissociation increases i > 1; association reduces i < 1."
+      ],
+      "formulas": [
+        "$\\Delta T_b = i K_b m$",
+        "$\\Pi = i C R T$"
+      ],
+      "intuition": "Solute particles dilute solvent escaping tendency, requiring higher heat or pressure to match pure solvent.",
+      "prereq": [
+        "c12-raoult-henry"
+      ],
+      "related": [],
+      "subs": [
+        "osmosis",
+        "vant-hoff"
+      ],
+      "kw": [
+        "colligative",
+        "osmotic"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute colligative shifts including van 't Hoff dissociation."
+      ]
+    },
+    {
+      "slug": "c12-nernst-emf",
+      "chapter": "c12-u2",
+      "topic": "Galvanic Cells",
+      "name": "Standard Cell EMF & Nernst Equation",
+      "d": 2,
+      "summary": "E_cell = E^0_cell - (0.0591 / n) log Q at 298 K and Delta G^0 = -n F E^0.",
+      "ideas": [
+        "Spontaneous cell requires E_cell > 0 (Delta G < 0).",
+        "At equilibrium E_cell = 0 and E^0_cell = (0.0591/n) log K_c."
+      ],
+      "formulas": [
+        "$E_{\\text{cell}} = E^{\\circ}_{\\text{cell}} - \\frac{0.0591}{n}\\log Q$",
+        "$\\Delta G^{\\circ} = -n F E^{\\circ}_{\\text{cell}}$"
+      ],
+      "intuition": "Nernst shifts voltage as reactant/product concentrations drift away from 1 M standard state.",
+      "prereq": [],
+      "related": [
+        "c12-kohlrausch"
+      ],
+      "subs": [
+        "nernst",
+        "gibbs"
+      ],
+      "kw": [
+        "nernst",
+        "emf",
+        "electrochemistry"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Calculate non-standard cell potentials and equilibrium constants."
+      ]
+    },
+    {
+      "slug": "c12-kohlrausch",
+      "chapter": "c12-u2",
+      "topic": "Conductance",
+      "name": "Molar Conductivity & Kohlrausch's Law",
+      "d": 2,
+      "summary": "Limiting molar conductivity equals sum of independent cation and anion contributions.",
+      "ideas": [
+        "Conductivity kappa falls on dilution, while molar conductivity Lambda_m rises.",
+        "Strong electrolytes follow Debye-Huckel-Onsager; weak electrolytes spike steeply near c -> 0."
+      ],
+      "formulas": [
+        "$\\Lambda_m^{\\circ} = \\nu_+ \\lambda_+^{\\circ} + \\nu_- \\lambda_-^{\\circ}$"
+      ],
+      "intuition": "At infinite dilution, ions are too far apart to drag on one another.",
+      "prereq": [
+        "c12-nernst-emf"
+      ],
+      "related": [],
+      "subs": [
+        "conductivity",
+        "dilution"
+      ],
+      "kw": [
+        "kohlrausch",
+        "conductance"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Use Kohlrausch's law to compute limiting molar conductivity of weak electrolytes."
+      ]
+    },
+    {
+      "slug": "c12-faraday",
+      "chapter": "c12-u2",
+      "topic": "Electrolysis",
+      "name": "Faraday's Laws of Electrolysis",
+      "d": 1,
+      "summary": "Deposited mass is proportional to charge passed Q = I t; 1 Faraday = 96,487 C/mol e-.",
+      "ideas": [
+        "Depositing 1 mol of Al from Al3+ requires 3 Faradays.",
+        "Same charge through series cells deposits masses proportional to equivalent weights."
+      ],
+      "formulas": [
+        "$w = \\frac{M \\cdot I \\cdot t}{n \\cdot F}$"
+      ],
+      "intuition": "Each electron mole delivers 1 Faraday of charge to reduce ions at the cathode.",
+      "prereq": [],
+      "related": [
+        "c12-nernst-emf"
+      ],
+      "subs": [
+        "faraday",
+        "electrolysis"
+      ],
+      "kw": [
+        "faraday",
+        "charge"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Compute mass deposited during constant-current electrolysis."
+      ]
+    },
+    {
+      "slug": "c12-rate-order",
+      "chapter": "c12-u3",
+      "topic": "Reaction Rates",
+      "name": "Order vs Molecularity & Rate Law Units",
+      "d": 1,
+      "summary": "Experimental order (can be 0 or fractional) vs elementary-step molecularity (positive integer).",
+      "ideas": [
+        "Rate constant k has units (mol L^-1)^(1-n) s^-1 for order n.",
+        "Pseudo-first-order reactions occur when one reactant is in huge excess (e.g., ester hydrolysis)."
+      ],
+      "formulas": [
+        "$[k] = (\\text{mol L}^{-1})^{1-n}\\text{ s}^{-1}$"
+      ],
+      "intuition": "Order comes strictly from experiment; molecularity counts colliding species in one elementary step.",
+      "prereq": [],
+      "related": [
+        "c12-first-order"
+      ],
+      "subs": [
+        "order",
+        "molecularity"
+      ],
+      "kw": [
+        "kinetics",
+        "rate-constant"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Deduce reaction order directly from rate constant units."
+      ]
+    },
+    {
+      "slug": "c12-first-order",
+      "chapter": "c12-u3",
+      "topic": "Integrated Rate Laws",
+      "name": "First-Order Kinetics & Half-Life",
+      "d": 2,
+      "summary": "k = (2.303 / t) log([R]0 / [R]) with concentration-independent half-life t_{1/2} = 0.693 / k.",
+      "ideas": [
+        "First-order half-life stays constant regardless of starting concentration.",
+        "99.9% completion takes roughly 10 half-lives."
+      ],
+      "formulas": [
+        "$t_{1/2} = \\frac{0.693}{k}$"
+      ],
+      "intuition": "In radioactive decay and first-order steps, a fixed percentage decays in every equal interval.",
+      "prereq": [
+        "c12-rate-order"
+      ],
+      "related": [
+        "c12-arrhenius"
+      ],
+      "subs": [
+        "half-life",
+        "decay"
+      ],
+      "kw": [
+        "first-order",
+        "half-life"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Solve first-order rate and half-life problems."
+      ]
+    },
+    {
+      "slug": "c12-arrhenius",
+      "chapter": "c12-u3",
+      "topic": "Activation Energy",
+      "name": "Arrhenius Equation & Catalysis",
+      "d": 2,
+      "summary": "Temperature dependence k = A exp(-E_a / R T) and catalysts lowering E_a.",
+      "ideas": [
+        "Catalysts accelerate both forward and reverse rates equally without shifting K_eq.",
+        "Plot of ln k vs 1/T has slope -E_a / R."
+      ],
+      "formulas": [
+        "$k = A e^{-E_a / RT}$"
+      ],
+      "intuition": "Raising temperature exponentially increases the fraction of collisions clearing the activation hill.",
+      "prereq": [
+        "c12-first-order"
+      ],
+      "related": [],
+      "subs": [
+        "activation-energy",
+        "catalyst"
+      ],
+      "kw": [
+        "arrhenius",
+        "catalyst"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Explain catalyst action and Arrhenius temperature dependence."
+      ]
+    },
+    {
+      "slug": "c12-coordination-naming",
+      "chapter": "c12-u4",
+      "topic": "Coordination Chemistry",
+      "name": "Ligands, Denticity & IUPAC Nomenclature",
+      "d": 2,
+      "summary": "Chelate stability from bidentate/polydentate ligands like EDTA4- and alphabetical IUPAC naming.",
+      "ideas": [
+        "Chelate rings stabilize complexes entropically.",
+        "Cationic/neutral complexes keep normal metal name; anionic add -ate."
+      ],
+      "formulas": [],
+      "intuition": "Polydentate claws wrap around metal centres much more tightly than unidentate ligands.",
+      "prereq": [],
+      "related": [
+        "c12-cft"
+      ],
+      "subs": [
+        "chelate",
+        "ligands"
+      ],
+      "kw": [
+        "coordination",
+        "iupac",
+        "chelate"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Name coordination complexes and identify ligand denticity."
+      ]
+    },
+    {
+      "slug": "c12-cft",
+      "chapter": "c12-u4",
+      "topic": "Bonding in Complexes",
+      "name": "Crystal Field Theory & Magnetic Moment",
+      "d": 3,
+      "summary": "Octahedral d-orbital splitting (t_2g vs e_g), spectrochemical series, and spin-only mu = sqrt(n(n+2)) BM.",
+      "ideas": [
+        "Strong-field ligands (CN-, CO) pair electrons in t_2g (low spin).",
+        "Weak-field ligands (H2O, F-) yield high-spin complexes when Delta_o < P."
+      ],
+      "formulas": [
+        "$\\mu = \\sqrt{n(n+2)}\\text{ BM}$"
+      ],
+      "intuition": "Ligands pointing along axes repel d_{x^2-y^2} and d_{z^2} orbitals higher into e_g.",
+      "prereq": [
+        "c12-coordination-naming"
+      ],
+      "related": [],
+      "subs": [
+        "cft",
+        "spin-only"
+      ],
+      "kw": [
+        "cft",
+        "crystal-field",
+        "magnetic"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Predict high/low spin states and spin-only magnetic moments."
+      ]
+    },
+    {
+      "slug": "c12-sn1-sn2",
+      "chapter": "c12-u5",
+      "topic": "Haloalkanes",
+      "name": "SN1 vs SN2 Nucleophilic Substitution",
+      "d": 2,
+      "summary": "Two-step racemic carbocation path (3 deg > 2 deg > 1 deg) vs concerted inversion (1 deg > 2 deg > 3 deg).",
+      "ideas": [
+        "SN2 exhibits Walden inversion via backside attack.",
+        "SN1 rate depends solely on substrate concentration via carbocation stability."
+      ],
+      "formulas": [],
+      "intuition": "Crowded tertiary carbons block backside SN2 attack but stabilize SN1 carbocations.",
+      "prereq": [
+        "c12-rate-order"
+      ],
+      "related": [],
+      "subs": [
+        "sn1",
+        "sn2",
+        "inversion"
+      ],
+      "kw": [
+        "sn1",
+        "sn2"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Predict SN1 vs SN2 reactivity and stereochemistry."
+      ]
+    },
+    {
+      "slug": "c12-aldol-cannizzaro",
+      "chapter": "c12-u5",
+      "topic": "Carbonyl Reactions",
+      "name": "Aldol Condensation & Cannizzaro Reaction",
+      "d": 2,
+      "summary": "Alpha-H enolate condensation vs base-induced disproportionation of aldehydes lacking alpha-H.",
+      "ideas": [
+        "Acetaldehyde (has alpha-H) undergoes Aldol; formaldehyde & benzaldehyde undergo Cannizzaro.",
+        "Cannizzaro yields one alcohol + one carboxylic acid salt."
+      ],
+      "formulas": [],
+      "intuition": "Without an acidic alpha-proton, strong base attacks the carbonyl directly for hydride transfer.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "aldol",
+        "cannizzaro"
+      ],
+      "kw": [
+        "aldol",
+        "cannizzaro"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Distinguish Aldol vs Cannizzaro substrates and products."
+      ]
+    },
+    {
+      "slug": "c12-biomolecules",
+      "chapter": "c12-u5",
+      "topic": "Biomolecules",
+      "name": "Carbohydrates, Zwitterions & DNA Base Pairing",
+      "d": 1,
+      "summary": "Glycosidic linkage, amphoteric amino-acid zwitterions, peptide bonds, and A=T / G=C complementarity.",
+      "ideas": [
+        "Sucrose is non-reducing because both anomeric carbons are locked in glycosidic linkage.",
+        "DNA uses deoxyribose and thymine; RNA uses ribose and uracil."
+      ],
+      "formulas": [],
+      "intuition": "Hydrogen-bonded complementary base pairs allow exact semi-conservative DNA copying.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "dna",
+        "zwitterion"
+      ],
+      "kw": [
+        "biomolecules",
+        "dna",
+        "sucrose"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Identify reducing sugars, peptide bonds, and DNA/RNA differences."
+      ]
+    },
+    {
+      "slug": "c12-dblock-trends",
+      "chapter": "c12-u4",
+      "topic": "Transition Elements",
+      "name": "d-Block Oxidation States & Lanthanoid Contraction",
+      "d": 2,
+      "summary": "Variable oxidation states from close (n-1)d and ns energies; poor 4f shielding shrinking radii.",
+      "ideas": [
+        "Lanthanoid contraction causes 4d and 5d metals (e.g., Zr and Hf) to share almost identical atomic radii.",
+        "Catalytic activity stems from variable oxidation states and surface adsorption."
+      ],
+      "formulas": [],
+      "intuition": "Diffuse 4f electrons shield nuclear pull poorly, pulling outer shells inward across the series.",
+      "prereq": [],
+      "related": [
+        "c12-cft"
+      ],
+      "subs": [
+        "lanthanoid-contraction",
+        "d-block"
+      ],
+      "kw": [
+        "lanthanoid",
+        "transition"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Explain Zr/Hf radius similarity via lanthanoid contraction."
+      ]
+    },
+    {
+      "slug": "c12-amines-basicity",
+      "chapter": "c12-u5",
+      "topic": "Nitrogen Compounds",
+      "name": "Basicity of Amines & Hinsberg Test",
+      "d": 2,
+      "summary": "Inductive vs solvation competition in aqueous alkylamines and aniline resonance.",
+      "ideas": [
+        "In aqueous phase, (C2H5)2NH (2 deg) is more basic than 3 deg due to better H-bonding hydration.",
+        "Aniline is weaker than ammonia because N lone pair delocalizes into the benzene ring."
+      ],
+      "formulas": [],
+      "intuition": "Aqueous basicity balances electron-donating alkyl push against water solvation of the conjugate acid.",
+      "prereq": [],
+      "related": [
+        "c12-sn1-sn2"
+      ],
+      "subs": [
+        "amines",
+        "basicity"
+      ],
+      "kw": [
+        "amines",
+        "basicity"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Rank aqueous basicity of ethylamines and aniline."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "concept": "c12-raoult-henry",
+      "title": "Henry's Law & Raoult's Law — Revision Notes",
+      "markdown": "## Henry's Law & Raoult's Law\n\nGas solubility p = K_H x and ideal solution vapour pressure p_A = p_A^0 x_A.\n\n### Core Rules\n- Higher K_H implies lower gas solubility at fixed pressure.\n- Positive deviation from Raoult's law occurs when A-B attractions are weaker than A-A/B-B.\n\n### Chemical Intuition\nVolatile components escape into vapour proportionally to their surface mole fraction."
+    },
+    {
+      "concept": "c12-colligative",
+      "title": "Boiling Point Elevation, Osmotic Pressure & van 't Hoff Factor — Revision Notes",
+      "markdown": "## Boiling Point Elevation, Osmotic Pressure & van 't Hoff Factor\n\nProperties depending strictly on solute particle count (Delta T_b = i K_b m, pi = i C R T).\n\n### Core Rules\n- Osmotic pressure gives accurate molar mass for polymers/proteins near room temp.\n- Dissociation increases i > 1; association reduces i < 1.\n\n### Chemical Intuition\nSolute particles dilute solvent escaping tendency, requiring higher heat or pressure to match pure solvent."
+    },
+    {
+      "concept": "c12-nernst-emf",
+      "title": "Standard Cell EMF & Nernst Equation — Revision Notes",
+      "markdown": "## Standard Cell EMF & Nernst Equation\n\nE_cell = E^0_cell - (0.0591 / n) log Q at 298 K and Delta G^0 = -n F E^0.\n\n### Core Rules\n- Spontaneous cell requires E_cell > 0 (Delta G < 0).\n- At equilibrium E_cell = 0 and E^0_cell = (0.0591/n) log K_c.\n\n### Chemical Intuition\nNernst shifts voltage as reactant/product concentrations drift away from 1 M standard state."
+    },
+    {
+      "concept": "c12-kohlrausch",
+      "title": "Molar Conductivity & Kohlrausch's Law — Revision Notes",
+      "markdown": "## Molar Conductivity & Kohlrausch's Law\n\nLimiting molar conductivity equals sum of independent cation and anion contributions.\n\n### Core Rules\n- Conductivity kappa falls on dilution, while molar conductivity Lambda_m rises.\n- Strong electrolytes follow Debye-Huckel-Onsager; weak electrolytes spike steeply near c -> 0.\n\n### Chemical Intuition\nAt infinite dilution, ions are too far apart to drag on one another."
+    },
+    {
+      "concept": "c12-faraday",
+      "title": "Faraday's Laws of Electrolysis — Revision Notes",
+      "markdown": "## Faraday's Laws of Electrolysis\n\nDeposited mass is proportional to charge passed Q = I t; 1 Faraday = 96,487 C/mol e-.\n\n### Core Rules\n- Depositing 1 mol of Al from Al3+ requires 3 Faradays.\n- Same charge through series cells deposits masses proportional to equivalent weights.\n\n### Chemical Intuition\nEach electron mole delivers 1 Faraday of charge to reduce ions at the cathode."
+    },
+    {
+      "concept": "c12-rate-order",
+      "title": "Order vs Molecularity & Rate Law Units — Revision Notes",
+      "markdown": "## Order vs Molecularity & Rate Law Units\n\nExperimental order (can be 0 or fractional) vs elementary-step molecularity (positive integer).\n\n### Core Rules\n- Rate constant k has units (mol L^-1)^(1-n) s^-1 for order n.\n- Pseudo-first-order reactions occur when one reactant is in huge excess (e.g., ester hydrolysis).\n\n### Chemical Intuition\nOrder comes strictly from experiment; molecularity counts colliding species in one elementary step."
+    },
+    {
+      "concept": "c12-first-order",
+      "title": "First-Order Kinetics & Half-Life — Revision Notes",
+      "markdown": "## First-Order Kinetics & Half-Life\n\nk = (2.303 / t) log([R]0 / [R]) with concentration-independent half-life t_{1/2} = 0.693 / k.\n\n### Core Rules\n- First-order half-life stays constant regardless of starting concentration.\n- 99.9% completion takes roughly 10 half-lives.\n\n### Chemical Intuition\nIn radioactive decay and first-order steps, a fixed percentage decays in every equal interval."
+    },
+    {
+      "concept": "c12-arrhenius",
+      "title": "Arrhenius Equation & Catalysis — Revision Notes",
+      "markdown": "## Arrhenius Equation & Catalysis\n\nTemperature dependence k = A exp(-E_a / R T) and catalysts lowering E_a.\n\n### Core Rules\n- Catalysts accelerate both forward and reverse rates equally without shifting K_eq.\n- Plot of ln k vs 1/T has slope -E_a / R.\n\n### Chemical Intuition\nRaising temperature exponentially increases the fraction of collisions clearing the activation hill."
+    },
+    {
+      "concept": "c12-coordination-naming",
+      "title": "Ligands, Denticity & IUPAC Nomenclature — Revision Notes",
+      "markdown": "## Ligands, Denticity & IUPAC Nomenclature\n\nChelate stability from bidentate/polydentate ligands like EDTA4- and alphabetical IUPAC naming.\n\n### Core Rules\n- Chelate rings stabilize complexes entropically.\n- Cationic/neutral complexes keep normal metal name; anionic add -ate.\n\n### Chemical Intuition\nPolydentate claws wrap around metal centres much more tightly than unidentate ligands."
+    },
+    {
+      "concept": "c12-cft",
+      "title": "Crystal Field Theory & Magnetic Moment — Revision Notes",
+      "markdown": "## Crystal Field Theory & Magnetic Moment\n\nOctahedral d-orbital splitting (t_2g vs e_g), spectrochemical series, and spin-only mu = sqrt(n(n+2)) BM.\n\n### Core Rules\n- Strong-field ligands (CN-, CO) pair electrons in t_2g (low spin).\n- Weak-field ligands (H2O, F-) yield high-spin complexes when Delta_o < P.\n\n### Chemical Intuition\nLigands pointing along axes repel d_{x^2-y^2} and d_{z^2} orbitals higher into e_g."
+    },
+    {
+      "concept": "c12-sn1-sn2",
+      "title": "SN1 vs SN2 Nucleophilic Substitution — Revision Notes",
+      "markdown": "## SN1 vs SN2 Nucleophilic Substitution\n\nTwo-step racemic carbocation path (3 deg > 2 deg > 1 deg) vs concerted inversion (1 deg > 2 deg > 3 deg).\n\n### Core Rules\n- SN2 exhibits Walden inversion via backside attack.\n- SN1 rate depends solely on substrate concentration via carbocation stability.\n\n### Chemical Intuition\nCrowded tertiary carbons block backside SN2 attack but stabilize SN1 carbocations."
+    },
+    {
+      "concept": "c12-aldol-cannizzaro",
+      "title": "Aldol Condensation & Cannizzaro Reaction — Revision Notes",
+      "markdown": "## Aldol Condensation & Cannizzaro Reaction\n\nAlpha-H enolate condensation vs base-induced disproportionation of aldehydes lacking alpha-H.\n\n### Core Rules\n- Acetaldehyde (has alpha-H) undergoes Aldol; formaldehyde & benzaldehyde undergo Cannizzaro.\n- Cannizzaro yields one alcohol + one carboxylic acid salt.\n\n### Chemical Intuition\nWithout an acidic alpha-proton, strong base attacks the carbonyl directly for hydride transfer."
+    },
+    {
+      "concept": "c12-biomolecules",
+      "title": "Carbohydrates, Zwitterions & DNA Base Pairing — Revision Notes",
+      "markdown": "## Carbohydrates, Zwitterions & DNA Base Pairing\n\nGlycosidic linkage, amphoteric amino-acid zwitterions, peptide bonds, and A=T / G=C complementarity.\n\n### Core Rules\n- Sucrose is non-reducing because both anomeric carbons are locked in glycosidic linkage.\n- DNA uses deoxyribose and thymine; RNA uses ribose and uracil.\n\n### Chemical Intuition\nHydrogen-bonded complementary base pairs allow exact semi-conservative DNA copying."
+    },
+    {
+      "concept": "c12-dblock-trends",
+      "title": "d-Block Oxidation States & Lanthanoid Contraction — Revision Notes",
+      "markdown": "## d-Block Oxidation States & Lanthanoid Contraction\n\nVariable oxidation states from close (n-1)d and ns energies; poor 4f shielding shrinking radii.\n\n### Core Rules\n- Lanthanoid contraction causes 4d and 5d metals (e.g., Zr and Hf) to share almost identical atomic radii.\n- Catalytic activity stems from variable oxidation states and surface adsorption.\n\n### Chemical Intuition\nDiffuse 4f electrons shield nuclear pull poorly, pulling outer shells inward across the series."
+    },
+    {
+      "concept": "c12-amines-basicity",
+      "title": "Basicity of Amines & Hinsberg Test — Revision Notes",
+      "markdown": "## Basicity of Amines & Hinsberg Test\n\nInductive vs solvation competition in aqueous alkylamines and aniline resonance.\n\n### Core Rules\n- In aqueous phase, (C2H5)2NH (2 deg) is more basic than 3 deg due to better H-bonding hydration.\n- Aniline is weaker than ammonia because N lone pair delocalizes into the benzene ring.\n\n### Chemical Intuition\nAqueous basicity balances electron-donating alkyl push against water solvation of the conjugate acid."
+    }
+  ],
+  "links": [
+    {
+      "concept": "c12-nernst-emf",
+      "title": "NCERT Class 12 Chemistry Textbooks",
+      "url": "https://ncert.nic.in/textbook.php"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "c12-raoult-henry",
+      "cardType": "conceptual",
+      "front": "Core principle & formula for Henry's Law & Raoult's Law:",
+      "back": "Gas solubility p = K_H x and ideal solution vapour pressure p_A = p_A^0 x_A. — Volatile components escape into vapour proportionally to their surface mole fraction."
+    },
+    {
+      "concept": "c12-colligative",
+      "cardType": "conceptual",
+      "front": "Core principle & formula for Boiling Point Elevation, Osmotic Pressure & van 't Hoff Factor:",
+      "back": "Properties depending strictly on solute particle count (Delta T_b = i K_b m, pi = i C R T). — Solute particles dilute solvent escaping tendency, requiring higher heat or pressure to match pure solvent."
+    },
+    {
+      "concept": "c12-nernst-emf",
+      "cardType": "conceptual",
+      "front": "Core principle & formula for Standard Cell EMF & Nernst Equation:",
+      "back": "E_cell = E^0_cell - (0.0591 / n) log Q at 298 K and Delta G^0 = -n F E^0. — Nernst shifts voltage as reactant/product concentrations drift away from 1 M standard state."
+    },
+    {
+      "concept": "c12-kohlrausch",
+      "cardType": "conceptual",
+      "front": "Core principle & formula for Molar Conductivity & Kohlrausch's Law:",
+      "back": "Limiting molar conductivity equals sum of independent cation and anion contributions. — At infinite dilution, ions are too far apart to drag on one another."
+    },
+    {
+      "concept": "c12-faraday",
+      "cardType": "conceptual",
+      "front": "Core principle & formula for Faraday's Laws of Electrolysis:",
+      "back": "Deposited mass is proportional to charge passed Q = I t; 1 Faraday = 96,487 C/mol e-. — Each electron mole delivers 1 Faraday of charge to reduce ions at the cathode."
+    },
+    {
+      "concept": "c12-rate-order",
+      "cardType": "conceptual",
+      "front": "Core principle & formula for Order vs Molecularity & Rate Law Units:",
+      "back": "Experimental order (can be 0 or fractional) vs elementary-step molecularity (positive integer). — Order comes strictly from experiment; molecularity counts colliding species in one elementary step."
+    },
+    {
+      "concept": "c12-first-order",
+      "cardType": "conceptual",
+      "front": "Core principle & formula for First-Order Kinetics & Half-Life:",
+      "back": "k = (2.303 / t) log([R]0 / [R]) with concentration-independent half-life t_{1/2} = 0.693 / k. — In radioactive decay and first-order steps, a fixed percentage decays in every equal interval."
+    },
+    {
+      "concept": "c12-arrhenius",
+      "cardType": "conceptual",
+      "front": "Core principle & formula for Arrhenius Equation & Catalysis:",
+      "back": "Temperature dependence k = A exp(-E_a / R T) and catalysts lowering E_a. — Raising temperature exponentially increases the fraction of collisions clearing the activation hill."
+    },
+    {
+      "concept": "c12-coordination-naming",
+      "cardType": "conceptual",
+      "front": "Core principle & formula for Ligands, Denticity & IUPAC Nomenclature:",
+      "back": "Chelate stability from bidentate/polydentate ligands like EDTA4- and alphabetical IUPAC naming. — Polydentate claws wrap around metal centres much more tightly than unidentate ligands."
+    },
+    {
+      "concept": "c12-cft",
+      "cardType": "conceptual",
+      "front": "Core principle & formula for Crystal Field Theory & Magnetic Moment:",
+      "back": "Octahedral d-orbital splitting (t_2g vs e_g), spectrochemical series, and spin-only mu = sqrt(n(n+2)) BM. — Ligands pointing along axes repel d_{x^2-y^2} and d_{z^2} orbitals higher into e_g."
+    }
+  ],
+  "misconceptions": [],
+  "questions": [
+    {
+      "code": "C12-Q01",
+      "concept": "c12-raoult-henry",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Relate Henry's constant to solubility",
+      "prompt": "At a given temperature and partial pressure, a gas with a HIGHER Henry's law constant K_H has:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Higher solubility in liquid"
+        },
+        {
+          "id": "B",
+          "text": "Lower solubility in liquid"
+        },
+        {
+          "id": "C",
+          "text": "Identical solubility regardless of K_H"
+        },
+        {
+          "id": "D",
+          "text": "Zero vapour pressure"
+        }
+      ],
+      "answer": "B",
+      "explanation": "From p = K_H x, mole fraction x = p / K_H, so higher K_H means lower solubility.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q02",
+      "concept": "c12-colligative",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Compute ideal van 't Hoff factor",
+      "prompt": "For completely dissociated aqueous Al2(SO4)3, what is the ideal van 't Hoff factor i?",
+      "options": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Al2(SO4)3 -> 2 Al3+ + 3 SO4^2-, yielding 2 + 3 = 5 ions.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q03",
+      "concept": "c12-colligative",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute boiling point elevation",
+      "prompt": "A 0.5 molal aqueous solution of a non-electrolyte (i=1) has K_b = 0.52 K kg/mol. What is Delta T_b in Kelvin?",
+      "answer": "0.26",
+      "tol": 0.01,
+      "unit": "K",
+      "explanation": "Delta T_b = i * K_b * m = 1 * 0.52 * 0.5 = 0.26 K.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q04",
+      "concept": "c12-nernst-emf",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Calculate standard Gibbs energy change",
+      "prompt": "For a cell with n = 2 and E^0_cell = 1.0 V (take F = 96500 C/mol), what is -Delta G^0 in kJ/mol?",
+      "answer": "193",
+      "tol": 0.5,
+      "unit": "kJ/mol",
+      "explanation": "-Delta G^0 = n F E^0 = 2 * 96500 * 1.0 = 193000 J = 193 kJ/mol.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q05",
+      "concept": "c12-nernst-emf",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Apply Nernst equilibrium condition",
+      "prompt": "When a galvanic cell reaches complete chemical equilibrium:",
+      "options": [
+        {
+          "id": "A",
+          "text": "E_cell = E^0_cell"
+        },
+        {
+          "id": "B",
+          "text": "E_cell = 0 and Q = K_c"
+        },
+        {
+          "id": "C",
+          "text": "Delta G^0 = 0"
+        },
+        {
+          "id": "D",
+          "text": "Current doubles"
+        }
+      ],
+      "answer": "B",
+      "explanation": "At equilibrium E_cell drops to 0 V while reaction quotient Q equals K_c.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q06",
+      "concept": "c12-kohlrausch",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Apply Kohlrausch's law",
+      "prompt": "Given Lambda^0(HCl)=426, Lambda^0(NaCl)=126, Lambda^0(CH3COONa)=91 S cm^2/mol, find Lambda^0(CH3COOH).",
+      "answer": "391",
+      "tol": 1,
+      "unit": "S cm^2/mol",
+      "explanation": "Lambda^0(CH3COOH) = 426 + 91 - 126 = 391 S cm^2/mol.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q07",
+      "concept": "c12-faraday",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Compute Faradays required for reduction",
+      "prompt": "How many Faradays of electricity are needed to reduce 1 mole of Cr2O7^2- to Cr^3+?",
+      "answer": "6",
+      "tol": 0.01,
+      "unit": "F",
+      "explanation": "Cr goes from +6 to +3 (3 e- per Cr, 6 e- per Cr2O7^2-), requiring 6 Faradays.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q08",
+      "concept": "c12-rate-order",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Deduce order from rate constant units",
+      "prompt": "A reaction has rate constant k = 3.2 x 10^-4 s^-1. What is its overall order?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Zero order"
+        },
+        {
+          "id": "B",
+          "text": "First order"
+        },
+        {
+          "id": "C",
+          "text": "Second order"
+        },
+        {
+          "id": "D",
+          "text": "Third order"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Units s^-1 correspond strictly to n = 1: (mol/L)^(1-1) s^-1 = s^-1.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q09",
+      "concept": "c12-first-order",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute first-order half-life",
+      "prompt": "A first-order reaction has rate constant k = 0.0693 min^-1. What is its half-life t_{1/2} in minutes?",
+      "answer": "10",
+      "tol": 0.1,
+      "unit": "min",
+      "explanation": "t_{1/2} = 0.693 / 0.0693 = 10 min.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q10",
+      "concept": "c12-arrhenius",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify catalyst effect on thermodynamics",
+      "prompt": "Adding a positive catalyst to a reversible reaction:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increases equilibrium constant K_eq"
+        },
+        {
+          "id": "B",
+          "text": "Lowers activation energy E_a for both forward and reverse paths equally"
+        },
+        {
+          "id": "C",
+          "text": "Makes Delta H more negative"
+        },
+        {
+          "id": "D",
+          "text": "Stops reverse reaction"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A catalyst speeds up attainment of equilibrium without altering Delta G or K_eq.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q11",
+      "concept": "c12-coordination-naming",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify ligand denticity",
+      "prompt": "EDTA^4- (ethylenediaminetetraacetate) acts as which type of ligand?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Unidentate"
+        },
+        {
+          "id": "B",
+          "text": "Bidentate"
+        },
+        {
+          "id": "C",
+          "text": "Hexadentate"
+        },
+        {
+          "id": "D",
+          "text": "Ambidentate"
+        }
+      ],
+      "answer": "C",
+      "explanation": "EDTA^4- binds through two nitrogen atoms and four carboxylate oxygens (hexadentate).",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q12",
+      "concept": "c12-cft",
+      "d": 3,
+      "type": "numerical",
+      "obj": "Compute spin-only magnetic moment",
+      "prompt": "An ion has n = 3 unpaired electrons. What is mu^2 = n(n+2) (square of spin-only magnetic moment in BM^2)?",
+      "answer": "15",
+      "tol": 0.01,
+      "unit": "BM^2",
+      "explanation": "n(n+2) = 3 * (3 + 2) = 15 (mu = sqrt(15) ~ 3.87 BM).",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "C12-Q13",
+      "concept": "c12-cft",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Compare crystal field spin states",
+      "prompt": "Strong-field ligands like CN- in octahedral d^6 complexes produce:",
+      "options": [
+        {
+          "id": "A",
+          "text": "High-spin paramagnetic complex"
+        },
+        {
+          "id": "B",
+          "text": "Low-spin diamagnetic complex (t_2g^6 e_g^0)"
+        },
+        {
+          "id": "C",
+          "text": "Tetrahedral splitting > octahedral"
+        },
+        {
+          "id": "D",
+          "text": "Zero crystal field stabilization"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Large Delta_o > pairing energy P forces all 6 d-electrons into lower t_2g orbitals.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "C12-Q14",
+      "concept": "c12-sn1-sn2",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Rank SN2 reactivity",
+      "prompt": "Which alkyl halide undergoes SN2 substitution fastest?",
+      "options": [
+        {
+          "id": "A",
+          "text": "(CH3)3C-Br"
+        },
+        {
+          "id": "B",
+          "text": "(CH3)2CH-Br"
+        },
+        {
+          "id": "C",
+          "text": "CH3-Br"
+        },
+        {
+          "id": "D",
+          "text": "C6H5-Br"
+        }
+      ],
+      "answer": "C",
+      "explanation": "SN2 favours minimal steric hindrance: methyl > primary > secondary > tertiary.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q15",
+      "concept": "c12-aldol-cannizzaro",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Predict Cannizzaro substrate",
+      "prompt": "Which aldehyde undergoes Cannizzaro disproportionation with concentrated NaOH?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CH3CHO (Acetaldehyde)"
+        },
+        {
+          "id": "B",
+          "text": "CH3CH2CHO (Propanal)"
+        },
+        {
+          "id": "C",
+          "text": "HCHO (Formaldehyde)"
+        },
+        {
+          "id": "D",
+          "text": "CH3COCH3 (Acetone)"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Formaldehyde lacks alpha-hydrogens, so it undergoes Cannizzaro instead of Aldol.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q16",
+      "concept": "c12-biomolecules",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify non-reducing disaccharide",
+      "prompt": "Which common sugar is non-reducing and gives negative Fehling's/Tollens' test?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Maltose"
+        },
+        {
+          "id": "B",
+          "text": "Lactose"
+        },
+        {
+          "id": "C",
+          "text": "Sucrose"
+        },
+        {
+          "id": "D",
+          "text": "Glucose"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Sucrose locks both C1 of alpha-glucose and C2 of beta-fructose in its glycosidic bond.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q17",
+      "concept": "c12-biomolecules",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Distinguish RNA vs DNA bases",
+      "prompt": "Which nitrogenous base is present in RNA but replaced by Thymine in DNA?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Adenine"
+        },
+        {
+          "id": "B",
+          "text": "Guanine"
+        },
+        {
+          "id": "C",
+          "text": "Cytosine"
+        },
+        {
+          "id": "D",
+          "text": "Uracil"
+        }
+      ],
+      "answer": "D",
+      "explanation": "RNA pairs Adenine with Uracil; DNA pairs Adenine with Thymine.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q18",
+      "concept": "c12-dblock-trends",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Explain Zr and Hf atomic size similarity",
+      "prompt": "The nearly identical atomic radii of 4d Zirconium (Zr) and 5d Hafnium (Hf) arise from:",
+      "options": [
+        {
+          "id": "A",
+          "text": "High electronegativity of Hf"
+        },
+        {
+          "id": "B",
+          "text": "Lanthanoid contraction due to poor 4f shielding"
+        },
+        {
+          "id": "C",
+          "text": "Inert pair effect"
+        },
+        {
+          "id": "D",
+          "text": "Hydrogen bonding"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Filling poorly shielding 4f orbitals pulls 5d valence shells inward to match 4d sizes.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q19",
+      "concept": "c12-amines-basicity",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Compare aniline vs ammonia basicity",
+      "prompt": "Aniline is much weaker as a base than ethylamine primarily because:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Nitrogen is sp hybridized"
+        },
+        {
+          "id": "B",
+          "text": "The lone pair on N delocalizes into the benzene ring via resonance"
+        },
+        {
+          "id": "C",
+          "text": "Benzene donates electrons inductively"
+        },
+        {
+          "id": "D",
+          "text": "Aniline is insoluble in acid"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Resonance spreads the N lone pair over ortho/para ring carbons, making protonation less favourable.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q20",
+      "concept": "c12-raoult-henry",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify minimum-boiling azeotrope",
+      "prompt": "A non-ideal solution showing large POSITIVE deviation from Raoult's law forms:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A maximum-boiling azeotrope"
+        },
+        {
+          "id": "B",
+          "text": "A minimum-boiling azeotrope"
+        },
+        {
+          "id": "C",
+          "text": "An ideal mixture"
+        },
+        {
+          "id": "D",
+          "text": "Zero vapour pressure"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Higher total vapour pressure than ideal lowers the mixture's boiling point (minimum-boiling azeotrope).",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q21",
+      "concept": "c12-sn1-sn2",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Describe SN1 stereochemistry",
+      "prompt": "Hydrolysis of an optically active chiral tertiary halide via SN1 predominantly gives:",
+      "options": [
+        {
+          "id": "A",
+          "text": "100% Walden inversion"
+        },
+        {
+          "id": "B",
+          "text": "100% retention"
+        },
+        {
+          "id": "C",
+          "text": "Racemization via planar sp^2 carbocation intermediate"
+        },
+        {
+          "id": "D",
+          "text": "Elimination only"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Nucleophile attacks both faces of the planar carbocation intermediate nearly equally.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q22",
+      "concept": "c12-first-order",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute time for 75% first-order reaction",
+      "prompt": "If t_{1/2} of a first-order reaction is 15 minutes, how many minutes does 75% completion take?",
+      "answer": "30",
+      "tol": 0.1,
+      "unit": "min",
+      "explanation": "75% completion leaves 25% = (1/2)^2, which takes exactly 2 * t_{1/2} = 30 min.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q23",
+      "concept": "c12-coordination-naming",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Count coordination number",
+      "prompt": "In [Co(en)3]Cl3 (where en = ethane-1,2-diamine), what is the coordination number of Cobalt?",
+      "options": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "9"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Each en ligand is bidentate (2 donor N atoms), so 3 * 2 = 6.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q24",
+      "concept": "c12-colligative",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify preferred polymer molar mass method",
+      "prompt": "Which colligative property is best suited for determining molar masses of proteins and polymers?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Boiling point elevation"
+        },
+        {
+          "id": "B",
+          "text": "Freezing point depression"
+        },
+        {
+          "id": "C",
+          "text": "Osmotic pressure"
+        },
+        {
+          "id": "D",
+          "text": "Relative lowering of vapour pressure"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Even dilute polymer solutions produce measurable osmotic pressure at room temperature without denaturing.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "C12-Q25",
+      "concept": "c12-amines-basicity",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Apply Hinsberg reagent test",
+      "prompt": "Which amine class reacts with Hinsberg reagent (benzenesulfonyl chloride) to form a sulphonamide soluble in aqueous KOH?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Primary amine (R-NH2)"
+        },
+        {
+          "id": "B",
+          "text": "Secondary amine (R2NH)"
+        },
+        {
+          "id": "C",
+          "text": "Tertiary amine (R3N)"
+        },
+        {
+          "id": "D",
+          "text": "Quaternary ammonium salt"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Primary sulphonamide retains an acidic N-H proton, dissolving cleanly in KOH.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    }
+  ],
+  "exam": {
+    "title": "Class 12 Chemistry Mock Examination",
+    "durationMinutes": 45,
+    "questionCount": 12,
+    "distribution": {
+      "1": 0.25,
+      "2": 0.5,
+      "3": 0.25,
+      "4": 0
+    },
+    "negativeMarking": 0,
+    "partialMarking": false
+  }
+}

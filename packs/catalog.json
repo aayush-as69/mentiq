@@ -29,6 +29,31 @@
       }
     },
     {
+      "id": "class12-chemistry",
+      "version": "1.0.0",
+      "name": "Class 12 Chemistry (CBSE / NCERT)",
+      "description": "Solutions & colligative properties, electrochemistry & Nernst equation, chemical kinetics, coordination chemistry, and biomolecules.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "school",
+        "board": "CBSE",
+        "grade": 12,
+        "language": "en"
+      },
+      "author": "mentiq Curriculum Team",
+      "licence": "CC-BY-4.0",
+      "file": "class12-chemistry.json",
+      "sha256": "541168f55a9bce4c240dcacde475f9dbcaded719262ebf9f8f5774c6e460640c",
+      "bytes": 50338,
+      "counts": {
+        "chapters": 5,
+        "concepts": 15,
+        "questions": 25,
+        "notes": 15,
+        "flashcards": 10
+      }
+    },
+    {
       "id": "class12-physics",
       "version": "1.0.0",
       "name": "Class 12 Physics (CBSE / NCERT)",
@@ -284,6 +309,32 @@
         "concepts": 16,
         "questions": 48,
         "notes": 16,
+        "flashcards": 10
+      }
+    },
+    {
+      "id": "signals-systems-btech",
+      "version": "1.0.0",
+      "name": "Signals & Systems",
+      "description": "Continuous and discrete-time signals, LTI convolution, Fourier analysis & DFT, Laplace/Z-transforms, Nyquist sampling, and Bode frequency response.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "university",
+        "programme": "B.Tech",
+        "branch": "ECE / EE / CSE",
+        "semester": "Semester 3-4",
+        "language": "en"
+      },
+      "author": "mentiq Curriculum Team",
+      "licence": "CC-BY-4.0",
+      "file": "signals-systems-btech.json",
+      "sha256": "742737604613ce0402f1190230bad33c4714891173491b87a8df44ceceaccac8",
+      "bytes": 48318,
+      "counts": {
+        "chapters": 5,
+        "concepts": 15,
+        "questions": 25,
+        "notes": 15,
         "flashcards": 10
       }
     }

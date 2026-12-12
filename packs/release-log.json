@@ -120,6 +120,30 @@
       "keyId": null,
       "timestamp": "2026-12-12T16:30:59.193Z",
       "entryHash": "d7934f0f12d44b90ce5e0cac052d77691b5884a62a70b1b89abc8b01af7b8bf9"
+    },
+    {
+      "index": 10,
+      "prevHash": "d7934f0f12d44b90ce5e0cac052d77691b5884a62a70b1b89abc8b01af7b8bf9",
+      "packId": "class12-chemistry",
+      "version": "1.0.0",
+      "sha256": "541168f55a9bce4c240dcacde475f9dbcaded719262ebf9f8f5774c6e460640c",
+      "reviewStatus": "official",
+      "author": "mentiq Curriculum Team",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:43:43.228Z",
+      "entryHash": "7c80a249bee7f144ca8359b718a27e8e37e571a931822ae1d197a16dc5e451f2"
+    },
+    {
+      "index": 11,
+      "prevHash": "7c80a249bee7f144ca8359b718a27e8e37e571a931822ae1d197a16dc5e451f2",
+      "packId": "signals-systems-btech",
+      "version": "1.0.0",
+      "sha256": "742737604613ce0402f1190230bad33c4714891173491b87a8df44ceceaccac8",
+      "reviewStatus": "official",
+      "author": "mentiq Curriculum Team",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:43:43.230Z",
+      "entryHash": "abbc0485a1d9edf61b6f214d3c4c63040cb1c3b6ab0d32a48bcec52529df8996"
     }
   ]
 }

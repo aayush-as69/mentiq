@@ -307,6 +307,8 @@ test("Complete 20-journey Academic OS verification across onboarding, Concept At
   await expect(page.locator("main").getByRole("link", { name: "Engineering Mathematics" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Computer Organisation & Architecture" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Class 12 Physics (CBSE / NCERT)" }).first()).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Signals & Systems" }).first()).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Class 12 Chemistry (CBSE / NCERT)" }).first()).toBeVisible();
   await expect(page.getByText(/Transparency Log Verified/i)).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "library.png"), fullPage: false });
 
@@ -323,6 +325,7 @@ test("Complete 20-journey Academic OS verification across onboarding, Concept At
   await page.getByRole("button", { name: "Full Adder" }).click();
   await page.getByRole("button", { name: "B = 0" }).last().click();
   await expect(page.locator("svg[aria-label*='Full Adder']")).toBeVisible();
+  await expect(page.locator("svg[aria-label*='timing diagram']")).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "boolean-kmap.png"), fullPage: false });
 
   await page.goto(`${BASE_URL}/toolkit?module=os`);
@@ -341,6 +344,12 @@ test("Complete 20-journey Academic OS verification across onboarding, Concept At
   await page.getByRole("button", { name: "Newton-Raphson" }).click();
   await expect(page.getByText(/Root ≈/i).first()).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "numerical-plotter.png"), fullPage: false });
+
+  await page.goto(`${BASE_URL}/toolkit?module=signals`);
+  await expect(page.getByRole("heading", { name: /Multi-Tone Waveform & DFT Spectrum Analyzer/i })).toBeVisible();
+  await page.getByRole("button", { name: "2nd-Order RLC Resonant" }).click();
+  await expect(page.getByText(/-40 dB\/decade/i)).toBeVisible();
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, "signals-bode.png"), fullPage: false });
 
   // Journey 16: Full process restart persistence check
   await stopServer();

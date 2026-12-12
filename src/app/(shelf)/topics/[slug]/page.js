@@ -236,6 +236,10 @@ export default async function TopicPage({ params }) {
       if (slug.includes("ipv4") || slug.includes("cidr") || slug.includes("nat") || slug.includes("rout")) return "network";
       return null;
     }
+    if (subj.includes("signals-systems") || slug.startsWith("ss-")) {
+      if (slug.includes("fourier") || slug.includes("dft") || slug.includes("bode") || slug.includes("sampl") || slug.includes("filter")) return "signals";
+      return null;
+    }
     if (subj.includes("engineering-mathematics") || subj.includes("numerical") || slug.startsWith("em-") || slug.startsWith("nm-")) {
       if (slug.includes("root") || slug.includes("bisect") || slug.includes("newton") || slug.includes("integr") || slug.includes("taylor")) return "numerical";
       return null;

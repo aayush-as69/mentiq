@@ -3,6 +3,7 @@ import { BooleanKmapVisualizer } from "@/components/toolkit/BooleanKmapVisualize
 import { DsaVisualizers } from "@/components/toolkit/DsaVisualizers";
 import { NumericalPlotter } from "@/components/toolkit/NumericalPlotter";
 import { OsTimelineVisualizer } from "@/components/toolkit/OsTimelineVisualizer";
+import { SignalsBodeLab } from "@/components/toolkit/SignalsBodeLab";
 import { SqlSandbox } from "@/components/toolkit/SqlSandbox";
 import { SubnetRoutingLab } from "@/components/toolkit/SubnetRoutingLab";
 import { ButtonLink, PageHeader } from "@/components/ui/primitives";
@@ -17,6 +18,7 @@ const LABS = [
   { id: "boolean", label: "Boolean K-Maps & Circuits", desc: "Quine-McCluskey minimization, Truth Tables & Combinational SVG Circuits" },
   { id: "network", label: "IPv4 CIDR & Routing Lab", desc: "Subnet mask slicing, VLSM host blocks & Bellman-Ford relaxation" },
   { id: "numerical", label: "Numerical Methods Plotter", desc: "Safe formula parser, Bisection, Newton-Raphson & Simpson quadrature" },
+  { id: "signals", label: "Signals, DFT & Bode Lab", desc: "Multi-tone DFT spectra, Nyquist aliasing & 1st/2nd-order Bode plots" },
 ];
 
 const LAB_TITLES = {
@@ -25,6 +27,7 @@ const LAB_TITLES = {
   boolean: "Boolean Algebra, K-Map & Logic Circuit Lab",
   network: "IPv4 Subnetting & Distance-Vector Routing Lab",
   numerical: "Numerical Methods Root & Integral Plotter",
+  signals: "Signals, DFT Spectrum & Bode Response Lab",
   dsa: "Data Structures & Algorithms Interactive Lab",
 };
 
@@ -72,6 +75,8 @@ export default async function ToolkitPage({ searchParams }) {
         <SubnetRoutingLab />
       ) : activeLab === "numerical" ? (
         <NumericalPlotter />
+      ) : activeLab === "signals" ? (
+        <SignalsBodeLab />
       ) : (
         <DsaVisualizers initialModule={mod} />
       )}

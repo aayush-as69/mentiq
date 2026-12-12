@@ -1,0 +1,1440 @@
+{
+  "format": 1,
+  "id": "signals-systems-btech",
+  "version": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "reviewStatus": "official",
+  "name": "Signals & Systems",
+  "description": "Continuous and discrete-time signals, LTI convolution, Fourier analysis & DFT, Laplace/Z-transforms, Nyquist sampling, and Bode frequency response.",
+  "audience": {
+    "level": "university",
+    "programme": "B.Tech",
+    "branch": "ECE / EE / CSE",
+    "semester": "Semester 3-4",
+    "language": "en"
+  },
+  "author": "mentiq Curriculum Team",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "sourceType": "original",
+    "curriculum": "Generic B.Tech Signals & Systems",
+    "notes": "Original explanatory notes, worked numericals, and practice bank."
+  },
+  "subject": {
+    "slug": "signals-systems",
+    "name": "Signals & Systems",
+    "curriculum": "B.Tech Signals & Systems",
+    "description": "Time-domain LTI systems, spectral analysis, sampling, and transform methods."
+  },
+  "chapters": [
+    {
+      "slug": "ss-u1",
+      "name": "Unit 1: Signals & System Properties",
+      "description": "Energy vs power signals, time-invariance, linearity, causality, and BIBO stability.",
+      "examWeightage": 18,
+      "estimatedMinutes": 90
+    },
+    {
+      "slug": "ss-u2",
+      "name": "Unit 2: LTI Systems & Convolution",
+      "description": "Impulse response, continuous/discrete convolution, and cascade/parallel interconnection.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "ss-u3",
+      "name": "Unit 3: Fourier Series, CTFT & DFT",
+      "description": "Harmonic spectra, Parseval's theorem, DFT frequency resolution, and spectral symmetry.",
+      "examWeightage": 22,
+      "estimatedMinutes": 115
+    },
+    {
+      "slug": "ss-u4",
+      "name": "Unit 4: Laplace & Z-Transforms",
+      "description": "Region of convergence (ROC), poles/zeros, stability, and difference equations.",
+      "examWeightage": 20,
+      "estimatedMinutes": 105
+    },
+    {
+      "slug": "ss-u5",
+      "name": "Unit 5: Sampling & Bode Frequency Response",
+      "description": "Nyquist-Shannon sampling theorem, aliasing, and 1st/2nd-order Bode plots.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "ss-energy-power",
+      "chapter": "ss-u1",
+      "topic": "Signal Classification",
+      "name": "Energy vs Power Signals",
+      "d": 1,
+      "summary": "Finite total energy E < inf (zero average power) vs finite nonzero average power P.",
+      "ideas": [
+        "Time-limited bounded signals are energy signals.",
+        "Periodic signals like A sin(wt) are power signals with P = A^2 / 2."
+      ],
+      "formulas": [
+        "$E = \\int_{-\\infty}^{\\infty} |x(t)|^2 dt$",
+        "$P = \\lim_{T\\to\\infty} \\frac{1}{2T}\\int_{-T}^{T} |x(t)|^2 dt$"
+      ],
+      "intuition": "Signals that decay to zero have finite total energy; endless steady signals have finite average power.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "energy",
+        "power"
+      ],
+      "kw": [
+        "energy",
+        "power"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Classify signals as energy, power, or neither."
+      ]
+    },
+    {
+      "slug": "ss-system-properties",
+      "chapter": "ss-u1",
+      "topic": "System Modeling",
+      "name": "Linearity, Time-Invariance, Causality & BIBO Stability",
+      "d": 2,
+      "summary": "Superposition, shift-invariance, non-anticipation, and bounded output for bounded input.",
+      "ideas": [
+        "LTI BIBO stability requires absolutely integrable impulse response.",
+        "Causality means h(t) = 0 for t < 0."
+      ],
+      "formulas": [
+        "$\\int_{-\\infty}^{\\infty} |h(t)|\\,dt < \\infty$"
+      ],
+      "intuition": "Linearity lets us decompose complex inputs into simple impulses.",
+      "prereq": [
+        "ss-energy-power"
+      ],
+      "related": [
+        "ss-lti-convolution"
+      ],
+      "subs": [
+        "bibo",
+        "causality"
+      ],
+      "kw": [
+        "lti",
+        "stability"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Test systems for linearity, time-invariance, causality, and BIBO stability."
+      ]
+    },
+    {
+      "slug": "ss-impulse-step",
+      "chapter": "ss-u1",
+      "topic": "Elementary Signals",
+      "name": "Unit Impulse & Unit Step Functions",
+      "d": 1,
+      "summary": "Dirac delta sifting property and step-impulse derivative relationship.",
+      "ideas": [
+        "Integral of delta(tau) from -inf to t equals u(t).",
+        "Sifting: integral x(t) delta(t - t0) dt = x(t0)."
+      ],
+      "formulas": [
+        "$\\int_{-\\infty}^{\\infty} x(t)\\delta(t - t_0)\\,dt = x(t_0)$"
+      ],
+      "intuition": "The unit impulse probes a continuous function at one instant.",
+      "prereq": [],
+      "related": [
+        "ss-lti-convolution"
+      ],
+      "subs": [
+        "dirac",
+        "sifting"
+      ],
+      "kw": [
+        "impulse",
+        "step"
+      ],
+      "estimatedMinutes": 25,
+      "learningObjectives": [
+        "Apply the delta sifting property."
+      ]
+    },
+    {
+      "slug": "ss-lti-convolution",
+      "chapter": "ss-u2",
+      "topic": "Time Domain Analysis",
+      "name": "Continuous & Discrete Convolution",
+      "d": 2,
+      "summary": "Output y = x * h via time-reversal, shifting, multiplying, and summing/integrating.",
+      "ideas": [
+        "Convolution is commutative, associative, and distributive.",
+        "Finite length M and N sequences convolve to length M + N - 1."
+      ],
+      "formulas": [
+        "$y[n] = \\sum_{k=-\\infty}^{\\infty} x[k]h[n-k]$"
+      ],
+      "intuition": "Each input sample triggers a scaled, delayed copy of the system's impulse response.",
+      "prereq": [
+        "ss-system-properties",
+        "ss-impulse-step"
+      ],
+      "related": [],
+      "subs": [
+        "convolution-sum",
+        "impulse-response"
+      ],
+      "kw": [
+        "convolution",
+        "lti"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Compute discrete convolution sums and output sequence lengths."
+      ]
+    },
+    {
+      "slug": "ss-cascade-parallel",
+      "chapter": "ss-u2",
+      "topic": "System Interconnection",
+      "name": "Cascade, Parallel & Feedback LTI Systems",
+      "d": 2,
+      "summary": "Cascade impulse responses convolve (h1 * h2) while parallel branches add (h1 + h2).",
+      "ideas": [
+        "Order of LTI blocks in cascade does not alter overall impulse response.",
+        "Inverse systems satisfy h * h_inv = delta."
+      ],
+      "formulas": [
+        "$h_{\\text{cascade}} = h_1 * h_2$"
+      ],
+      "intuition": "In frequency/Laplace domains, cascade convolution simplifies to transfer multiplication.",
+      "prereq": [
+        "ss-lti-convolution"
+      ],
+      "related": [],
+      "subs": [
+        "cascade",
+        "parallel"
+      ],
+      "kw": [
+        "cascade",
+        "lti"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Simplify interconnected LTI block diagrams."
+      ]
+    },
+    {
+      "slug": "ss-fourier-series",
+      "chapter": "ss-u3",
+      "topic": "Periodic Spectra",
+      "name": "Fourier Series & Harmonic Symmetry",
+      "d": 2,
+      "summary": "Decomposing period-T0 signals into integer multiples of fundamental frequency f0 = 1/T0.",
+      "ideas": [
+        "Half-wave symmetry eliminates all even harmonics.",
+        "Parseval's theorem equates time-domain average power to sum of squared Fourier coefficients."
+      ],
+      "formulas": [
+        "$x(t) = \\sum_{k=-\\infty}^{\\infty} c_k e^{j k \\omega_0 t}$"
+      ],
+      "intuition": "Periodic waves are chords built strictly from integer harmonics of the fundamental pitch.",
+      "prereq": [
+        "ss-energy-power"
+      ],
+      "related": [
+        "ss-fourier-dft"
+      ],
+      "subs": [
+        "harmonics",
+        "parseval"
+      ],
+      "kw": [
+        "fourier",
+        "harmonics"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Identify fundamental harmonics and apply Parseval's power relation."
+      ]
+    },
+    {
+      "slug": "ss-fourier-dft",
+      "chapter": "ss-u3",
+      "topic": "Spectral Analysis",
+      "name": "CTFT, DTFT & Discrete Fourier Transform (DFT)",
+      "d": 3,
+      "summary": "Frequency duality, time-scaling compression, and N-point DFT bin spacing delta_f = fs / N.",
+      "ideas": [
+        "Narrower pulses in time produce wider spectra in frequency.",
+        "Increasing N at fixed fs sharpens DFT frequency bin resolution delta_f = fs / N."
+      ],
+      "formulas": [
+        "$X[k] = \\sum_{n=0}^{N-1} x[n] e^{-j2\\pi k n / N}$",
+        "$\\Delta f = \\frac{f_s}{N}$"
+      ],
+      "intuition": "DFT samples the continuous periodic DTFT spectrum at N equally spaced frequencies.",
+      "prereq": [
+        "ss-fourier-series"
+      ],
+      "related": [
+        "ss-sampling-aliasing"
+      ],
+      "subs": [
+        "dft",
+        "fft",
+        "resolution"
+      ],
+      "kw": [
+        "fourier",
+        "dft",
+        "spectrum"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Compute DFT bin frequencies and spectral resolution."
+      ]
+    },
+    {
+      "slug": "ss-parseval-band",
+      "chapter": "ss-u3",
+      "topic": "Energy Spectra",
+      "name": "Energy Spectral Density & Bandwidth",
+      "d": 2,
+      "summary": "Parseval's energy relation and 3-dB signal bandwidth.",
+      "ideas": [
+        "Time shift alters phase linearly without changing magnitude spectrum |X(w)|.",
+        "Total signal energy equals integrated |X(f)|^2."
+      ],
+      "formulas": [
+        "$\\int |x(t)|^2 dt = \\int |X(f)|^2 df$"
+      ],
+      "intuition": "Delaying a sound changes when it arrives, never its pitch magnitudes.",
+      "prereq": [
+        "ss-fourier-dft"
+      ],
+      "related": [],
+      "subs": [
+        "phase",
+        "bandwidth"
+      ],
+      "kw": [
+        "parseval",
+        "bandwidth"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Analyze magnitude invariance under time shift."
+      ]
+    },
+    {
+      "slug": "ss-laplace-roc",
+      "chapter": "ss-u4",
+      "topic": "s-Domain Analysis",
+      "name": "Laplace Transform & Region of Convergence",
+      "d": 2,
+      "summary": "Mapping causal/stable systems onto vertical strips in the complex s-plane.",
+      "ideas": [
+        "A causal stable LTI system has all poles strictly in the open left-half s-plane (Re(s) < 0).",
+        "ROC never contains any poles."
+      ],
+      "formulas": [
+        "$H(s) = \\frac{Y(s)}{X(s)}$"
+      ],
+      "intuition": "Poles left of the jw axis decay exponentially over time.",
+      "prereq": [
+        "ss-lti-convolution"
+      ],
+      "related": [
+        "ss-z-transform"
+      ],
+      "subs": [
+        "roc",
+        "poles"
+      ],
+      "kw": [
+        "laplace",
+        "roc",
+        "poles"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Assess causality and stability from Laplace pole locations and ROC."
+      ]
+    },
+    {
+      "slug": "ss-z-transform",
+      "chapter": "ss-u4",
+      "topic": "Discrete Transforms",
+      "name": "Z-Transform, Unit Circle & Difference Equations",
+      "d": 3,
+      "summary": "Discrete stability inside |z| < 1 for causal systems and delay operator z^-1.",
+      "ideas": [
+        "Causal discrete LTI system is BIBO stable iff all poles satisfy |z_p| < 1.",
+        "Unit circle |z| = 1 maps to the DTFT frequency axis."
+      ],
+      "formulas": [
+        "$X(z) = \\sum_{n=-\\infty}^{\\infty} x[n] z^{-n}$"
+      ],
+      "intuition": "The imaginary jw-axis of Laplace wraps into the unit circle in the Z-plane.",
+      "prereq": [
+        "ss-laplace-roc"
+      ],
+      "related": [],
+      "subs": [
+        "unit-circle",
+        "z-roc"
+      ],
+      "kw": [
+        "z-transform",
+        "poles"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Check discrete LTI stability via poles relative to the unit circle."
+      ]
+    },
+    {
+      "slug": "ss-sampling-aliasing",
+      "chapter": "ss-u5",
+      "topic": "Sampling Theory",
+      "name": "Nyquist-Shannon Sampling & Aliasing",
+      "d": 2,
+      "summary": "Exact bandlimited reconstruction when fs > 2 f_max; spectral overlap when undersampled.",
+      "ideas": [
+        "Nyquist rate = 2 * f_max.",
+        "Frequencies above fs/2 fold back cleanly as |f - k*fs| aliases."
+      ],
+      "formulas": [
+        "$f_s > 2 f_{\\max}$"
+      ],
+      "intuition": "If you strobe a spinning wheel too slowly, it appears to spin backwards (aliasing).",
+      "prereq": [
+        "ss-fourier-dft"
+      ],
+      "related": [
+        "ss-bode-filters"
+      ],
+      "subs": [
+        "nyquist",
+        "aliasing"
+      ],
+      "kw": [
+        "sampling",
+        "nyquist",
+        "aliasing"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Determine Nyquist rates and predict aliased frequencies."
+      ]
+    },
+    {
+      "slug": "ss-bode-filters",
+      "chapter": "ss-u5",
+      "topic": "Frequency Response",
+      "name": "Bode Plots & 1st/2nd-Order Filter Roll-off",
+      "d": 2,
+      "summary": "Logarithmic magnitude (dB) and phase response across decades around cutoff frequency f_c.",
+      "ideas": [
+        "1st-order low-pass drops -3 dB at f_c and rolls off at -20 dB/decade.",
+        "2nd-order filter rolls off at -40 dB/decade and can peak when damping zeta < 0.707."
+      ],
+      "formulas": [
+        "$|H(j\\omega)|_{\\text{dB}} = 20\\log_{10}|H(j\\omega)|$"
+      ],
+      "intuition": "Decibels compress huge gain ranges into straight asymptotic slopes.",
+      "prereq": [
+        "ss-laplace-roc"
+      ],
+      "related": [],
+      "subs": [
+        "bode",
+        "cutoff",
+        "rolloff"
+      ],
+      "kw": [
+        "bode",
+        "filter",
+        "cutoff"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Read -3 dB cutoff frequencies and roll-off slopes on Bode plots."
+      ]
+    },
+    {
+      "slug": "ss-ideal-filters",
+      "chapter": "ss-u5",
+      "topic": "Filter Theory",
+      "name": "Ideal vs Practical Filters & Group Delay",
+      "d": 2,
+      "summary": "Why ideal brick-wall filters have sinc impulse responses and are non-causal.",
+      "ideas": [
+        "Brick-wall frequency response requires infinite non-causal sinc(t) impulse response.",
+        "Linear phase ensures constant group delay without phase distortion."
+      ],
+      "formulas": [
+        "$\\tau_g(\\omega) = -\\frac{d\\phi(\\omega)}{d\\omega}$"
+      ],
+      "intuition": "Sharp frequency cutoffs ring forever in time, preventing zero-latency brick walls.",
+      "prereq": [
+        "ss-bode-filters"
+      ],
+      "related": [],
+      "subs": [
+        "sinc",
+        "group-delay"
+      ],
+      "kw": [
+        "filter",
+        "causality"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Explain why ideal brick-wall filters are non-causal."
+      ]
+    },
+    {
+      "slug": "ss-windowing-leakage",
+      "chapter": "ss-u3",
+      "topic": "Practical DFT",
+      "name": "Spectral Leakage & Windowing",
+      "d": 3,
+      "summary": "Finite-time truncation multiplying x(t) by a rectangular window, convolving spectra with sinc.",
+      "ideas": [
+        "Non-integer cycles inside a DFT window spread energy into adjacent sidelobes.",
+        "Hann/Hamming windows trade wider main lobes for much lower sidelobe leakage."
+      ],
+      "formulas": [],
+      "intuition": "Chopping a pure wave mid-cycle introduces artificial boundary edges.",
+      "prereq": [
+        "ss-fourier-dft"
+      ],
+      "related": [],
+      "subs": [
+        "leakage",
+        "window"
+      ],
+      "kw": [
+        "dft",
+        "leakage"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Identify causes of DFT spectral leakage and window tradeoffs."
+      ]
+    },
+    {
+      "slug": "ss-correlation",
+      "chapter": "ss-u2",
+      "topic": "Signal Similarity",
+      "name": "Cross-Correlation & Autocorrelation",
+      "d": 2,
+      "summary": "Measuring similarity across lag tau without time-reversing the second signal.",
+      "ideas": [
+        "Autocorrelation at zero lag equals total signal energy (or power).",
+        "Autocorrelation is always an even function peaking at lag 0."
+      ],
+      "formulas": [
+        "$R_{xx}(0) = E_x$"
+      ],
+      "intuition": "A signal aligns most strongly with an unshifted copy of itself.",
+      "prereq": [
+        "ss-lti-convolution"
+      ],
+      "related": [],
+      "subs": [
+        "autocorrelation",
+        "lag"
+      ],
+      "kw": [
+        "correlation"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Distinguish convolution from correlation and use R_xx(0)."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "concept": "ss-energy-power",
+      "title": "Energy vs Power Signals — Study Notes",
+      "markdown": "## Energy vs Power Signals\n\nFinite total energy E < inf (zero average power) vs finite nonzero average power P.\n\n### Key Principles\n- Time-limited bounded signals are energy signals.\n- Periodic signals like A sin(wt) are power signals with P = A^2 / 2.\n\n### Physical Intuition\nSignals that decay to zero have finite total energy; endless steady signals have finite average power."
+    },
+    {
+      "concept": "ss-system-properties",
+      "title": "Linearity, Time-Invariance, Causality & BIBO Stability — Study Notes",
+      "markdown": "## Linearity, Time-Invariance, Causality & BIBO Stability\n\nSuperposition, shift-invariance, non-anticipation, and bounded output for bounded input.\n\n### Key Principles\n- LTI BIBO stability requires absolutely integrable impulse response.\n- Causality means h(t) = 0 for t < 0.\n\n### Physical Intuition\nLinearity lets us decompose complex inputs into simple impulses."
+    },
+    {
+      "concept": "ss-impulse-step",
+      "title": "Unit Impulse & Unit Step Functions — Study Notes",
+      "markdown": "## Unit Impulse & Unit Step Functions\n\nDirac delta sifting property and step-impulse derivative relationship.\n\n### Key Principles\n- Integral of delta(tau) from -inf to t equals u(t).\n- Sifting: integral x(t) delta(t - t0) dt = x(t0).\n\n### Physical Intuition\nThe unit impulse probes a continuous function at one instant."
+    },
+    {
+      "concept": "ss-lti-convolution",
+      "title": "Continuous & Discrete Convolution — Study Notes",
+      "markdown": "## Continuous & Discrete Convolution\n\nOutput y = x * h via time-reversal, shifting, multiplying, and summing/integrating.\n\n### Key Principles\n- Convolution is commutative, associative, and distributive.\n- Finite length M and N sequences convolve to length M + N - 1.\n\n### Physical Intuition\nEach input sample triggers a scaled, delayed copy of the system's impulse response."
+    },
+    {
+      "concept": "ss-cascade-parallel",
+      "title": "Cascade, Parallel & Feedback LTI Systems — Study Notes",
+      "markdown": "## Cascade, Parallel & Feedback LTI Systems\n\nCascade impulse responses convolve (h1 * h2) while parallel branches add (h1 + h2).\n\n### Key Principles\n- Order of LTI blocks in cascade does not alter overall impulse response.\n- Inverse systems satisfy h * h_inv = delta.\n\n### Physical Intuition\nIn frequency/Laplace domains, cascade convolution simplifies to transfer multiplication."
+    },
+    {
+      "concept": "ss-fourier-series",
+      "title": "Fourier Series & Harmonic Symmetry — Study Notes",
+      "markdown": "## Fourier Series & Harmonic Symmetry\n\nDecomposing period-T0 signals into integer multiples of fundamental frequency f0 = 1/T0.\n\n### Key Principles\n- Half-wave symmetry eliminates all even harmonics.\n- Parseval's theorem equates time-domain average power to sum of squared Fourier coefficients.\n\n### Physical Intuition\nPeriodic waves are chords built strictly from integer harmonics of the fundamental pitch."
+    },
+    {
+      "concept": "ss-fourier-dft",
+      "title": "CTFT, DTFT & Discrete Fourier Transform (DFT) — Study Notes",
+      "markdown": "## CTFT, DTFT & Discrete Fourier Transform (DFT)\n\nFrequency duality, time-scaling compression, and N-point DFT bin spacing delta_f = fs / N.\n\n### Key Principles\n- Narrower pulses in time produce wider spectra in frequency.\n- Increasing N at fixed fs sharpens DFT frequency bin resolution delta_f = fs / N.\n\n### Physical Intuition\nDFT samples the continuous periodic DTFT spectrum at N equally spaced frequencies."
+    },
+    {
+      "concept": "ss-parseval-band",
+      "title": "Energy Spectral Density & Bandwidth — Study Notes",
+      "markdown": "## Energy Spectral Density & Bandwidth\n\nParseval's energy relation and 3-dB signal bandwidth.\n\n### Key Principles\n- Time shift alters phase linearly without changing magnitude spectrum |X(w)|.\n- Total signal energy equals integrated |X(f)|^2.\n\n### Physical Intuition\nDelaying a sound changes when it arrives, never its pitch magnitudes."
+    },
+    {
+      "concept": "ss-laplace-roc",
+      "title": "Laplace Transform & Region of Convergence — Study Notes",
+      "markdown": "## Laplace Transform & Region of Convergence\n\nMapping causal/stable systems onto vertical strips in the complex s-plane.\n\n### Key Principles\n- A causal stable LTI system has all poles strictly in the open left-half s-plane (Re(s) < 0).\n- ROC never contains any poles.\n\n### Physical Intuition\nPoles left of the jw axis decay exponentially over time."
+    },
+    {
+      "concept": "ss-z-transform",
+      "title": "Z-Transform, Unit Circle & Difference Equations — Study Notes",
+      "markdown": "## Z-Transform, Unit Circle & Difference Equations\n\nDiscrete stability inside |z| < 1 for causal systems and delay operator z^-1.\n\n### Key Principles\n- Causal discrete LTI system is BIBO stable iff all poles satisfy |z_p| < 1.\n- Unit circle |z| = 1 maps to the DTFT frequency axis.\n\n### Physical Intuition\nThe imaginary jw-axis of Laplace wraps into the unit circle in the Z-plane."
+    },
+    {
+      "concept": "ss-sampling-aliasing",
+      "title": "Nyquist-Shannon Sampling & Aliasing — Study Notes",
+      "markdown": "## Nyquist-Shannon Sampling & Aliasing\n\nExact bandlimited reconstruction when fs > 2 f_max; spectral overlap when undersampled.\n\n### Key Principles\n- Nyquist rate = 2 * f_max.\n- Frequencies above fs/2 fold back cleanly as |f - k*fs| aliases.\n\n### Physical Intuition\nIf you strobe a spinning wheel too slowly, it appears to spin backwards (aliasing)."
+    },
+    {
+      "concept": "ss-bode-filters",
+      "title": "Bode Plots & 1st/2nd-Order Filter Roll-off — Study Notes",
+      "markdown": "## Bode Plots & 1st/2nd-Order Filter Roll-off\n\nLogarithmic magnitude (dB) and phase response across decades around cutoff frequency f_c.\n\n### Key Principles\n- 1st-order low-pass drops -3 dB at f_c and rolls off at -20 dB/decade.\n- 2nd-order filter rolls off at -40 dB/decade and can peak when damping zeta < 0.707.\n\n### Physical Intuition\nDecibels compress huge gain ranges into straight asymptotic slopes."
+    },
+    {
+      "concept": "ss-ideal-filters",
+      "title": "Ideal vs Practical Filters & Group Delay — Study Notes",
+      "markdown": "## Ideal vs Practical Filters & Group Delay\n\nWhy ideal brick-wall filters have sinc impulse responses and are non-causal.\n\n### Key Principles\n- Brick-wall frequency response requires infinite non-causal sinc(t) impulse response.\n- Linear phase ensures constant group delay without phase distortion.\n\n### Physical Intuition\nSharp frequency cutoffs ring forever in time, preventing zero-latency brick walls."
+    },
+    {
+      "concept": "ss-windowing-leakage",
+      "title": "Spectral Leakage & Windowing — Study Notes",
+      "markdown": "## Spectral Leakage & Windowing\n\nFinite-time truncation multiplying x(t) by a rectangular window, convolving spectra with sinc.\n\n### Key Principles\n- Non-integer cycles inside a DFT window spread energy into adjacent sidelobes.\n- Hann/Hamming windows trade wider main lobes for much lower sidelobe leakage.\n\n### Physical Intuition\nChopping a pure wave mid-cycle introduces artificial boundary edges."
+    },
+    {
+      "concept": "ss-correlation",
+      "title": "Cross-Correlation & Autocorrelation — Study Notes",
+      "markdown": "## Cross-Correlation & Autocorrelation\n\nMeasuring similarity across lag tau without time-reversing the second signal.\n\n### Key Principles\n- Autocorrelation at zero lag equals total signal energy (or power).\n- Autocorrelation is always an even function peaking at lag 0.\n\n### Physical Intuition\nA signal aligns most strongly with an unshifted copy of itself."
+    }
+  ],
+  "links": [
+    {
+      "concept": "ss-sampling-aliasing",
+      "title": "MIT OCW Signals and Systems",
+      "url": "https://ocw.mit.edu/resources/res-6-007-signals-and-systems-spring-2011/"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "ss-energy-power",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Energy vs Power Signals?",
+      "back": "Finite total energy E < inf (zero average power) vs finite nonzero average power P. — Signals that decay to zero have finite total energy; endless steady signals have finite average power."
+    },
+    {
+      "concept": "ss-system-properties",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Linearity, Time-Invariance, Causality & BIBO Stability?",
+      "back": "Superposition, shift-invariance, non-anticipation, and bounded output for bounded input. — Linearity lets us decompose complex inputs into simple impulses."
+    },
+    {
+      "concept": "ss-impulse-step",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Unit Impulse & Unit Step Functions?",
+      "back": "Dirac delta sifting property and step-impulse derivative relationship. — The unit impulse probes a continuous function at one instant."
+    },
+    {
+      "concept": "ss-lti-convolution",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Continuous & Discrete Convolution?",
+      "back": "Output y = x * h via time-reversal, shifting, multiplying, and summing/integrating. — Each input sample triggers a scaled, delayed copy of the system's impulse response."
+    },
+    {
+      "concept": "ss-cascade-parallel",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Cascade, Parallel & Feedback LTI Systems?",
+      "back": "Cascade impulse responses convolve (h1 * h2) while parallel branches add (h1 + h2). — In frequency/Laplace domains, cascade convolution simplifies to transfer multiplication."
+    },
+    {
+      "concept": "ss-fourier-series",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Fourier Series & Harmonic Symmetry?",
+      "back": "Decomposing period-T0 signals into integer multiples of fundamental frequency f0 = 1/T0. — Periodic waves are chords built strictly from integer harmonics of the fundamental pitch."
+    },
+    {
+      "concept": "ss-fourier-dft",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for CTFT, DTFT & Discrete Fourier Transform (DFT)?",
+      "back": "Frequency duality, time-scaling compression, and N-point DFT bin spacing delta_f = fs / N. — DFT samples the continuous periodic DTFT spectrum at N equally spaced frequencies."
+    },
+    {
+      "concept": "ss-parseval-band",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Energy Spectral Density & Bandwidth?",
+      "back": "Parseval's energy relation and 3-dB signal bandwidth. — Delaying a sound changes when it arrives, never its pitch magnitudes."
+    },
+    {
+      "concept": "ss-laplace-roc",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Laplace Transform & Region of Convergence?",
+      "back": "Mapping causal/stable systems onto vertical strips in the complex s-plane. — Poles left of the jw axis decay exponentially over time."
+    },
+    {
+      "concept": "ss-z-transform",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Z-Transform, Unit Circle & Difference Equations?",
+      "back": "Discrete stability inside |z| < 1 for causal systems and delay operator z^-1. — The imaginary jw-axis of Laplace wraps into the unit circle in the Z-plane."
+    }
+  ],
+  "misconceptions": [],
+  "questions": [
+    {
+      "code": "SS-Q01",
+      "concept": "ss-energy-power",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Compute average power of sinusoid",
+      "prompt": "What is the average power of x(t) = 4 sin(100 pi t)?",
+      "answer": "8",
+      "tol": 0.05,
+      "unit": "W",
+      "explanation": "P = A^2 / 2 = 4^2 / 2 = 8.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q02",
+      "concept": "ss-system-properties",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Verify BIBO stability condition",
+      "prompt": "A continuous-time LTI system with impulse response h(t) is BIBO stable if and only if:",
+      "options": [
+        {
+          "id": "A",
+          "text": "h(t) = 0 for t < 0"
+        },
+        {
+          "id": "B",
+          "text": "integral |h(t)| dt < infinity"
+        },
+        {
+          "id": "C",
+          "text": "h(0) = 1"
+        },
+        {
+          "id": "D",
+          "text": "h(t) is periodic"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Absolute integrability of h(t) guarantees bounded outputs for every bounded input.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q03",
+      "concept": "ss-impulse-step",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Apply Dirac sifting property",
+      "prompt": "Evaluate integral from -inf to +inf of (t^2 + 3) * delta(t - 2) dt.",
+      "answer": "7",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "By sifting, evaluate at t = 2: 2^2 + 3 = 7.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q04",
+      "concept": "ss-lti-convolution",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Calculate discrete convolution length",
+      "prompt": "Sequence x[n] has length 5 and h[n] has length 4. What is the length of y[n] = x[n] * h[n]?",
+      "answer": "8",
+      "tol": 0.01,
+      "unit": "samples",
+      "explanation": "Convolution length = M + N - 1 = 5 + 4 - 1 = 8.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q05",
+      "concept": "ss-lti-convolution",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute discrete convolution element",
+      "prompt": "Given x[n] = {1, 2, 1} (n=0,1,2) and h[n] = {2, -1} (n=0,1), what is y[1]?",
+      "answer": "3",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "y[1] = x[0]h[1] + x[1]h[0] = 1*(-1) + 2*(2) = 3.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q06",
+      "concept": "ss-cascade-parallel",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Combine cascaded LTI systems",
+      "prompt": "Two LTI systems with impulse responses h1(t) and h2(t) connected in cascade have overall impulse response:",
+      "options": [
+        {
+          "id": "A",
+          "text": "h1(t) + h2(t)"
+        },
+        {
+          "id": "B",
+          "text": "h1(t) * h2(t) (convolution)"
+        },
+        {
+          "id": "C",
+          "text": "h1(t) . h2(t) (pointwise product)"
+        },
+        {
+          "id": "D",
+          "text": "h1(t) / h2(t)"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Series/cascade LTI systems convolve their impulse responses.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q07",
+      "concept": "ss-fourier-series",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Determine fundamental frequency",
+      "prompt": "A periodic signal has period T0 = 0.02 s. What is its 3rd harmonic frequency in Hz?",
+      "answer": "150",
+      "tol": 0.1,
+      "unit": "Hz",
+      "explanation": "f0 = 1/0.02 = 50 Hz; 3rd harmonic = 3 * 50 = 150 Hz.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q08",
+      "concept": "ss-fourier-dft",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute DFT bin resolution",
+      "prompt": "A 64-point DFT runs at sampling rate fs = 320 Hz. What is the frequency spacing delta_f between adjacent DFT bins (Hz)?",
+      "answer": "5",
+      "tol": 0.01,
+      "unit": "Hz",
+      "explanation": "delta_f = fs / N = 320 / 64 = 5 Hz.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q09",
+      "concept": "ss-fourier-dft",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Apply Fourier scaling duality",
+      "prompt": "Compressing a pulse x(2t) in time causes its Fourier spectrum X(w) to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Compress in frequency"
+        },
+        {
+          "id": "B",
+          "text": "Stretch/widen in frequency"
+        },
+        {
+          "id": "C",
+          "text": "Vanish"
+        },
+        {
+          "id": "D",
+          "text": "Become purely imaginary"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Time compression broadens bandwidth by the inverse scaling factor.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "SS-Q10",
+      "concept": "ss-parseval-band",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Evaluate time-shift spectral effect",
+      "prompt": "Delaying x(t) to x(t - t0) alters its Fourier transform by:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Scaling magnitude by t0"
+        },
+        {
+          "id": "B",
+          "text": "Multiplying by linear phase e^(-j w t0) without changing |X(w)|"
+        },
+        {
+          "id": "C",
+          "text": "Shifting frequencies by t0"
+        },
+        {
+          "id": "D",
+          "text": "Doubling bandwidth"
+        }
+      ],
+      "answer": "B",
+      "explanation": "|e^(-j w t0)| = 1, so magnitude spectrum stays unchanged.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q11",
+      "concept": "ss-laplace-roc",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Check causal LTI Laplace stability",
+      "prompt": "A causal rational LTI system H(s) is stable if and only if:",
+      "options": [
+        {
+          "id": "A",
+          "text": "All zeros lie in Re(s) < 0"
+        },
+        {
+          "id": "B",
+          "text": "All poles lie strictly in the left-half s-plane Re(s) < 0"
+        },
+        {
+          "id": "C",
+          "text": "All poles lie on the jw axis"
+        },
+        {
+          "id": "D",
+          "text": "ROC is bounded"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Causal ROC extends rightward from the rightmost pole; stability requires ROC to include the jw axis.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q12",
+      "concept": "ss-z-transform",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Check causal discrete stability",
+      "prompt": "A causal discrete-time LTI system H(z) is BIBO stable iff all poles satisfy:",
+      "options": [
+        {
+          "id": "A",
+          "text": "|z_p| > 1"
+        },
+        {
+          "id": "B",
+          "text": "|z_p| < 1 (strictly inside unit circle)"
+        },
+        {
+          "id": "C",
+          "text": "Re(z_p) < 0"
+        },
+        {
+          "id": "D",
+          "text": "|z_p| = 1"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Causal ROC is |z| > |z_max|, which includes |z|=1 iff all poles lie strictly inside the unit circle.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "SS-Q13",
+      "concept": "ss-sampling-aliasing",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Compute Nyquist rate",
+      "prompt": "A bandlimited signal has highest frequency component f_max = 12 kHz. What is its minimum Nyquist sampling rate in kHz?",
+      "answer": "24",
+      "tol": 0.01,
+      "unit": "kHz",
+      "explanation": "Nyquist rate = 2 * f_max = 24 kHz.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q14",
+      "concept": "ss-sampling-aliasing",
+      "d": 3,
+      "type": "numerical",
+      "obj": "Determine aliased frequency",
+      "prompt": "A 14 Hz pure sinusoid is sampled at fs = 20 Hz. What apparent aliased frequency (Hz) appears between 0 and fs/2?",
+      "answer": "6",
+      "tol": 0.05,
+      "unit": "Hz",
+      "explanation": "|14 - 20| = 6 Hz folds back inside [0, 10 Hz].",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "SS-Q15",
+      "concept": "ss-bode-filters",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Read 1st-order Bode cutoff gain",
+      "prompt": "At the cutoff frequency f = f_c of a 1st-order RC low-pass filter, what is the magnitude in dB (to 1 decimal)?",
+      "answer": "-3",
+      "tol": 0.15,
+      "unit": "dB",
+      "explanation": "20 * log10(1/sqrt(2)) = -3.01 dB.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q16",
+      "concept": "ss-bode-filters",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Compare high-frequency roll-off slopes",
+      "prompt": "What is the asymptotic high-frequency roll-off slope of a 2nd-order low-pass filter?",
+      "options": [
+        {
+          "id": "A",
+          "text": "-6 dB/decade"
+        },
+        {
+          "id": "B",
+          "text": "-20 dB/decade"
+        },
+        {
+          "id": "C",
+          "text": "-40 dB/decade"
+        },
+        {
+          "id": "D",
+          "text": "-60 dB/decade"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Each pole adds -20 dB/decade, so 2 poles yield -40 dB/decade.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q17",
+      "concept": "ss-ideal-filters",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Explain non-causality of ideal LPF",
+      "prompt": "Why is an ideal brick-wall low-pass filter physically unrealizable in real time?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Its gain exceeds unity"
+        },
+        {
+          "id": "B",
+          "text": "Its sinc(t) impulse response is nonzero for t < 0 (non-causal)"
+        },
+        {
+          "id": "C",
+          "text": "Its phase is zero"
+        },
+        {
+          "id": "D",
+          "text": "It blocks DC"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Inverse FT of a frequency rectangle is sinc(t), extending from -inf to +inf.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q18",
+      "concept": "ss-windowing-leakage",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Mitigate DFT spectral leakage",
+      "prompt": "Why does multiplying a signal by a Hann window instead of a rectangular window help in DFT analysis?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Eliminates Nyquist limit"
+        },
+        {
+          "id": "B",
+          "text": "Reduces spectral sidelobe leakage at the cost of a slightly wider main lobe"
+        },
+        {
+          "id": "C",
+          "text": "Doubles sample rate"
+        },
+        {
+          "id": "D",
+          "text": "Makes signals periodic"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Smooth tapering suppresses sharp boundary discontinuities that drive high sidelobes.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "SS-Q19",
+      "concept": "ss-correlation",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Interpret zero-lag autocorrelation",
+      "prompt": "For a finite-energy signal x(t), what does its autocorrelation at zero lag R_xx(0) equal?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "Total signal energy E_x"
+        },
+        {
+          "id": "C",
+          "text": "Average frequency"
+        },
+        {
+          "id": "D",
+          "text": "Signal duration"
+        }
+      ],
+      "answer": "B",
+      "explanation": "R_xx(0) = integral |x(t)|^2 dt = total energy E_x.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q20",
+      "concept": "ss-system-properties",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Test system linearity",
+      "prompt": "Is the system y(t) = 2 x(t) + 5 linear?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Yes, it is linear"
+        },
+        {
+          "id": "B",
+          "text": "No, the +5 offset violates zero-input zero-output and additivity"
+        },
+        {
+          "id": "C",
+          "text": "Yes, if x(t) > 0"
+        },
+        {
+          "id": "D",
+          "text": "Only when time-shifted"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Zero input gives y = 5 != 0, failing homogeneity/additivity (it is incrementally linear / affine).",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q21",
+      "concept": "ss-fourier-series",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify odd-symmetry Fourier terms",
+      "prompt": "If a real periodic signal satisfies x(-t) = -x(t), its trigonometric Fourier series contains:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only cosine terms"
+        },
+        {
+          "id": "B",
+          "text": "Only sine terms"
+        },
+        {
+          "id": "C",
+          "text": "Only DC component"
+        },
+        {
+          "id": "D",
+          "text": "Both DC and cosine terms"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Odd symmetry causes a0 = 0 and all a_n = 0, leaving only b_n sine terms.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q22",
+      "concept": "ss-bode-filters",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Calculate RC cutoff frequency",
+      "prompt": "An RC low-pass filter has R = 1 kohm and C = 1/(2 pi) mF (so RC = 1/(2 pi) s). What is f_c in Hz?",
+      "answer": "1",
+      "tol": 0.05,
+      "unit": "Hz",
+      "explanation": "f_c = 1 / (2 pi RC) = 1 Hz.",
+      "hints": [
+        "Plug values cleanly into the governing formula and verify units."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q23",
+      "concept": "ss-z-transform",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify unit delay Z-transform",
+      "prompt": "Multiplying X(z) by z^-1 in the Z-domain corresponds in discrete time to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Advancing x[n+1]"
+        },
+        {
+          "id": "B",
+          "text": "Delaying x[n-1] by 1 sample"
+        },
+        {
+          "id": "C",
+          "text": "Differentiating"
+        },
+        {
+          "id": "D",
+          "text": "Scaling amplitude by -1"
+        }
+      ],
+      "answer": "B",
+      "explanation": "z^-k represents a k-sample causal delay.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q24",
+      "concept": "ss-energy-power",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Classify endless constant DC signal",
+      "prompt": "A constant signal x(t) = 3 for all t in (-inf, +inf) is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "An energy signal (E=9)"
+        },
+        {
+          "id": "B",
+          "text": "A power signal with average power P = 9"
+        },
+        {
+          "id": "C",
+          "text": "Neither energy nor power"
+        },
+        {
+          "id": "D",
+          "text": "Bandlimited above 10 Hz"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Its total energy is infinite while average power is finite: 3^2 = 9.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "SS-Q25",
+      "concept": "ss-correlation",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify autocorrelation symmetry",
+      "prompt": "For any real signal x(t), its autocorrelation function R_xx(tau) is always:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Odd: R(-tau) = -R(tau)"
+        },
+        {
+          "id": "B",
+          "text": "Even: R(-tau) = R(tau)"
+        },
+        {
+          "id": "C",
+          "text": "Zero for tau > 0"
+        },
+        {
+          "id": "D",
+          "text": "Strictly negative"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Shifting forward or backward by tau yields identical overlap integral.",
+      "hints": [
+        "Check core definitions, units, and boundary cases carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    }
+  ],
+  "exam": {
+    "title": "Signals & Systems Mock Examination",
+    "durationMinutes": 45,
+    "questionCount": 12,
+    "distribution": {
+      "1": 0.25,
+      "2": 0.5,
+      "3": 0.25,
+      "4": 0
+    },
+    "negativeMarking": 0.25,
+    "partialMarking": false
+  }
+}
