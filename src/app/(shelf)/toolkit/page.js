@@ -21,7 +21,7 @@ const LABS = [
   { id: "network", label: "IPv4 CIDR & Routing Lab", desc: "Subnet mask slicing, VLSM host blocks & Bellman-Ford relaxation" },
   { id: "numerical", label: "Numerical Methods Plotter", desc: "Safe formula parser, Bisection, Newton-Raphson & Simpson quadrature" },
   { id: "signals", label: "Signals, DFT & Bode Lab", desc: "Multi-tone DFT spectra, Nyquist aliasing & 1st/2nd-order Bode plots" },
-  { id: "stem", label: "Control & Chemistry Lab", desc: "2nd-order step response, PID tuner, Routh-Hurwitz & equation balancer" },
+  { id: "stem", label: "Control, Bio & Chem Lab", desc: "2nd-order PID, Routh-Hurwitz, equation balancer, Punnett & VSEPR" },
   { id: "ml", label: "Machine Learning Lab", desc: "Gradient descent MSE convergence, Ridge L2 & Confusion Matrix F1" },
 ];
 
@@ -32,7 +32,7 @@ const LAB_TITLES = {
   network: "IPv4 Subnetting & Distance-Vector Routing Lab",
   numerical: "Numerical Methods Root & Integral Plotter",
   signals: "Signals, DFT Spectrum & Bode Response Lab",
-  stem: "Control Systems & Stoichiometry STEM Lab",
+  stem: "Control Systems, Genetics & Stoichiometry STEM Lab",
   ml: "Machine Learning Gradient Descent & Metrics Lab",
   dsa: "Data Structures & Algorithms Interactive Lab",
 };

@@ -77,7 +77,7 @@ mentiq replaces fragmented study setups—disjointed note apps, static flashcard
 | **Focus Mode** | `/focus` | Distraction-free session timer with breaks, session goals, persistent notes, and subject-scoped session history |
 | **Tutor** | `/tutor` | 3-level grounded tutor: Level 1 offline retrieval with citations, Level 2 local Ollama/llama.cpp, Level 3 opt-in Cloud BYOK (Gemini, OpenAI, Anthropic, Compatible) with prompt-injection guards |
 | **Insights** | `/progress`, `/learner-model` | Subject-isolated mastery timelines, confidence/consistency metrics, active misconceptions, and difficulty calibration |
-| **Toolkit** | `/toolkit` | Interactive DSA step visualizers, OS CPU scheduling & page-replacement timelines (`OsTimelineVisualizer`), IPv4 CIDR/Bellman-Ford router lab (`SubnetRoutingLab`), safe recursive-descent Numerical Plotter (`NumericalPlotter`), multi-tone **DFT Spectrum & Bode Plotter** (`SignalsBodeLab`), **Control Step/PID/Routh & Chemical Equation Balancer** (`ControlChemistryLab`), **Machine Learning Gradient Descent & Confusion Matrix Lab** (`MlMetricsLab`), isolated PostgreSQL **SQL Query Sandbox**, and Quine-McCluskey **Boolean K-Map, Combinational SVG Circuits & Sequential Timing Diagrams** |
+| **Toolkit** | `/toolkit` | Interactive DSA step visualizers, OS CPU scheduling & page-replacement timelines (`OsTimelineVisualizer`), IPv4 CIDR/Bellman-Ford router lab (`SubnetRoutingLab`), safe recursive-descent Numerical Plotter (`NumericalPlotter`), multi-tone **DFT Spectrum & Bode Plotter** (`SignalsBodeLab`), **Control Step/PID/Routh, Chemical Equation Balancer, Punnett/Hardy-Weinberg Genetics & VSEPR Molecular Lab** (`ControlChemistryLab`, `BioMolecularLab`), **Machine Learning Gradient Descent & Confusion Matrix Lab** (`MlMetricsLab`), isolated PostgreSQL **SQL Query Sandbox**, and Quine-McCluskey **Boolean K-Map, Combinational SVG Circuits & Sequential Timing Diagrams** |
 | **Pack Studio** | `/studio` | Visual authoring studio to create or fork packs, edit units/concepts/prereqs/notes/questions/flashcards/blueprints, generate sealed Ed25519 signing identities, run live Ajv+DAG validation, and export signed or unsigned `.mentiqpack` & `.json` |
 | **Settings** | `/settings` | Privacy dashboard, AES-256-GCM `.secrets.json` seal readout, `requireSignedPacks` Strict Signature Policy toggle, Offline Mode kill-switch, storage breakdown, integrity checker, secret-free `.zip` backup/restore, portable data export, and theme/accessibility controls |
 
@@ -156,6 +156,8 @@ npm start
 | `signals-systems-btech` | Signals & Systems (B.Tech ECE / CSE) | 5 units, 15 concepts, 25 questions, 15 notes, 10 flashcards | ~47 KB |
 | `control-systems-btech` | Control Systems (B.Tech ECE / EE) | 5 units, 15 concepts, 25 questions, 15 notes, 10 flashcards | ~49 KB |
 | `machine-learning-btech` | Machine Learning Foundations (B.Tech CSE / AI) | 5 units, 15 concepts, 25 questions, 15 notes, 10 flashcards | ~48 KB |
+| `digital-signal-processing-btech` | Digital Signal Processing (B.Tech ECE / CSE) | 5 units, 15 concepts, 25 questions, 15 notes, 10 flashcards | ~49 KB |
+| `distributed-systems-btech` | Cloud & Distributed Systems (B.Tech CSE) | 5 units, 15 concepts, 25 questions, 15 notes, 10 flashcards | ~52 KB |
 
 ---
 

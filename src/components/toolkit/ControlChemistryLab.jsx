@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { BioMolecularLab } from "@/components/toolkit/BioMolecularLab";
 import { Badge, Card, Notice } from "@/components/ui/primitives";
 import { balanceChemicalEquation, computeMolarMass } from "@/engine/chemistryBalancer";
 import { routhHurwitzTable, simulatePidLoop, simulateSecondOrderStep } from "@/engine/controlSystems";
@@ -224,6 +225,7 @@ export function ControlChemistryLab() {
           </div>
         </div>
       </Card>
+      <BioMolecularLab />
     </div>
   );
 }

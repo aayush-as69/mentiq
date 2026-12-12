@@ -301,6 +301,32 @@
       }
     },
     {
+      "id": "digital-signal-processing-btech",
+      "version": "1.0.0",
+      "name": "Digital Signal Processing",
+      "description": "Discrete-time transforms, circular convolution, radix-2 FFT butterfly, IIR bilinear design, FIR linear-phase windows, and quantization.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "university",
+        "programme": "B.Tech",
+        "branch": "ECE / CSE",
+        "semester": "Semester 5-6",
+        "language": "en"
+      },
+      "author": "mentiq Curriculum Team",
+      "licence": "CC-BY-4.0",
+      "file": "digital-signal-processing-btech.json",
+      "sha256": "6e9fae50c4c68b66fc2f8129d3011a81e917c59993dd824a0c43d7712c2f085d",
+      "bytes": 50239,
+      "counts": {
+        "chapters": 5,
+        "concepts": 15,
+        "questions": 25,
+        "notes": 15,
+        "flashcards": 10
+      }
+    },
+    {
       "id": "discrete-mathematics-btech",
       "version": "1.0.0",
       "name": "Discrete Mathematics",
@@ -329,6 +355,32 @@
         "questions": 32,
         "notes": 16,
         "flashcards": 11
+      }
+    },
+    {
+      "id": "distributed-systems-btech",
+      "version": "1.0.0",
+      "name": "Cloud & Distributed Systems",
+      "description": "Physical vs logical clocks, Vector clocks, Raft/Paxos consensus, CAP/PACELC, consistent hashing, 2PC, replication, and MapReduce.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "university",
+        "programme": "B.Tech",
+        "branch": "CSE / IT / AI",
+        "semester": "Semester 6-7",
+        "language": "en"
+      },
+      "author": "mentiq Curriculum Team",
+      "licence": "CC-BY-4.0",
+      "file": "distributed-systems-btech.json",
+      "sha256": "b0b2029d7c7b92cc838dba5b38aead1bf91987ebbe4b2ddee11e5b8c25d3b822",
+      "bytes": 53083,
+      "counts": {
+        "chapters": 5,
+        "concepts": 15,
+        "questions": 25,
+        "notes": 15,
+        "flashcards": 10
       }
     },
     {

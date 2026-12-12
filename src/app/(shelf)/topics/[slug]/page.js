@@ -246,6 +246,13 @@ export default async function TopicPage({ params }) {
     if (subj.includes("class12-chemistry") || slug.startsWith("c12-")) {
       return "stem";
     }
+    if (subj.includes("class12-biology") || slug.startsWith("b12-")) {
+      if (slug.includes("mendel") || slug.includes("hardy") || slug.includes("linkage")) return "stem";
+      return null;
+    }
+    if (subj.includes("digital-signal-processing") || slug.startsWith("dsp-")) {
+      return "signals";
+    }
     if (subj.includes("signals-systems") || slug.startsWith("ss-")) {
       if (slug.includes("fourier") || slug.includes("dft") || slug.includes("bode") || slug.includes("sampl") || slug.includes("filter")) return "signals";
       return null;

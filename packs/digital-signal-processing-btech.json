@@ -1,0 +1,1433 @@
+{
+  "format": 1,
+  "id": "digital-signal-processing-btech",
+  "version": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "reviewStatus": "official",
+  "name": "Digital Signal Processing",
+  "description": "Discrete-time transforms, circular convolution, radix-2 FFT butterfly, IIR bilinear design, FIR linear-phase windows, and quantization.",
+  "audience": {
+    "level": "university",
+    "programme": "B.Tech",
+    "branch": "ECE / CSE",
+    "semester": "Semester 5-6",
+    "language": "en"
+  },
+  "author": "mentiq Curriculum Team",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "sourceType": "original",
+    "curriculum": "Generic B.Tech Digital Signal Processing",
+    "notes": "Original study notes, worked numericals, and practice bank."
+  },
+  "subject": {
+    "slug": "digital-signal-processing",
+    "name": "Digital Signal Processing",
+    "curriculum": "B.Tech DSP",
+    "description": "FFT algorithms, IIR/FIR digital filters, and multirate quantization."
+  },
+  "chapters": [
+    {
+      "slug": "dsp-u1",
+      "name": "Unit 1: Discrete Signals & DTFT",
+      "description": "Sampling, periodicity, conjugate symmetry, and frequency-domain duality.",
+      "examWeightage": 18,
+      "estimatedMinutes": 90
+    },
+    {
+      "slug": "dsp-u2",
+      "name": "Unit 2: DFT, Circular Convolution & FFT",
+      "description": "Twiddle factors, overlap-add, and radix-2 DIT/DIF FFT complexity.",
+      "examWeightage": 22,
+      "estimatedMinutes": 110
+    },
+    {
+      "slug": "dsp-u3",
+      "name": "Unit 3: Z-Transform & Digital Realizations",
+      "description": "Direct Form I/II, cascade/parallel structures, and pole-zero stability.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "dsp-u4",
+      "name": "Unit 4: IIR Digital Filter Design",
+      "description": "Impulse invariance, bilinear transform frequency warping, and Butterworth poles.",
+      "examWeightage": 20,
+      "estimatedMinutes": 105
+    },
+    {
+      "slug": "dsp-u5",
+      "name": "Unit 5: FIR Filters & Finite Word Length",
+      "description": "Symmetric linear-phase FIR windows, Gibbs phenomenon, and limit cycles.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "dsp-dtft-periodicity",
+      "chapter": "dsp-u1",
+      "topic": "Discrete Spectra",
+      "name": "DTFT 2pi Periodicity & Symmetry",
+      "d": 1,
+      "summary": "Discrete-time frequency response X(e^jw) is always periodic with period 2 pi.",
+      "ideas": [
+        "Real sequences satisfy conjugate symmetry X(e^-jw) = X*(e^jw).",
+        "Sampling analog at fs maps analog w_a to digital w = w_a / fs."
+      ],
+      "formulas": [
+        "$\\omega = \\frac{2\\pi f}{f_s}$"
+      ],
+      "intuition": "Discrete integer sample indices wrap complex exponentials around every 2 pi.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "dtft",
+        "periodicity"
+      ],
+      "kw": [
+        "dtft",
+        "digital-frequency"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Map analog frequencies to normalized digital radians."
+      ]
+    },
+    {
+      "slug": "dsp-dft-circular",
+      "chapter": "dsp-u2",
+      "topic": "DFT Properties",
+      "name": "Circular Shift & Circular Convolution",
+      "d": 2,
+      "summary": "Multiplying N-point DFTs computes N-point circular convolution rather than linear convolution.",
+      "ideas": [
+        "Zero-padding both M and N length sequences to L >= M + N - 1 prevents circular wraparound aliasing.",
+        "Circular shift multiplies X[k] by e^(-j 2 pi k m / N)."
+      ],
+      "formulas": [
+        "$L \\ge M + N - 1$"
+      ],
+      "intuition": "DFT treats finite sequences as repeating rings, wrapping spillover tails back to index 0 unless padded.",
+      "prereq": [
+        "dsp-dtft-periodicity"
+      ],
+      "related": [
+        "dsp-fft-radix2"
+      ],
+      "subs": [
+        "circular-convolution",
+        "zero-padding"
+      ],
+      "kw": [
+        "dft",
+        "convolution"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute linear convolution via zero-padded DFT."
+      ]
+    },
+    {
+      "slug": "dsp-fft-radix2",
+      "chapter": "dsp-u2",
+      "topic": "Fast Algorithms",
+      "name": "Radix-2 DIT/DIF FFT Butterfly Complexity",
+      "d": 2,
+      "summary": "Divide-and-conquer twiddle-factor decomposition cutting O(N^2) DFT down to O(N log2 N).",
+      "ideas": [
+        "An N-point radix-2 FFT needs (N/2) log2(N) complex multiplications across log2(N) stages.",
+        "DIT inputs use bit-reversed order; outputs emerge in natural order."
+      ],
+      "formulas": [
+        "$\\text{Complex Mults} = \\frac{N}{2}\\log_2 N$"
+      ],
+      "intuition": "Sharing even/odd butterfly sub-DFTs eliminates massive redundant trig computations.",
+      "prereq": [
+        "dsp-dft-circular"
+      ],
+      "related": [],
+      "subs": [
+        "fft",
+        "butterfly",
+        "twiddle"
+      ],
+      "kw": [
+        "fft",
+        "complexity"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Calculate radix-2 FFT stage and complex multiplication counts."
+      ]
+    },
+    {
+      "slug": "dsp-overlap-save",
+      "chapter": "dsp-u2",
+      "topic": "Block Filtering",
+      "name": "Overlap-Add & Overlap-Save Long Sequence Filtering",
+      "d": 3,
+      "summary": "Convolving endless streams against an M-tap FIR filter in fixed N-point FFT blocks.",
+      "ideas": [
+        "Overlap-save discards the first M-1 aliased circular outputs per block.",
+        "Overlap-add zero-pads each block and sums overlapping tail regions."
+      ],
+      "formulas": [],
+      "intuition": "Chunking long streams lets fast FFT convolution run with bounded memory latency.",
+      "prereq": [
+        "dsp-fft-radix2"
+      ],
+      "related": [],
+      "subs": [
+        "overlap-add",
+        "overlap-save"
+      ],
+      "kw": [
+        "block-fft",
+        "streaming"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Contrast Overlap-Add vs Overlap-Save block steps."
+      ]
+    },
+    {
+      "slug": "dsp-direct-form",
+      "chapter": "dsp-u3",
+      "topic": "Filter Realizations",
+      "name": "Direct Form I vs Canonic Direct Form II",
+      "d": 2,
+      "summary": "Direct Form II merges feedforward and feedback delay lines to halve memory registers.",
+      "ideas": [
+        "Order-N IIR needs 2N delay elements in Form I vs only N in canonic Form II.",
+        "Cascade second-order sections (SOS) mitigate coefficient sensitivity."
+      ],
+      "formulas": [],
+      "intuition": "Sharing delay taps between poles and zeros gives minimal state memory.",
+      "prereq": [
+        "dsp-dtft-periodicity"
+      ],
+      "related": [],
+      "subs": [
+        "direct-form-ii",
+        "sos"
+      ],
+      "kw": [
+        "realization",
+        "filter"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Count delay elements in Direct Form I vs Form II."
+      ]
+    },
+    {
+      "slug": "dsp-iir-bilinear",
+      "chapter": "dsp-u4",
+      "topic": "IIR Design",
+      "name": "Bilinear Transform & Frequency Warping",
+      "d": 2,
+      "summary": "Algebraic s = (2/T)(1 - z^-1)/(1 + z^-1) mapping the entire jw axis onto |z|=1 without aliasing.",
+      "ideas": [
+        "Pre-warp analog cutoffs via Omega = (2/T) tan(w/2) before bilinear substitution.",
+        "Unlike impulse invariance, bilinear mapping introduces zero aliasing."
+      ],
+      "formulas": [
+        "$\\Omega = \\frac{2}{T}\\tan\\left(\\frac{\\omega}{2}\\right)$"
+      ],
+      "intuition": "tan(w/2) smoothly compresses infinite analog frequencies onto the finite [-pi, pi] unit circle.",
+      "prereq": [
+        "dsp-direct-form"
+      ],
+      "related": [],
+      "subs": [
+        "bilinear",
+        "prewarping"
+      ],
+      "kw": [
+        "iir",
+        "bilinear"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Apply bilinear pre-warping and preserve stability."
+      ]
+    },
+    {
+      "slug": "dsp-butterworth",
+      "chapter": "dsp-u4",
+      "topic": "Analog Prototypes",
+      "name": "Butterworth Maximally Flat Magnitude Design",
+      "d": 2,
+      "summary": "Monotonic passband |H(jW)|^2 = 1 / (1 + (W/Wc)^(2N)) with poles spaced on a circle.",
+      "ideas": [
+        "Filter order N scales passband-to-stopband steepness by -20N dB/decade.",
+        "All N poles lie equally spaced at pi/N radians around radius Wc in the left-half s-plane."
+      ],
+      "formulas": [
+        "$|H(j\\Omega)|^2 = \\frac{1}{1 + (\\Omega / \\Omega_c)^{2N}}$"
+      ],
+      "intuition": "Butterworth sacrifices sharp brick-wall ripples for smooth, flat passband gain.",
+      "prereq": [
+        "dsp-iir-bilinear"
+      ],
+      "related": [],
+      "subs": [
+        "butterworth",
+        "poles"
+      ],
+      "kw": [
+        "butterworth",
+        "iir"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Compute Butterworth attenuation and pole geometry."
+      ]
+    },
+    {
+      "slug": "dsp-fir-linear-phase",
+      "chapter": "dsp-u5",
+      "topic": "FIR Filters",
+      "name": "Linear-Phase FIR Symmetry & Group Delay",
+      "d": 2,
+      "summary": "Symmetric impulse response h[n] = h[N-1-n] guarantees exact constant group delay (N-1)/2.",
+      "ideas": [
+        "Every FIR filter is inherently BIBO stable (all poles sit at z = 0).",
+        "Constant group delay preserves pulse shapes without phase distortion."
+      ],
+      "formulas": [
+        "$\\tau_g = \\frac{N - 1}{2}\\text{ samples}$"
+      ],
+      "intuition": "Mirror-symmetric tap weights pull all frequencies forward by the exact same midpoint delay.",
+      "prereq": [
+        "dsp-dtft-periodicity"
+      ],
+      "related": [
+        "dsp-fir-windows"
+      ],
+      "subs": [
+        "linear-phase",
+        "fir"
+      ],
+      "kw": [
+        "fir",
+        "linear-phase"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Verify FIR stability and compute linear-phase group delay."
+      ]
+    },
+    {
+      "slug": "dsp-fir-windows",
+      "chapter": "dsp-u5",
+      "topic": "Window Design",
+      "name": "Rectangular, Hamming & Kaiser FIR Windows",
+      "d": 2,
+      "summary": "Truncating ideal sinc filters with smooth tapers to trade transition width against sidelobe attenuation.",
+      "ideas": [
+        "Rectangular window has ~13 dB peak sidelobe (Gibbs ~9% ripple) regardless of length.",
+        "Hamming window pushes first sidelobe down to ~ -43 dB while doubling main-lobe width."
+      ],
+      "formulas": [],
+      "intuition": "Tapering window edges avoids sudden truncation cliffs that cause Gibbs ringing.",
+      "prereq": [
+        "dsp-fir-linear-phase"
+      ],
+      "related": [],
+      "subs": [
+        "hamming",
+        "gibbs"
+      ],
+      "kw": [
+        "window",
+        "fir"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Select FIR windows based on transition bandwidth and stopband attenuation."
+      ]
+    },
+    {
+      "slug": "dsp-quantization-snr",
+      "chapter": "dsp-u5",
+      "topic": "Finite Word Length",
+      "name": "ADC Quantization Noise & SQNR (6.02B + 1.76 dB)",
+      "d": 2,
+      "summary": "Each extra ADC bit adds ~6.02 dB of Signal-to-Quantization-Noise Ratio.",
+      "ideas": [
+        "Uniform step size Delta = V_pp / 2^B has variance Delta^2 / 12.",
+        "Full-scale sinusoid SQNR = 6.02 B + 1.76 dB."
+      ],
+      "formulas": [
+        "$\\text{SQNR}_{\\text{dB}} \\approx 6.02 B + 1.76$"
+      ],
+      "intuition": "Doubling quantization levels cuts step error by half, boosting signal-to-noise power 4x (6 dB).",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "sqnr",
+        "adc"
+      ],
+      "kw": [
+        "quantization",
+        "sqnr"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Calculate ADC bit depth from target SQNR."
+      ]
+    },
+    {
+      "slug": "dsp-limit-cycles",
+      "chapter": "dsp-u5",
+      "topic": "Fixed-Point Effects",
+      "name": "Limit Cycles & Overflow Oscillations",
+      "d": 3,
+      "summary": "Zero-input deadband oscillations caused by feedback rounding inside fixed-point IIR filters.",
+      "ideas": [
+        "FIR filters never exhibit recursive limit cycles because they lack feedback poles.",
+        "Saturation arithmetic prevents catastrophic wrap-around overflow oscillations."
+      ],
+      "formulas": [],
+      "intuition": "Feedback loops can trap small rounding errors bouncing endlessly between fixed-point states.",
+      "prereq": [
+        "dsp-direct-form",
+        "dsp-quantization-snr"
+      ],
+      "related": [],
+      "subs": [
+        "limit-cycle",
+        "fixed-point"
+      ],
+      "kw": [
+        "limit-cycle",
+        "iir"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Explain why FIR filters avoid limit cycles."
+      ]
+    },
+    {
+      "slug": "dsp-multirate-decimation",
+      "chapter": "dsp-u1",
+      "topic": "Multirate DSP",
+      "name": "Decimation (Downsampling) & Interpolation",
+      "d": 2,
+      "summary": "Anti-aliasing low-pass (cutoff pi/M) before factor-M downsampling; anti-imaging after L-upsampling.",
+      "ideas": [
+        "Downsampling stretches spectrum by M, risking aliasing unless pre-filtered to |w| <= pi/M.",
+        "Polyphase decomposition runs filters at the lower rate to save M-fold MACs."
+      ],
+      "formulas": [
+        "$\\omega_c = \\frac{\\pi}{M}$"
+      ],
+      "intuition": "Filter out fast components before discarding samples so high tones don't fold down.",
+      "prereq": [
+        "dsp-dtft-periodicity"
+      ],
+      "related": [],
+      "subs": [
+        "decimation",
+        "polyphase"
+      ],
+      "kw": [
+        "decimation",
+        "multirate"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Place anti-aliasing/imaging filters correctly in rate converters."
+      ]
+    },
+    {
+      "slug": "dsp-parseval-dft",
+      "chapter": "dsp-u2",
+      "topic": "Spectral Energy",
+      "name": "DFT Parseval's Theorem & Zero-Padding",
+      "d": 2,
+      "summary": "Sum |x[n]|^2 = (1/N) sum |X[k]|^2; zero-padding interpolates DTFT without adding true resolution.",
+      "ideas": [
+        "Zero-padding creates denser frequency samples (finer display) without narrowing main-lobe resolution.",
+        "Only longer actual signal observation T narrows spectral main-lobe width."
+      ],
+      "formulas": [
+        "$\\sum_{n=0}^{N-1} |x[n]|^2 = \\frac{1}{N}\\sum_{k=0}^{N-1} |X[k]|^2$"
+      ],
+      "intuition": "Adding trailing zeros interpolates the curve smoothly, like zooming an image without adding pixels.",
+      "prereq": [
+        "dsp-dft-circular"
+      ],
+      "related": [],
+      "subs": [
+        "parseval",
+        "zero-padding"
+      ],
+      "kw": [
+        "parseval",
+        "dft"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Distinguish zero-padding interpolation from true window resolution."
+      ]
+    },
+    {
+      "slug": "dsp-allpass-minphase",
+      "chapter": "dsp-u3",
+      "topic": "Phase Systems",
+      "name": "All-Pass & Minimum-Phase Systems",
+      "d": 3,
+      "summary": "All-pass filters have |H(e^jw)| = 1 with reciprocal conjugate pole-zero pairs (z_p and 1/z_p*).",
+      "ideas": [
+        "Minimum-phase systems keep ALL poles and zeros inside |z| < 1, ensuring a causal stable inverse.",
+        "Any rational system factors into minimum-phase * all-pass."
+      ],
+      "formulas": [],
+      "intuition": "Reflecting zeros inside the unit circle leaves magnitude identical while minimizing group delay.",
+      "prereq": [
+        "dsp-direct-form"
+      ],
+      "related": [],
+      "subs": [
+        "minimum-phase",
+        "all-pass"
+      ],
+      "kw": [
+        "minimum-phase",
+        "all-pass"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Identify minimum-phase pole-zero constraints."
+      ]
+    },
+    {
+      "slug": "dsp-twiddle-symmetry",
+      "chapter": "dsp-u2",
+      "topic": "DFT Algebra",
+      "name": "Twiddle Factor Periodicity & Symmetry",
+      "d": 1,
+      "summary": "W_N^k = e^(-j 2 pi k / N) satisfies W_N^(k + N/2) = -W_N^k and W_N^(k+N) = W_N^k.",
+      "ideas": [
+        "Twiddle factors sit as N equally spaced roots of unity on the unit circle.",
+        "Half-period negation halves complex multiplications in every FFT butterfly."
+      ],
+      "formulas": [
+        "$W_N^{k + N/2} = -W_N^k$"
+      ],
+      "intuition": "Opposite points on the unit circle differ only by a minus sign.",
+      "prereq": [],
+      "related": [
+        "dsp-fft-radix2"
+      ],
+      "subs": [
+        "twiddle-factor"
+      ],
+      "kw": [
+        "twiddle",
+        "fft"
+      ],
+      "estimatedMinutes": 25,
+      "learningObjectives": [
+        "Simplify powers of twiddle factor W_N^k."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "concept": "dsp-dtft-periodicity",
+      "title": "DTFT 2pi Periodicity & Symmetry — Study Notes",
+      "markdown": "## DTFT 2pi Periodicity & Symmetry\n\nDiscrete-time frequency response X(e^jw) is always periodic with period 2 pi.\n\n### Key Principles\n- Real sequences satisfy conjugate symmetry X(e^-jw) = X*(e^jw).\n- Sampling analog at fs maps analog w_a to digital w = w_a / fs.\n\n### Intuition\nDiscrete integer sample indices wrap complex exponentials around every 2 pi."
+    },
+    {
+      "concept": "dsp-dft-circular",
+      "title": "Circular Shift & Circular Convolution — Study Notes",
+      "markdown": "## Circular Shift & Circular Convolution\n\nMultiplying N-point DFTs computes N-point circular convolution rather than linear convolution.\n\n### Key Principles\n- Zero-padding both M and N length sequences to L >= M + N - 1 prevents circular wraparound aliasing.\n- Circular shift multiplies X[k] by e^(-j 2 pi k m / N).\n\n### Intuition\nDFT treats finite sequences as repeating rings, wrapping spillover tails back to index 0 unless padded."
+    },
+    {
+      "concept": "dsp-fft-radix2",
+      "title": "Radix-2 DIT/DIF FFT Butterfly Complexity — Study Notes",
+      "markdown": "## Radix-2 DIT/DIF FFT Butterfly Complexity\n\nDivide-and-conquer twiddle-factor decomposition cutting O(N^2) DFT down to O(N log2 N).\n\n### Key Principles\n- An N-point radix-2 FFT needs (N/2) log2(N) complex multiplications across log2(N) stages.\n- DIT inputs use bit-reversed order; outputs emerge in natural order.\n\n### Intuition\nSharing even/odd butterfly sub-DFTs eliminates massive redundant trig computations."
+    },
+    {
+      "concept": "dsp-overlap-save",
+      "title": "Overlap-Add & Overlap-Save Long Sequence Filtering — Study Notes",
+      "markdown": "## Overlap-Add & Overlap-Save Long Sequence Filtering\n\nConvolving endless streams against an M-tap FIR filter in fixed N-point FFT blocks.\n\n### Key Principles\n- Overlap-save discards the first M-1 aliased circular outputs per block.\n- Overlap-add zero-pads each block and sums overlapping tail regions.\n\n### Intuition\nChunking long streams lets fast FFT convolution run with bounded memory latency."
+    },
+    {
+      "concept": "dsp-direct-form",
+      "title": "Direct Form I vs Canonic Direct Form II — Study Notes",
+      "markdown": "## Direct Form I vs Canonic Direct Form II\n\nDirect Form II merges feedforward and feedback delay lines to halve memory registers.\n\n### Key Principles\n- Order-N IIR needs 2N delay elements in Form I vs only N in canonic Form II.\n- Cascade second-order sections (SOS) mitigate coefficient sensitivity.\n\n### Intuition\nSharing delay taps between poles and zeros gives minimal state memory."
+    },
+    {
+      "concept": "dsp-iir-bilinear",
+      "title": "Bilinear Transform & Frequency Warping — Study Notes",
+      "markdown": "## Bilinear Transform & Frequency Warping\n\nAlgebraic s = (2/T)(1 - z^-1)/(1 + z^-1) mapping the entire jw axis onto |z|=1 without aliasing.\n\n### Key Principles\n- Pre-warp analog cutoffs via Omega = (2/T) tan(w/2) before bilinear substitution.\n- Unlike impulse invariance, bilinear mapping introduces zero aliasing.\n\n### Intuition\ntan(w/2) smoothly compresses infinite analog frequencies onto the finite [-pi, pi] unit circle."
+    },
+    {
+      "concept": "dsp-butterworth",
+      "title": "Butterworth Maximally Flat Magnitude Design — Study Notes",
+      "markdown": "## Butterworth Maximally Flat Magnitude Design\n\nMonotonic passband |H(jW)|^2 = 1 / (1 + (W/Wc)^(2N)) with poles spaced on a circle.\n\n### Key Principles\n- Filter order N scales passband-to-stopband steepness by -20N dB/decade.\n- All N poles lie equally spaced at pi/N radians around radius Wc in the left-half s-plane.\n\n### Intuition\nButterworth sacrifices sharp brick-wall ripples for smooth, flat passband gain."
+    },
+    {
+      "concept": "dsp-fir-linear-phase",
+      "title": "Linear-Phase FIR Symmetry & Group Delay — Study Notes",
+      "markdown": "## Linear-Phase FIR Symmetry & Group Delay\n\nSymmetric impulse response h[n] = h[N-1-n] guarantees exact constant group delay (N-1)/2.\n\n### Key Principles\n- Every FIR filter is inherently BIBO stable (all poles sit at z = 0).\n- Constant group delay preserves pulse shapes without phase distortion.\n\n### Intuition\nMirror-symmetric tap weights pull all frequencies forward by the exact same midpoint delay."
+    },
+    {
+      "concept": "dsp-fir-windows",
+      "title": "Rectangular, Hamming & Kaiser FIR Windows — Study Notes",
+      "markdown": "## Rectangular, Hamming & Kaiser FIR Windows\n\nTruncating ideal sinc filters with smooth tapers to trade transition width against sidelobe attenuation.\n\n### Key Principles\n- Rectangular window has ~13 dB peak sidelobe (Gibbs ~9% ripple) regardless of length.\n- Hamming window pushes first sidelobe down to ~ -43 dB while doubling main-lobe width.\n\n### Intuition\nTapering window edges avoids sudden truncation cliffs that cause Gibbs ringing."
+    },
+    {
+      "concept": "dsp-quantization-snr",
+      "title": "ADC Quantization Noise & SQNR (6.02B + 1.76 dB) — Study Notes",
+      "markdown": "## ADC Quantization Noise & SQNR (6.02B + 1.76 dB)\n\nEach extra ADC bit adds ~6.02 dB of Signal-to-Quantization-Noise Ratio.\n\n### Key Principles\n- Uniform step size Delta = V_pp / 2^B has variance Delta^2 / 12.\n- Full-scale sinusoid SQNR = 6.02 B + 1.76 dB.\n\n### Intuition\nDoubling quantization levels cuts step error by half, boosting signal-to-noise power 4x (6 dB)."
+    },
+    {
+      "concept": "dsp-limit-cycles",
+      "title": "Limit Cycles & Overflow Oscillations — Study Notes",
+      "markdown": "## Limit Cycles & Overflow Oscillations\n\nZero-input deadband oscillations caused by feedback rounding inside fixed-point IIR filters.\n\n### Key Principles\n- FIR filters never exhibit recursive limit cycles because they lack feedback poles.\n- Saturation arithmetic prevents catastrophic wrap-around overflow oscillations.\n\n### Intuition\nFeedback loops can trap small rounding errors bouncing endlessly between fixed-point states."
+    },
+    {
+      "concept": "dsp-multirate-decimation",
+      "title": "Decimation (Downsampling) & Interpolation — Study Notes",
+      "markdown": "## Decimation (Downsampling) & Interpolation\n\nAnti-aliasing low-pass (cutoff pi/M) before factor-M downsampling; anti-imaging after L-upsampling.\n\n### Key Principles\n- Downsampling stretches spectrum by M, risking aliasing unless pre-filtered to |w| <= pi/M.\n- Polyphase decomposition runs filters at the lower rate to save M-fold MACs.\n\n### Intuition\nFilter out fast components before discarding samples so high tones don't fold down."
+    },
+    {
+      "concept": "dsp-parseval-dft",
+      "title": "DFT Parseval's Theorem & Zero-Padding — Study Notes",
+      "markdown": "## DFT Parseval's Theorem & Zero-Padding\n\nSum |x[n]|^2 = (1/N) sum |X[k]|^2; zero-padding interpolates DTFT without adding true resolution.\n\n### Key Principles\n- Zero-padding creates denser frequency samples (finer display) without narrowing main-lobe resolution.\n- Only longer actual signal observation T narrows spectral main-lobe width.\n\n### Intuition\nAdding trailing zeros interpolates the curve smoothly, like zooming an image without adding pixels."
+    },
+    {
+      "concept": "dsp-allpass-minphase",
+      "title": "All-Pass & Minimum-Phase Systems — Study Notes",
+      "markdown": "## All-Pass & Minimum-Phase Systems\n\nAll-pass filters have |H(e^jw)| = 1 with reciprocal conjugate pole-zero pairs (z_p and 1/z_p*).\n\n### Key Principles\n- Minimum-phase systems keep ALL poles and zeros inside |z| < 1, ensuring a causal stable inverse.\n- Any rational system factors into minimum-phase * all-pass.\n\n### Intuition\nReflecting zeros inside the unit circle leaves magnitude identical while minimizing group delay."
+    },
+    {
+      "concept": "dsp-twiddle-symmetry",
+      "title": "Twiddle Factor Periodicity & Symmetry — Study Notes",
+      "markdown": "## Twiddle Factor Periodicity & Symmetry\n\nW_N^k = e^(-j 2 pi k / N) satisfies W_N^(k + N/2) = -W_N^k and W_N^(k+N) = W_N^k.\n\n### Key Principles\n- Twiddle factors sit as N equally spaced roots of unity on the unit circle.\n- Half-period negation halves complex multiplications in every FFT butterfly.\n\n### Intuition\nOpposite points on the unit circle differ only by a minus sign."
+    }
+  ],
+  "links": [
+    {
+      "concept": "dsp-fft-radix2",
+      "title": "Oppenheim & Schafer DSP Lectures",
+      "url": "https://ocw.mit.edu/resources/res-6-008-digital-signal-processing-spring-2011/"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "dsp-dtft-periodicity",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for DTFT 2pi Periodicity & Symmetry?",
+      "back": "Discrete-time frequency response X(e^jw) is always periodic with period 2 pi. — Discrete integer sample indices wrap complex exponentials around every 2 pi."
+    },
+    {
+      "concept": "dsp-dft-circular",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Circular Shift & Circular Convolution?",
+      "back": "Multiplying N-point DFTs computes N-point circular convolution rather than linear convolution. — DFT treats finite sequences as repeating rings, wrapping spillover tails back to index 0 unless padded."
+    },
+    {
+      "concept": "dsp-fft-radix2",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Radix-2 DIT/DIF FFT Butterfly Complexity?",
+      "back": "Divide-and-conquer twiddle-factor decomposition cutting O(N^2) DFT down to O(N log2 N). — Sharing even/odd butterfly sub-DFTs eliminates massive redundant trig computations."
+    },
+    {
+      "concept": "dsp-overlap-save",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Overlap-Add & Overlap-Save Long Sequence Filtering?",
+      "back": "Convolving endless streams against an M-tap FIR filter in fixed N-point FFT blocks. — Chunking long streams lets fast FFT convolution run with bounded memory latency."
+    },
+    {
+      "concept": "dsp-direct-form",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Direct Form I vs Canonic Direct Form II?",
+      "back": "Direct Form II merges feedforward and feedback delay lines to halve memory registers. — Sharing delay taps between poles and zeros gives minimal state memory."
+    },
+    {
+      "concept": "dsp-iir-bilinear",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Bilinear Transform & Frequency Warping?",
+      "back": "Algebraic s = (2/T)(1 - z^-1)/(1 + z^-1) mapping the entire jw axis onto |z|=1 without aliasing. — tan(w/2) smoothly compresses infinite analog frequencies onto the finite [-pi, pi] unit circle."
+    },
+    {
+      "concept": "dsp-butterworth",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Butterworth Maximally Flat Magnitude Design?",
+      "back": "Monotonic passband |H(jW)|^2 = 1 / (1 + (W/Wc)^(2N)) with poles spaced on a circle. — Butterworth sacrifices sharp brick-wall ripples for smooth, flat passband gain."
+    },
+    {
+      "concept": "dsp-fir-linear-phase",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Linear-Phase FIR Symmetry & Group Delay?",
+      "back": "Symmetric impulse response h[n] = h[N-1-n] guarantees exact constant group delay (N-1)/2. — Mirror-symmetric tap weights pull all frequencies forward by the exact same midpoint delay."
+    },
+    {
+      "concept": "dsp-fir-windows",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for Rectangular, Hamming & Kaiser FIR Windows?",
+      "back": "Truncating ideal sinc filters with smooth tapers to trade transition width against sidelobe attenuation. — Tapering window edges avoids sudden truncation cliffs that cause Gibbs ringing."
+    },
+    {
+      "concept": "dsp-quantization-snr",
+      "cardType": "conceptual",
+      "front": "Core theorem/property for ADC Quantization Noise & SQNR (6.02B + 1.76 dB)?",
+      "back": "Each extra ADC bit adds ~6.02 dB of Signal-to-Quantization-Noise Ratio. — Doubling quantization levels cuts step error by half, boosting signal-to-noise power 4x (6 dB)."
+    }
+  ],
+  "misconceptions": [],
+  "questions": [
+    {
+      "code": "DSP-Q01",
+      "concept": "dsp-dtft-periodicity",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify DTFT periodicity",
+      "prompt": "The Discrete-Time Fourier Transform X(e^jw) of any discrete sequence is always periodic with period:",
+      "options": [
+        {
+          "id": "A",
+          "text": "pi"
+        },
+        {
+          "id": "B",
+          "text": "2 pi"
+        },
+        {
+          "id": "C",
+          "text": "fs"
+        },
+        {
+          "id": "D",
+          "text": "N"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Because e^(j(w+2pi)n) = e^(jwn) for integer n, DTFT repeats every 2 pi.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q02",
+      "concept": "dsp-dft-circular",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Prevent circular convolution aliasing",
+      "prompt": "To compute linear convolution of a 10-sample signal with a 6-sample FIR filter using FFT, what minimum FFT length L avoids wraparound?",
+      "answer": "15",
+      "tol": 0.01,
+      "unit": "samples",
+      "explanation": "L >= M + N - 1 = 10 + 6 - 1 = 15 (typically 16 for radix-2).",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q03",
+      "concept": "dsp-fft-radix2",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Count radix-2 FFT complex multiplications",
+      "prompt": "How many complex multiplications (N/2 * log2 N) does a 16-point radix-2 FFT require?",
+      "answer": "32",
+      "tol": 0.1,
+      "unit": "",
+      "explanation": "(16 / 2) * log2(16) = 8 * 4 = 32 (vs 256 for direct DFT).",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q04",
+      "concept": "dsp-overlap-save",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Contrast Overlap-Save block handling",
+      "prompt": "In Overlap-Save filtering with an M-tap filter and N-point FFT blocks, which samples from each circular block output are discarded?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The last M-1 samples"
+        },
+        {
+          "id": "B",
+          "text": "The first M-1 time-aliased samples"
+        },
+        {
+          "id": "C",
+          "text": "Every even sample"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The first M-1 samples wrap around from prior history and are discarded cleanly.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "DSP-Q05",
+      "concept": "dsp-direct-form",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Count canonic Form II delays",
+      "prompt": "What is the minimum number of delay registers required to implement a 4th-order IIR filter in Canonic Direct Form II?",
+      "answer": "4",
+      "tol": 0.01,
+      "unit": "delays",
+      "explanation": "Canonic Direct Form II shares delay registers between poles and zeros, needing max(M, N) = 4 delays.",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q06",
+      "concept": "dsp-iir-bilinear",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Explain bilinear transform advantage",
+      "prompt": "Compared to impulse invariance, the Bilinear Transform s = (2/T)(1-z^-1)/(1+z^-1) completely avoids:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Poles inside the unit circle"
+        },
+        {
+          "id": "B",
+          "text": "Frequency-domain aliasing"
+        },
+        {
+          "id": "C",
+          "text": "Non-linear phase warping"
+        },
+        {
+          "id": "D",
+          "text": "Need for pre-warping"
+        }
+      ],
+      "answer": "B",
+      "explanation": "It maps (-inf, +inf) one-to-one onto [-pi, pi] without spectral folding/aliasing.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q07",
+      "concept": "dsp-butterworth",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify Butterworth passband shape",
+      "prompt": "A Butterworth low-pass filter is characterized by:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Equiripple passband and stopband"
+        },
+        {
+          "id": "B",
+          "text": "Maximally flat magnitude response in the passband with monotonic roll-off"
+        },
+        {
+          "id": "C",
+          "text": "Linear phase across all frequencies"
+        },
+        {
+          "id": "D",
+          "text": "Zero poles"
+        }
+      ],
+      "answer": "B",
+      "explanation": "First 2N-1 derivatives of |H(jw)|^2 vanish at DC w = 0.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q08",
+      "concept": "dsp-fir-linear-phase",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute linear-phase FIR group delay",
+      "prompt": "A symmetric linear-phase FIR filter has length N = 15 taps. What is its constant group delay in samples?",
+      "answer": "7",
+      "tol": 0.01,
+      "unit": "samples",
+      "explanation": "tau_g = (N - 1) / 2 = (15 - 1) / 2 = 7 samples.",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q09",
+      "concept": "dsp-fir-windows",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Compare rectangular vs Hamming windows",
+      "prompt": "Switching from a Rectangular window to a Hamming window of equal length N:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Narrows main lobe and increases sidelobes"
+        },
+        {
+          "id": "B",
+          "text": "Widens main lobe ~2x while slashing sidelobes from -13 dB to ~ -43 dB"
+        },
+        {
+          "id": "C",
+          "text": "Makes FIR unstable"
+        },
+        {
+          "id": "D",
+          "text": "Eliminates transition band"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Smooth raised-cosine tapering trades transition width for much deeper stopband rejection.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q10",
+      "concept": "dsp-quantization-snr",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute 10-bit ADC SQNR",
+      "prompt": "Using SQNR = 6.02 B + 1.76 dB, what is the theoretical SQNR (dB, to 1 decimal) of a 10-bit uniform ADC for a full-scale sine wave?",
+      "answer": "62",
+      "tol": 0.2,
+      "unit": "dB",
+      "explanation": "6.02 * 10 + 1.76 = 61.96 ~ 62.0 dB.",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q11",
+      "concept": "dsp-limit-cycles",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Explain why FIR lacks limit cycles",
+      "prompt": "Fixed-point FIR filters NEVER suffer from zero-input limit-cycle oscillations because:",
+      "options": [
+        {
+          "id": "A",
+          "text": "They use infinite word length"
+        },
+        {
+          "id": "B",
+          "text": "They have no feedback loops (all poles at z = 0)"
+        },
+        {
+          "id": "C",
+          "text": "Their coefficients are powers of 2"
+        },
+        {
+          "id": "D",
+          "text": "They use bilinear warping"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Without recursive state feedback, rounding errors flush out within N samples.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "DSP-Q12",
+      "concept": "dsp-multirate-decimation",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Place anti-aliasing filter in decimator",
+      "prompt": "Before downsampling a discrete signal by integer factor M = 4, an anti-aliasing low-pass filter must cut off at:",
+      "options": [
+        {
+          "id": "A",
+          "text": "pi"
+        },
+        {
+          "id": "B",
+          "text": "pi / 4"
+        },
+        {
+          "id": "C",
+          "text": "4 pi"
+        },
+        {
+          "id": "D",
+          "text": "pi / 2"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Bandlimiting to |w| <= pi / M prevents spectral stretching overlap.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q13",
+      "concept": "dsp-parseval-dft",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Understand zero-padding effect on DFT",
+      "prompt": "Appending 100 zeros to a 28-sample signal before taking a 128-point DFT:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increases true physical frequency resolution"
+        },
+        {
+          "id": "B",
+          "text": "Interpolates the existing DTFT spectrum more densely without narrowing main-lobe width"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates spectral leakage"
+        },
+        {
+          "id": "D",
+          "text": "Doubles signal energy"
+        }
+      ],
+      "answer": "B",
+      "explanation": "True resolution depends solely on the non-zero observation length (28 samples).",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q14",
+      "concept": "dsp-allpass-minphase",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Identify minimum-phase system constraint",
+      "prompt": "A causal, stable LTI system H(z) is minimum-phase (possessing a causal stable inverse) iff:",
+      "options": [
+        {
+          "id": "A",
+          "text": "All poles are at z = 0"
+        },
+        {
+          "id": "B",
+          "text": "All poles AND all zeros lie strictly inside the unit circle |z| < 1"
+        },
+        {
+          "id": "C",
+          "text": "All zeros lie outside |z| > 1"
+        },
+        {
+          "id": "D",
+          "text": "Phase is strictly linear"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Zeros of H(z) become poles of 1/H(z), requiring |z| < 1 for inverse stability.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "DSP-Q15",
+      "concept": "dsp-twiddle-symmetry",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Evaluate twiddle factor symmetry",
+      "prompt": "In an N-point DFT, the twiddle factor W_N^(k + N/2) equals:",
+      "options": [
+        {
+          "id": "A",
+          "text": "W_N^k"
+        },
+        {
+          "id": "B",
+          "text": "-W_N^k"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "j * W_N^k"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Shifting by N/2 adds phase -pi, multiplying by e^(-j pi) = -1.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q16",
+      "concept": "dsp-fft-radix2",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Count radix-2 FFT butterfly stages",
+      "prompt": "How many butterfly stages log2(N) are in a 64-point radix-2 FFT?",
+      "answer": "6",
+      "tol": 0.01,
+      "unit": "stages",
+      "explanation": "log2(64) = 6 stages.",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q17",
+      "concept": "dsp-fir-linear-phase",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Verify FIR BIBO stability",
+      "prompt": "Every finite-length causal FIR filter is guaranteed to be BIBO stable because:",
+      "options": [
+        {
+          "id": "A",
+          "text": "It uses Hamming windows"
+        },
+        {
+          "id": "B",
+          "text": "All its poles lie at z = 0 inside the unit circle"
+        },
+        {
+          "id": "C",
+          "text": "Its gain is <= 1"
+        },
+        {
+          "id": "D",
+          "text": "It has zero group delay"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Finite sum of bounded impulse taps is always absolutely summable.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q18",
+      "concept": "dsp-dtft-periodicity",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Normalize digital frequency",
+      "prompt": "An analog 1 kHz tone is sampled at fs = 8 kHz. What is its normalized digital frequency in multiples of pi (i.e. w / pi)?",
+      "answer": "0.25",
+      "tol": 0.01,
+      "unit": "pi",
+      "explanation": "w = 2*pi*(1000/8000) = 0.25 pi.",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q19",
+      "concept": "dsp-quantization-snr",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compare bit-depth SQNR gain",
+      "prompt": "Increasing an ADC from 12 bits to 16 bits improves SQNR by approximately how many dB?",
+      "answer": "24.1",
+      "tol": 0.3,
+      "unit": "dB",
+      "explanation": "4 extra bits * 6.02 dB/bit = 24.08 dB.",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q20",
+      "concept": "dsp-iir-bilinear",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Locate stable discrete poles",
+      "prompt": "Under the Bilinear Transform, the stable left-half analog s-plane maps onto:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Exterior of unit circle |z| > 1"
+        },
+        {
+          "id": "B",
+          "text": "Interior of the unit circle |z| < 1"
+        },
+        {
+          "id": "C",
+          "text": "Right-half z-plane"
+        },
+        {
+          "id": "D",
+          "text": "Imaginary axis"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Re(s) < 0 maps directly inside |z| < 1, preserving stability cleanly.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q21",
+      "concept": "dsp-direct-form",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Avoid high-order IIR quantization instability",
+      "prompt": "Why are high-order IIR filters usually factored into cascaded 2nd-order sections (biquads)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Reduces total delay count below N"
+        },
+        {
+          "id": "B",
+          "text": "Minimizes pole-shift sensitivity to quantized coefficients"
+        },
+        {
+          "id": "C",
+          "text": "Converts IIR into FIR"
+        },
+        {
+          "id": "D",
+          "text": "Eliminates group delay"
+        }
+      ],
+      "answer": "B",
+      "explanation": "High-order polynomial roots shift violently under tiny coefficient rounding; 2nd-order sections stay robust.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q22",
+      "concept": "dsp-multirate-decimation",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify upsampling spectral effect",
+      "prompt": "Inserting L-1 zeros between samples (upsampling by L) creates L-1 unwanted spectral copies called:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Aliases"
+        },
+        {
+          "id": "B",
+          "text": "Imaging spectra (removed by anti-imaging LPF)"
+        },
+        {
+          "id": "C",
+          "text": "Gibbs lobes"
+        },
+        {
+          "id": "D",
+          "text": "Limit cycles"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Zero-stuffing compresses the spectrum by L, exposing periodic copies inside [-pi, pi] removed by an anti-imaging LPF.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q23",
+      "concept": "dsp-parseval-dft",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Apply DFT Parseval's identity",
+      "prompt": "A 4-point sequence has DFT X = [4, 0, 2, 0]. Using (1/N) sum |X[k]|^2, what is its total signal energy?",
+      "answer": "5",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "(1/4)*(4^2 + 0 + 2^2 + 0) = (16 + 4) / 4 = 5.",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q24",
+      "concept": "dsp-butterworth",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Compute Butterworth attenuation slope",
+      "prompt": "A 3rd-order (N = 3) Butterworth low-pass filter rolls off at high frequencies at:",
+      "options": [
+        {
+          "id": "A",
+          "text": "-20 dB/decade"
+        },
+        {
+          "id": "B",
+          "text": "-40 dB/decade"
+        },
+        {
+          "id": "C",
+          "text": "-60 dB/decade"
+        },
+        {
+          "id": "D",
+          "text": "-120 dB/decade"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Roll-off slope = -20 * N = -60 dB/decade.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSP-Q25",
+      "concept": "dsp-dft-circular",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify DFT domain sampling",
+      "prompt": "The N-point DFT samples the continuous periodic DTFT X(e^jw) at N equally spaced angles w_k =",
+      "options": [
+        {
+          "id": "A",
+          "text": "k / N"
+        },
+        {
+          "id": "B",
+          "text": "2 pi k / N"
+        },
+        {
+          "id": "C",
+          "text": "pi k / N"
+        },
+        {
+          "id": "D",
+          "text": "N / (2 pi k)"
+        }
+      ],
+      "answer": "B",
+      "explanation": "w_k = 2 pi k / N for k = 0, 1, ..., N - 1.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    }
+  ],
+  "exam": {
+    "title": "Digital Signal Processing Mock Examination",
+    "durationMinutes": 45,
+    "questionCount": 12,
+    "distribution": {
+      "1": 0.25,
+      "2": 0.5,
+      "3": 0.25,
+      "4": 0
+    },
+    "negativeMarking": 0.25,
+    "partialMarking": false
+  }
+}

@@ -1,0 +1,1485 @@
+{
+  "format": 1,
+  "id": "distributed-systems-btech",
+  "version": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "reviewStatus": "official",
+  "name": "Cloud & Distributed Systems",
+  "description": "Physical vs logical clocks, Vector clocks, Raft/Paxos consensus, CAP/PACELC, consistent hashing, 2PC, replication, and MapReduce.",
+  "audience": {
+    "level": "university",
+    "programme": "B.Tech",
+    "branch": "CSE / IT / AI",
+    "semester": "Semester 6-7",
+    "language": "en"
+  },
+  "author": "mentiq Curriculum Team",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "sourceType": "original",
+    "curriculum": "Generic B.Tech Distributed Systems",
+    "notes": "Original architecture notes, worked consensus scenarios, and practice bank."
+  },
+  "subject": {
+    "slug": "distributed-systems",
+    "name": "Cloud & Distributed Systems",
+    "curriculum": "B.Tech Distributed Systems",
+    "description": "Time ordering, consensus protocols, sharding, and fault-tolerant storage."
+  },
+  "chapters": [
+    {
+      "slug": "dsys-u1",
+      "name": "Unit 1: Time, Order & Logical Clocks",
+      "description": "Happens-before relation, Lamport timestamps, and Vector clocks.",
+      "examWeightage": 20,
+      "estimatedMinutes": 95
+    },
+    {
+      "slug": "dsys-u2",
+      "name": "Unit 2: Consensus, Raft & Paxos",
+      "description": "FLP impossibility, leader election, log replication, and safety invariants.",
+      "examWeightage": 22,
+      "estimatedMinutes": 110
+    },
+    {
+      "slug": "dsys-u3",
+      "name": "Unit 3: Replication, CAP & Consistency",
+      "description": "CAP/PACELC tradeoffs, quorum R+W>N, linearizability vs eventual consistency.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "dsys-u4",
+      "name": "Unit 4: Sharding & Distributed Transactions",
+      "description": "Consistent hashing with virtual nodes, 2PC blocking, and Saga compensation.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "dsys-u5",
+      "name": "Unit 5: Cloud Storage, MapReduce & Gossip",
+      "description": "GFS/HDFS chunking, MapReduce shuffle, gossip dissemination, and Bloom filters.",
+      "examWeightage": 18,
+      "estimatedMinutes": 90
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "dsys-lamport-clocks",
+      "chapter": "dsys-u1",
+      "topic": "Logical Time",
+      "name": "Happens-Before & Lamport Timestamps",
+      "d": 1,
+      "summary": "Partial causal order a -> b implies L(a) < L(b), though L(a) < L(b) does NOT prove causality.",
+      "ideas": [
+        "Local step increments L_i += 1; receiving m sets L_i = max(L_i, L(m)) + 1.",
+        "Lamport clocks capture causality in one direction only."
+      ],
+      "formulas": [
+        "$a \\to b \\implies L(a) < L(b)$"
+      ],
+      "intuition": "Bumping logical counters on message receipt ensures effects always carry higher numbers than causes.",
+      "prereq": [],
+      "related": [
+        "dsys-vector-clocks"
+      ],
+      "subs": [
+        "happens-before",
+        "lamport"
+      ],
+      "kw": [
+        "lamport",
+        "clocks"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Update Lamport clocks across send/receive events."
+      ]
+    },
+    {
+      "slug": "dsys-vector-clocks",
+      "chapter": "dsys-u1",
+      "topic": "Causal Detection",
+      "name": "Vector Clocks & Concurrent Conflict Detection",
+      "d": 2,
+      "summary": "N-element counters capturing bi-directional causal order: V(a) < V(b) iff a -> b.",
+      "ideas": [
+        "Incomparable vectors (neither V(a) <= V(b) nor V(b) <= V(a)) identify concurrent writes cleanly.",
+        "Used in Amazon Dynamo to detect sibling write conflicts."
+      ],
+      "formulas": [
+        "$a \\to b \\iff V(a) < V(b)$"
+      ],
+      "intuition": "Tracking every node's latest seen counter lets replicas tell causal overwrites apart from true concurrent edits.",
+      "prereq": [
+        "dsys-lamport-clocks"
+      ],
+      "related": [],
+      "subs": [
+        "vector-clock",
+        "concurrency"
+      ],
+      "kw": [
+        "vector-clock",
+        "causality"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Detect concurrent vs causally ordered events using Vector Clocks."
+      ]
+    },
+    {
+      "slug": "dsys-flp-consensus",
+      "chapter": "dsys-u2",
+      "topic": "Impossibility",
+      "name": "FLP Impossibility & Quorum Intersection",
+      "d": 2,
+      "summary": "No deterministic async consensus protocol guarantees both safety and liveness with even 1 unannounced crash.",
+      "ideas": [
+        "Practical systems bypass FLP using randomized timeouts / partial synchrony (Raft, Paxos).",
+        "Majority quorum ceil((N+1)/2) guarantees any two quorums share >= 1 node."
+      ],
+      "formulas": [
+        "$Q = \\lfloor N/2 \\rfloor + 1$"
+      ],
+      "intuition": "Without time bounds, a slow node cannot be distinguished from a dead node; Raft trades liveness pauses for strict safety.",
+      "prereq": [],
+      "related": [
+        "dsys-raft-consensus"
+      ],
+      "subs": [
+        "flp",
+        "quorum"
+      ],
+      "kw": [
+        "flp",
+        "consensus",
+        "quorum"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "State FLP theorem assumptions and compute majority quorum sizes."
+      ]
+    },
+    {
+      "slug": "dsys-raft-consensus",
+      "chapter": "dsys-u2",
+      "topic": "Replicated Logs",
+      "name": "Raft Leader Election, Terms & Log Safety",
+      "d": 3,
+      "summary": "Monotonic terms, randomized election timeouts, and Log Matching / Leader Completeness.",
+      "ideas": [
+        "A candidate wins election only if its log is at least as up-to-date as a majority.",
+        "Entries commit once replicated on a majority of servers in the current leader's term."
+      ],
+      "formulas": [],
+      "intuition": "Raft decomposes consensus into understandable leader election, log append, and safety checks.",
+      "prereq": [
+        "dsys-flp-consensus"
+      ],
+      "related": [],
+      "subs": [
+        "raft",
+        "leader-election"
+      ],
+      "kw": [
+        "raft",
+        "consensus"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Trace Raft terms, heartbeats, and commit safety invariants."
+      ]
+    },
+    {
+      "slug": "dsys-cap-pacelc",
+      "chapter": "dsys-u3",
+      "topic": "Tradeoffs",
+      "name": "CAP Theorem & PACELC Model",
+      "d": 2,
+      "summary": "Under network Partition (P), choose Consistency (CP) or Availability (AP); Else (E) balance Latency vs Consistency.",
+      "ideas": [
+        "Network partitions are unavoidable in real WANs, forcing CP vs AP design.",
+        "PACELC captures normal-operation latency vs consistency tradeoffs even without partitions."
+      ],
+      "formulas": [],
+      "intuition": "When cables cut, replicas must either refuse stale reads/writes (CP) or serve diverging copies (AP).",
+      "prereq": [
+        "dsys-flp-consensus"
+      ],
+      "related": [
+        "dsys-quorum-rw"
+      ],
+      "subs": [
+        "cap",
+        "pacelc"
+      ],
+      "kw": [
+        "cap",
+        "consistency"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Classify systems under CAP and PACELC."
+      ]
+    },
+    {
+      "slug": "dsys-quorum-rw",
+      "chapter": "dsys-u3",
+      "topic": "Dynamo Quorums",
+      "name": "Sloppy/Strict Quorums (R + W > N)",
+      "d": 2,
+      "summary": "Ensuring read-your-writes overlap when Read count + Write count exceeds replica count N.",
+      "ideas": [
+        "Strict R + W > N guarantees at least one up-to-date replica responds to every read.",
+        "W = N, R = 1 optimizes read latency at the cost of write availability."
+      ],
+      "formulas": [
+        "$R + W > N$"
+      ],
+      "intuition": "By Pigeonhole Principle, two groups summing > N must overlap at >= 1 common node.",
+      "prereq": [
+        "dsys-cap-pacelc"
+      ],
+      "related": [],
+      "subs": [
+        "pigeonhole",
+        "quorum"
+      ],
+      "kw": [
+        "quorum",
+        "replication"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Tune R, W, N for strong overlap vs read/write latency."
+      ]
+    },
+    {
+      "slug": "dsys-consistent-hashing",
+      "chapter": "dsys-u4",
+      "topic": "Partitioning",
+      "name": "Consistent Hashing & Virtual Nodes",
+      "d": 2,
+      "summary": "Mapping keys and nodes onto a 2^m hash ring so node joins/leaves move only ~K/N keys.",
+      "ideas": [
+        "Naive modulo hash(key) % N reshuffles nearly all keys when N changes.",
+        "Virtual nodes smooth key distribution skewed by few physical servers."
+      ],
+      "formulas": [
+        "$\\text{Moved Keys} \\approx \\frac{K}{N}$"
+      ],
+      "intuition": "A clock-face ring limits node changes strictly to immediate clockwise neighbors.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "hash-ring",
+        "vnodes"
+      ],
+      "kw": [
+        "consistent-hashing",
+        "sharding"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute key movement and explain virtual-node load balance."
+      ]
+    },
+    {
+      "slug": "dsys-2pc-transactions",
+      "chapter": "dsys-u4",
+      "topic": "Atomic Commit",
+      "name": "Two-Phase Commit (2PC) & Blocking Hazard",
+      "d": 2,
+      "summary": "Prepare/vote phase followed by Commit/Abort phase guaranteeing cross-shard atomicity.",
+      "ideas": [
+        "If coordinator crashes after participants vote YES, participants remain blocked holding locks.",
+        "Sagas replace distributed 2PC locks with local transactions + compensating rollback actions."
+      ],
+      "formulas": [],
+      "intuition": "2PC ensures all-or-nothing commit across shards, at the risk of stalling if the coordinator dies mid-flight.",
+      "prereq": [
+        "dsys-consistent-hashing"
+      ],
+      "related": [],
+      "subs": [
+        "2pc",
+        "saga"
+      ],
+      "kw": [
+        "2pc",
+        "transactions"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Explain 2PC prepare/commit phases and coordinator-crash blocking."
+      ]
+    },
+    {
+      "slug": "dsys-consistency-models",
+      "chapter": "dsys-u3",
+      "topic": "Memory Models",
+      "name": "Linearizability vs Sequential vs Eventual Consistency",
+      "d": 3,
+      "summary": "Real-time global ordering (linearizability) vs program-order agreement vs convergence.",
+      "ideas": [
+        "Linearizability respects real-time wall-clock ordering across all clients.",
+        "CRDTs guarantee strong eventual consistency via commutative/idempotent merges."
+      ],
+      "formulas": [],
+      "intuition": "Linearizability feels like a single unsharded register; eventual consistency feels like async git merges.",
+      "prereq": [
+        "dsys-vector-clocks",
+        "dsys-cap-pacelc"
+      ],
+      "related": [],
+      "subs": [
+        "linearizability",
+        "crdt"
+      ],
+      "kw": [
+        "linearizability",
+        "crdt"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Distinguish linearizable, causal, and eventual guarantees."
+      ]
+    },
+    {
+      "slug": "dsys-mapreduce",
+      "chapter": "dsys-u5",
+      "topic": "Batch Processing",
+      "name": "MapReduce Data-Local Execution & Shuffle",
+      "d": 2,
+      "summary": "Moving Map computation to HDFS chunk nodes, followed by hash-partitioned Shuffle & Reduce.",
+      "ideas": [
+        "Data locality avoids shipping terabytes across core network switches during Map.",
+        "Straggler mitigation launches speculative backup tasks near job completion."
+      ],
+      "formulas": [],
+      "intuition": "Ship tiny code to huge disk blocks first, then sort keys across reducers.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "map",
+        "shuffle",
+        "speculative"
+      ],
+      "kw": [
+        "mapreduce",
+        "hadoop"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Trace Map, Shuffle/Sort, Reduce, and speculative execution."
+      ]
+    },
+    {
+      "slug": "dsys-gossip-failure",
+      "chapter": "dsys-u5",
+      "topic": "Cluster Membership",
+      "name": "Epidemic Gossip & Phi-Accrual Failure Detectors",
+      "d": 2,
+      "summary": "O(log N) round epidemic state dissemination and adaptive suspicion scoring.",
+      "ideas": [
+        "Gossip scales decentralized membership without central coordinator bottlenecks.",
+        "Phi-accrual outputs continuous suspicion probability rather than brittle binary timeouts."
+      ],
+      "formulas": [
+        "$\\text{Convergence Rounds} = O(\\log N)$"
+      ],
+      "intuition": "Like word-of-mouth rumors, random peer-to-peer exchanges infect the entire cluster logarithmically fast.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "gossip",
+        "failure-detector"
+      ],
+      "kw": [
+        "gossip",
+        "membership"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Explain O(log N) gossip spread and phi-accrual detection."
+      ]
+    },
+    {
+      "slug": "dsys-idempotency-retries",
+      "chapter": "dsys-u4",
+      "topic": "RPC Reliability",
+      "name": "At-Least-Once, Idempotency Keys & Exponential Backoff",
+      "d": 1,
+      "summary": "Safe network retries using client-generated idempotency keys + jittered backoff.",
+      "ideas": [
+        "Exactly-once delivery is impossible over lossy links; combine at-least-once + idempotent handlers.",
+        "Random jitter prevents synchronized thundering-herd retry storms."
+      ],
+      "formulas": [],
+      "intuition": "Idempotency keys let servers recognize duplicate retries and return the cached first outcome.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "idempotency",
+        "jitter"
+      ],
+      "kw": [
+        "retry",
+        "idempotency"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Design idempotent RPC retries with exponential backoff + jitter."
+      ]
+    },
+    {
+      "slug": "dsys-bloom-lsm",
+      "chapter": "dsys-u5",
+      "topic": "Storage Engines",
+      "name": "LSM Trees, SSTables & Bloom Filters",
+      "d": 2,
+      "summary": "Sequential write memtable + immutable sorted SSTables guarded by probabilistic Bloom filters.",
+      "ideas": [
+        "Bloom filters guarantee zero false negatives (safe to skip missing keys) with tunable false positives.",
+        "LSM turns random disk writes into sequential append-only flushes + background compaction."
+      ],
+      "formulas": [],
+      "intuition": "Checking a compact bitset in RAM skips costly disk reads for absent keys.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "lsm",
+        "bloom-filter"
+      ],
+      "kw": [
+        "lsm",
+        "bloom"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Explain LSM write amplification vs read Bloom filter speedup."
+      ]
+    },
+    {
+      "slug": "dsys-byzantine",
+      "chapter": "dsys-u2",
+      "topic": "Adversarial Faults",
+      "name": "Crash vs Byzantine Fault Tolerance (3f + 1)",
+      "d": 3,
+      "summary": "Tolerating f arbitrary/malicious traitors requires N >= 3f + 1 nodes (vs 2f + 1 for crash faults).",
+      "ideas": [
+        "Crash tolerance (Raft/Paxos) needs 2f + 1 nodes.",
+        "Byzantine tolerance (PBFT) needs 3f + 1 nodes to outvote f lying replicas during async delays."
+      ],
+      "formulas": [
+        "$N_{\\text{BFT}} \\ge 3f + 1$"
+      ],
+      "intuition": "When f replicas can actively lie and f others are slow, you need 3f+1 total to keep an honest majority intersection.",
+      "prereq": [
+        "dsys-flp-consensus"
+      ],
+      "related": [],
+      "subs": [
+        "bft",
+        "pbft"
+      ],
+      "kw": [
+        "byzantine",
+        "3f+1"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Contrast 2f+1 crash tolerance vs 3f+1 Byzantine tolerance."
+      ]
+    },
+    {
+      "slug": "dsys-chandy-lamport",
+      "chapter": "dsys-u1",
+      "topic": "Global State",
+      "name": "Chandy-Lamport Distributed Snapshots",
+      "d": 3,
+      "summary": "Marker messages recording consistent global cuts (every received message was previously sent).",
+      "ideas": [
+        "Relies on FIFO point-to-point channels.",
+        "Markers flush in-flight channel messages cleanly without pausing applications."
+      ],
+      "formulas": [],
+      "intuition": "Sending marker tokens down FIFO pipes draws a causally consistent freeze-frame across machines.",
+      "prereq": [
+        "dsys-lamport-clocks"
+      ],
+      "related": [],
+      "subs": [
+        "snapshot",
+        "consistent-cut"
+      ],
+      "kw": [
+        "snapshot",
+        "chandy-lamport"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Trace Chandy-Lamport marker propagation for consistent snapshots."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "concept": "dsys-lamport-clocks",
+      "title": "Happens-Before & Lamport Timestamps — Architecture Notes",
+      "markdown": "## Happens-Before & Lamport Timestamps\n\nPartial causal order a -> b implies L(a) < L(b), though L(a) < L(b) does NOT prove causality.\n\n### Core Principles\n- Local step increments L_i += 1; receiving m sets L_i = max(L_i, L(m)) + 1.\n- Lamport clocks capture causality in one direction only.\n\n### Systems Intuition\nBumping logical counters on message receipt ensures effects always carry higher numbers than causes."
+    },
+    {
+      "concept": "dsys-vector-clocks",
+      "title": "Vector Clocks & Concurrent Conflict Detection — Architecture Notes",
+      "markdown": "## Vector Clocks & Concurrent Conflict Detection\n\nN-element counters capturing bi-directional causal order: V(a) < V(b) iff a -> b.\n\n### Core Principles\n- Incomparable vectors (neither V(a) <= V(b) nor V(b) <= V(a)) identify concurrent writes cleanly.\n- Used in Amazon Dynamo to detect sibling write conflicts.\n\n### Systems Intuition\nTracking every node's latest seen counter lets replicas tell causal overwrites apart from true concurrent edits."
+    },
+    {
+      "concept": "dsys-flp-consensus",
+      "title": "FLP Impossibility & Quorum Intersection — Architecture Notes",
+      "markdown": "## FLP Impossibility & Quorum Intersection\n\nNo deterministic async consensus protocol guarantees both safety and liveness with even 1 unannounced crash.\n\n### Core Principles\n- Practical systems bypass FLP using randomized timeouts / partial synchrony (Raft, Paxos).\n- Majority quorum ceil((N+1)/2) guarantees any two quorums share >= 1 node.\n\n### Systems Intuition\nWithout time bounds, a slow node cannot be distinguished from a dead node; Raft trades liveness pauses for strict safety."
+    },
+    {
+      "concept": "dsys-raft-consensus",
+      "title": "Raft Leader Election, Terms & Log Safety — Architecture Notes",
+      "markdown": "## Raft Leader Election, Terms & Log Safety\n\nMonotonic terms, randomized election timeouts, and Log Matching / Leader Completeness.\n\n### Core Principles\n- A candidate wins election only if its log is at least as up-to-date as a majority.\n- Entries commit once replicated on a majority of servers in the current leader's term.\n\n### Systems Intuition\nRaft decomposes consensus into understandable leader election, log append, and safety checks."
+    },
+    {
+      "concept": "dsys-cap-pacelc",
+      "title": "CAP Theorem & PACELC Model — Architecture Notes",
+      "markdown": "## CAP Theorem & PACELC Model\n\nUnder network Partition (P), choose Consistency (CP) or Availability (AP); Else (E) balance Latency vs Consistency.\n\n### Core Principles\n- Network partitions are unavoidable in real WANs, forcing CP vs AP design.\n- PACELC captures normal-operation latency vs consistency tradeoffs even without partitions.\n\n### Systems Intuition\nWhen cables cut, replicas must either refuse stale reads/writes (CP) or serve diverging copies (AP)."
+    },
+    {
+      "concept": "dsys-quorum-rw",
+      "title": "Sloppy/Strict Quorums (R + W > N) — Architecture Notes",
+      "markdown": "## Sloppy/Strict Quorums (R + W > N)\n\nEnsuring read-your-writes overlap when Read count + Write count exceeds replica count N.\n\n### Core Principles\n- Strict R + W > N guarantees at least one up-to-date replica responds to every read.\n- W = N, R = 1 optimizes read latency at the cost of write availability.\n\n### Systems Intuition\nBy Pigeonhole Principle, two groups summing > N must overlap at >= 1 common node."
+    },
+    {
+      "concept": "dsys-consistent-hashing",
+      "title": "Consistent Hashing & Virtual Nodes — Architecture Notes",
+      "markdown": "## Consistent Hashing & Virtual Nodes\n\nMapping keys and nodes onto a 2^m hash ring so node joins/leaves move only ~K/N keys.\n\n### Core Principles\n- Naive modulo hash(key) % N reshuffles nearly all keys when N changes.\n- Virtual nodes smooth key distribution skewed by few physical servers.\n\n### Systems Intuition\nA clock-face ring limits node changes strictly to immediate clockwise neighbors."
+    },
+    {
+      "concept": "dsys-2pc-transactions",
+      "title": "Two-Phase Commit (2PC) & Blocking Hazard — Architecture Notes",
+      "markdown": "## Two-Phase Commit (2PC) & Blocking Hazard\n\nPrepare/vote phase followed by Commit/Abort phase guaranteeing cross-shard atomicity.\n\n### Core Principles\n- If coordinator crashes after participants vote YES, participants remain blocked holding locks.\n- Sagas replace distributed 2PC locks with local transactions + compensating rollback actions.\n\n### Systems Intuition\n2PC ensures all-or-nothing commit across shards, at the risk of stalling if the coordinator dies mid-flight."
+    },
+    {
+      "concept": "dsys-consistency-models",
+      "title": "Linearizability vs Sequential vs Eventual Consistency — Architecture Notes",
+      "markdown": "## Linearizability vs Sequential vs Eventual Consistency\n\nReal-time global ordering (linearizability) vs program-order agreement vs convergence.\n\n### Core Principles\n- Linearizability respects real-time wall-clock ordering across all clients.\n- CRDTs guarantee strong eventual consistency via commutative/idempotent merges.\n\n### Systems Intuition\nLinearizability feels like a single unsharded register; eventual consistency feels like async git merges."
+    },
+    {
+      "concept": "dsys-mapreduce",
+      "title": "MapReduce Data-Local Execution & Shuffle — Architecture Notes",
+      "markdown": "## MapReduce Data-Local Execution & Shuffle\n\nMoving Map computation to HDFS chunk nodes, followed by hash-partitioned Shuffle & Reduce.\n\n### Core Principles\n- Data locality avoids shipping terabytes across core network switches during Map.\n- Straggler mitigation launches speculative backup tasks near job completion.\n\n### Systems Intuition\nShip tiny code to huge disk blocks first, then sort keys across reducers."
+    },
+    {
+      "concept": "dsys-gossip-failure",
+      "title": "Epidemic Gossip & Phi-Accrual Failure Detectors — Architecture Notes",
+      "markdown": "## Epidemic Gossip & Phi-Accrual Failure Detectors\n\nO(log N) round epidemic state dissemination and adaptive suspicion scoring.\n\n### Core Principles\n- Gossip scales decentralized membership without central coordinator bottlenecks.\n- Phi-accrual outputs continuous suspicion probability rather than brittle binary timeouts.\n\n### Systems Intuition\nLike word-of-mouth rumors, random peer-to-peer exchanges infect the entire cluster logarithmically fast."
+    },
+    {
+      "concept": "dsys-idempotency-retries",
+      "title": "At-Least-Once, Idempotency Keys & Exponential Backoff — Architecture Notes",
+      "markdown": "## At-Least-Once, Idempotency Keys & Exponential Backoff\n\nSafe network retries using client-generated idempotency keys + jittered backoff.\n\n### Core Principles\n- Exactly-once delivery is impossible over lossy links; combine at-least-once + idempotent handlers.\n- Random jitter prevents synchronized thundering-herd retry storms.\n\n### Systems Intuition\nIdempotency keys let servers recognize duplicate retries and return the cached first outcome."
+    },
+    {
+      "concept": "dsys-bloom-lsm",
+      "title": "LSM Trees, SSTables & Bloom Filters — Architecture Notes",
+      "markdown": "## LSM Trees, SSTables & Bloom Filters\n\nSequential write memtable + immutable sorted SSTables guarded by probabilistic Bloom filters.\n\n### Core Principles\n- Bloom filters guarantee zero false negatives (safe to skip missing keys) with tunable false positives.\n- LSM turns random disk writes into sequential append-only flushes + background compaction.\n\n### Systems Intuition\nChecking a compact bitset in RAM skips costly disk reads for absent keys."
+    },
+    {
+      "concept": "dsys-byzantine",
+      "title": "Crash vs Byzantine Fault Tolerance (3f + 1) — Architecture Notes",
+      "markdown": "## Crash vs Byzantine Fault Tolerance (3f + 1)\n\nTolerating f arbitrary/malicious traitors requires N >= 3f + 1 nodes (vs 2f + 1 for crash faults).\n\n### Core Principles\n- Crash tolerance (Raft/Paxos) needs 2f + 1 nodes.\n- Byzantine tolerance (PBFT) needs 3f + 1 nodes to outvote f lying replicas during async delays.\n\n### Systems Intuition\nWhen f replicas can actively lie and f others are slow, you need 3f+1 total to keep an honest majority intersection."
+    },
+    {
+      "concept": "dsys-chandy-lamport",
+      "title": "Chandy-Lamport Distributed Snapshots — Architecture Notes",
+      "markdown": "## Chandy-Lamport Distributed Snapshots\n\nMarker messages recording consistent global cuts (every received message was previously sent).\n\n### Core Principles\n- Relies on FIFO point-to-point channels.\n- Markers flush in-flight channel messages cleanly without pausing applications.\n\n### Systems Intuition\nSending marker tokens down FIFO pipes draws a causally consistent freeze-frame across machines."
+    }
+  ],
+  "links": [
+    {
+      "concept": "dsys-raft-consensus",
+      "title": "Raft Consensus Visualization & Paper",
+      "url": "https://raft.github.io/"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "dsys-lamport-clocks",
+      "cardType": "conceptual",
+      "front": "Core theorem/protocol invariant for Happens-Before & Lamport Timestamps?",
+      "back": "Partial causal order a -> b implies L(a) < L(b), though L(a) < L(b) does NOT prove causality. — Bumping logical counters on message receipt ensures effects always carry higher numbers than causes."
+    },
+    {
+      "concept": "dsys-vector-clocks",
+      "cardType": "conceptual",
+      "front": "Core theorem/protocol invariant for Vector Clocks & Concurrent Conflict Detection?",
+      "back": "N-element counters capturing bi-directional causal order: V(a) < V(b) iff a -> b. — Tracking every node's latest seen counter lets replicas tell causal overwrites apart from true concurrent edits."
+    },
+    {
+      "concept": "dsys-flp-consensus",
+      "cardType": "conceptual",
+      "front": "Core theorem/protocol invariant for FLP Impossibility & Quorum Intersection?",
+      "back": "No deterministic async consensus protocol guarantees both safety and liveness with even 1 unannounced crash. — Without time bounds, a slow node cannot be distinguished from a dead node; Raft trades liveness pauses for strict safety."
+    },
+    {
+      "concept": "dsys-raft-consensus",
+      "cardType": "conceptual",
+      "front": "Core theorem/protocol invariant for Raft Leader Election, Terms & Log Safety?",
+      "back": "Monotonic terms, randomized election timeouts, and Log Matching / Leader Completeness. — Raft decomposes consensus into understandable leader election, log append, and safety checks."
+    },
+    {
+      "concept": "dsys-cap-pacelc",
+      "cardType": "conceptual",
+      "front": "Core theorem/protocol invariant for CAP Theorem & PACELC Model?",
+      "back": "Under network Partition (P), choose Consistency (CP) or Availability (AP); Else (E) balance Latency vs Consistency. — When cables cut, replicas must either refuse stale reads/writes (CP) or serve diverging copies (AP)."
+    },
+    {
+      "concept": "dsys-quorum-rw",
+      "cardType": "conceptual",
+      "front": "Core theorem/protocol invariant for Sloppy/Strict Quorums (R + W > N)?",
+      "back": "Ensuring read-your-writes overlap when Read count + Write count exceeds replica count N. — By Pigeonhole Principle, two groups summing > N must overlap at >= 1 common node."
+    },
+    {
+      "concept": "dsys-consistent-hashing",
+      "cardType": "conceptual",
+      "front": "Core theorem/protocol invariant for Consistent Hashing & Virtual Nodes?",
+      "back": "Mapping keys and nodes onto a 2^m hash ring so node joins/leaves move only ~K/N keys. — A clock-face ring limits node changes strictly to immediate clockwise neighbors."
+    },
+    {
+      "concept": "dsys-2pc-transactions",
+      "cardType": "conceptual",
+      "front": "Core theorem/protocol invariant for Two-Phase Commit (2PC) & Blocking Hazard?",
+      "back": "Prepare/vote phase followed by Commit/Abort phase guaranteeing cross-shard atomicity. — 2PC ensures all-or-nothing commit across shards, at the risk of stalling if the coordinator dies mid-flight."
+    },
+    {
+      "concept": "dsys-consistency-models",
+      "cardType": "conceptual",
+      "front": "Core theorem/protocol invariant for Linearizability vs Sequential vs Eventual Consistency?",
+      "back": "Real-time global ordering (linearizability) vs program-order agreement vs convergence. — Linearizability feels like a single unsharded register; eventual consistency feels like async git merges."
+    },
+    {
+      "concept": "dsys-mapreduce",
+      "cardType": "conceptual",
+      "front": "Core theorem/protocol invariant for MapReduce Data-Local Execution & Shuffle?",
+      "back": "Moving Map computation to HDFS chunk nodes, followed by hash-partitioned Shuffle & Reduce. — Ship tiny code to huge disk blocks first, then sort keys across reducers."
+    }
+  ],
+  "misconceptions": [],
+  "questions": [
+    {
+      "code": "DSYS-Q01",
+      "concept": "dsys-lamport-clocks",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Apply Lamport clock rule",
+      "prompt": "If Lamport timestamps satisfy L(a) < L(b), we can conclude:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Event a definitely caused event b"
+        },
+        {
+          "id": "B",
+          "text": "Event a happened before b in wall-clock time"
+        },
+        {
+          "id": "C",
+          "text": "Event b did NOT causally precede event a"
+        },
+        {
+          "id": "D",
+          "text": "Events a and b occurred on the same node"
+        }
+      ],
+      "answer": "C",
+      "explanation": "a -> b implies L(a) < L(b); contrapositive: L(a) < L(b) rules out b -> a, though a and b might be concurrent.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q02",
+      "concept": "dsys-vector-clocks",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Detect concurrent events with Vector Clocks",
+      "prompt": "Two events have Vector Clocks V(a) = [2, 1, 0] and V(b) = [1, 2, 0]. Their causal relationship is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "a -> b"
+        },
+        {
+          "id": "B",
+          "text": "b -> a"
+        },
+        {
+          "id": "C",
+          "text": "Concurrent (a || b)"
+        },
+        {
+          "id": "D",
+          "text": "Identical events"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Neither vector is <= the other element-wise, proving concurrent conflict.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q03",
+      "concept": "dsys-flp-consensus",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Compute majority quorum size",
+      "prompt": "A Raft cluster has N = 7 nodes. What minimum majority quorum size is required to elect a leader or commit an entry?",
+      "answer": "4",
+      "tol": 0.01,
+      "unit": "nodes",
+      "explanation": "floor(7/2) + 1 = 4 nodes.",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q04",
+      "concept": "dsys-raft-consensus",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Verify Raft leader election safety",
+      "prompt": "In Raft, a server rejects a RequestVote RPC if the candidate's log is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Longer than its own"
+        },
+        {
+          "id": "B",
+          "text": "Less up-to-date (lower last term, or equal term and shorter length) than the voter's log"
+        },
+        {
+          "id": "C",
+          "text": "On a higher term"
+        },
+        {
+          "id": "D",
+          "text": "Empty when voter is empty"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Election restriction ensures every elected leader already holds all previously committed entries.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q05",
+      "concept": "dsys-cap-pacelc",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Apply CAP theorem during partition",
+      "prompt": "When a network partition occurs in a distributed database, the CAP theorem forces a choice between:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Latency and throughput"
+        },
+        {
+          "id": "B",
+          "text": "Consistency (linearizability) and Availability"
+        },
+        {
+          "id": "C",
+          "text": "Encryption and sharding"
+        },
+        {
+          "id": "D",
+          "text": "SQL and NoSQL"
+        }
+      ],
+      "answer": "B",
+      "explanation": "During partition P, nodes either reject operations on minority side (CP) or serve diverging data (AP).",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q06",
+      "concept": "dsys-quorum-rw",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Tune quorum R + W > N",
+      "prompt": "A Dynamo-style store has N = 5 replicas and write quorum W = 3. What minimum read quorum R guarantees strict overlap (R + W > N)?",
+      "answer": "3",
+      "tol": 0.01,
+      "unit": "nodes",
+      "explanation": "R + 3 > 5 -> R >= 3.",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q07",
+      "concept": "dsys-consistent-hashing",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Explain virtual nodes in consistent hashing",
+      "prompt": "Why do consistent hash rings assign multiple virtual nodes per physical server?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To prevent hashing collisions"
+        },
+        {
+          "id": "B",
+          "text": "To balance key distribution evenly despite small server counts and handle heterogeneous capacities"
+        },
+        {
+          "id": "C",
+          "text": "To double replication factor"
+        },
+        {
+          "id": "D",
+          "text": "To eliminate network latency"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Virtual tokens scatter each server around the ring, smoothing random variance.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q08",
+      "concept": "dsys-2pc-transactions",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify 2PC blocking hazard",
+      "prompt": "When does Two-Phase Commit (2PC) become a blocking protocol forcing participants to hold locks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Before Prepare votes are sent"
+        },
+        {
+          "id": "B",
+          "text": "If the coordinator crashes after participants have voted YES and entered the uncertain state"
+        },
+        {
+          "id": "C",
+          "text": "After Commit ACKs finish"
+        },
+        {
+          "id": "D",
+          "text": "When all participants vote NO"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Participants who voted YES cannot unilaterally commit or abort until the coordinator recovers.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q09",
+      "concept": "dsys-consistency-models",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Define linearizability",
+      "prompt": "Which consistency guarantee ensures every read sees the latest completed write globally in real wall-clock time?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Eventual consistency"
+        },
+        {
+          "id": "B",
+          "text": "Causal consistency"
+        },
+        {
+          "id": "C",
+          "text": "Linearizability (atomic consistency)"
+        },
+        {
+          "id": "D",
+          "text": "Read-committed"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Linearizability imposes a single global real-time total order over all operations.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "DSYS-Q10",
+      "concept": "dsys-mapreduce",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Explain MapReduce data locality",
+      "prompt": "Why does Hadoop/MapReduce schedule Map tasks on the exact nodes holding HDFS blocks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To avoid encrypting blocks"
+        },
+        {
+          "id": "B",
+          "text": "To avoid saturating rack/core network bandwidth by computing where data lives"
+        },
+        {
+          "id": "C",
+          "text": "To skip the Reduce phase"
+        },
+        {
+          "id": "D",
+          "text": "To avoid disk reads"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Moving small binaries to multi-GB local blocks drastically slashes network I/O.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q11",
+      "concept": "dsys-gossip-failure",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Analyze gossip convergence scaling",
+      "prompt": "In an N-node cluster using randomized epidemic gossip, spreading an update to all nodes takes roughly:",
+      "options": [
+        {
+          "id": "A",
+          "text": "O(N^2) rounds"
+        },
+        {
+          "id": "B",
+          "text": "O(N) rounds"
+        },
+        {
+          "id": "C",
+          "text": "O(log N) rounds"
+        },
+        {
+          "id": "D",
+          "text": "O(1) messages total"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Exponential rumor doubling spreads across N peers in O(log N) rounds.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q12",
+      "concept": "dsys-idempotency-retries",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Mitigate retry thundering herds",
+      "prompt": "Why must exponential backoff retries include randomized jitter?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To increase average latency"
+        },
+        {
+          "id": "B",
+          "text": "To spread client retries over time instead of colliding simultaneously"
+        },
+        {
+          "id": "C",
+          "text": "To bypass TLS"
+        },
+        {
+          "id": "D",
+          "text": "To disable timeouts"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Jitter desynchronizes synchronized clients retrying after a brief outage.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q13",
+      "concept": "dsys-bloom-lsm",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify Bloom filter guarantee",
+      "prompt": "In an LSM-Tree storage engine, if a Bloom filter returns 'NOT PRESENT' for a key in an SSTable:",
+      "options": [
+        {
+          "id": "A",
+          "text": "The key might still exist in that SSTable"
+        },
+        {
+          "id": "B",
+          "text": "The key is guaranteed NOT to exist in that SSTable (zero false negatives)"
+        },
+        {
+          "id": "C",
+          "text": "The SSTable is corrupted"
+        },
+        {
+          "id": "D",
+          "text": "All SSTables must be scanned"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Bloom filters have zero false negatives, safely skipping disk lookups for absent keys.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q14",
+      "concept": "dsys-byzantine",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Calculate BFT minimum node count",
+      "prompt": "What minimum number of nodes N >= 3f + 1 is needed to tolerate f = 2 Byzantine (malicious) faulty nodes?",
+      "answer": "7",
+      "tol": 0.01,
+      "unit": "nodes",
+      "explanation": "3(2) + 1 = 7 nodes.",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q15",
+      "concept": "dsys-chandy-lamport",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Identify Chandy-Lamport channel requirement",
+      "prompt": "The Chandy-Lamport distributed snapshot algorithm assumes point-to-point network channels are:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Unreliable UDP"
+        },
+        {
+          "id": "B",
+          "text": "FIFO-ordered (in-order delivery)"
+        },
+        {
+          "id": "C",
+          "text": "Zero-latency"
+        },
+        {
+          "id": "D",
+          "text": "Broadcast-only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "FIFO ordering guarantees markers cleanly separate pre-snapshot from post-snapshot messages.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "DSYS-Q16",
+      "concept": "dsys-flp-consensus",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Compute crash tolerance for 5 nodes",
+      "prompt": "A 5-node Raft cluster (N = 2f + 1) can tolerate at most how many simultaneous node crashes while retaining quorum?",
+      "answer": "2",
+      "tol": 0.01,
+      "unit": "nodes",
+      "explanation": "2f + 1 = 5 -> f = 2 node crashes.",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q17",
+      "concept": "dsys-lamport-clocks",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Apply Lamport receive rule",
+      "prompt": "Process P2 has Lamport clock L2 = 4 and receives a message timestamped 9. What does L2 update to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "13"
+        }
+      ],
+      "answer": "C",
+      "explanation": "max(4, 9) + 1 = 10.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q18",
+      "concept": "dsys-2pc-transactions",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Contrast Saga vs 2PC",
+      "prompt": "How do Sagas achieve long-running microservice workflows without 2PC distributed locks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "By freezing all databases"
+        },
+        {
+          "id": "B",
+          "text": "By running local atomic steps paired with compensating undo transactions on failure"
+        },
+        {
+          "id": "C",
+          "text": "By disabling durability"
+        },
+        {
+          "id": "D",
+          "text": "By using single-threaded queues only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Compensating actions semantically undo prior steps if a downstream step fails.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q19",
+      "concept": "dsys-consistent-hashing",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Estimate consistent-hash key movement",
+      "prompt": "In consistent hashing with K keys across N nodes, adding 1 new node moves approximately:",
+      "options": [
+        {
+          "id": "A",
+          "text": "All K keys"
+        },
+        {
+          "id": "B",
+          "text": "K / (N + 1) keys"
+        },
+        {
+          "id": "C",
+          "text": "K / 2 keys"
+        },
+        {
+          "id": "D",
+          "text": "0 keys"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Only keys owned by the segment handed to the new node migrate (~1/(N+1) of keys).",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q20",
+      "concept": "dsys-cap-pacelc",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Interpret PACELC 'E' clause",
+      "prompt": "In Abadi's PACELC theorem, what does the 'E -> L / C' half describe?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Error vs Logging"
+        },
+        {
+          "id": "B",
+          "text": "Else (when no partition exists), tradeoff between Latency and Consistency"
+        },
+        {
+          "id": "C",
+          "text": "Encryption vs Compression"
+        },
+        {
+          "id": "D",
+          "text": "Election vs Caching"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Even in healthy partition-free operation, synchronous replication trades higher latency for strong consistency.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q21",
+      "concept": "dsys-raft-consensus",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Explain Raft randomized election timeouts",
+      "prompt": "Why does Raft randomize election timeouts (e.g., 150-300 ms) across followers?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To lower CPU usage"
+        },
+        {
+          "id": "B",
+          "text": "To break split-vote ties quickly so one candidate requests votes first"
+        },
+        {
+          "id": "C",
+          "text": "To compress logs"
+        },
+        {
+          "id": "D",
+          "text": "To sync wall clocks"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Staggered timeouts make one follower time out and win majority votes cleanly before peers start competing.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q22",
+      "concept": "dsys-bloom-lsm",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify LSM write advantage",
+      "prompt": "LSM-trees outperform B+Trees on heavy insert workloads primarily because LSM:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Avoids all compaction"
+        },
+        {
+          "id": "B",
+          "text": "Buffers writes in RAM (MemTable) and flushes sequentially to disk"
+        },
+        {
+          "id": "C",
+          "text": "Stores data unsorted"
+        },
+        {
+          "id": "D",
+          "text": "Uses zero RAM"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Sequential append-only SSTable flushes avoid random in-place B+Tree page seeks.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q23",
+      "concept": "dsys-idempotency-retries",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify non-idempotent operation",
+      "prompt": "Which HTTP/RPC operation is NOT naturally idempotent without an idempotency key?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SET balance = 100"
+        },
+        {
+          "id": "B",
+          "text": "DELETE user/42"
+        },
+        {
+          "id": "C",
+          "text": "INCREMENT balance BY +50"
+        },
+        {
+          "id": "D",
+          "text": "GET user/42"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Repeating +50 twice credits +100 unless deduplicated by an idempotency key.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q24",
+      "concept": "dsys-consistency-models",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify CRDT benefit",
+      "prompt": "Conflict-free Replicated Data Types (CRDTs) allow replicas to accept concurrent writes independently because:",
+      "options": [
+        {
+          "id": "A",
+          "text": "They use 2PC locks"
+        },
+        {
+          "id": "B",
+          "text": "Their merge operation is associative, commutative, and idempotent (join-semilattice)"
+        },
+        {
+          "id": "C",
+          "text": "They drop conflicting writes"
+        },
+        {
+          "id": "D",
+          "text": "They require a single master"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Mathematically commutative/idempotent merges guarantee identical convergence regardless of message order.",
+      "hints": [
+        "Check core equations, asymptotic complexity, or boundary invariants carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "DSYS-Q25",
+      "concept": "dsys-quorum-rw",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Check read-heavy quorum W",
+      "prompt": "With N = 3 replicas and fast reads R = 1, what write quorum W is required for strict R + W > N overlap?",
+      "answer": "3",
+      "tol": 0.01,
+      "unit": "nodes",
+      "explanation": "1 + W > 3 -> W = 3 (must write to all 3 replicas).",
+      "hints": [
+        "Plug exact values into the governing formula carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    }
+  ],
+  "exam": {
+    "title": "Cloud & Distributed Systems Mock Examination",
+    "durationMinutes": 45,
+    "questionCount": 12,
+    "distribution": {
+      "1": 0.25,
+      "2": 0.5,
+      "3": 0.25,
+      "4": 0
+    },
+    "negativeMarking": 0.25,
+    "partialMarking": false
+  }
+}

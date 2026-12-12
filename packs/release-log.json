@@ -192,6 +192,30 @@
       "keyId": null,
       "timestamp": "2026-12-12T17:09:41.496Z",
       "entryHash": "920aef6750ba8698b869e7bfd31d24985f36bdd232695c209dd54afa45fd6a42"
+    },
+    {
+      "index": 16,
+      "prevHash": "920aef6750ba8698b869e7bfd31d24985f36bdd232695c209dd54afa45fd6a42",
+      "packId": "digital-signal-processing-btech",
+      "version": "1.0.0",
+      "sha256": "6e9fae50c4c68b66fc2f8129d3011a81e917c59993dd824a0c43d7712c2f085d",
+      "reviewStatus": "official",
+      "author": "mentiq Curriculum Team",
+      "keyId": null,
+      "timestamp": "2026-12-12T17:43:44.408Z",
+      "entryHash": "ff783a72ab2a8873d1113cda2a6fdf79d5a3f65184ffd725ec224df9eca136dc"
+    },
+    {
+      "index": 17,
+      "prevHash": "ff783a72ab2a8873d1113cda2a6fdf79d5a3f65184ffd725ec224df9eca136dc",
+      "packId": "distributed-systems-btech",
+      "version": "1.0.0",
+      "sha256": "b0b2029d7c7b92cc838dba5b38aead1bf91987ebbe4b2ddee11e5b8c25d3b822",
+      "reviewStatus": "official",
+      "author": "mentiq Curriculum Team",
+      "keyId": null,
+      "timestamp": "2026-12-12T17:43:44.409Z",
+      "entryHash": "c2ea8eb4ffb40aa0fa9d954a04de23ddf75283adb957fca7ebe332f045a071ef"
     }
   ]
 }

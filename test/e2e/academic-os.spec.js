@@ -313,6 +313,8 @@ test("Complete 20-journey Academic OS verification across onboarding, Concept At
   await expect(page.locator("main").getByRole("link", { name: "Class 12 Mathematics (CBSE / NCERT)" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Machine Learning Foundations" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Class 12 Biology (CBSE / NCERT)" }).first()).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Digital Signal Processing" }).first()).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Cloud & Distributed Systems" }).first()).toBeVisible();
   await expect(page.getByText(/Transparency Log Verified/i)).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "library.png"), fullPage: false });
 
@@ -360,6 +362,8 @@ test("Complete 20-journey Academic OS verification across onboarding, Concept At
   await expect(page.getByText(/Closed-Loop PID Controller Tuner/i)).toBeVisible();
   await expect(page.getByText("4 Fe + 3 O2 -> 2 Fe2O3")).toBeVisible();
   await expect(page.getByText(/98\.07 g\/mol/)).toBeVisible();
+  await expect(page.getByText(/Phenotypic Ratio 3:1/i)).toBeVisible();
+  await expect(page.getByText(/109\.5°/)).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "stem-lab.png"), fullPage: false });
 
   await page.goto(`${BASE_URL}/toolkit?module=ml`);
