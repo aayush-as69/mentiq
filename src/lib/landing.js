@@ -52,7 +52,7 @@ export const LANDING_HTML = `<!doctype html>
   <h1>A study app that runs on your own computer</h1>
   <p class="lead">Install study packs for your course, keep your own notes and files next to them, and practise with a tutor that learns how you learn. Free, offline, and no login.</p>
   <div class="actions">
-    <a class="button primary" href="${REPO}#-run-it-on-your-computer">How to run it</a>
+    <a class="button primary" href="${REPO}#quick-start-one-command-local-startup">How to run it</a>
     <a class="button secondary" href="${REPO}">View the code on GitHub</a>
   </div>
 
