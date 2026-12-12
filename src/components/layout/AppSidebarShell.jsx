@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/layout/Logo";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { NotificationBell } from "@/components/layout/NotificationBell";
@@ -27,22 +27,52 @@ export function AppSidebarShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [captureOpen, setCaptureOpen] = useState(false);
   const [theme, setTheme] = useState(initialTheme);
+
+  const collapsed = useSyncExternalStore(
+    (onStoreChange) => {
+      window.addEventListener("storage", onStoreChange);
+      window.addEventListener("mentiq-sidebar-change", onStoreChange);
+      return () => {
+        window.removeEventListener("storage", onStoreChange);
+        window.removeEventListener("mentiq-sidebar-change", onStoreChange);
+      };
+    },
+    () => {
+      try {
+        return window.localStorage.getItem("mentiq.sidebar.collapsed") === "true";
+      } catch {
+        return false;
+      }
+    },
+    () => false,
+  );
+
+  const toggleCollapsed = useCallback(() => {
+    try {
+      const next = window.localStorage.getItem("mentiq.sidebar.collapsed") !== "true";
+      window.localStorage.setItem("mentiq.sidebar.collapsed", String(next));
+      window.dispatchEvent(new Event("mentiq-sidebar-change"));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   useEffect(() => {
     const handler = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setPaletteOpen((v) => !v);
+      } else if (e.key === "Escape" && mobileOpen) {
+        setMobileOpen(false);
       }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, []);
+  }, [mobileOpen]);
 
   const toggleTheme = useCallback(async () => {
     const next = theme === "dark" ? "light" : "dark";
@@ -69,12 +99,23 @@ export function AppSidebarShell({
         <Logo href={home} compact={collapsed} />
         <button
           type="button"
-          onClick={() => setCollapsed((v) => !v)}
+          onClick={toggleCollapsed}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           className="hidden rounded-md p-1 text-xs text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] lg:inline-flex"
         >
           {collapsed ? "»" : "«"}
         </button>
+        {onNav && (
+          <button
+            type="button"
+            onClick={onNav}
+            aria-label="Close navigation menu"
+            className="rounded-md px-2 py-1 text-xs text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] lg:hidden"
+          >
+            ✕
+          </button>
+        )}
       </div>
 
       <div className="flex-1 space-y-4 overflow-y-auto px-2.5 py-3">
@@ -98,6 +139,8 @@ export function AppSidebarShell({
         <Link
           href="/settings"
           onClick={onNav}
+          title={collapsed ? "Settings" : undefined}
+          aria-label={collapsed ? "Settings" : undefined}
           aria-current={pathname.startsWith("/settings") ? "page" : undefined}
           className={cn(
             "flex items-center justify-between rounded-lg px-2.5 py-1.5 text-sm font-medium transition",
@@ -146,6 +189,9 @@ export function AppSidebarShell({
       {mobileOpen && (
         <div
           className="fixed inset-0 z-50 flex bg-black/40 lg:hidden print:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setMobileOpen(false);
           }}

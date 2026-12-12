@@ -83,7 +83,7 @@ export function ExamRunner({
     };
   }, [endsAt, submit]);
 
-  const persistProgress = () => {
+  const persistProgress = useCallback(() => {
     flushCurrentTime(currentQuestion?.id);
     api(`/api/exam/${attemptId}`, {
       method: "PATCH",
@@ -95,13 +95,32 @@ export function ExamRunner({
     })
       .then(() => setSaveError(""))
       .catch((e) => setSaveError(`Progress autosave warning: ${e.message}`));
-  };
+  }, [attemptId, currentQuestion?.id, flushCurrentTime]);
 
-  const go = (nextIdx) => {
+  const go = useCallback((nextIdx) => {
     persistProgress();
     qStartedAtRef.current = Date.now();
     setIndex(nextIdx);
-  };
+  }, [persistProgress]);
+
+  useEffect(() => {
+    if (submitting) return undefined;
+    const onKey = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) return;
+      if (e.key === "ArrowLeft" && index > 0) {
+        e.preventDefault();
+        go(index - 1);
+      } else if (e.key === "ArrowRight" && index < questions.length - 1) {
+        e.preventDefault();
+        go(index + 1);
+      } else if (e.key === "Escape" && confirming) {
+        setConfirming(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [submitting, index, questions.length, confirming, go]);
 
   const updateAnswer = (qId, value) => {
     setAnswers((prev) => {

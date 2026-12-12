@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Badge, Button, Card, Notice } from "@/components/ui/primitives";
 import { api } from "@/lib/client";
 import { cn, pct, relativeDay } from "@/lib/format";
@@ -14,32 +14,39 @@ export function RevisionStudio({ initialWorkspace, concepts = [], subjectId }) {
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({ front: "", back: "", hint: "", cardType: "basic", conceptSlug: concepts[0]?.slug || "" });
   const [statusMsg, setStatusMsg] = useState("");
+  const [error, setError] = useState("");
 
   const currentCard = ws.dueQueue[0] ?? null;
 
-  const refresh = async (filter = "due") => {
+  const refresh = useCallback(async (filter = "due") => {
     const next = await api(`/api/revision?subjectId=${subjectId}&filter=${filter}`);
     setWs(next);
-  };
+  }, [subjectId]);
 
-  const submitRating = async (rating) => {
-    if (!currentCard) return;
+  const submitRating = useCallback(async (rating) => {
+    if (!currentCard || busy) return;
     setBusy(true);
+    setError("");
     try {
       await api("/api/revision", { method: "POST", body: { action: "review", cardId: currentCard.id, rating } });
       setRevealed(false);
       await refresh("due");
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusy(false);
     }
-  };
+  }, [currentCard, busy, refresh]);
 
   const postpone = async (cardId) => {
     setBusy(true);
+    setError("");
     try {
       await api("/api/revision", { method: "POST", body: { action: "postpone", cardId, days: 1 } });
       setRevealed(false);
       await refresh("due");
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusy(false);
     }
@@ -50,6 +57,7 @@ export function RevisionStudio({ initialWorkspace, concepts = [], subjectId }) {
     if (!form.front.trim() || !form.back.trim()) return;
     setBusy(true);
     setStatusMsg("");
+    setError("");
     try {
       await api("/api/revision", {
         method: "POST",
@@ -67,6 +75,8 @@ export function RevisionStudio({ initialWorkspace, concepts = [], subjectId }) {
       setForm((f) => ({ ...f, front: "", back: "", hint: "" }));
       setStatusMsg("Flashcard saved to active deck.");
       await refresh(activeTab === "deck" ? "all" : "due");
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusy(false);
     }
@@ -74,17 +84,41 @@ export function RevisionStudio({ initialWorkspace, concepts = [], subjectId }) {
 
   const removeCard = async (cardId) => {
     setBusy(true);
+    setError("");
     try {
       await api(`/api/revision?cardId=${cardId}`, { method: "DELETE" });
       await refresh("all");
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusy(false);
     }
   };
 
+  useEffect(() => {
+    if (activeTab !== "queue" || !currentCard) return undefined;
+    const onKey = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) return;
+      if (e.code === "Space" && !revealed) {
+        e.preventDefault();
+        setRevealed(true);
+      } else if (revealed && !busy && ["1", "2", "3", "4"].includes(e.key)) {
+        const preview = currentCard.previews?.[Number(e.key) - 1];
+        if (preview) {
+          e.preventDefault();
+          submitRating(preview.value);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeTab, currentCard, revealed, busy, submitRating]);
+
   return (
     <div className="space-y-5">
       {/* Top Tabs & Deck Export */}
+      {error && <Notice tone="crimson">{error}</Notice>}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Revision views">
           {[
@@ -172,7 +206,8 @@ export function RevisionStudio({ initialWorkspace, concepts = [], subjectId }) {
                 </div>
 
                 {!revealed ? (
-                  <div className="flex justify-end">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs text-[var(--text-muted)]">Shortcut: Space to reveal</span>
                     <Button onClick={() => setRevealed(true)} className="px-6">
                       Show answer
                     </Button>
@@ -185,7 +220,7 @@ export function RevisionStudio({ initialWorkspace, concepts = [], subjectId }) {
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                      {currentCard.previews.map((p) => (
+                      {currentCard.previews.map((p, idx) => (
                         <button
                           key={p.value}
                           type="button"
@@ -193,7 +228,10 @@ export function RevisionStudio({ initialWorkspace, concepts = [], subjectId }) {
                           onClick={() => submitRating(p.value)}
                           className="flex flex-col items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-center transition hover:border-[var(--accent-forest)] hover:bg-[var(--bg-subtle)] disabled:opacity-50"
                         >
-                          <span className="text-xs font-semibold text-[var(--text-primary)]">{p.label}</span>
+                          <span className="text-xs font-semibold text-[var(--text-primary)]">
+                            <span className="mr-1 text-[var(--text-muted)]">{idx + 1}.</span>
+                            {p.label}
+                          </span>
                           <span className="mt-0.5 text-[11px] tabular-nums text-[var(--text-muted)]">{p.intervalText}</span>
                         </button>
                       ))}

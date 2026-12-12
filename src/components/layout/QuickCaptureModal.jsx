@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button, Notice } from "@/components/ui/primitives";
 import { api } from "@/lib/client";
 
@@ -12,6 +12,15 @@ export function QuickCaptureModal({ open, onClose, activeSubjectId }) {
   const [tags, setTags] = useState("inbox");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape" && !busy) onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, busy, onClose]);
 
   if (!open) return null;
 
@@ -77,8 +86,14 @@ export function QuickCaptureModal({ open, onClose, activeSubjectId }) {
             <textarea
               value={body}
               onChange={(e) => setBody(e.target.value)}
+              onKeyDown={(e) => {
+                if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && title.trim() && !busy) {
+                  e.preventDefault();
+                  e.currentTarget.form?.requestSubmit();
+                }
+              }}
               rows={5}
-              placeholder="Jot down a formula, question or summary; saved locally in Inbox."
+              placeholder="Jot down a formula, question or summary; saved locally in Inbox (Ctrl+Enter to save)."
               className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-xs text-[var(--text-primary)]"
             />
           </label>

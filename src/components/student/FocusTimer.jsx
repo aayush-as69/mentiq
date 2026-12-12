@@ -22,6 +22,7 @@ export function FocusTimer({ initialWorkspace }) {
   const [elapsedSeconds, setElapsedSeconds] = useState(initialWorkspace.active?.actualSeconds ?? 0);
   const [running, setRunning] = useState(initialWorkspace.active?.status === "active");
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
   const activeId = ws.active?.id ?? null;
   const notesRef = useRef(notes);
@@ -46,6 +47,7 @@ export function FocusTimer({ initialWorkspace }) {
   const startNew = async (e) => {
     e.preventDefault();
     setBusy(true);
+    setError("");
     try {
       const created = await api("/api/focus", {
         method: "POST",
@@ -55,6 +57,8 @@ export function FocusTimer({ initialWorkspace }) {
       setNotes("");
       setRunning(true);
       setWs((w) => ({ ...w, active: created }));
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusy(false);
     }
@@ -64,22 +68,30 @@ export function FocusTimer({ initialWorkspace }) {
     if (!activeId) return;
     const nextStatus = running ? "paused" : "active";
     setRunning(!running);
-    await api("/api/focus", {
-      method: "PATCH",
-      body: { id: activeId, status: nextStatus, actualSeconds: elapsedSeconds, notes: notesRef.current },
-    });
+    setError("");
+    try {
+      await api("/api/focus", {
+        method: "PATCH",
+        body: { id: activeId, status: nextStatus, actualSeconds: elapsedSeconds, notes: notesRef.current },
+      });
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   const completeSession = async () => {
     if (!activeId) return;
     setBusy(true);
     setRunning(false);
+    setError("");
     try {
       await api("/api/focus", {
         method: "PATCH",
         body: { id: activeId, status: "completed", actualSeconds: elapsedSeconds, notes: notesRef.current },
       });
       await reload();
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusy(false);
     }
@@ -95,8 +107,18 @@ export function FocusTimer({ initialWorkspace }) {
   const targetSeconds = (ws.active?.plannedMinutes ?? plannedMinutes) * 60;
   const remaining = Math.max(0, targetSeconds - elapsedSeconds);
 
+  useEffect(() => {
+    if (!running || !activeId) return undefined;
+    const prev = document.title;
+    document.title = `${fmtClock(remaining)} · Focus — mentiq`;
+    return () => {
+      document.title = prev;
+    };
+  }, [running, activeId, remaining]);
+
   return (
     <div className="space-y-6">
+      {error && <Notice tone="crimson">{error}</Notice>}
       <Notice tone="info" title="Focus time vs. understanding">
         Focus sessions track quiet uninterrupted work and attach session notes locally. Spending minutes here never artificially raises mastery without tested evidence.
       </Notice>

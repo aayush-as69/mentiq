@@ -16,6 +16,7 @@ export function MistakeNotebook({ initialEntries, counts: initialCounts }) {
   const [draftNote, setDraftNote] = useState("");
   const [busyId, setBusyId] = useState(null);
   const [flashMsg, setFlashMsg] = useState({});
+  const [error, setError] = useState("");
 
   const filtered = useMemo(() => {
     return entries.filter((e) => {
@@ -29,10 +30,13 @@ export function MistakeNotebook({ initialEntries, counts: initialCounts }) {
   const toggleBookmark = async (entry) => {
     const nextVal = !entry.isBookmarked;
     setBusyId(entry.id);
+    setError("");
     try {
       await api(`/api/mistakes/${entry.id}`, { method: "PATCH", body: { isBookmarked: nextVal } });
       setEntries((prev) => prev.map((x) => (x.id === entry.id ? { ...x, isBookmarked: nextVal } : x)));
       setCounts((c) => ({ ...c, bookmarked: c.bookmarked + (nextVal ? 1 : -1) }));
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusyId(null);
     }
@@ -40,6 +44,7 @@ export function MistakeNotebook({ initialEntries, counts: initialCounts }) {
 
   const changeCategory = async (entry, errorCategory) => {
     setBusyId(entry.id);
+    setError("");
     try {
       await api(`/api/mistakes/${entry.id}`, { method: "PATCH", body: { errorCategory } });
       setEntries((prev) =>
@@ -47,6 +52,8 @@ export function MistakeNotebook({ initialEntries, counts: initialCounts }) {
           x.id === entry.id ? { ...x, errorCategory, categoryLabel: MISTAKE_CATEGORIES[errorCategory] ?? "Needs review" } : x,
         ),
       );
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusyId(null);
     }
@@ -54,10 +61,13 @@ export function MistakeNotebook({ initialEntries, counts: initialCounts }) {
 
   const saveNote = async (entry) => {
     setBusyId(entry.id);
+    setError("");
     try {
       await api(`/api/mistakes/${entry.id}`, { method: "PATCH", body: { personalNote: draftNote } });
       setEntries((prev) => prev.map((x) => (x.id === entry.id ? { ...x, personalNote: draftNote } : x)));
       setEditingId(null);
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusyId(null);
     }
@@ -65,9 +75,12 @@ export function MistakeNotebook({ initialEntries, counts: initialCounts }) {
 
   const addToRevision = async (entry) => {
     setBusyId(entry.id);
+    setError("");
     try {
       const res = await api("/api/mistakes", { method: "POST", body: { mistakeId: entry.id } });
       setFlashMsg((m) => ({ ...m, [entry.id]: res.alreadyExisted ? "Already in Revision" : "Added to Revision queue" }));
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusyId(null);
     }
@@ -75,6 +88,7 @@ export function MistakeNotebook({ initialEntries, counts: initialCounts }) {
 
   return (
     <div className="space-y-5">
+      {error && <Notice tone="crimson">{error}</Notice>}
       {/* Summary & Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter mistakes by resolution status">

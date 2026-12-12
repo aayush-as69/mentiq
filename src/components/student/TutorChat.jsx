@@ -251,7 +251,7 @@ export function TutorChat({
               onChange={(e) => setInput(e.target.value)}
               maxLength={500}
               placeholder="Ask about a topic, misconception, formula, or “what should I study today?”"
-              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-paper)] px-3.5 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-forest)] focus:outline-none"
+              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-paper)] px-3.5 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-forest)]"
             />
             <Button type="submit" disabled={busy || input.trim().length < 2}>
               Send

@@ -34,7 +34,7 @@ export function SubjectSwitcher({ subjects, activeId }) {
         value={activeId ?? ""}
         onChange={change}
         disabled={busy}
-        className="max-w-44 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:outline-none"
+        className="max-w-44 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)]"
       >
         {subjects.map((s) => (
           <option key={s.subjectId} value={s.subjectId}>

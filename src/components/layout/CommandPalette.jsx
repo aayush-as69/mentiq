@@ -23,6 +23,7 @@ export function CommandPalette({ open, onClose, subjects = [], onToggleTheme }) 
   const [loading, setLoading] = useState(false);
   const [selected, setSelected] = useState(0);
   const inputRef = useRef(null);
+  const optionRefs = useRef([]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -84,6 +85,13 @@ export function CommandPalette({ open, onClose, subjects = [], onToggleTheme }) 
     return q.length >= 2 ? [...searchItems, ...filteredCmds.slice(0, 6)] : filteredCmds;
   }, [query, results, subjects, router, onToggleTheme]);
 
+  const clampedSelected = items.length > 0 ? Math.max(0, Math.min(items.length - 1, selected)) : 0;
+
+  useEffect(() => {
+    if (!open) return;
+    optionRefs.current[clampedSelected]?.scrollIntoView({ block: "nearest" });
+  }, [clampedSelected, open]);
+
   const handleClose = () => {
     setQuery("");
     setResults([]);
@@ -131,9 +139,9 @@ export function CommandPalette({ open, onClose, subjects = [], onToggleTheme }) 
               } else if (e.key === "ArrowUp") {
                 e.preventDefault();
                 setSelected((s) => Math.max(0, s - 1));
-              } else if (e.key === "Enter" && items[selected]) {
+              } else if (e.key === "Enter" && items[clampedSelected]) {
                 e.preventDefault();
-                execute(items[selected]);
+                execute(items[clampedSelected]);
               }
             }}
             placeholder="Search notes, concepts, questions, formulas or jump to any module…"
@@ -148,14 +156,17 @@ export function CommandPalette({ open, onClose, subjects = [], onToggleTheme }) 
             items.map((item, idx) => (
               <li key={item.id}>
                 <button
+                  ref={(el) => {
+                    optionRefs.current[idx] = el;
+                  }}
                   type="button"
                   role="option"
-                  aria-selected={idx === selected}
+                  aria-selected={idx === clampedSelected}
                   onMouseEnter={() => setSelected(idx)}
                   onClick={() => execute(item)}
                   className={cn(
                     "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition",
-                    idx === selected ? "bg-[var(--accent-sage-soft)] text-[var(--text-primary)]" : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]",
+                    idx === clampedSelected ? "bg-[var(--accent-sage-soft)] text-[var(--text-primary)]" : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]",
                   )}
                 >
                   <span className="min-w-0 flex-1">

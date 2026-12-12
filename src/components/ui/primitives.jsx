@@ -17,10 +17,15 @@ export function Card({ className, children, as: Tag = "section", ...rest }) {
 
 const TONES = {
   slate: "bg-[var(--bg-subtle)] text-[var(--text-secondary)]",
+  neutral: "bg-[var(--bg-subtle)] text-[var(--text-secondary)]",
   emerald: "bg-[var(--accent-sage-soft)] text-[var(--accent-forest)]",
+  sage: "bg-[var(--accent-sage-soft)] text-[var(--accent-forest)]",
   rose: "bg-[var(--accent-crimson-soft)] text-[var(--accent-crimson)]",
+  crimson: "bg-[var(--accent-crimson-soft)] text-[var(--accent-crimson)]",
   amber: "bg-[var(--accent-ochre-soft)] text-[var(--text-primary)]",
+  ochre: "bg-[var(--accent-ochre-soft)] text-[var(--text-primary)]",
   sky: "bg-[var(--accent-sky-soft)] text-[var(--accent-sky)]",
+  info: "bg-[var(--accent-sky-soft)] text-[var(--accent-sky)]",
   indigo: "bg-[var(--accent-sage-soft)] text-[var(--accent-forest)]",
   forest: "bg-[var(--accent-forest)] text-[var(--accent-forest-fg)]",
 };
@@ -170,12 +175,20 @@ export function PageSkeleton() {
 export function Notice({ tone = "indigo", title, children }) {
   const styles = {
     indigo: "border-[var(--accent-sage)]/40 bg-[var(--accent-sage-soft)] text-[var(--text-primary)]",
+    info: "border-[var(--accent-sky)]/40 bg-[var(--accent-sky-soft)] text-[var(--text-primary)]",
     amber: "border-[var(--accent-ochre)]/50 bg-[var(--accent-ochre-soft)] text-[var(--text-primary)]",
+    ochre: "border-[var(--accent-ochre)]/50 bg-[var(--accent-ochre-soft)] text-[var(--text-primary)]",
     rose: "border-[var(--accent-crimson)]/40 bg-[var(--accent-crimson-soft)] text-[var(--text-primary)]",
+    crimson: "border-[var(--accent-crimson)]/40 bg-[var(--accent-crimson-soft)] text-[var(--text-primary)]",
     emerald: "border-[var(--accent-sage)]/50 bg-[var(--accent-sage-soft)] text-[var(--text-primary)]",
+    sage: "border-[var(--accent-sage)]/50 bg-[var(--accent-sage-soft)] text-[var(--text-primary)]",
   };
+  const isError = tone === "rose" || tone === "crimson";
   return (
-    <div className={cn("rounded-lg border px-4 py-3 text-sm", styles[tone] ?? styles.indigo)}>
+    <div
+      role={isError ? "alert" : undefined}
+      className={cn("rounded-lg border px-4 py-3 text-sm", styles[tone] ?? styles.indigo)}
+    >
       {title && <p className="font-semibold">{title}</p>}
       <div className={title ? "mt-0.5 text-[var(--text-secondary)]" : ""}>{children}</div>
     </div>

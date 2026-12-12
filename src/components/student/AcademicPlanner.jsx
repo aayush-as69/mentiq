@@ -60,9 +60,12 @@ export function AcademicPlanner({ initialOverview, subjectId }) {
 
   const updateEvent = async (id, patch) => {
     setBusy(true);
+    setError("");
     try {
       await api("/api/planner", { method: "PATCH", body: { id, ...patch } });
       await reload();
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusy(false);
     }
@@ -70,9 +73,12 @@ export function AcademicPlanner({ initialOverview, subjectId }) {
 
   const removeEvent = async (id) => {
     setBusy(true);
+    setError("");
     try {
       await api(`/api/planner?id=${id}`, { method: "DELETE" });
       await reload();
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusy(false);
     }
@@ -82,6 +88,7 @@ export function AcademicPlanner({ initialOverview, subjectId }) {
 
   return (
     <div className="space-y-6">
+      {error && <Notice tone="crimson">{error}</Notice>}
       {workload?.overloadWarning ? (
         <Notice tone="ochre" title="Workload Warning — Capacity Check">
           {workload.overloadWarning.message}
