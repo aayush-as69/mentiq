@@ -29,6 +29,31 @@
       }
     },
     {
+      "id": "class12-physics",
+      "version": "1.0.0",
+      "name": "Class 12 Physics (CBSE / NCERT)",
+      "description": "Electrostatics, current electricity, magnetism & EMI, ray and wave optics, modern physics, and semiconductor devices.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "school",
+        "board": "CBSE",
+        "grade": 12,
+        "language": "en"
+      },
+      "author": "mentiq Curriculum Team",
+      "licence": "CC-BY-4.0",
+      "file": "class12-physics.json",
+      "sha256": "a31cbb2ae157d1b5ec830d6d3c952ba856c688b65f2c5442d9e0b322ac4af320",
+      "bytes": 48692,
+      "counts": {
+        "chapters": 5,
+        "concepts": 15,
+        "questions": 25,
+        "notes": 15,
+        "flashcards": 10
+      }
+    },
+    {
       "id": "compiler-design-btech",
       "version": "1.0.0",
       "name": "Compiler Design",
@@ -56,6 +81,32 @@
         "concepts": 14,
         "questions": 22,
         "notes": 14,
+        "flashcards": 10
+      }
+    },
+    {
+      "id": "computer-architecture-btech",
+      "version": "1.0.0",
+      "name": "Computer Organisation & Architecture",
+      "description": "Data representation, ALU arithmetic, instruction cycles, control unit design, pipelining & hazards, and cache memory hierarchy.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "university",
+        "programme": "B.Tech",
+        "branch": "CSE / IT / ECE",
+        "semester": "Semester 3-4",
+        "language": "en"
+      },
+      "author": "mentiq Curriculum Team",
+      "licence": "CC-BY-4.0",
+      "file": "computer-architecture-btech.json",
+      "sha256": "4ba71ac30b7409203c1ddde63922ff86aa589bdb40bfd8e3473e2c7eed9370ab",
+      "bytes": 48959,
+      "counts": {
+        "chapters": 5,
+        "concepts": 15,
+        "questions": 25,
+        "notes": 15,
         "flashcards": 10
       }
     },
@@ -177,6 +228,32 @@
         "questions": 32,
         "notes": 16,
         "flashcards": 11
+      }
+    },
+    {
+      "id": "engineering-mathematics-btech",
+      "version": "1.0.0",
+      "name": "Engineering Mathematics",
+      "description": "Linear algebra, differential equations, Laplace & Fourier transforms, numerical methods, and engineering probability for B.Tech students.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "university",
+        "programme": "B.Tech",
+        "branch": "CSE / ECE / ME",
+        "semester": "Semester 2-4",
+        "language": "en"
+      },
+      "author": "mentiq Curriculum Team",
+      "licence": "CC-BY-4.0",
+      "file": "engineering-mathematics-btech.json",
+      "sha256": "2e1ee01a6b9f70e28d0d527ca0cd44212b09cef2b734e2ad3fe7066b764e2407",
+      "bytes": 48725,
+      "counts": {
+        "chapters": 5,
+        "concepts": 15,
+        "questions": 25,
+        "notes": 15,
+        "flashcards": 10
       }
     },
     {

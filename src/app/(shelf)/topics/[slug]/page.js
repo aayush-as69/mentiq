@@ -236,8 +236,12 @@ export default async function TopicPage({ params }) {
       if (slug.includes("ipv4") || slug.includes("cidr") || slug.includes("nat") || slug.includes("rout")) return "network";
       return null;
     }
-    if (subj.includes("numerical") || slug.startsWith("nm-")) {
-      if (slug.includes("root") || slug.includes("bisect") || slug.includes("newton") || slug.includes("integr")) return "numerical";
+    if (subj.includes("engineering-mathematics") || subj.includes("numerical") || slug.startsWith("em-") || slug.startsWith("nm-")) {
+      if (slug.includes("root") || slug.includes("bisect") || slug.includes("newton") || slug.includes("integr") || slug.includes("taylor")) return "numerical";
+      return null;
+    }
+    if (subj.includes("computer-architecture") || slug.startsWith("coa-")) {
+      if (slug.includes("boolean") || slug.includes("alu")) return "boolean";
       return null;
     }
     if (subj.includes("dbms") || slug.startsWith("dbms-")) {

@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import Link from "next/link";
 import { ImportPackForm, InstallButton, InstalledPackActions, OnlineCatalog, TrustedKeyManager } from "@/components/library/PackControls";
 import { Badge, Card, Notice, PageHeader, SectionTitle } from "@/components/ui/primitives";
@@ -5,6 +7,7 @@ import { getLocalUser } from "@/lib/localUser";
 import { isOfflineMode } from "@/lib/settings";
 import { catalogUrl } from "@/packs/install";
 import { TRUSTED_OFFICIAL_KEYS, loadTrustedKeys } from "@/packs/signing";
+import { verifyReleaseLog } from "@/packs/transparency";
 import { getLibrary } from "@/services/packs";
 import { getSyllabus } from "@/services/syllabus";
 
@@ -25,6 +28,15 @@ export default async function LibraryPage({ searchParams }) {
   const user = await getLocalUser();
   const [library, syllabus] = await Promise.all([getLibrary(user.id), getSyllabus()]);
   const trustedKeysMap = loadTrustedKeys();
+  const releaseStatus = (() => {
+    try {
+      const logPath = path.join(/*turbopackIgnore: true*/ process.cwd(), "packs", "release-log.json");
+      if (!existsSync(/*turbopackIgnore: true*/ logPath)) return null;
+      return verifyReleaseLog(JSON.parse(readFileSync(/*turbopackIgnore: true*/ logPath, "utf8")));
+    } catch {
+      return null;
+    }
+  })();
   const trustedKeyList = Object.entries(trustedKeysMap).map(([keyId, publicKey]) => ({
     keyId,
     publicKey,
@@ -237,6 +249,16 @@ export default async function LibraryPage({ searchParams }) {
         <SectionTitle hint="Optional cryptographic trust anchors for signed community or university releases">
           Publisher Signature Keys (Ed25519)
         </SectionTitle>
+        {releaseStatus && (
+          <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-paper)] px-3 py-2 text-xs">
+            <Badge tone={releaseStatus.valid ? "emerald" : "rose"}>
+              {releaseStatus.valid ? "Transparency Log Verified" : "Transparency Log Tampered"}
+            </Badge>
+            <span className="font-mono text-[var(--text-secondary)]">
+              {releaseStatus.totalEntries} entries · head {releaseStatus.headHash.slice(0, 16)}…
+            </span>
+          </div>
+        )}
         <TrustedKeyManager initialKeys={trustedKeyList} />
       </Card>
     </div>

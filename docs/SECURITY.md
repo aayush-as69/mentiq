@@ -43,7 +43,7 @@ Because mentiq stores valuable personal notes, academic documents, and learning 
 
 ## 4. Credential Sealing & Log Hygiene
 
-- API keys and author Ed25519 private signing keys live in `<dataDir>/.secrets.json` (strictly excluded from workspace backups, pack exports, and portable exports) encrypted at rest via `src/lib/keychain.js` (`AES-256-GCM` host- and user-bound key derivation via `scrypt`, written atomically with `0600` owner-only permissions on POSIX systems / user NTFS ACL on Windows).
+- API keys and author Ed25519 private signing keys live in `<dataDir>/.secrets.json` (strictly excluded from workspace backups, pack exports, and portable exports) encrypted at rest via `src/lib/keychain.js` (`AES-256-GCM` host- and user-bound key derivation via `scrypt`, upgraded to `aes-256-gcm-v2-keychain` with Electron `safeStorage` DPAPI/Keychain/libsecret master wrapping when launched inside the desktop app, written atomically with `0600` owner-only permissions on POSIX systems / user NTFS ACL on Windows).
 - Settings exposes a strict **Signature Enforcement Policy (`security.requireSignedPacks`)** toggle that refuses unsigned or untrusted external pack imports, updates, and catalogue downloads unless verified against a pinned Ed25519 public key in `<dataDir>/catalogue/trusted-keys.json`.
 - Local structured error logging (`src/lib/logger.js`) redacts tokens, bearer headers, and API keys (`sk-*`, `AIza*`, etc.) before writing to `logs/mentiq.log`.
 
@@ -51,4 +51,4 @@ Because mentiq stores valuable personal notes, academic documents, and learning 
 
 ## 5. Automated Security Verification
 
-`test/security-hardening.test.js`, `test/storage-security.test.js`, `test/backup-security.test.js`, `test/release2-upgrades.test.js`, and `test/release3-upgrades.test.js` explicitly test traversal rejection, symlink rejection, zip-bomb rejection, Ed25519 signature enforcement, AES-256-GCM secret sealing, XSS/Markdown sanitization, mathematical expression parser injection resistance, cross-origin CSRF refusal, prompt-injection delimiter isolation, oversized uploads, and API secret exclusion in backups.
+`test/security-hardening.test.js`, `test/storage-security.test.js`, `test/backup-security.test.js`, `test/landing.test.js`, `test/release2-upgrades.test.js`, `test/release3-upgrades.test.js`, and `test/release4-upgrades.test.js` explicitly test traversal rejection, symlink rejection, zip-bomb rejection, Ed25519 signature enforcement, hash-chained release transparency log verification, AES-256-GCM & OS keychain secret sealing, XSS/Markdown sanitization, mathematical expression parser injection resistance, cross-origin CSRF refusal, prompt-injection delimiter isolation, oversized uploads, and API secret exclusion in backups.

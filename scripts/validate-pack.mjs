@@ -17,7 +17,7 @@ function collectTargets(p) {
   const st = statSync(p);
   if (st.isFile()) return [p];
   return readdirSync(p)
-    .filter((f) => (f.endsWith(".json") && f !== "catalog.json") || f.endsWith(".mentiqpack"))
+    .filter((f) => (f.endsWith(".json") && f !== "catalog.json" && f !== "release-log.json") || f.endsWith(".mentiqpack"))
     .map((f) => path.join(p, f));
 }
 

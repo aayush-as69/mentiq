@@ -1,5 +1,6 @@
-const { app, BrowserWindow, Notification, dialog, ipcMain, shell } = require("electron");
+const { app, BrowserWindow, Notification, dialog, ipcMain, safeStorage, shell } = require("electron");
 const { spawn } = require("node:child_process");
+const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { classifyNavigationUrl, findFreePort, findPackArg } = require("./helpers.cjs");
@@ -34,11 +35,29 @@ async function waitForHealth(origin, timeoutMs = 45000) {
   throw new Error("mentiq local server timed out during desktop startup.");
 }
 
+function getDesktopKeychainMaster(dataDir) {
+  try {
+    if (!safeStorage || !safeStorage.isEncryptionAvailable()) return "";
+    const keyFile = path.join(dataDir, ".keychain-master.bin");
+    if (fs.existsSync(keyFile)) {
+      const cipherBuf = fs.readFileSync(keyFile);
+      return safeStorage.decryptString(cipherBuf);
+    }
+    const masterHex = crypto.randomBytes(32).toString("hex");
+    const encrypted = safeStorage.encryptString(masterHex);
+    fs.writeFileSync(keyFile, encrypted, { mode: 0o600 });
+    return masterHex;
+  } catch {
+    return "";
+  }
+}
+
 async function startEmbeddedServer() {
   const port = await findFreePort("127.0.0.1");
   const origin = `http://127.0.0.1:${port}`;
   const dataDir = getDesktopDataDir();
   fs.mkdirSync(dataDir, { recursive: true });
+  const keychainMaster = getDesktopKeychainMaster(dataDir);
 
   const nextBin = path.join(ROOT_DIR, "node_modules", "next", "dist", "bin", "next");
   const isDev = !app.isPackaged && !fs.existsSync(path.join(ROOT_DIR, ".next", "BUILD_ID"));
@@ -54,6 +73,7 @@ async function startEmbeddedServer() {
       MENTIQ_USE_APPDATA: "1",
       MENTIQ_DATA_DIR: dataDir,
       MENTIQ_ELECTRON: "1",
+      ...(keychainMaster ? { MENTIQ_KEYCHAIN_MASTER: keychainMaster } : {}),
       PORT: String(port),
       HOST: "127.0.0.1",
     },

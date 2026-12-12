@@ -1,0 +1,1514 @@
+{
+  "format": 1,
+  "id": "engineering-mathematics-btech",
+  "version": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "reviewStatus": "official",
+  "name": "Engineering Mathematics",
+  "description": "Linear algebra, differential equations, Laplace & Fourier transforms, numerical methods, and engineering probability for B.Tech students.",
+  "audience": {
+    "level": "university",
+    "programme": "B.Tech",
+    "branch": "CSE / ECE / ME",
+    "semester": "Semester 2-4",
+    "language": "en"
+  },
+  "author": "mentiq Curriculum Team",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "sourceType": "original",
+    "curriculum": "Generic B.Tech Engineering Mathematics",
+    "notes": "Original academic notes, worked problems, and practice items."
+  },
+  "subject": {
+    "slug": "engineering-mathematics",
+    "name": "Engineering Mathematics",
+    "curriculum": "B.Tech Engineering Mathematics (I-III)",
+    "description": "Matrix theory, ODEs/PDEs, integral transforms, numerical analysis, and probability distributions."
+  },
+  "chapters": [
+    {
+      "slug": "em-u1",
+      "name": "Unit 1: Linear Algebra & Matrices",
+      "description": "Rank, systems of linear equations, eigenvalues, and Cayley-Hamilton theorem.",
+      "examWeightage": 22,
+      "estimatedMinutes": 120
+    },
+    {
+      "slug": "em-u2",
+      "name": "Unit 2: Differential Equations",
+      "description": "Higher-order linear ODEs, Cauchy-Euler equations, and PDE classification.",
+      "examWeightage": 20,
+      "estimatedMinutes": 110
+    },
+    {
+      "slug": "em-u3",
+      "name": "Unit 3: Laplace & Fourier Transforms",
+      "description": "Transforms of derivatives, convolution theorem, and Fourier series.",
+      "examWeightage": 20,
+      "estimatedMinutes": 110
+    },
+    {
+      "slug": "em-u4",
+      "name": "Unit 4: Numerical Methods",
+      "description": "Root finding (Bisection, Newton-Raphson), interpolation, and Simpson quadrature.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "em-u5",
+      "name": "Unit 5: Probability & Statistics",
+      "description": "Bayes' theorem, random variables, Binomial/Poisson/Normal distributions.",
+      "examWeightage": 18,
+      "estimatedMinutes": 90
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "em-matrix-rank",
+      "chapter": "em-u1",
+      "topic": "Linear Systems",
+      "name": "Matrix Rank & Consistency",
+      "d": 1,
+      "summary": "Rank via echelon form and the Rouché-Capelli criterion for Ax = b.",
+      "ideas": [
+        "Row operations preserve matrix rank.",
+        "Ax = b is consistent iff rank(A) = rank([A|b])."
+      ],
+      "formulas": [
+        "$\\text{nullity}(A) + \\text{rank}(A) = n$"
+      ],
+      "intuition": "Rank counts independent constraints; any extra dependent row neither adds information nor restricts solutions further.",
+      "prereq": [],
+      "related": [
+        "em-eigenvalues"
+      ],
+      "subs": [
+        "echelon-form",
+        "null-space"
+      ],
+      "kw": [
+        "rank",
+        "consistency",
+        "nullity"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Determine consistency and solution dimension of Ax = b."
+      ]
+    },
+    {
+      "slug": "em-eigenvalues",
+      "chapter": "em-u1",
+      "topic": "Spectral Theory",
+      "name": "Eigenvalues, Eigenvectors & Cayley-Hamilton",
+      "d": 2,
+      "summary": "Characteristic polynomial det(A - lambda I) = 0, trace/determinant invariants, and diagonalization.",
+      "ideas": [
+        "Sum of eigenvalues equals trace(A); product equals det(A).",
+        "Every square matrix satisfies its own characteristic equation."
+      ],
+      "formulas": [
+        "$\\det(A - \\lambda I) = 0$",
+        "$\\sum \\lambda_i = \\text{tr}(A)$",
+        "$\\prod \\lambda_i = \\det(A)$"
+      ],
+      "intuition": "Eigenvectors are directions that matrices only scale without rotating.",
+      "prereq": [
+        "em-matrix-rank"
+      ],
+      "related": [
+        "em-svd-orthogonality"
+      ],
+      "subs": [
+        "trace",
+        "diagonalization"
+      ],
+      "kw": [
+        "eigenvalue",
+        "eigenvector",
+        "cayley-hamilton"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Compute eigenvalues and apply Cayley-Hamilton to find matrix inverses."
+      ]
+    },
+    {
+      "slug": "em-svd-orthogonality",
+      "chapter": "em-u1",
+      "topic": "Spectral Theory",
+      "name": "Orthogonal & Symmetric Matrices",
+      "d": 3,
+      "summary": "Real symmetric matrices have real eigenvalues and orthogonal eigenvectors for distinct eigenvalues.",
+      "ideas": [
+        "Q^T Q = I implies columns form an orthonormal basis.",
+        "Symmetric positive-definite matrices have strictly positive eigenvalues."
+      ],
+      "formulas": [
+        "$Q^{-1} = Q^T$"
+      ],
+      "intuition": "Orthogonal matrices act as rigid rotations and reflections preserving lengths.",
+      "prereq": [
+        "em-eigenvalues"
+      ],
+      "related": [],
+      "subs": [
+        "orthonormal",
+        "positive-definite"
+      ],
+      "kw": [
+        "orthogonal",
+        "symmetric"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Verify orthogonality and spectral properties of symmetric matrices."
+      ]
+    },
+    {
+      "slug": "em-first-order-ode",
+      "chapter": "em-u2",
+      "topic": "Ordinary Differential Equations",
+      "name": "First-Order & Exact ODEs",
+      "d": 1,
+      "summary": "Integrating factors for linear first-order ODEs and exactness condition dM/dy = dN/dx.",
+      "ideas": [
+        "Linear dy/dx + P(x)y = Q(x) uses IF = exp(integral P dx).",
+        "M dx + N dy = 0 is exact when M_y = N_x."
+      ],
+      "formulas": [
+        "$\\text{IF} = e^{\\int P(x)\\,dx}$"
+      ],
+      "intuition": "Multiplying by an integrating factor turns the left-hand side into a clean product-rule derivative.",
+      "prereq": [],
+      "related": [
+        "em-higher-order-ode"
+      ],
+      "subs": [
+        "integrating-factor",
+        "exact-ode"
+      ],
+      "kw": [
+        "ode",
+        "integrating-factor"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Solve linear and exact first-order differential equations."
+      ]
+    },
+    {
+      "slug": "em-higher-order-ode",
+      "chapter": "em-u2",
+      "topic": "Ordinary Differential Equations",
+      "name": "Higher-Order Linear ODEs",
+      "d": 2,
+      "summary": "Complementary function from auxiliary roots and particular integrals for constant-coefficient ODEs.",
+      "ideas": [
+        "Repeated roots r introduce polynomial multipliers x^k.",
+        "Complex roots a +/- ib yield e^{ax}(c1 cos bx + c2 sin bx)."
+      ],
+      "formulas": [
+        "$y = y_c + y_p$"
+      ],
+      "intuition": "Homogeneous solutions capture natural system modes; particular integrals capture external forcing.",
+      "prereq": [
+        "em-first-order-ode"
+      ],
+      "related": [
+        "em-laplace-basics"
+      ],
+      "subs": [
+        "auxiliary-equation",
+        "particular-integral"
+      ],
+      "kw": [
+        "ode",
+        "characteristic-roots"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Derive complementary functions and particular integrals."
+      ]
+    },
+    {
+      "slug": "em-pde-classification",
+      "chapter": "em-u2",
+      "topic": "Partial Differential Equations",
+      "name": "Second-Order PDE Classification",
+      "d": 3,
+      "summary": "Classifying elliptic, parabolic, and hyperbolic PDEs via discriminant B^2 - 4AC.",
+      "ideas": [
+        "B^2 - 4AC < 0 is Elliptic (Laplace equation).",
+        "B^2 - 4AC = 0 is Parabolic (Heat equation); > 0 is Hyperbolic (Wave equation)."
+      ],
+      "formulas": [
+        "$\\Delta = B^2 - 4AC$"
+      ],
+      "intuition": "Discriminant sign determines whether disturbances propagate along real characteristics (wave) or smooth out instantly (heat).",
+      "prereq": [
+        "em-higher-order-ode"
+      ],
+      "related": [],
+      "subs": [
+        "wave",
+        "heat",
+        "laplace"
+      ],
+      "kw": [
+        "pde",
+        "elliptic",
+        "parabolic",
+        "hyperbolic"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Classify linear second-order PDEs cleanly."
+      ]
+    },
+    {
+      "slug": "em-laplace-basics",
+      "chapter": "em-u3",
+      "topic": "Laplace Transform",
+      "name": "Laplace Transform & Derivative Property",
+      "d": 2,
+      "summary": "Converting time-domain ODEs into s-domain algebraic equations via L{f'(t)} = sF(s) - f(0).",
+      "ideas": [
+        "L{e^{at}} = 1/(s-a) for s > a.",
+        "Initial conditions enter directly in L{f'(t)} and L{f''(t)}."
+      ],
+      "formulas": [
+        "$\\mathcal{L}\\{f'(t)\\} = sF(s) - f(0)$",
+        "$\\mathcal{L}\\{t^n\\} = \\frac{n!}{s^{n+1}}$"
+      ],
+      "intuition": "Laplace turns calculus differentiation into simple multiplication by s.",
+      "prereq": [
+        "em-higher-order-ode"
+      ],
+      "related": [
+        "em-convolution-fourier"
+      ],
+      "subs": [
+        "s-domain",
+        "shifting-theorem"
+      ],
+      "kw": [
+        "laplace",
+        "transform"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute Laplace transforms and solve initial-value problems."
+      ]
+    },
+    {
+      "slug": "em-convolution-fourier",
+      "chapter": "em-u3",
+      "topic": "Integral Transforms",
+      "name": "Convolution Theorem & Fourier Series",
+      "d": 3,
+      "summary": "Inverse Laplace of products via convolution and periodic decomposition via orthogonal sines/cosines.",
+      "ideas": [
+        "L{f * g} = F(s)G(s).",
+        "Even functions have cosine-only Fourier series; odd functions have sine-only series."
+      ],
+      "formulas": [
+        "$(f * g)(t) = \\int_0^t f(\\tau)g(t-\\tau)\\,d\\tau$"
+      ],
+      "intuition": "Multiplication in frequency space corresponds to sliding overlap in time.",
+      "prereq": [
+        "em-laplace-basics"
+      ],
+      "related": [],
+      "subs": [
+        "convolution",
+        "fourier-coefficients"
+      ],
+      "kw": [
+        "convolution",
+        "fourier"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Apply convolution and half-range Fourier expansions."
+      ]
+    },
+    {
+      "slug": "em-root-finding",
+      "chapter": "em-u4",
+      "topic": "Root Finding",
+      "name": "Bisection & Newton-Raphson Methods",
+      "d": 2,
+      "summary": "Bracketing linear convergence vs tangent-line quadratic convergence for f(x) = 0.",
+      "ideas": [
+        "Bisection halves bracket width every step (guaranteed if f(a)f(b) < 0).",
+        "Newton-Raphson iterates x_{n+1} = x_n - f(x_n)/f'(x_n)."
+      ],
+      "formulas": [
+        "$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$"
+      ],
+      "intuition": "Bisection safely traps the root by sign change; Newton slides down the local tangent slope.",
+      "prereq": [],
+      "related": [
+        "em-numerical-integration"
+      ],
+      "subs": [
+        "bisection",
+        "newton-raphson"
+      ],
+      "kw": [
+        "root",
+        "bisection",
+        "newton"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Execute Bisection and Newton-Raphson steps and compare convergence rates."
+      ]
+    },
+    {
+      "slug": "em-numerical-integration",
+      "chapter": "em-u4",
+      "topic": "Quadrature",
+      "name": "Trapezoidal & Simpson's 1/3 Rule",
+      "d": 2,
+      "summary": "Approximating definite integrals using piecewise linear and parabolic arcs.",
+      "ideas": [
+        "Simpson's 1/3 rule requires an even number of subintervals.",
+        "Weights follow 1, 4, 2, 4, ..., 2, 4, 1."
+      ],
+      "formulas": [
+        "$\\int_a^b f(x)\\,dx \\approx \\frac{h}{3}[y_0 + y_n + 4\\sum y_{\\text{odd}} + 2\\sum y_{\\text{even}}]$"
+      ],
+      "intuition": "Fitting parabolas instead of straight chords cancels cubic error terms automatically.",
+      "prereq": [
+        "em-root-finding"
+      ],
+      "related": [],
+      "subs": [
+        "simpson",
+        "trapezoidal"
+      ],
+      "kw": [
+        "integration",
+        "simpson",
+        "quadrature"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Compute definite integrals using Simpson's 1/3 rule."
+      ]
+    },
+    {
+      "slug": "em-interpolation",
+      "chapter": "em-u4",
+      "topic": "Curve Fitting",
+      "name": "Lagrange & Newton Divided Differences",
+      "d": 2,
+      "summary": "Constructing the unique degree <= n polynomial passing through n + 1 distinct points.",
+      "ideas": [
+        "Lagrange basis polynomials equal 1 at x_i and 0 at all other nodes.",
+        "Divided differences reuse prior table columns when adding new points."
+      ],
+      "formulas": [
+        "$P(x) = \\sum_{i=0}^n y_i L_i(x)$"
+      ],
+      "intuition": "Each Lagrange basis acts like a spotlight turning on at exactly one data point.",
+      "prereq": [
+        "em-root-finding"
+      ],
+      "related": [],
+      "subs": [
+        "lagrange",
+        "divided-difference"
+      ],
+      "kw": [
+        "interpolation",
+        "polynomial"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Evaluate interpolating polynomials at target x values."
+      ]
+    },
+    {
+      "slug": "em-bayes-theorem",
+      "chapter": "em-u5",
+      "topic": "Probability",
+      "name": "Conditional Probability & Bayes' Theorem",
+      "d": 1,
+      "summary": "Updating prior probabilities given new likelihood evidence.",
+      "ideas": [
+        "P(A|B) = P(A and B)/P(B).",
+        "Total probability partitions sample space across mutually exclusive hypotheses."
+      ],
+      "formulas": [
+        "$P(H_i|E) = \\frac{P(E|H_i)P(H_i)}{\\sum_j P(E|H_j)P(H_j)}$"
+      ],
+      "intuition": "Bayes compares how well a hypothesis explains the evidence against all competing hypotheses.",
+      "prereq": [],
+      "related": [
+        "em-distributions"
+      ],
+      "subs": [
+        "prior",
+        "posterior"
+      ],
+      "kw": [
+        "bayes",
+        "conditional"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Compute posterior probabilities cleanly with Bayes' theorem."
+      ]
+    },
+    {
+      "slug": "em-distributions",
+      "chapter": "em-u5",
+      "topic": "Distributions",
+      "name": "Binomial, Poisson & Normal Distributions",
+      "d": 2,
+      "summary": "Discrete count models vs continuous Gaussian bell curve and z-score standardization.",
+      "ideas": [
+        "Poisson approximates Binomial when n is large and p is small (lambda = np).",
+        "For Poisson, mean and variance both equal lambda."
+      ],
+      "formulas": [
+        "$P(X=k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$",
+        "$Z = \\frac{X - \\mu}{\\sigma}$"
+      ],
+      "intuition": "Poisson counts rare independent arrivals over fixed intervals; Normal sums many small independent effects.",
+      "prereq": [
+        "em-bayes-theorem"
+      ],
+      "related": [
+        "em-expectation-variance"
+      ],
+      "subs": [
+        "poisson",
+        "gaussian"
+      ],
+      "kw": [
+        "poisson",
+        "binomial",
+        "normal"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Select and compute probabilities under Binomial, Poisson, and Normal models."
+      ]
+    },
+    {
+      "slug": "em-expectation-variance",
+      "chapter": "em-u5",
+      "topic": "Moments",
+      "name": "Expectation, Variance & Covariance",
+      "d": 2,
+      "summary": "Linearity of expectation E[aX + bY] and variance scaling Var(aX + b) = a^2 Var(X).",
+      "ideas": [
+        "Expectation is always linear even for dependent variables.",
+        "Var(X) = E[X^2] - (E[X])^2."
+      ],
+      "formulas": [
+        "$\\text{Var}(X) = E[X^2] - (E[X])^2$"
+      ],
+      "intuition": "Shifting a distribution changes its mean but leaves spread (variance) unchanged.",
+      "prereq": [
+        "em-bayes-theorem"
+      ],
+      "related": [],
+      "subs": [
+        "moments",
+        "variance"
+      ],
+      "kw": [
+        "expectation",
+        "variance"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Compute expectations and variances from PMFs and PDFs."
+      ]
+    },
+    {
+      "slug": "em-taylor-series",
+      "chapter": "em-u4",
+      "topic": "Approximation",
+      "name": "Taylor Series & Truncation Error",
+      "d": 2,
+      "summary": "Local polynomial expansion and remainder bounds motivating numerical step sizes.",
+      "ideas": [
+        "Truncation error scales as O(h^k) depending on retained derivatives.",
+        "Round-off error grows when step size h becomes too tiny for floating-point subtraction."
+      ],
+      "formulas": [
+        "$f(x+h) = f(x) + hf'(x) + \\frac{h^2}{2!}f''(x) + \\cdots$"
+      ],
+      "intuition": "Numerical methods balance shrinking truncation error against machine floating-point limits.",
+      "prereq": [],
+      "related": [
+        "em-root-finding",
+        "em-numerical-integration"
+      ],
+      "subs": [
+        "truncation-error",
+        "roundoff"
+      ],
+      "kw": [
+        "taylor",
+        "error"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Estimate truncation error orders in finite differences."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "concept": "em-matrix-rank",
+      "title": "Matrix Rank & Consistency — Study Notes",
+      "markdown": "## Matrix Rank & Consistency\n\nRank via echelon form and the Rouché-Capelli criterion for Ax = b.\n\n### Core Ideas\n- Row operations preserve matrix rank.\n- Ax = b is consistent iff rank(A) = rank([A|b]).\n\n### Key Formulae\n- $\\text{nullity}(A) + \\text{rank}(A) = n$"
+    },
+    {
+      "concept": "em-eigenvalues",
+      "title": "Eigenvalues, Eigenvectors & Cayley-Hamilton — Study Notes",
+      "markdown": "## Eigenvalues, Eigenvectors & Cayley-Hamilton\n\nCharacteristic polynomial det(A - lambda I) = 0, trace/determinant invariants, and diagonalization.\n\n### Core Ideas\n- Sum of eigenvalues equals trace(A); product equals det(A).\n- Every square matrix satisfies its own characteristic equation.\n\n### Key Formulae\n- $\\det(A - \\lambda I) = 0$\n- $\\sum \\lambda_i = \\text{tr}(A)$\n- $\\prod \\lambda_i = \\det(A)$"
+    },
+    {
+      "concept": "em-svd-orthogonality",
+      "title": "Orthogonal & Symmetric Matrices — Study Notes",
+      "markdown": "## Orthogonal & Symmetric Matrices\n\nReal symmetric matrices have real eigenvalues and orthogonal eigenvectors for distinct eigenvalues.\n\n### Core Ideas\n- Q^T Q = I implies columns form an orthonormal basis.\n- Symmetric positive-definite matrices have strictly positive eigenvalues.\n\n### Key Formulae\n- $Q^{-1} = Q^T$"
+    },
+    {
+      "concept": "em-first-order-ode",
+      "title": "First-Order & Exact ODEs — Study Notes",
+      "markdown": "## First-Order & Exact ODEs\n\nIntegrating factors for linear first-order ODEs and exactness condition dM/dy = dN/dx.\n\n### Core Ideas\n- Linear dy/dx + P(x)y = Q(x) uses IF = exp(integral P dx).\n- M dx + N dy = 0 is exact when M_y = N_x.\n\n### Key Formulae\n- $\\text{IF} = e^{\\int P(x)\\,dx}$"
+    },
+    {
+      "concept": "em-higher-order-ode",
+      "title": "Higher-Order Linear ODEs — Study Notes",
+      "markdown": "## Higher-Order Linear ODEs\n\nComplementary function from auxiliary roots and particular integrals for constant-coefficient ODEs.\n\n### Core Ideas\n- Repeated roots r introduce polynomial multipliers x^k.\n- Complex roots a +/- ib yield e^{ax}(c1 cos bx + c2 sin bx).\n\n### Key Formulae\n- $y = y_c + y_p$"
+    },
+    {
+      "concept": "em-pde-classification",
+      "title": "Second-Order PDE Classification — Study Notes",
+      "markdown": "## Second-Order PDE Classification\n\nClassifying elliptic, parabolic, and hyperbolic PDEs via discriminant B^2 - 4AC.\n\n### Core Ideas\n- B^2 - 4AC < 0 is Elliptic (Laplace equation).\n- B^2 - 4AC = 0 is Parabolic (Heat equation); > 0 is Hyperbolic (Wave equation).\n\n### Key Formulae\n- $\\Delta = B^2 - 4AC$"
+    },
+    {
+      "concept": "em-laplace-basics",
+      "title": "Laplace Transform & Derivative Property — Study Notes",
+      "markdown": "## Laplace Transform & Derivative Property\n\nConverting time-domain ODEs into s-domain algebraic equations via L{f'(t)} = sF(s) - f(0).\n\n### Core Ideas\n- L{e^{at}} = 1/(s-a) for s > a.\n- Initial conditions enter directly in L{f'(t)} and L{f''(t)}.\n\n### Key Formulae\n- $\\mathcal{L}\\{f'(t)\\} = sF(s) - f(0)$\n- $\\mathcal{L}\\{t^n\\} = \\frac{n!}{s^{n+1}}$"
+    },
+    {
+      "concept": "em-convolution-fourier",
+      "title": "Convolution Theorem & Fourier Series — Study Notes",
+      "markdown": "## Convolution Theorem & Fourier Series\n\nInverse Laplace of products via convolution and periodic decomposition via orthogonal sines/cosines.\n\n### Core Ideas\n- L{f * g} = F(s)G(s).\n- Even functions have cosine-only Fourier series; odd functions have sine-only series.\n\n### Key Formulae\n- $(f * g)(t) = \\int_0^t f(\\tau)g(t-\\tau)\\,d\\tau$"
+    },
+    {
+      "concept": "em-root-finding",
+      "title": "Bisection & Newton-Raphson Methods — Study Notes",
+      "markdown": "## Bisection & Newton-Raphson Methods\n\nBracketing linear convergence vs tangent-line quadratic convergence for f(x) = 0.\n\n### Core Ideas\n- Bisection halves bracket width every step (guaranteed if f(a)f(b) < 0).\n- Newton-Raphson iterates x_{n+1} = x_n - f(x_n)/f'(x_n).\n\n### Key Formulae\n- $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$"
+    },
+    {
+      "concept": "em-numerical-integration",
+      "title": "Trapezoidal & Simpson's 1/3 Rule — Study Notes",
+      "markdown": "## Trapezoidal & Simpson's 1/3 Rule\n\nApproximating definite integrals using piecewise linear and parabolic arcs.\n\n### Core Ideas\n- Simpson's 1/3 rule requires an even number of subintervals.\n- Weights follow 1, 4, 2, 4, ..., 2, 4, 1.\n\n### Key Formulae\n- $\\int_a^b f(x)\\,dx \\approx \\frac{h}{3}[y_0 + y_n + 4\\sum y_{\\text{odd}} + 2\\sum y_{\\text{even}}]$"
+    },
+    {
+      "concept": "em-interpolation",
+      "title": "Lagrange & Newton Divided Differences — Study Notes",
+      "markdown": "## Lagrange & Newton Divided Differences\n\nConstructing the unique degree <= n polynomial passing through n + 1 distinct points.\n\n### Core Ideas\n- Lagrange basis polynomials equal 1 at x_i and 0 at all other nodes.\n- Divided differences reuse prior table columns when adding new points.\n\n### Key Formulae\n- $P(x) = \\sum_{i=0}^n y_i L_i(x)$"
+    },
+    {
+      "concept": "em-bayes-theorem",
+      "title": "Conditional Probability & Bayes' Theorem — Study Notes",
+      "markdown": "## Conditional Probability & Bayes' Theorem\n\nUpdating prior probabilities given new likelihood evidence.\n\n### Core Ideas\n- P(A|B) = P(A and B)/P(B).\n- Total probability partitions sample space across mutually exclusive hypotheses.\n\n### Key Formulae\n- $P(H_i|E) = \\frac{P(E|H_i)P(H_i)}{\\sum_j P(E|H_j)P(H_j)}$"
+    },
+    {
+      "concept": "em-distributions",
+      "title": "Binomial, Poisson & Normal Distributions — Study Notes",
+      "markdown": "## Binomial, Poisson & Normal Distributions\n\nDiscrete count models vs continuous Gaussian bell curve and z-score standardization.\n\n### Core Ideas\n- Poisson approximates Binomial when n is large and p is small (lambda = np).\n- For Poisson, mean and variance both equal lambda.\n\n### Key Formulae\n- $P(X=k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$\n- $Z = \\frac{X - \\mu}{\\sigma}$"
+    },
+    {
+      "concept": "em-expectation-variance",
+      "title": "Expectation, Variance & Covariance — Study Notes",
+      "markdown": "## Expectation, Variance & Covariance\n\nLinearity of expectation E[aX + bY] and variance scaling Var(aX + b) = a^2 Var(X).\n\n### Core Ideas\n- Expectation is always linear even for dependent variables.\n- Var(X) = E[X^2] - (E[X])^2.\n\n### Key Formulae\n- $\\text{Var}(X) = E[X^2] - (E[X])^2$"
+    },
+    {
+      "concept": "em-taylor-series",
+      "title": "Taylor Series & Truncation Error — Study Notes",
+      "markdown": "## Taylor Series & Truncation Error\n\nLocal polynomial expansion and remainder bounds motivating numerical step sizes.\n\n### Core Ideas\n- Truncation error scales as O(h^k) depending on retained derivatives.\n- Round-off error grows when step size h becomes too tiny for floating-point subtraction.\n\n### Key Formulae\n- $f(x+h) = f(x) + hf'(x) + \\frac{h^2}{2!}f''(x) + \\cdots$"
+    }
+  ],
+  "links": [
+    {
+      "concept": "em-root-finding",
+      "title": "MIT OCW Linear Algebra & Calculus",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "em-matrix-rank",
+      "cardType": "conceptual",
+      "front": "State the core principle of Matrix Rank & Consistency.",
+      "back": "Rank via echelon form and the Rouché-Capelli criterion for Ax = b. (Rank counts independent constraints; any extra dependent row neither adds information nor restricts solutions further.)"
+    },
+    {
+      "concept": "em-eigenvalues",
+      "cardType": "conceptual",
+      "front": "State the core principle of Eigenvalues, Eigenvectors & Cayley-Hamilton.",
+      "back": "Characteristic polynomial det(A - lambda I) = 0, trace/determinant invariants, and diagonalization. (Eigenvectors are directions that matrices only scale without rotating.)"
+    },
+    {
+      "concept": "em-svd-orthogonality",
+      "cardType": "conceptual",
+      "front": "State the core principle of Orthogonal & Symmetric Matrices.",
+      "back": "Real symmetric matrices have real eigenvalues and orthogonal eigenvectors for distinct eigenvalues. (Orthogonal matrices act as rigid rotations and reflections preserving lengths.)"
+    },
+    {
+      "concept": "em-first-order-ode",
+      "cardType": "conceptual",
+      "front": "State the core principle of First-Order & Exact ODEs.",
+      "back": "Integrating factors for linear first-order ODEs and exactness condition dM/dy = dN/dx. (Multiplying by an integrating factor turns the left-hand side into a clean product-rule derivative.)"
+    },
+    {
+      "concept": "em-higher-order-ode",
+      "cardType": "conceptual",
+      "front": "State the core principle of Higher-Order Linear ODEs.",
+      "back": "Complementary function from auxiliary roots and particular integrals for constant-coefficient ODEs. (Homogeneous solutions capture natural system modes; particular integrals capture external forcing.)"
+    },
+    {
+      "concept": "em-pde-classification",
+      "cardType": "conceptual",
+      "front": "State the core principle of Second-Order PDE Classification.",
+      "back": "Classifying elliptic, parabolic, and hyperbolic PDEs via discriminant B^2 - 4AC. (Discriminant sign determines whether disturbances propagate along real characteristics (wave) or smooth out instantly (heat).)"
+    },
+    {
+      "concept": "em-laplace-basics",
+      "cardType": "conceptual",
+      "front": "State the core principle of Laplace Transform & Derivative Property.",
+      "back": "Converting time-domain ODEs into s-domain algebraic equations via L{f'(t)} = sF(s) - f(0). (Laplace turns calculus differentiation into simple multiplication by s.)"
+    },
+    {
+      "concept": "em-convolution-fourier",
+      "cardType": "conceptual",
+      "front": "State the core principle of Convolution Theorem & Fourier Series.",
+      "back": "Inverse Laplace of products via convolution and periodic decomposition via orthogonal sines/cosines. (Multiplication in frequency space corresponds to sliding overlap in time.)"
+    },
+    {
+      "concept": "em-root-finding",
+      "cardType": "conceptual",
+      "front": "State the core principle of Bisection & Newton-Raphson Methods.",
+      "back": "Bracketing linear convergence vs tangent-line quadratic convergence for f(x) = 0. (Bisection safely traps the root by sign change; Newton slides down the local tangent slope.)"
+    },
+    {
+      "concept": "em-numerical-integration",
+      "cardType": "conceptual",
+      "front": "State the core principle of Trapezoidal & Simpson's 1/3 Rule.",
+      "back": "Approximating definite integrals using piecewise linear and parabolic arcs. (Fitting parabolas instead of straight chords cancels cubic error terms automatically.)"
+    }
+  ],
+  "misconceptions": [
+    {
+      "code": "EM-VAR-LINEAR",
+      "concept": "em-expectation-variance",
+      "name": "Treating Variance as Linear Scaling by a",
+      "description": "Computing Var(aX) as a * Var(X) instead of a^2 * Var(X).",
+      "triggers": [
+        "a\\s*\\*\\s*var"
+      ],
+      "severity": 2,
+      "correct": "Variance scales quadratically: Var(aX + b) = a^2 Var(X).",
+      "steps": [
+        "Square the multiplier a.",
+        "Drop additive constant b."
+      ],
+      "related": []
+    }
+  ],
+  "questions": [
+    {
+      "code": "EM-Q01",
+      "concept": "em-matrix-rank",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Apply Rouché-Capelli criterion",
+      "prompt": "A non-homogeneous linear system Ax = b is consistent if and only if:",
+      "options": [
+        {
+          "id": "A",
+          "text": "rank(A) < rank([A|b])"
+        },
+        {
+          "id": "B",
+          "text": "rank(A) = rank([A|b])"
+        },
+        {
+          "id": "C",
+          "text": "det(A) = 0"
+        },
+        {
+          "id": "D",
+          "text": "A is symmetric"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Consistency requires b to lie in the column space of A, meaning rank(A) = rank([A|b]).",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q02",
+      "concept": "em-eigenvalues",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Use trace eigenvalue invariant",
+      "prompt": "If a 3x3 matrix has trace 14 and two eigenvalues are 3 and 5, what is the third eigenvalue?",
+      "answer": "6",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "Sum of eigenvalues equals the trace: 14 - (3 + 5) = 6.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q03",
+      "concept": "em-eigenvalues",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Use determinant eigenvalue invariant",
+      "prompt": "A 2x2 matrix has eigenvalues 4 and -3. What is its determinant?",
+      "answer": "-12",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "Product of eigenvalues equals det(A) = 4 * (-3) = -12.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q04",
+      "concept": "em-svd-orthogonality",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Identify orthogonal matrix properties",
+      "prompt": "For an orthogonal matrix Q, which identity always holds?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Q^T = Q^-1"
+        },
+        {
+          "id": "B",
+          "text": "Q^2 = 0"
+        },
+        {
+          "id": "C",
+          "text": "det(Q) = 0"
+        },
+        {
+          "id": "D",
+          "text": "trace(Q) = 1"
+        }
+      ],
+      "answer": "A",
+      "explanation": "By definition Q^T Q = I, so Q^T = Q^-1 and det(Q) = +/-1.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "EM-Q05",
+      "concept": "em-first-order-ode",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Compute integrating factor",
+      "prompt": "The integrating factor for dy/dx + (2/x)y = x^2 (x > 0) is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "x"
+        },
+        {
+          "id": "B",
+          "text": "x^2"
+        },
+        {
+          "id": "C",
+          "text": "e^(2x)"
+        },
+        {
+          "id": "D",
+          "text": "2/x"
+        }
+      ],
+      "answer": "B",
+      "explanation": "IF = exp(integral (2/x) dx) = exp(2 ln x) = x^2.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q06",
+      "concept": "em-higher-order-ode",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Form complementary solution",
+      "prompt": "If the auxiliary equation of a linear homogeneous ODE has repeated real roots r = 3, 3, its complementary function is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "(c1 + c2 x)e^(3x)"
+        },
+        {
+          "id": "B",
+          "text": "c1 e^(3x) + c2 e^(-3x)"
+        },
+        {
+          "id": "C",
+          "text": "e^(3x)(c1 cos x + c2 sin x)"
+        },
+        {
+          "id": "D",
+          "text": "c1 x^3"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Repeated root r multiplies the second independent term by x: (c1 + c2 x)e^(rx).",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q07",
+      "concept": "em-pde-classification",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Classify second-order PDE",
+      "prompt": "Which second-order PDE satisfies B^2 - 4AC = 0?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Laplace equation"
+        },
+        {
+          "id": "B",
+          "text": "Wave equation"
+        },
+        {
+          "id": "C",
+          "text": "One-dimensional Heat equation"
+        },
+        {
+          "id": "D",
+          "text": "Poisson equation"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The 1D heat equation u_t = k u_xx has A=k, B=0, C=0, so B^2 - 4AC = 0 (Parabolic).",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "EM-Q08",
+      "concept": "em-laplace-basics",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Evaluate Laplace transform",
+      "prompt": "What is L{t^2} for s > 0?",
+      "options": [
+        {
+          "id": "A",
+          "text": "2 / s^2"
+        },
+        {
+          "id": "B",
+          "text": "2 / s^3"
+        },
+        {
+          "id": "C",
+          "text": "1 / s^3"
+        },
+        {
+          "id": "D",
+          "text": "6 / s^4"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Using L{t^n} = n! / s^{n+1} for n = 2 gives 2! / s^3 = 2 / s^3.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q09",
+      "concept": "em-convolution-fourier",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Apply Fourier symmetry",
+      "prompt": "For an odd periodic function f(-x) = -f(x) on [-L, L], its Fourier series contains:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only cosine terms and a0"
+        },
+        {
+          "id": "B",
+          "text": "Only sine terms (b_n)"
+        },
+        {
+          "id": "C",
+          "text": "Only even harmonics"
+        },
+        {
+          "id": "D",
+          "text": "Constant a0 only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Odd symmetry zeroes out a0 and all cosine coefficients a_n.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "EM-Q10",
+      "concept": "em-root-finding",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute single Newton-Raphson step",
+      "prompt": "Apply one Newton-Raphson step to f(x) = x^2 - 5 starting from x0 = 2. What is x1?",
+      "answer": "2.25",
+      "tol": 0.005,
+      "unit": "",
+      "explanation": "f(2) = -1, f'(2) = 4, so x1 = 2 - (-1)/4 = 2.25.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q11",
+      "concept": "em-root-finding",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Compare convergence guarantees",
+      "prompt": "Which root-finding method guarantees convergence whenever f(a)f(b) < 0 on a continuous interval?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Secant method"
+        },
+        {
+          "id": "B",
+          "text": "Newton-Raphson"
+        },
+        {
+          "id": "C",
+          "text": "Bisection method"
+        },
+        {
+          "id": "D",
+          "text": "Fixed-point iteration"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Bisection halves a sign-changing bracket each step and always converges for continuous f.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q12",
+      "concept": "em-numerical-integration",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Verify Simpson's 1/3 condition",
+      "prompt": "Simpson's 1/3 rule over [a, b] requires the number of equal subintervals n to be:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A prime number"
+        },
+        {
+          "id": "B",
+          "text": "A multiple of 3"
+        },
+        {
+          "id": "C",
+          "text": "An even integer"
+        },
+        {
+          "id": "D",
+          "text": "Any positive integer"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Each parabolic panel spans 2 subintervals, so n must be even.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q13",
+      "concept": "em-numerical-integration",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Apply Simpson's 1/3 rule",
+      "prompt": "Estimate integral of f(x) = x^2 from 0 to 2 using Simpson's 1/3 rule with n = 2 subintervals (exact to 3 decimals).",
+      "answer": "2.667",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "h = 1; (1/3)(0^2 + 4*1^2 + 2^2) = 8/3 = 2.667.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q14",
+      "concept": "em-interpolation",
+      "d": 2,
+      "type": "mcq",
+      "obj": "State interpolating polynomial degree bound",
+      "prompt": "Given 5 distinct data points, the unique interpolating polynomial passing through all points has degree at most:",
+      "options": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "B",
+      "explanation": "n + 1 distinct points uniquely determine a polynomial of degree at most n (here 5 - 1 = 4).",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q15",
+      "concept": "em-bayes-theorem",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute conditional probability",
+      "prompt": "If P(A and B) = 0.18 and P(B) = 0.60, what is P(A | B)?",
+      "answer": "0.3",
+      "tol": 0.005,
+      "unit": "",
+      "explanation": "P(A|B) = 0.18 / 0.60 = 0.30.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q16",
+      "concept": "em-distributions",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify Poisson distribution invariant",
+      "prompt": "For a Poisson random variable with parameter lambda = 4, its mean and variance are respectively:",
+      "options": [
+        {
+          "id": "A",
+          "text": "4 and 2"
+        },
+        {
+          "id": "B",
+          "text": "4 and 4"
+        },
+        {
+          "id": "C",
+          "text": "2 and 4"
+        },
+        {
+          "id": "D",
+          "text": "4 and 16"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Both mean E[X] and variance Var(X) equal lambda = 4.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q17",
+      "concept": "em-expectation-variance",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Apply variance scaling",
+      "prompt": "If Var(X) = 5, what is Var(3X - 7)?",
+      "answer": "45",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "Var(aX + b) = a^2 Var(X) = 3^2 * 5 = 45.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [
+        "EM-VAR-LINEAR"
+      ],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q18",
+      "concept": "em-taylor-series",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Distinguish truncation vs round-off error",
+      "prompt": "Reducing step size h arbitrarily close to machine epsilon increases which error?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Truncation error"
+        },
+        {
+          "id": "B",
+          "text": "Discretization order"
+        },
+        {
+          "id": "C",
+          "text": "Floating-point round-off error"
+        },
+        {
+          "id": "D",
+          "text": "Mesh bias"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Tiny h amplifies subtractive cancellation and floating-point round-off error.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q19",
+      "concept": "em-matrix-rank",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Compute nullity",
+      "prompt": "A 4x6 matrix A has rank 3. What is the dimension of its null space?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "C",
+      "explanation": "By Rank-Nullity, nullity(A) = n - rank(A) = 6 - 3 = 3.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q20",
+      "concept": "em-laplace-basics",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Recall second derivative transform",
+      "prompt": "In L{f''(t)} = s^2 F(s) - s f(0) - f'(0), what enters the constant term?",
+      "options": [
+        {
+          "id": "A",
+          "text": "f(0)"
+        },
+        {
+          "id": "B",
+          "text": "f'(0)"
+        },
+        {
+          "id": "C",
+          "text": "s f'(0)"
+        },
+        {
+          "id": "D",
+          "text": "f''(0)"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Integrating by parts twice introduces -s f(0) - f'(0).",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q21",
+      "concept": "em-distributions",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Compute z-score",
+      "prompt": "If X ~ N(50, 10^2), what is the z-score for X = 70?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "-2"
+        },
+        {
+          "id": "D",
+          "text": "0.5"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Z = (70 - 50) / 10 = 2.0.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q22",
+      "concept": "em-expectation-variance",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Compute expected value",
+      "prompt": "A fair 6-sided die has expected value E[X]. What is 2 * E[X]?",
+      "answer": "7",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "E[X] = (1+2+3+4+5+6)/6 = 3.5, so 2 * 3.5 = 7.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q23",
+      "concept": "em-pde-classification",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Recognize hyperbolic PDE",
+      "prompt": "Which equation governs vibrating strings and wave propagation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "u_xx + u_yy = 0"
+        },
+        {
+          "id": "B",
+          "text": "u_t = k u_xx"
+        },
+        {
+          "id": "C",
+          "text": "u_tt = c^2 u_xx"
+        },
+        {
+          "id": "D",
+          "text": "du/dt = -ku"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The 1D wave equation u_tt = c^2 u_xx is hyperbolic (B^2 - 4AC > 0).",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "EM-Q24",
+      "concept": "em-svd-orthogonality",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Verify symmetric matrix spectrum",
+      "prompt": "All eigenvalues of a real symmetric matrix are guaranteed to be:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Zero"
+        },
+        {
+          "id": "B",
+          "text": "Purely imaginary"
+        },
+        {
+          "id": "C",
+          "text": "Real numbers"
+        },
+        {
+          "id": "D",
+          "text": "Positive integers"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The Spectral Theorem guarantees real eigenvalues for every real symmetric matrix.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "EM-Q25",
+      "concept": "em-taylor-series",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Determine Taylor order of central difference",
+      "prompt": "The central difference (f(x+h) - f(x-h)) / (2h) has truncation error of order:",
+      "options": [
+        {
+          "id": "A",
+          "text": "O(h)"
+        },
+        {
+          "id": "B",
+          "text": "O(h^2)"
+        },
+        {
+          "id": "C",
+          "text": "O(h^4)"
+        },
+        {
+          "id": "D",
+          "text": "O(1)"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Odd h terms cancel between f(x+h) and f(x-h), leaving O(h^2) truncation error.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    }
+  ],
+  "exam": {
+    "title": "Engineering Mathematics Mock Examination",
+    "durationMinutes": 45,
+    "questionCount": 12,
+    "distribution": {
+      "1": 0.25,
+      "2": 0.5,
+      "3": 0.25,
+      "4": 0
+    },
+    "negativeMarking": 0.25,
+    "partialMarking": false
+  }
+}

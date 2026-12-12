@@ -297,13 +297,17 @@ test("Complete 20-journey Academic OS verification across onboarding, Concept At
   await page.getByRole("button", { name: "Send" }).click();
   await expect(page.getByText(/Offline Core/i).first()).toBeVisible({ timeout: 15_000 });
 
-  // Release 2 / v0.2 & Release 3 / v0.3 Journeys: 7 official packs + SQL + Boolean Circuits + OS Timelines + CIDR/Routing + Numerical Plotter
+  // Release 2-4 Journeys: 10 official packs + Transparency Log + SQL + Boolean Circuits + OS Timelines + CIDR/Routing + Numerical Plotter
   await page.goto(`${BASE_URL}/library`);
   await expect(page.locator("main").getByRole("link", { name: "Database Management Systems" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Operating Systems" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Discrete Mathematics" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Computer Networks" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Compiler Design" }).first()).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Engineering Mathematics" }).first()).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Computer Organisation & Architecture" }).first()).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Class 12 Physics (CBSE / NCERT)" }).first()).toBeVisible();
+  await expect(page.getByText(/Transparency Log Verified/i)).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "library.png"), fullPage: false });
 
   await page.goto(`${BASE_URL}/toolkit?module=sql`);

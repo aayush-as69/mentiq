@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "entries": [
+    {
+      "index": 0,
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "packId": "class10-physics",
+      "version": "1.0.0",
+      "sha256": "7fe23807b472b8a2122f9d1296efbf7a600fd17747e033ef4416516fa235ec81",
+      "reviewStatus": "official",
+      "author": "Mentiq contributors",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:30:59.190Z",
+      "entryHash": "b7a1db91b7accdd264b7ac8f6f743ce628691e55394786003e32b3dab0f189d2"
+    },
+    {
+      "index": 1,
+      "prevHash": "b7a1db91b7accdd264b7ac8f6f743ce628691e55394786003e32b3dab0f189d2",
+      "packId": "class12-physics",
+      "version": "1.0.0",
+      "sha256": "a31cbb2ae157d1b5ec830d6d3c952ba856c688b65f2c5442d9e0b322ac4af320",
+      "reviewStatus": "official",
+      "author": "mentiq Curriculum Team",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:30:59.192Z",
+      "entryHash": "7cf96871b5c5eafde7f7191b6b45305b06750341fe8c428de5ca488f4ecdcabd"
+    },
+    {
+      "index": 2,
+      "prevHash": "7cf96871b5c5eafde7f7191b6b45305b06750341fe8c428de5ca488f4ecdcabd",
+      "packId": "compiler-design-btech",
+      "version": "1.0.0",
+      "sha256": "45c340696c9f802c632cd3831fa1104f2ae2da16d1e3b16742535cf2049490e6",
+      "reviewStatus": "official",
+      "author": "Mentiq contributors",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:30:59.192Z",
+      "entryHash": "5d714b938c90396e5fdac7dfc1abba7fd0a5e2f441534be8713a3af52bb058d0"
+    },
+    {
+      "index": 3,
+      "prevHash": "5d714b938c90396e5fdac7dfc1abba7fd0a5e2f441534be8713a3af52bb058d0",
+      "packId": "computer-architecture-btech",
+      "version": "1.0.0",
+      "sha256": "4ba71ac30b7409203c1ddde63922ff86aa589bdb40bfd8e3473e2c7eed9370ab",
+      "reviewStatus": "official",
+      "author": "mentiq Curriculum Team",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:30:59.193Z",
+      "entryHash": "3884fd763acfe9fa9aa604705fed8164b56caedd1fab3eb2adaeae26adeb9176"
+    },
+    {
+      "index": 4,
+      "prevHash": "3884fd763acfe9fa9aa604705fed8164b56caedd1fab3eb2adaeae26adeb9176",
+      "packId": "computer-networks-btech",
+      "version": "1.0.0",
+      "sha256": "c3e2d5a0db8dcb79acdf1346c8333134ef92e0522c36ae4a8034c7a48b1cb690",
+      "reviewStatus": "official",
+      "author": "Mentiq contributors",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:30:59.193Z",
+      "entryHash": "f9e987f59e413a86d5bc5877d668e48a5c72472737b7cd1c086fc4b945055498"
+    },
+    {
+      "index": 5,
+      "prevHash": "f9e987f59e413a86d5bc5877d668e48a5c72472737b7cd1c086fc4b945055498",
+      "packId": "data-structures-btech",
+      "version": "1.0.0",
+      "sha256": "40dc7847767911c974e40ce5725d08c22ad9888774636f2315d534f75de53dda",
+      "reviewStatus": "official",
+      "author": "Mentiq contributors",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:30:59.193Z",
+      "entryHash": "7509c26b07c5f235767639ec1a3d405424857dc753c1c690a0e624bf804f3f83"
+    },
+    {
+      "index": 6,
+      "prevHash": "7509c26b07c5f235767639ec1a3d405424857dc753c1c690a0e624bf804f3f83",
+      "packId": "dbms-btech",
+      "version": "1.0.0",
+      "sha256": "e79c026ef8317a9c477db28301c67398cce61de9481c5b11ef0ec44635778cf4",
+      "reviewStatus": "official",
+      "author": "Mentiq contributors",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:30:59.193Z",
+      "entryHash": "2711ae4ccd1249d00674fa4622cc909d0df127faaa22d878ea9ee3ca601bf168"
+    },
+    {
+      "index": 7,
+      "prevHash": "2711ae4ccd1249d00674fa4622cc909d0df127faaa22d878ea9ee3ca601bf168",
+      "packId": "discrete-mathematics-btech",
+      "version": "1.0.0",
+      "sha256": "fe20268265211155dceb52f729fe61a93c2e293dcbc010309945413a7cab5cb4",
+      "reviewStatus": "official",
+      "author": "Mentiq contributors",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:30:59.193Z",
+      "entryHash": "122123836ac9a6488e62604c252f2367ab0821f8c41d412b3544129e9e1b5268"
+    },
+    {
+      "index": 8,
+      "prevHash": "122123836ac9a6488e62604c252f2367ab0821f8c41d412b3544129e9e1b5268",
+      "packId": "engineering-mathematics-btech",
+      "version": "1.0.0",
+      "sha256": "2e1ee01a6b9f70e28d0d527ca0cd44212b09cef2b734e2ad3fe7066b764e2407",
+      "reviewStatus": "official",
+      "author": "mentiq Curriculum Team",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:30:59.193Z",
+      "entryHash": "1c59af6cb70a594f3769a7ae6e47287096b63a157cc11adcc189ed887b33d7c3"
+    },
+    {
+      "index": 9,
+      "prevHash": "1c59af6cb70a594f3769a7ae6e47287096b63a157cc11adcc189ed887b33d7c3",
+      "packId": "operating-systems-btech",
+      "version": "1.0.0",
+      "sha256": "7dceea0cca059c3e8b217738a03317f5181a14a50a8594fc6c24e76c986bd1ae",
+      "reviewStatus": "official",
+      "author": "Mentiq contributors",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:30:59.193Z",
+      "entryHash": "d7934f0f12d44b90ce5e0cac052d77691b5884a62a70b1b89abc8b01af7b8bf9"
+    }
+  ]
+}

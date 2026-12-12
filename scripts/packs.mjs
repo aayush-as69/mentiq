@@ -6,12 +6,14 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parsePack, MAX_PACK_BYTES, validatePackReport } from "../src/packs/schema.js";
+import { syncReleaseLogWithCatalog, verifyReleaseLog } from "../src/packs/transparency.js";
 
 const dir = path.join(process.cwd(), "packs");
 const catalogPath = path.join(dir, "catalog.json");
+const releaseLogPath = path.join(dir, "release-log.json");
 
 export function buildCatalog() {
-  const files = readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "catalog.json").sort();
+  const files = readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "catalog.json" && f !== "release-log.json").sort();
   const packs = files.map((file) => {
     const bytes = readFileSync(path.join(dir, file));
     if (bytes.length > MAX_PACK_BYTES) throw new Error(`${file} is larger than ${MAX_PACK_BYTES} bytes`);
@@ -69,9 +71,33 @@ if (isEntrypoint) {
       console.error("packs/catalog.json is out of date. Run `npm run packs` and commit the result.");
       process.exit(1);
     }
-    console.log("packs/catalog.json is up to date.");
+    try {
+      const logObj = JSON.parse(readFileSync(releaseLogPath, "utf8"));
+      const check = verifyReleaseLog(logObj);
+      if (!check.valid) {
+        console.error("packs/release-log.json failed verification:", check.errors[0]);
+        process.exit(1);
+      }
+      const catalogObj = JSON.parse(next);
+      for (const p of catalogObj.packs) {
+        if (check.verifiedPackMap[`${p.id}@${p.version}`]?.sha256 !== p.sha256) {
+          console.error(`packs/release-log.json is missing ${p.id}@${p.version}. Run \`npm run packs\`.`);
+          process.exit(1);
+        }
+      }
+    } catch (err) {
+      console.error(`packs/release-log.json check failed: ${err.message}. Run \`npm run packs\`.`);
+      process.exit(1);
+    }
+    console.log("packs/catalog.json and packs/release-log.json are up to date.");
   } else {
     writeFileSync(catalogPath, next);
-    console.log(`Wrote ${catalogPath}`);
+    let existingLog = null;
+    try {
+      existingLog = JSON.parse(readFileSync(releaseLogPath, "utf8"));
+    } catch {}
+    const nextLog = syncReleaseLogWithCatalog(JSON.parse(next), existingLog);
+    writeFileSync(releaseLogPath, JSON.stringify(nextLog, null, 2) + "\n");
+    console.log(`Wrote ${catalogPath} & ${releaseLogPath}`);
   }
 }

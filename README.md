@@ -57,7 +57,7 @@ mentiq replaces fragmented study setups—disjointed note apps, static flashcard
 |---|---|---|
 | **Today** | `/dashboard` | Evidence-explained daily priorities, weak concepts, due reviews, upcoming exams, quick note capture, and study activity |
 | **Subjects** | `/subjects/[slug]` | Subject-isolated syllabus overview, unit progress, mastery vs. coverage vs. retention breakdown, and Formula Vault (`#formulas`) |
-| **Library** | `/library` | Multi-facet catalogue filters (`level`, `institution`, `branch`, `language`, `tier`), HTTP `Range` resumable downloads, Ed25519 signature verification & key pinning, install/update/rollback/export `.mentiqpack` & `.json` |
+| **Library** | `/library` | Multi-facet catalogue filters (`level`, `institution`, `branch`, `language`, `tier`), HTTP `Range` resumable downloads, hash-chained Release Transparency Log verification (`packs/release-log.json`), Ed25519 signature verification & key pinning, install/update/rollback/export `.mentiqpack` & `.json` |
 | **Knowledge** | `/notes` | Local Markdown notes (`[[links]]`, backlinks, checklists, tables, KaTeX math), collections, version history, trash/restore, SHA-256 deduplication, DOCX/PPTX XML extraction, PDF.js canvas reader, and multi-language offline Tesseract OCR (`.traineddata.gz` registry) |
 | **Topic Study** | `/topics/[slug]` | Split-screen study mode combining pack notes, personal notes, formulas, code examples, worked examples, flashcards, and practice per concept |
 | **Concept Atlas** | `/concepts` | Interactive zoom/pan prerequisite & related-concept graph (`ConceptAtlas.jsx`), dependency focus chains, accessible list view toggle, and evidence-strength inspection |
@@ -133,12 +133,15 @@ npm start
 | Pack ID | Subject | Coverage | Size |
 |---|---|---|---|
 | `class10-physics` | Class 10 Physics (CBSE / NCERT) | 4 chapters, 27 concepts, 86 questions, 20 notes, 10 flashcards | ~130 KB |
+| `class12-physics` | Class 12 Physics (CBSE / NCERT) | 5 chapters, 15 concepts, 25 questions, 15 notes, 10 flashcards | ~48 KB |
 | `data-structures-btech` | Data Structures (B.Tech CSE Year 2) | 5 units, 21 concepts, 93 questions, 22 notes, 10 flashcards | ~121 KB |
 | `dbms-btech` | Database Management Systems (B.Tech CSE) | 5 units, 16 concepts, 62 questions, 16 notes, 12 flashcards | ~109 KB |
 | `operating-systems-btech` | Operating Systems (B.Tech CSE) | 5 units, 16 concepts, 48 questions, 16 notes, 10 flashcards | ~89 KB |
 | `discrete-mathematics-btech` | Discrete Mathematics (B.Tech CSE) | 5 units, 16 concepts, 32 questions, 16 notes, 11 flashcards | ~61 KB |
 | `computer-networks-btech` | Computer Networks (B.Tech CSE) | 5 units, 15 concepts, 24 questions, 15 notes, 10 flashcards | ~58 KB |
 | `compiler-design-btech` | Compiler Design (B.Tech CSE) | 5 units, 14 concepts, 22 questions, 14 notes, 10 flashcards | ~55 KB |
+| `computer-architecture-btech` | Computer Organisation & Architecture (B.Tech CSE) | 5 units, 15 concepts, 25 questions, 15 notes, 10 flashcards | ~48 KB |
+| `engineering-mathematics-btech` | Engineering Mathematics (B.Tech) | 5 units, 15 concepts, 25 questions, 15 notes, 10 flashcards | ~48 KB |
 
 ---
 
@@ -153,6 +156,7 @@ npm start
 | `npm run packs` | Validate packs in `packs/` and regenerate `packs/catalog.json` |
 | `npm run packs -- --check` | Strict CI check verifying packs match `packs/catalog.json` checksums |
 | `node scripts/validate-pack.mjs packs` | Standalone JSON Schema + DAG cycle + ZIP safety + Ed25519 signature validator for `.json` and `.mentiqpack` files |
+| `node scripts/verify-release-log.mjs` | Verify append-only SHA-256 hash chain in `packs/release-log.json` against `packs/catalog.json` |
 | `node scripts/sign-pack.mjs <pack.json>` | Sign a validated study pack into an Ed25519 signed `.mentiqpack` archive |
 | `npm run smoke` | Run 41 HTTP end-to-end assertions against a running server (`BASE=http://127.0.0.1:3000`) |
 | `npx playwright test` | Run headless Chromium browser end-to-end journeys (`test/e2e/academic-os.spec.js`) |

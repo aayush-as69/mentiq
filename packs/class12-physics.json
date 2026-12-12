@@ -1,0 +1,1450 @@
+{
+  "format": 1,
+  "id": "class12-physics",
+  "version": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "reviewStatus": "official",
+  "name": "Class 12 Physics (CBSE / NCERT)",
+  "description": "Electrostatics, current electricity, magnetism & EMI, ray and wave optics, modern physics, and semiconductor devices.",
+  "audience": {
+    "level": "school",
+    "board": "CBSE",
+    "grade": 12,
+    "language": "en"
+  },
+  "author": "mentiq Curriculum Team",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "sourceType": "original",
+    "curriculum": "CBSE / NCERT Class 12 Physics",
+    "notes": "Original explanations, derivations, and numericals aligned to senior secondary Physics."
+  },
+  "subject": {
+    "slug": "class12-physics",
+    "name": "Class 12 Physics",
+    "grade": 12,
+    "curriculum": "CBSE / NCERT Class 12 Physics",
+    "description": "Electromagnetism, optics, quantum physics, and semiconductors."
+  },
+  "chapters": [
+    {
+      "slug": "p12-u1",
+      "name": "Unit 1: Electrostatics & Capacitance",
+      "description": "Coulomb's law, Gauss's theorem, electric potential, and capacitors.",
+      "examWeightage": 20,
+      "estimatedMinutes": 110
+    },
+    {
+      "slug": "p12-u2",
+      "name": "Unit 2: Current Electricity",
+      "description": "Drift velocity, Kirchhoff's rules, and Wheatstone bridge.",
+      "examWeightage": 18,
+      "estimatedMinutes": 95
+    },
+    {
+      "slug": "p12-u3",
+      "name": "Unit 3: Magnetism, EMI & AC",
+      "description": "Biot-Savart, Ampere's law, Faraday's law, Lenz's law, and LCR resonance.",
+      "examWeightage": 22,
+      "estimatedMinutes": 120
+    },
+    {
+      "slug": "p12-u4",
+      "name": "Unit 4: Ray & Wave Optics",
+      "description": "Refraction, lens maker's formula, Young's double slit, and diffraction.",
+      "examWeightage": 22,
+      "estimatedMinutes": 115
+    },
+    {
+      "slug": "p12-u5",
+      "name": "Unit 5: Modern Physics & Semiconductors",
+      "description": "Photoelectric effect, Bohr model, nuclear binding energy, and p-n junctions.",
+      "examWeightage": 18,
+      "estimatedMinutes": 100
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "p12-coulomb-gauss",
+      "chapter": "p12-u1",
+      "topic": "Electrostatics",
+      "name": "Coulomb's Law & Gauss's Theorem",
+      "d": 1,
+      "summary": "Inverse-square electrostatic force and net electric flux Phi = q_enc / epsilon_0.",
+      "ideas": [
+        "Electric flux through a closed surface depends only on enclosed charge.",
+        "Field inside a uniformly charged hollow spherical shell is zero."
+      ],
+      "formulas": [
+        "$F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{r^2}$",
+        "$\\Phi_E = \\frac{q_{\\text{enc}}}{\\varepsilon_0}$"
+      ],
+      "intuition": "Field lines originating on enclosed charge must pierce any surrounding closed boundary.",
+      "prereq": [],
+      "related": [
+        "p12-capacitance"
+      ],
+      "subs": [
+        "flux",
+        "gauss-surface"
+      ],
+      "kw": [
+        "gauss",
+        "coulomb",
+        "flux"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Apply Gauss's law to symmetric charge distributions."
+      ]
+    },
+    {
+      "slug": "p12-potential-dipole",
+      "chapter": "p12-u1",
+      "topic": "Electrostatics",
+      "name": "Electric Potential & Dipole Field",
+      "d": 2,
+      "summary": "Scalar potential V = W/q, equipotential surfaces, and dipole torque tau = p x E.",
+      "ideas": [
+        "E = -dV/dr points toward decreasing potential.",
+        "Work done moving a charge along an equipotential surface is zero."
+      ],
+      "formulas": [
+        "$V = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{r}$",
+        "$\\tau = pE\\sin\\theta$"
+      ],
+      "intuition": "Potential acts like elevation while electric field is the steepest downhill slope.",
+      "prereq": [
+        "p12-coulomb-gauss"
+      ],
+      "related": [],
+      "subs": [
+        "equipotential",
+        "dipole"
+      ],
+      "kw": [
+        "potential",
+        "dipole"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Relate electric field to potential gradient."
+      ]
+    },
+    {
+      "slug": "p12-capacitance",
+      "chapter": "p12-u1",
+      "topic": "Capacitors",
+      "name": "Parallel-Plate Capacitor & Dielectrics",
+      "d": 2,
+      "summary": "C = K epsilon_0 A / d, series/parallel combinations, and stored energy U = 1/2 CV^2.",
+      "ideas": [
+        "Parallel capacitors add capacitances; series add reciprocals.",
+        "Inserting a dielectric increases capacitance by factor K."
+      ],
+      "formulas": [
+        "$C = \\frac{K\\varepsilon_0 A}{d}$",
+        "$U = \\frac{1}{2}CV^2$"
+      ],
+      "intuition": "Dielectric polarization lowers internal net field, allowing more charge per volt.",
+      "prereq": [
+        "p12-potential-dipole"
+      ],
+      "related": [],
+      "subs": [
+        "dielectric",
+        "energy-density"
+      ],
+      "kw": [
+        "capacitor",
+        "dielectric"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Calculate equivalent capacitance and energy stored."
+      ]
+    },
+    {
+      "slug": "p12-drift-ohm",
+      "chapter": "p12-u2",
+      "topic": "Conduction",
+      "name": "Drift Velocity & Temperature Dependence",
+      "d": 1,
+      "summary": "I = n e A v_d and resistivity rising with temperature in metals due to shorter relaxation time.",
+      "ideas": [
+        "Relaxation time tau drops in metals as lattice vibrations rise.",
+        "Semiconductor resistivity decreases with temperature as carrier density n grows exponentially."
+      ],
+      "formulas": [
+        "$I = n e A v_d$"
+      ],
+      "intuition": "Thermal jitter slows electron drift in metals, whereas heating frees new carriers in semiconductors.",
+      "prereq": [],
+      "related": [
+        "p12-kirchhoff"
+      ],
+      "subs": [
+        "mobility",
+        "relaxation-time"
+      ],
+      "kw": [
+        "drift",
+        "resistivity"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Relate current density to carrier drift velocity."
+      ]
+    },
+    {
+      "slug": "p12-kirchhoff",
+      "chapter": "p12-u2",
+      "topic": "Circuits",
+      "name": "Kirchhoff's Laws & Wheatstone Bridge",
+      "d": 2,
+      "summary": "KCL (charge conservation), KVL (energy conservation), and balanced bridge R1/R2 = R3/R4.",
+      "ideas": [
+        "Junction sum of currents equals zero.",
+        "At balance, zero current flows through the galvanometer branch."
+      ],
+      "formulas": [
+        "$\\frac{R_1}{R_2} = \\frac{R_3}{R_4}$"
+      ],
+      "intuition": "Balanced bridge puts both mid-nodes at identical electric potential.",
+      "prereq": [
+        "p12-drift-ohm"
+      ],
+      "related": [],
+      "subs": [
+        "kcl",
+        "kvl",
+        "wheatstone"
+      ],
+      "kw": [
+        "kirchhoff",
+        "wheatstone"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Solve multi-loop DC circuits and balanced bridges."
+      ]
+    },
+    {
+      "slug": "p12-biot-ampere",
+      "chapter": "p12-u3",
+      "topic": "Magnetostatics",
+      "name": "Biot-Savart, Ampere's Law & Lorentz Force",
+      "d": 2,
+      "summary": "Magnetic field of wires/solenoids and force F = q(v x B) performing zero work.",
+      "ideas": [
+        "Magnetic force is perpendicular to velocity, so magnetic fields do zero work on moving charges.",
+        "Solenoid interior field B = mu_0 n I."
+      ],
+      "formulas": [
+        "$\\vec{F} = q(\\vec{v} \\times \\vec{B})$",
+        "$B_{\\text{solenoid}} = \\mu_0 n I$"
+      ],
+      "intuition": "Magnetic force curves particle paths into circles/helices without changing speed.",
+      "prereq": [
+        "p12-drift-ohm"
+      ],
+      "related": [
+        "p12-faraday-lenz"
+      ],
+      "subs": [
+        "lorentz",
+        "solenoid"
+      ],
+      "kw": [
+        "magnetic",
+        "ampere",
+        "lorentz"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute cyclotron radius and solenoid magnetic field."
+      ]
+    },
+    {
+      "slug": "p12-faraday-lenz",
+      "chapter": "p12-u3",
+      "topic": "Electromagnetic Induction",
+      "name": "Faraday's Law, Lenz's Law & Inductance",
+      "d": 2,
+      "summary": "Induced EMF e = -dPhi_B/dt opposing the flux change that produces it.",
+      "ideas": [
+        "Lenz's law enforces conservation of energy.",
+        "Self-inductor stores magnetic energy 1/2 L I^2."
+      ],
+      "formulas": [
+        "$\\mathcal{E} = -\\frac{d\\Phi_B}{dt}$",
+        "$U_L = \\frac{1}{2}LI^2$"
+      ],
+      "intuition": "Induced currents push back against changing magnetic flux just like inertia resists acceleration.",
+      "prereq": [
+        "p12-biot-ampere"
+      ],
+      "related": [
+        "p12-ac-lcr"
+      ],
+      "subs": [
+        "flux",
+        "inductance"
+      ],
+      "kw": [
+        "faraday",
+        "lenz",
+        "emi"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Determine magnitude and polarity of induced EMF."
+      ]
+    },
+    {
+      "slug": "p12-ac-lcr",
+      "chapter": "p12-u3",
+      "topic": "Alternating Current",
+      "name": "Series LCR Resonance & Power Factor",
+      "d": 3,
+      "summary": "Impedance Z = sqrt(R^2 + (X_L - X_C)^2), resonance when X_L = X_C, and cos phi = R/Z.",
+      "ideas": [
+        "At resonance, impedance is minimum (Z = R) and current peaks.",
+        "Pure inductors and capacitors consume zero average power."
+      ],
+      "formulas": [
+        "$f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$",
+        "$\\cos\\phi = \\frac{R}{Z}$"
+      ],
+      "intuition": "Inductive and capacitive phase shifts cancel cleanly at the resonant frequency.",
+      "prereq": [
+        "p12-faraday-lenz"
+      ],
+      "related": [],
+      "subs": [
+        "impedance",
+        "resonance"
+      ],
+      "kw": [
+        "ac",
+        "lcr",
+        "resonance"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute resonant frequency, impedance, and average AC power."
+      ]
+    },
+    {
+      "slug": "p12-ray-optics",
+      "chapter": "p12-u4",
+      "topic": "Ray Optics",
+      "name": "TIR, Prism & Lens Maker's Formula",
+      "d": 2,
+      "summary": "Critical angle sin i_c = 1/n, lens maker's equation, and optical magnification.",
+      "ideas": [
+        "Total internal reflection requires light traveling from denser to rarer medium with i > i_c.",
+        "Lens power P = 1/f(m) in dioptres."
+      ],
+      "formulas": [
+        "$\\frac{1}{f} = (n - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$",
+        "$\\sin i_c = \\frac{n_2}{n_1}$"
+      ],
+      "intuition": "Steeper refractive bends trap light completely inside optical fibers.",
+      "prereq": [],
+      "related": [
+        "p12-ydse-wave"
+      ],
+      "subs": [
+        "tir",
+        "lens"
+      ],
+      "kw": [
+        "optics",
+        "lens",
+        "tir"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Apply Snell's law, TIR, and Lens Maker's formula."
+      ]
+    },
+    {
+      "slug": "p12-ydse-wave",
+      "chapter": "p12-u4",
+      "topic": "Wave Optics",
+      "name": "Young's Double Slit & Single-Slit Diffraction",
+      "d": 3,
+      "summary": "Coherent interference fringe width beta = lambda D / d and diffraction minima a sin theta = n lambda.",
+      "ideas": [
+        "YDSE fringes have equal width whereas diffraction central maximum is twice as wide.",
+        "Coherent sources maintain constant phase difference."
+      ],
+      "formulas": [
+        "$\\beta = \\frac{\\lambda D}{d}$"
+      ],
+      "intuition": "Path differences equal to integer wavelengths interfere constructively.",
+      "prereq": [
+        "p12-ray-optics"
+      ],
+      "related": [],
+      "subs": [
+        "interference",
+        "diffraction"
+      ],
+      "kw": [
+        "ydse",
+        "interference",
+        "diffraction"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Compute fringe width and central diffraction width."
+      ]
+    },
+    {
+      "slug": "p12-photoelectric",
+      "chapter": "p12-u5",
+      "topic": "Quantum Matter & Light",
+      "name": "Photoelectric Effect & de Broglie Wavelength",
+      "d": 2,
+      "summary": "Einstein's photon equation K_max = h nu - phi_0 and matter wavelength lambda = h / p.",
+      "ideas": [
+        "Stopping potential depends on light frequency above threshold, not intensity.",
+        "Intensity governs photocurrent saturation."
+      ],
+      "formulas": [
+        "$K_{\\max} = h\\nu - \\phi_0$",
+        "$\\lambda = \\frac{h}{\\sqrt{2mK}}$"
+      ],
+      "intuition": "One photon transfers its discrete energy packet to one electron instantly.",
+      "prereq": [
+        "p12-ydse-wave"
+      ],
+      "related": [
+        "p12-bohr-nuclei"
+      ],
+      "subs": [
+        "work-function",
+        "de-broglie"
+      ],
+      "kw": [
+        "photoelectric",
+        "photon",
+        "de-broglie"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Solve stopping potential and de Broglie wavelength problems."
+      ]
+    },
+    {
+      "slug": "p12-bohr-nuclei",
+      "chapter": "p12-u5",
+      "topic": "Atomic & Nuclear Physics",
+      "name": "Bohr Hydrogen Spectrum & Nuclear Binding Energy",
+      "d": 2,
+      "summary": "Quantized angular momentum L = nh/(2pi), energy levels -13.6/n^2 eV, and mass defect.",
+      "ideas": [
+        "Energy released in fission/fusion equals Delta m * c^2.",
+        "Binding energy per nucleon peaks near Fe-56."
+      ],
+      "formulas": [
+        "$E_n = -\\frac{13.6}{n^2}\\text{ eV}$"
+      ],
+      "intuition": "Higher binding energy per nucleon means a tighter, more stable nucleus.",
+      "prereq": [
+        "p12-photoelectric"
+      ],
+      "related": [],
+      "subs": [
+        "bohr",
+        "binding-energy"
+      ],
+      "kw": [
+        "bohr",
+        "nucleus",
+        "binding-energy"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute hydrogen spectral transitions and mass-energy equivalents."
+      ]
+    },
+    {
+      "slug": "p12-semiconductors",
+      "chapter": "p12-u5",
+      "topic": "Electronics",
+      "name": "Intrinsic/Extrinsic Semiconductors & p-n Junction",
+      "d": 2,
+      "summary": "n-type (pentavalent) vs p-type (trivalent) doping, depletion barrier, and rectifiers.",
+      "ideas": [
+        "Forward bias narrows the depletion layer; reverse bias widens it.",
+        "Full-wave rectifier frequency equals 2 * input AC frequency."
+      ],
+      "formulas": [
+        "$n_e n_h = n_i^2$"
+      ],
+      "intuition": "Thermal/dopant carriers diffuse until the built-in barrier field halts net flow.",
+      "prereq": [
+        "p12-drift-ohm"
+      ],
+      "related": [],
+      "subs": [
+        "pn-junction",
+        "rectifier"
+      ],
+      "kw": [
+        "semiconductor",
+        "diode",
+        "rectifier"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Explain p-n junction biasing and rectification."
+      ]
+    },
+    {
+      "slug": "p12-em-waves",
+      "chapter": "p12-u3",
+      "topic": "Electromagnetic Waves",
+      "name": "Displacement Current & EM Spectrum",
+      "d": 2,
+      "summary": "Maxwell's displacement current I_d = epsilon_0 dPhi_E/dt and c = 1/sqrt(mu_0 epsilon_0).",
+      "ideas": [
+        "Changing electric flux generates magnetic field between capacitor plates.",
+        "E and B oscillate mutually perpendicular to propagation."
+      ],
+      "formulas": [
+        "$c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = \\frac{E_0}{B_0}$"
+      ],
+      "intuition": "Mutual induction between changing E and B sustains waves across vacuum.",
+      "prereq": [
+        "p12-faraday-lenz"
+      ],
+      "related": [],
+      "subs": [
+        "maxwell",
+        "displacement-current"
+      ],
+      "kw": [
+        "em-waves",
+        "maxwell"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Relate electric and magnetic field amplitudes in EM waves."
+      ]
+    },
+    {
+      "slug": "p12-transformers",
+      "chapter": "p12-u3",
+      "topic": "AC Devices",
+      "name": "Transformers & Eddy Current Losses",
+      "d": 1,
+      "summary": "Mutual induction turns ratio V_s/V_p = N_s/N_p and laminated cores minimizing eddy currents.",
+      "ideas": [
+        "Ideal transformer conserves power: V_p I_p = V_s I_s.",
+        "Stepping up voltage drops line current, slashing I^2 R transmission loss."
+      ],
+      "formulas": [
+        "$\\frac{V_s}{V_p} = \\frac{N_s}{N_p}$"
+      ],
+      "intuition": "High-voltage grids ship equal power at tiny current to keep transmission wires cool.",
+      "prereq": [
+        "p12-faraday-lenz"
+      ],
+      "related": [],
+      "subs": [
+        "transformer",
+        "eddy-current"
+      ],
+      "kw": [
+        "transformer",
+        "ac"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Compute secondary voltage/current and explain core lamination."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "concept": "p12-coulomb-gauss",
+      "title": "Coulomb's Law & Gauss's Theorem — Revision Notes",
+      "markdown": "## Coulomb's Law & Gauss's Theorem\n\nInverse-square electrostatic force and net electric flux Phi = q_enc / epsilon_0.\n\n### Key Takeaways\n- Electric flux through a closed surface depends only on enclosed charge.\n- Field inside a uniformly charged hollow spherical shell is zero.\n\n### Formulae\n- $F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{r^2}$\n- $\\Phi_E = \\frac{q_{\\text{enc}}}{\\varepsilon_0}$"
+    },
+    {
+      "concept": "p12-potential-dipole",
+      "title": "Electric Potential & Dipole Field — Revision Notes",
+      "markdown": "## Electric Potential & Dipole Field\n\nScalar potential V = W/q, equipotential surfaces, and dipole torque tau = p x E.\n\n### Key Takeaways\n- E = -dV/dr points toward decreasing potential.\n- Work done moving a charge along an equipotential surface is zero.\n\n### Formulae\n- $V = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{r}$\n- $\\tau = pE\\sin\\theta$"
+    },
+    {
+      "concept": "p12-capacitance",
+      "title": "Parallel-Plate Capacitor & Dielectrics — Revision Notes",
+      "markdown": "## Parallel-Plate Capacitor & Dielectrics\n\nC = K epsilon_0 A / d, series/parallel combinations, and stored energy U = 1/2 CV^2.\n\n### Key Takeaways\n- Parallel capacitors add capacitances; series add reciprocals.\n- Inserting a dielectric increases capacitance by factor K.\n\n### Formulae\n- $C = \\frac{K\\varepsilon_0 A}{d}$\n- $U = \\frac{1}{2}CV^2$"
+    },
+    {
+      "concept": "p12-drift-ohm",
+      "title": "Drift Velocity & Temperature Dependence — Revision Notes",
+      "markdown": "## Drift Velocity & Temperature Dependence\n\nI = n e A v_d and resistivity rising with temperature in metals due to shorter relaxation time.\n\n### Key Takeaways\n- Relaxation time tau drops in metals as lattice vibrations rise.\n- Semiconductor resistivity decreases with temperature as carrier density n grows exponentially.\n\n### Formulae\n- $I = n e A v_d$"
+    },
+    {
+      "concept": "p12-kirchhoff",
+      "title": "Kirchhoff's Laws & Wheatstone Bridge — Revision Notes",
+      "markdown": "## Kirchhoff's Laws & Wheatstone Bridge\n\nKCL (charge conservation), KVL (energy conservation), and balanced bridge R1/R2 = R3/R4.\n\n### Key Takeaways\n- Junction sum of currents equals zero.\n- At balance, zero current flows through the galvanometer branch.\n\n### Formulae\n- $\\frac{R_1}{R_2} = \\frac{R_3}{R_4}$"
+    },
+    {
+      "concept": "p12-biot-ampere",
+      "title": "Biot-Savart, Ampere's Law & Lorentz Force — Revision Notes",
+      "markdown": "## Biot-Savart, Ampere's Law & Lorentz Force\n\nMagnetic field of wires/solenoids and force F = q(v x B) performing zero work.\n\n### Key Takeaways\n- Magnetic force is perpendicular to velocity, so magnetic fields do zero work on moving charges.\n- Solenoid interior field B = mu_0 n I.\n\n### Formulae\n- $\\vec{F} = q(\\vec{v} \\times \\vec{B})$\n- $B_{\\text{solenoid}} = \\mu_0 n I$"
+    },
+    {
+      "concept": "p12-faraday-lenz",
+      "title": "Faraday's Law, Lenz's Law & Inductance — Revision Notes",
+      "markdown": "## Faraday's Law, Lenz's Law & Inductance\n\nInduced EMF e = -dPhi_B/dt opposing the flux change that produces it.\n\n### Key Takeaways\n- Lenz's law enforces conservation of energy.\n- Self-inductor stores magnetic energy 1/2 L I^2.\n\n### Formulae\n- $\\mathcal{E} = -\\frac{d\\Phi_B}{dt}$\n- $U_L = \\frac{1}{2}LI^2$"
+    },
+    {
+      "concept": "p12-ac-lcr",
+      "title": "Series LCR Resonance & Power Factor — Revision Notes",
+      "markdown": "## Series LCR Resonance & Power Factor\n\nImpedance Z = sqrt(R^2 + (X_L - X_C)^2), resonance when X_L = X_C, and cos phi = R/Z.\n\n### Key Takeaways\n- At resonance, impedance is minimum (Z = R) and current peaks.\n- Pure inductors and capacitors consume zero average power.\n\n### Formulae\n- $f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$\n- $\\cos\\phi = \\frac{R}{Z}$"
+    },
+    {
+      "concept": "p12-ray-optics",
+      "title": "TIR, Prism & Lens Maker's Formula — Revision Notes",
+      "markdown": "## TIR, Prism & Lens Maker's Formula\n\nCritical angle sin i_c = 1/n, lens maker's equation, and optical magnification.\n\n### Key Takeaways\n- Total internal reflection requires light traveling from denser to rarer medium with i > i_c.\n- Lens power P = 1/f(m) in dioptres.\n\n### Formulae\n- $\\frac{1}{f} = (n - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$\n- $\\sin i_c = \\frac{n_2}{n_1}$"
+    },
+    {
+      "concept": "p12-ydse-wave",
+      "title": "Young's Double Slit & Single-Slit Diffraction — Revision Notes",
+      "markdown": "## Young's Double Slit & Single-Slit Diffraction\n\nCoherent interference fringe width beta = lambda D / d and diffraction minima a sin theta = n lambda.\n\n### Key Takeaways\n- YDSE fringes have equal width whereas diffraction central maximum is twice as wide.\n- Coherent sources maintain constant phase difference.\n\n### Formulae\n- $\\beta = \\frac{\\lambda D}{d}$"
+    },
+    {
+      "concept": "p12-photoelectric",
+      "title": "Photoelectric Effect & de Broglie Wavelength — Revision Notes",
+      "markdown": "## Photoelectric Effect & de Broglie Wavelength\n\nEinstein's photon equation K_max = h nu - phi_0 and matter wavelength lambda = h / p.\n\n### Key Takeaways\n- Stopping potential depends on light frequency above threshold, not intensity.\n- Intensity governs photocurrent saturation.\n\n### Formulae\n- $K_{\\max} = h\\nu - \\phi_0$\n- $\\lambda = \\frac{h}{\\sqrt{2mK}}$"
+    },
+    {
+      "concept": "p12-bohr-nuclei",
+      "title": "Bohr Hydrogen Spectrum & Nuclear Binding Energy — Revision Notes",
+      "markdown": "## Bohr Hydrogen Spectrum & Nuclear Binding Energy\n\nQuantized angular momentum L = nh/(2pi), energy levels -13.6/n^2 eV, and mass defect.\n\n### Key Takeaways\n- Energy released in fission/fusion equals Delta m * c^2.\n- Binding energy per nucleon peaks near Fe-56.\n\n### Formulae\n- $E_n = -\\frac{13.6}{n^2}\\text{ eV}$"
+    },
+    {
+      "concept": "p12-semiconductors",
+      "title": "Intrinsic/Extrinsic Semiconductors & p-n Junction — Revision Notes",
+      "markdown": "## Intrinsic/Extrinsic Semiconductors & p-n Junction\n\nn-type (pentavalent) vs p-type (trivalent) doping, depletion barrier, and rectifiers.\n\n### Key Takeaways\n- Forward bias narrows the depletion layer; reverse bias widens it.\n- Full-wave rectifier frequency equals 2 * input AC frequency.\n\n### Formulae\n- $n_e n_h = n_i^2$"
+    },
+    {
+      "concept": "p12-em-waves",
+      "title": "Displacement Current & EM Spectrum — Revision Notes",
+      "markdown": "## Displacement Current & EM Spectrum\n\nMaxwell's displacement current I_d = epsilon_0 dPhi_E/dt and c = 1/sqrt(mu_0 epsilon_0).\n\n### Key Takeaways\n- Changing electric flux generates magnetic field between capacitor plates.\n- E and B oscillate mutually perpendicular to propagation.\n\n### Formulae\n- $c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = \\frac{E_0}{B_0}$"
+    },
+    {
+      "concept": "p12-transformers",
+      "title": "Transformers & Eddy Current Losses — Revision Notes",
+      "markdown": "## Transformers & Eddy Current Losses\n\nMutual induction turns ratio V_s/V_p = N_s/N_p and laminated cores minimizing eddy currents.\n\n### Key Takeaways\n- Ideal transformer conserves power: V_p I_p = V_s I_s.\n- Stepping up voltage drops line current, slashing I^2 R transmission loss.\n\n### Formulae\n- $\\frac{V_s}{V_p} = \\frac{N_s}{N_p}$"
+    }
+  ],
+  "links": [
+    {
+      "concept": "p12-coulomb-gauss",
+      "title": "NCERT Class 12 Physics Textbooks",
+      "url": "https://ncert.nic.in/textbook.php"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "p12-coulomb-gauss",
+      "cardType": "formula",
+      "front": "Key law & intuition for Coulomb's Law & Gauss's Theorem:",
+      "back": "Inverse-square electrostatic force and net electric flux Phi = q_enc / epsilon_0. — Field lines originating on enclosed charge must pierce any surrounding closed boundary."
+    },
+    {
+      "concept": "p12-potential-dipole",
+      "cardType": "formula",
+      "front": "Key law & intuition for Electric Potential & Dipole Field:",
+      "back": "Scalar potential V = W/q, equipotential surfaces, and dipole torque tau = p x E. — Potential acts like elevation while electric field is the steepest downhill slope."
+    },
+    {
+      "concept": "p12-capacitance",
+      "cardType": "formula",
+      "front": "Key law & intuition for Parallel-Plate Capacitor & Dielectrics:",
+      "back": "C = K epsilon_0 A / d, series/parallel combinations, and stored energy U = 1/2 CV^2. — Dielectric polarization lowers internal net field, allowing more charge per volt."
+    },
+    {
+      "concept": "p12-drift-ohm",
+      "cardType": "formula",
+      "front": "Key law & intuition for Drift Velocity & Temperature Dependence:",
+      "back": "I = n e A v_d and resistivity rising with temperature in metals due to shorter relaxation time. — Thermal jitter slows electron drift in metals, whereas heating frees new carriers in semiconductors."
+    },
+    {
+      "concept": "p12-kirchhoff",
+      "cardType": "formula",
+      "front": "Key law & intuition for Kirchhoff's Laws & Wheatstone Bridge:",
+      "back": "KCL (charge conservation), KVL (energy conservation), and balanced bridge R1/R2 = R3/R4. — Balanced bridge puts both mid-nodes at identical electric potential."
+    },
+    {
+      "concept": "p12-biot-ampere",
+      "cardType": "formula",
+      "front": "Key law & intuition for Biot-Savart, Ampere's Law & Lorentz Force:",
+      "back": "Magnetic field of wires/solenoids and force F = q(v x B) performing zero work. — Magnetic force curves particle paths into circles/helices without changing speed."
+    },
+    {
+      "concept": "p12-faraday-lenz",
+      "cardType": "formula",
+      "front": "Key law & intuition for Faraday's Law, Lenz's Law & Inductance:",
+      "back": "Induced EMF e = -dPhi_B/dt opposing the flux change that produces it. — Induced currents push back against changing magnetic flux just like inertia resists acceleration."
+    },
+    {
+      "concept": "p12-ac-lcr",
+      "cardType": "formula",
+      "front": "Key law & intuition for Series LCR Resonance & Power Factor:",
+      "back": "Impedance Z = sqrt(R^2 + (X_L - X_C)^2), resonance when X_L = X_C, and cos phi = R/Z. — Inductive and capacitive phase shifts cancel cleanly at the resonant frequency."
+    },
+    {
+      "concept": "p12-ray-optics",
+      "cardType": "formula",
+      "front": "Key law & intuition for TIR, Prism & Lens Maker's Formula:",
+      "back": "Critical angle sin i_c = 1/n, lens maker's equation, and optical magnification. — Steeper refractive bends trap light completely inside optical fibers."
+    },
+    {
+      "concept": "p12-ydse-wave",
+      "cardType": "formula",
+      "front": "Key law & intuition for Young's Double Slit & Single-Slit Diffraction:",
+      "back": "Coherent interference fringe width beta = lambda D / d and diffraction minima a sin theta = n lambda. — Path differences equal to integer wavelengths interfere constructively."
+    }
+  ],
+  "misconceptions": [],
+  "questions": [
+    {
+      "code": "P12-Q01",
+      "concept": "p12-coulomb-gauss",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Apply Gauss's law",
+      "prompt": "A point charge q sits at the centre of a spherical Gaussian surface. If the sphere radius doubles, the total electric flux:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Doubles"
+        },
+        {
+          "id": "B",
+          "text": "Halves"
+        },
+        {
+          "id": "C",
+          "text": "Remains unchanged"
+        },
+        {
+          "id": "D",
+          "text": "Quadruples"
+        }
+      ],
+      "answer": "C",
+      "explanation": "By Gauss's law, net flux = q_enc / epsilon_0, independent of Gaussian surface radius.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q02",
+      "concept": "p12-capacitance",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Combine capacitors",
+      "prompt": "Two 6 uF capacitors are connected in series across 12 V. What is the equivalent capacitance in uF?",
+      "answer": "3",
+      "tol": 0.01,
+      "unit": "uF",
+      "explanation": "Series equivalent: (6 * 6) / (6 + 6) = 3 uF.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q03",
+      "concept": "p12-capacitance",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute stored electrostatic energy",
+      "prompt": "A 4 uF capacitor is charged to 10 V. What is its stored energy in microjoules (uJ)?",
+      "answer": "200",
+      "tol": 0.1,
+      "unit": "uJ",
+      "explanation": "U = 0.5 * C * V^2 = 0.5 * 4 * 100 = 200 uJ.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q04",
+      "concept": "p12-potential-dipole",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Relate E-field and potential",
+      "prompt": "Work done in carrying a 2 C test charge between two points on an equipotential surface of 50 V is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "100 J"
+        },
+        {
+          "id": "B",
+          "text": "25 J"
+        },
+        {
+          "id": "C",
+          "text": "0 J"
+        },
+        {
+          "id": "D",
+          "text": "50 J"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Delta V = 0 along an equipotential surface, so W = q * Delta V = 0 J.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q05",
+      "concept": "p12-drift-ohm",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Compare metal vs semiconductor temperature behavior",
+      "prompt": "As temperature increases, the resistivity of pure silicon:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increases linearly"
+        },
+        {
+          "id": "B",
+          "text": "Decreases because free carrier concentration rises rapidly"
+        },
+        {
+          "id": "C",
+          "text": "Remains strictly constant"
+        },
+        {
+          "id": "D",
+          "text": "Becomes zero"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Heating breaks covalent bonds in semiconductors, raising n exponentially and lowering resistivity.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q06",
+      "concept": "p12-kirchhoff",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Balance Wheatstone bridge",
+      "prompt": "In a balanced Wheatstone bridge, R1 = 4 ohm, R2 = 8 ohm, R3 = 6 ohm. Find unknown R4 in ohms.",
+      "answer": "12",
+      "tol": 0.01,
+      "unit": "ohm",
+      "explanation": "Balance condition: R1/R2 = R3/R4 -> 4/8 = 6/R4 -> R4 = 12 ohms.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q07",
+      "concept": "p12-biot-ampere",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Determine Lorentz magnetic work",
+      "prompt": "A proton enters a uniform magnetic field perpendicular to its velocity. The magnetic force:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increases kinetic energy"
+        },
+        {
+          "id": "B",
+          "text": "Decreases speed"
+        },
+        {
+          "id": "C",
+          "text": "Performs zero work and changes direction only"
+        },
+        {
+          "id": "D",
+          "text": "Accelerates charge parallel to B"
+        }
+      ],
+      "answer": "C",
+      "explanation": "F = q(v x B) is always perpendicular to velocity v, so F . v = 0.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q08",
+      "concept": "p12-faraday-lenz",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Connect Lenz's law to conservation",
+      "prompt": "Lenz's law is a direct consequence of the law of conservation of:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Angular momentum"
+        },
+        {
+          "id": "B",
+          "text": "Linear momentum"
+        },
+        {
+          "id": "C",
+          "text": "Energy"
+        },
+        {
+          "id": "D",
+          "text": "Electric charge"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Opposing the flux change requires mechanical work, which converts to electrical energy.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q09",
+      "concept": "p12-ac-lcr",
+      "d": 3,
+      "type": "numerical",
+      "obj": "Compute LCR impedance",
+      "prompt": "A series AC circuit has R = 30 ohm, X_L = 70 ohm, X_C = 30 ohm. Find total impedance Z in ohms.",
+      "answer": "50",
+      "tol": 0.1,
+      "unit": "ohm",
+      "explanation": "Z = sqrt(30^2 + (70 - 30)^2) = sqrt(900 + 1600) = 50 ohms.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "P12-Q10",
+      "concept": "p12-ac-lcr",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify LCR resonance condition",
+      "prompt": "At resonance in a series LCR circuit, the power factor cos(phi) equals:",
+      "options": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "0.5"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "-1"
+        }
+      ],
+      "answer": "C",
+      "explanation": "At resonance X_L = X_C, so Z = R and cos(phi) = R/Z = 1.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q11",
+      "concept": "p12-ray-optics",
+      "d": 2,
+      "type": "mcq",
+      "obj": "State TIR prerequisites",
+      "prompt": "Total internal reflection occurs only when light travels from:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Rarer to denser medium at i < i_c"
+        },
+        {
+          "id": "B",
+          "text": "Denser to rarer medium at angle of incidence > critical angle"
+        },
+        {
+          "id": "C",
+          "text": "Vacuum into glass"
+        },
+        {
+          "id": "D",
+          "text": "Rarer to denser at 90 degrees"
+        }
+      ],
+      "answer": "B",
+      "explanation": "TIR requires n1 > n2 and angle of incidence exceeding sin^-1(n2/n1).",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q12",
+      "concept": "p12-ray-optics",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Calculate lens power",
+      "prompt": "A convex lens has focal length +25 cm in air. What is its power in dioptres?",
+      "answer": "4",
+      "tol": 0.01,
+      "unit": "D",
+      "explanation": "P = 1 / f(m) = 1 / 0.25 = +4 D.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q13",
+      "concept": "p12-ydse-wave",
+      "d": 3,
+      "type": "numerical",
+      "obj": "Calculate YDSE fringe width",
+      "prompt": "In Young's double-slit experiment, lambda = 600 nm, D = 1 m, and d = 1 mm. Find fringe width in mm.",
+      "answer": "0.6",
+      "tol": 0.01,
+      "unit": "mm",
+      "explanation": "beta = lambda*D/d = (6e-7 * 1) / 1e-3 = 6e-4 m = 0.6 mm.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "P12-Q14",
+      "concept": "p12-ydse-wave",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Compare YDSE and single-slit diffraction",
+      "prompt": "If YDSE fringe width is beta, how wide is the central bright fringe vs secondary maxima in single-slit diffraction?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Same width as secondary maxima"
+        },
+        {
+          "id": "B",
+          "text": "Twice as wide as each secondary maximum"
+        },
+        {
+          "id": "C",
+          "text": "Half as wide"
+        },
+        {
+          "id": "D",
+          "text": "Independent of wavelength"
+        }
+      ],
+      "answer": "B",
+      "explanation": "First minima on either side sit at +/- lambda D / a, making central maximum width 2 lambda D / a.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "P12-Q15",
+      "concept": "p12-photoelectric",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify stopping potential factor",
+      "prompt": "For light above threshold frequency, increasing incident light intensity doubles:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Maximum kinetic energy of photoelectrons"
+        },
+        {
+          "id": "B",
+          "text": "Work function of metal"
+        },
+        {
+          "id": "C",
+          "text": "Saturation photoelectric current"
+        },
+        {
+          "id": "D",
+          "text": "Threshold frequency"
+        }
+      ],
+      "answer": "C",
+      "explanation": "More photons per second eject proportionally more electrons (higher saturation current), while K_max depends only on frequency.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q16",
+      "concept": "p12-photoelectric",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Apply Einstein's photoelectric equation",
+      "prompt": "Photons of energy 4.5 eV strike a metal with work function 2.1 eV. What is the stopping potential in Volts?",
+      "answer": "2.4",
+      "tol": 0.05,
+      "unit": "V",
+      "explanation": "K_max = 4.5 - 2.1 = 2.4 eV, so stopping potential V0 = 2.4 V.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q17",
+      "concept": "p12-bohr-nuclei",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute Bohr ground/excited state energy",
+      "prompt": "In Bohr's hydrogen atom, what is the magnitude of electron energy in the n = 2 state (in eV)?",
+      "answer": "3.4",
+      "tol": 0.05,
+      "unit": "eV",
+      "explanation": "E_2 = -13.6 / 2^2 = -3.4 eV (magnitude 3.4 eV).",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q18",
+      "concept": "p12-semiconductors",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify n-type dopant",
+      "prompt": "Doping pure silicon with pentavalent phosphorus produces:",
+      "options": [
+        {
+          "id": "A",
+          "text": "p-type semiconductor with holes as majority carriers"
+        },
+        {
+          "id": "B",
+          "text": "n-type semiconductor with electrons as majority carriers"
+        },
+        {
+          "id": "C",
+          "text": "An insulator"
+        },
+        {
+          "id": "D",
+          "text": "A superconductor"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Pentavalent donors contribute an extra conduction electron per dopant atom.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q19",
+      "concept": "p12-semiconductors",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Determine rectifier ripple frequency",
+      "prompt": "A 50 Hz AC mains signal feeds a full-wave bridge rectifier. What is the fundamental ripple frequency (Hz)?",
+      "answer": "100",
+      "tol": 0.1,
+      "unit": "Hz",
+      "explanation": "Full-wave rectification flips both half-cycles, doubling fundamental ripple frequency to 100 Hz.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q20",
+      "concept": "p12-em-waves",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Verify EM wave field relation",
+      "prompt": "In an electromagnetic wave traveling in vacuum, E0 and B0 satisfy:",
+      "options": [
+        {
+          "id": "A",
+          "text": "E0 = B0 / c"
+        },
+        {
+          "id": "B",
+          "text": "E0 = c * B0"
+        },
+        {
+          "id": "C",
+          "text": "E0 * B0 = c"
+        },
+        {
+          "id": "D",
+          "text": "E0 = c^2 * B0"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Amplitude ratio in vacuum is E0 / B0 = c.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q21",
+      "concept": "p12-transformers",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Apply ideal transformer turns ratio",
+      "prompt": "An ideal step-down transformer has 1000 primary turns, 100 secondary turns, and 220 V AC input. Find secondary voltage (V).",
+      "answer": "22",
+      "tol": 0.1,
+      "unit": "V",
+      "explanation": "V_s = V_p * (N_s / N_p) = 220 * (100 / 1000) = 22 V.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q22",
+      "concept": "p12-transformers",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Explain transformer core lamination",
+      "prompt": "Why are transformer cores laminated into thin insulated sheets?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To increase magnetic flux leakage"
+        },
+        {
+          "id": "B",
+          "text": "To minimize eddy current heating losses"
+        },
+        {
+          "id": "C",
+          "text": "To raise primary resistance"
+        },
+        {
+          "id": "D",
+          "text": "To convert AC to DC"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Insulated laminations break wide conducting paths, reducing eddy current I^2 R losses.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q23",
+      "concept": "p12-bohr-nuclei",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify maximum nuclear stability region",
+      "prompt": "Binding energy per nucleon peaks near mass number A = 56 (Iron), explaining why:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Heavy nuclei release energy via fission and light nuclei via fusion"
+        },
+        {
+          "id": "B",
+          "text": "Only heavy nuclei can fuse exothermically"
+        },
+        {
+          "id": "C",
+          "text": "Iron undergoes spontaneous alpha decay"
+        },
+        {
+          "id": "D",
+          "text": "Nuclear force is infinite range"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Moving toward medium-mass Fe-56 increases total binding energy in both fission and fusion.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q24",
+      "concept": "p12-coulomb-gauss",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Locate zero field inside spherical shell",
+      "prompt": "Inside a uniformly charged hollow spherical conducting shell, the electric field is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Proportional to 1/r^2"
+        },
+        {
+          "id": "B",
+          "text": "Constant nonzero"
+        },
+        {
+          "id": "C",
+          "text": "Zero everywhere inside"
+        },
+        {
+          "id": "D",
+          "text": "Infinite at the centre"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A spherical Gaussian surface inside encloses q_enc = 0, so E = 0.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "P12-Q25",
+      "concept": "p12-drift-ohm",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Compare drift speed magnitude",
+      "prompt": "Why does a light bulb turn on almost instantly when a switch closes even though drift speed is ~1 mm/s?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Electrons travel at speed of light"
+        },
+        {
+          "id": "B",
+          "text": "The electric field impulse propagates along the circuit at near light speed"
+        },
+        {
+          "id": "C",
+          "text": "Protons carry the charge"
+        },
+        {
+          "id": "D",
+          "text": "Battery voltage drops to zero"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The electric field signal establishes across the entire wire almost at c, nudging local free electrons everywhere immediately.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    }
+  ],
+  "exam": {
+    "title": "Class 12 Physics Mock Examination",
+    "durationMinutes": 45,
+    "questionCount": 12,
+    "distribution": {
+      "1": 0.25,
+      "2": 0.5,
+      "3": 0.25,
+      "4": 0
+    },
+    "negativeMarking": 0,
+    "partialMarking": false
+  }
+}

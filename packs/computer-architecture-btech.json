@@ -1,0 +1,1459 @@
+{
+  "format": 1,
+  "id": "computer-architecture-btech",
+  "version": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "reviewStatus": "official",
+  "name": "Computer Organisation & Architecture",
+  "description": "Data representation, ALU arithmetic, instruction cycles, control unit design, pipelining & hazards, and cache memory hierarchy.",
+  "audience": {
+    "level": "university",
+    "programme": "B.Tech",
+    "branch": "CSE / IT / ECE",
+    "semester": "Semester 3-4",
+    "language": "en"
+  },
+  "author": "mentiq Curriculum Team",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "sourceType": "original",
+    "curriculum": "Generic B.Tech Computer Organisation & Architecture",
+    "notes": "Original architecture notes, pipeline examples, and practice questions."
+  },
+  "subject": {
+    "slug": "computer-architecture",
+    "name": "Computer Organisation & Architecture",
+    "curriculum": "B.Tech CSE COA",
+    "description": "CPU datapath, ALU arithmetic, control units, pipelining, and memory hierarchy."
+  },
+  "chapters": [
+    {
+      "slug": "coa-u1",
+      "name": "Unit 1: Data Representation & Arithmetic",
+      "description": "Two's complement, IEEE-754 floating point, and Booth's multiplication.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "coa-u2",
+      "name": "Unit 2: ISA & Addressing Modes",
+      "description": "Instruction formats, RISC vs CISC, and effective address calculation.",
+      "examWeightage": 18,
+      "estimatedMinutes": 90
+    },
+    {
+      "slug": "coa-u3",
+      "name": "Unit 3: Control Unit & Microprogramming",
+      "description": "Hardwired vs microprogrammed control, fetch-decode-execute cycle.",
+      "examWeightage": 20,
+      "estimatedMinutes": 95
+    },
+    {
+      "slug": "coa-u4",
+      "name": "Unit 4: Pipelining & ILP",
+      "description": "5-stage RISC pipeline, structural/data/control hazards, forwarding.",
+      "examWeightage": 22,
+      "estimatedMinutes": 110
+    },
+    {
+      "slug": "coa-u5",
+      "name": "Unit 5: Memory Hierarchy & I/O",
+      "description": "Direct/associative/set-associative cache mapping, AMAT, and DMA.",
+      "examWeightage": 20,
+      "estimatedMinutes": 105
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "coa-twos-complement",
+      "chapter": "coa-u1",
+      "topic": "Signed Arithmetic",
+      "name": "Two's Complement & Overflow",
+      "d": 1,
+      "summary": "Representing signed n-bit integers in [-2^(n-1), 2^(n-1)-1] with unified addition/subtraction.",
+      "ideas": [
+        "Negate by inverting bits and adding 1.",
+        "Signed overflow occurs when carry-in != carry-out of the MSB."
+      ],
+      "formulas": [
+        "$\\text{Range} = [-2^{n-1},\\; 2^{n-1}-1]$"
+      ],
+      "intuition": "Modular arithmetic wraps negative numbers seamlessly so one adder handles both signs.",
+      "prereq": [],
+      "related": [
+        "coa-ieee754"
+      ],
+      "subs": [
+        "signed-overflow",
+        "alu"
+      ],
+      "kw": [
+        "twos-complement",
+        "overflow"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Convert signed numbers and detect two's complement overflow."
+      ]
+    },
+    {
+      "slug": "coa-ieee754",
+      "chapter": "coa-u1",
+      "topic": "Floating Point",
+      "name": "IEEE-754 Single Precision",
+      "d": 2,
+      "summary": "1 sign bit, 8-bit biased-127 exponent, and 23-bit fraction with implicit leading 1.",
+      "ideas": [
+        "Normalized value = (-1)^s * 1.M * 2^(E - 127).",
+        "All-ones exponent encodes +/-Infinity or NaN."
+      ],
+      "formulas": [
+        "$V = (-1)^S \\times (1 + M) \\times 2^{E - 127}$"
+      ],
+      "intuition": "Biased exponents let floating-point magnitudes compare almost like unsigned integers.",
+      "prereq": [
+        "coa-twos-complement"
+      ],
+      "related": [],
+      "subs": [
+        "bias-127",
+        "mantissa"
+      ],
+      "kw": [
+        "ieee-754",
+        "float"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Decode 32-bit IEEE-754 hex patterns."
+      ]
+    },
+    {
+      "slug": "coa-booths-algo",
+      "chapter": "coa-u1",
+      "topic": "Hardware Multiplication",
+      "name": "Booth's Signed Multiplication",
+      "d": 3,
+      "summary": "Skipping runs of consecutive 1s using Q0 and Q_-1 bit-pair transitions.",
+      "ideas": [
+        "01 triggers A += M; 10 triggers A -= M.",
+        "Arithmetic shift right preserves the sign bit of A."
+      ],
+      "formulas": [
+        "$11\\dots1_2 = 2^k - 1$"
+      ],
+      "intuition": "Replacing long blocks of 1s with one subtraction and one addition slashes ALU additions.",
+      "prereq": [
+        "coa-twos-complement"
+      ],
+      "related": [],
+      "subs": [
+        "arithmetic-shift",
+        "alu"
+      ],
+      "kw": [
+        "booth",
+        "multiplier"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Trace Booth's recoding and arithmetic right shifts."
+      ]
+    },
+    {
+      "slug": "coa-boolean-alu",
+      "chapter": "coa-u1",
+      "topic": "Combinational ALU",
+      "name": "Carry-Lookahead & Adder Circuits",
+      "d": 2,
+      "summary": "Eliminating ripple-carry propagation delay using generate G_i and propagate P_i signals.",
+      "ideas": [
+        "G_i = A_i B_i; P_i = A_i XOR B_i.",
+        "C_{i+1} = G_i + P_i C_i computed in parallel."
+      ],
+      "formulas": [
+        "$C_{i+1} = G_i + P_i C_i$"
+      ],
+      "intuition": "Precomputing whether a stage creates or passes a carry removes linear gate wait.",
+      "prereq": [
+        "coa-twos-complement"
+      ],
+      "related": [],
+      "subs": [
+        "full-adder",
+        "carry-lookahead"
+      ],
+      "kw": [
+        "boolean",
+        "adder",
+        "alu"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Compare ripple-carry vs carry-lookahead delay."
+      ]
+    },
+    {
+      "slug": "coa-addressing-modes",
+      "chapter": "coa-u2",
+      "topic": "Instruction Set Architecture",
+      "name": "Addressing Modes & Effective Address",
+      "d": 1,
+      "summary": "Immediate, direct, indirect, register, indexed, and PC-relative operand addressing.",
+      "ideas": [
+        "PC-relative addressing supports position-independent code.",
+        "Indexed mode adds base register + index offset for arrays."
+      ],
+      "formulas": [
+        "$\\text{EA}_{\\text{rel}} = \\text{PC} + \\text{Offset}$"
+      ],
+      "intuition": "Addressing modes bridge high-level pointers/arrays to raw memory offsets.",
+      "prereq": [],
+      "related": [
+        "coa-risc-cisc"
+      ],
+      "subs": [
+        "pc-relative",
+        "indirect"
+      ],
+      "kw": [
+        "addressing",
+        "isa"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Compute effective operand addresses across modes."
+      ]
+    },
+    {
+      "slug": "coa-risc-cisc",
+      "chapter": "coa-u2",
+      "topic": "ISA Design",
+      "name": "RISC vs CISC & Fixed-Length Instructions",
+      "d": 2,
+      "summary": "Load-store architectures with uniform instruction width vs variable-length memory-to-memory CISC.",
+      "ideas": [
+        "RISC limits memory access to explicit LOAD/STORE instructions.",
+        "Fixed 32-bit encoding simplifies fetch and parallel decode."
+      ],
+      "formulas": [
+        "$\\text{CPU Time} = \\text{IC} \\times \\text{CPI} \\times T_{\\text{clk}}$"
+      ],
+      "intuition": "Simpler uniform instructions enable tight pipelining and predictable CPI.",
+      "prereq": [
+        "coa-addressing-modes"
+      ],
+      "related": [
+        "coa-pipeline-basics"
+      ],
+      "subs": [
+        "load-store",
+        "cpi"
+      ],
+      "kw": [
+        "risc",
+        "cisc",
+        "cpi"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Calculate CPU execution time using IC, CPI, and clock rate."
+      ]
+    },
+    {
+      "slug": "coa-control-unit",
+      "chapter": "coa-u3",
+      "topic": "Control Design",
+      "name": "Hardwired vs Microprogrammed Control",
+      "d": 2,
+      "summary": "Combinational FSM control signals vs control-memory microinstructions.",
+      "ideas": [
+        "Hardwired control is faster and favoured in RISC.",
+        "Horizontal microinstructions offer wide parallel control fields without decoders."
+      ],
+      "formulas": [],
+      "intuition": "Hardwired uses raw gate speed; microprogrammed stores control sequences like mini firmware.",
+      "prereq": [
+        "coa-risc-cisc"
+      ],
+      "related": [],
+      "subs": [
+        "horizontal-microcode",
+        "vertical-microcode"
+      ],
+      "kw": [
+        "control-unit",
+        "microprogrammed"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Contrast hardwired FSMs with horizontal and vertical microprogramming."
+      ]
+    },
+    {
+      "slug": "coa-fetch-execute",
+      "chapter": "coa-u3",
+      "topic": "Datapath",
+      "name": "Instruction Cycle & Registers (PC, IR, MAR, MDR)",
+      "d": 1,
+      "summary": "Role of PC, MAR, MDR, and IR across fetch, decode, and execute phases.",
+      "ideas": [
+        "MAR holds the target memory address; MDR buffers transferred data.",
+        "PC increments to next instruction during fetch."
+      ],
+      "formulas": [],
+      "intuition": "Special-purpose registers choreograph memory reads without overwriting working operands.",
+      "prereq": [],
+      "related": [
+        "coa-control-unit"
+      ],
+      "subs": [
+        "mar",
+        "mdr",
+        "ir"
+      ],
+      "kw": [
+        "fetch",
+        "datapath"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Trace register transfers during instruction fetch."
+      ]
+    },
+    {
+      "slug": "coa-pipeline-basics",
+      "chapter": "coa-u4",
+      "topic": "Pipelining",
+      "name": "5-Stage Pipeline & Speedup",
+      "d": 2,
+      "summary": "Overlapping IF, ID, EX, MEM, WB stages to approach CPI = 1 and k-fold throughput speedup.",
+      "ideas": [
+        "Pipeline clock period is constrained by the slowest stage + latch delay.",
+        "Ideal speedup for n instructions across k stages approaches k as n grows."
+      ],
+      "formulas": [
+        "$S = \\frac{n \\cdot k}{k + n - 1}$"
+      ],
+      "intuition": "Like an assembly line, latency per item stays similar while completion throughput multiplies.",
+      "prereq": [
+        "coa-fetch-execute"
+      ],
+      "related": [
+        "coa-pipeline-hazards"
+      ],
+      "subs": [
+        "throughput",
+        "stage-latch"
+      ],
+      "kw": [
+        "pipeline",
+        "speedup"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute pipeline clock cycle and speedup for instruction streams."
+      ]
+    },
+    {
+      "slug": "coa-pipeline-hazards",
+      "chapter": "coa-u4",
+      "topic": "Hazards",
+      "name": "Data, Structural & Control Hazards",
+      "d": 3,
+      "summary": "RAW dependencies, forwarding/bypassing, load-use stalls, and branch prediction.",
+      "ideas": [
+        "Forwarding feeds EX/MEM outputs directly back into EX ALU inputs.",
+        "Load-use hazard still requires 1 stall bubble even with forwarding."
+      ],
+      "formulas": [],
+      "intuition": "Hazards happen when an instruction needs an operand or branch target before an earlier stage produces it.",
+      "prereq": [
+        "coa-pipeline-basics"
+      ],
+      "related": [],
+      "subs": [
+        "forwarding",
+        "raw-hazard"
+      ],
+      "kw": [
+        "hazard",
+        "forwarding",
+        "stall"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Identify RAW hazards and calculate stall cycles with and without forwarding."
+      ]
+    },
+    {
+      "slug": "coa-cache-mapping",
+      "chapter": "coa-u5",
+      "topic": "Cache Memory",
+      "name": "Direct, Associative & Set-Associative Mapping",
+      "d": 2,
+      "summary": "Splitting physical addresses into Tag, Set/Index, and Block Offset bits.",
+      "ideas": [
+        "Direct-mapped sets = cache lines; k-way set-associative divides lines into sets of size k.",
+        "Increasing associativity cuts conflict misses while widening tag comparators."
+      ],
+      "formulas": [
+        "$\\text{Address Bits} = \\text{Tag} + \\text{Index} + \\text{Offset}$"
+      ],
+      "intuition": "Set-associative caches balance low hardware cost with flexible slot sharing.",
+      "prereq": [],
+      "related": [
+        "coa-amat-write"
+      ],
+      "subs": [
+        "tag-bits",
+        "block-offset"
+      ],
+      "kw": [
+        "cache",
+        "mapping",
+        "tag"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Calculate Tag, Index, and Offset bit widths for any cache geometry."
+      ]
+    },
+    {
+      "slug": "coa-amat-write",
+      "chapter": "coa-u5",
+      "topic": "Cache Performance",
+      "name": "AMAT & Write Policies",
+      "d": 2,
+      "summary": "Average Memory Access Time and Write-Through vs Write-Back with dirty bits.",
+      "ideas": [
+        "AMAT = Hit Time + Miss Rate * Miss Penalty.",
+        "Write-back defers main memory writes until dirty cache line eviction."
+      ],
+      "formulas": [
+        "$\\text{AMAT} = T_{\\text{hit}} + r_{\\text{miss}} \\times T_{\\text{penalty}}$"
+      ],
+      "intuition": "Even a tiny miss rate dominates AMAT when main memory penalty is 100x slower than L1.",
+      "prereq": [
+        "coa-cache-mapping"
+      ],
+      "related": [],
+      "subs": [
+        "amat",
+        "write-back"
+      ],
+      "kw": [
+        "amat",
+        "cache",
+        "write-back"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Compute AMAT and contrast write policies."
+      ]
+    },
+    {
+      "slug": "coa-virtual-tlb",
+      "chapter": "coa-u5",
+      "topic": "Memory Integration",
+      "name": "TLB & Virtual-to-Physical Translation",
+      "d": 3,
+      "summary": "Translation Lookaside Buffer hits avoiding extra page-table memory reads.",
+      "ideas": [
+        "TLB caches recent VPN -> PFN mappings in associative hardware.",
+        "A TLB miss costs an extra page-table walk before reading data."
+      ],
+      "formulas": [],
+      "intuition": "TLB acts as an ultra-fast address directory sitting right beside L1 cache.",
+      "prereq": [
+        "coa-cache-mapping"
+      ],
+      "related": [],
+      "subs": [
+        "tlb",
+        "page-walk"
+      ],
+      "kw": [
+        "tlb",
+        "virtual-memory"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Compute effective access time including TLB hit rate."
+      ]
+    },
+    {
+      "slug": "coa-io-dma",
+      "chapter": "coa-u5",
+      "topic": "I/O Subsystem",
+      "name": "Programmed I/O, Interrupts & DMA",
+      "d": 2,
+      "summary": "Offloading bulk block transfers from CPU to DMA controller via cycle stealing.",
+      "ideas": [
+        "DMA transfers memory blocks directly and interrupts CPU only on completion.",
+        "Cycle stealing pauses CPU bus access briefly during memory bus transfer."
+      ],
+      "formulas": [],
+      "intuition": "DMA frees the CPU from babysitting every byte moving off disk or network.",
+      "prereq": [
+        "coa-fetch-execute"
+      ],
+      "related": [],
+      "subs": [
+        "dma",
+        "interrupt"
+      ],
+      "kw": [
+        "dma",
+        "io",
+        "interrupt"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Compare polling, interrupt-driven I/O, and DMA."
+      ]
+    },
+    {
+      "slug": "coa-superscalar-amdahl",
+      "chapter": "coa-u4",
+      "topic": "Performance Laws",
+      "name": "Amdahl's Law & Superscalar Issue",
+      "d": 2,
+      "summary": "Speedup ceiling imposed by sequential fractions and multi-issue execution.",
+      "ideas": [
+        "Amdahl's Law: Speedup = 1 / ((1 - f) + f/s).",
+        "Unenhanced serial code strictly bounds infinite-core speedup to 1/(1-f)."
+      ],
+      "formulas": [
+        "$S = \\frac{1}{(1 - f) + \\frac{f}{s}}$"
+      ],
+      "intuition": "Speeding up one bottleneck shifts total runtime limits to whatever remains unaccelerated.",
+      "prereq": [
+        "coa-pipeline-basics"
+      ],
+      "related": [],
+      "subs": [
+        "amdahl",
+        "speedup"
+      ],
+      "kw": [
+        "amdahl",
+        "speedup"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Evaluate overall system speedup with Amdahl's Law."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "concept": "coa-twos-complement",
+      "title": "Two's Complement & Overflow — Architecture Notes",
+      "markdown": "## Two's Complement & Overflow\n\nRepresenting signed n-bit integers in [-2^(n-1), 2^(n-1)-1] with unified addition/subtraction.\n\n### Design Principles\n- Negate by inverting bits and adding 1.\n- Signed overflow occurs when carry-in != carry-out of the MSB.\n\n### Hardware Intuition\nModular arithmetic wraps negative numbers seamlessly so one adder handles both signs."
+    },
+    {
+      "concept": "coa-ieee754",
+      "title": "IEEE-754 Single Precision — Architecture Notes",
+      "markdown": "## IEEE-754 Single Precision\n\n1 sign bit, 8-bit biased-127 exponent, and 23-bit fraction with implicit leading 1.\n\n### Design Principles\n- Normalized value = (-1)^s * 1.M * 2^(E - 127).\n- All-ones exponent encodes +/-Infinity or NaN.\n\n### Hardware Intuition\nBiased exponents let floating-point magnitudes compare almost like unsigned integers."
+    },
+    {
+      "concept": "coa-booths-algo",
+      "title": "Booth's Signed Multiplication — Architecture Notes",
+      "markdown": "## Booth's Signed Multiplication\n\nSkipping runs of consecutive 1s using Q0 and Q_-1 bit-pair transitions.\n\n### Design Principles\n- 01 triggers A += M; 10 triggers A -= M.\n- Arithmetic shift right preserves the sign bit of A.\n\n### Hardware Intuition\nReplacing long blocks of 1s with one subtraction and one addition slashes ALU additions."
+    },
+    {
+      "concept": "coa-boolean-alu",
+      "title": "Carry-Lookahead & Adder Circuits — Architecture Notes",
+      "markdown": "## Carry-Lookahead & Adder Circuits\n\nEliminating ripple-carry propagation delay using generate G_i and propagate P_i signals.\n\n### Design Principles\n- G_i = A_i B_i; P_i = A_i XOR B_i.\n- C_{i+1} = G_i + P_i C_i computed in parallel.\n\n### Hardware Intuition\nPrecomputing whether a stage creates or passes a carry removes linear gate wait."
+    },
+    {
+      "concept": "coa-addressing-modes",
+      "title": "Addressing Modes & Effective Address — Architecture Notes",
+      "markdown": "## Addressing Modes & Effective Address\n\nImmediate, direct, indirect, register, indexed, and PC-relative operand addressing.\n\n### Design Principles\n- PC-relative addressing supports position-independent code.\n- Indexed mode adds base register + index offset for arrays.\n\n### Hardware Intuition\nAddressing modes bridge high-level pointers/arrays to raw memory offsets."
+    },
+    {
+      "concept": "coa-risc-cisc",
+      "title": "RISC vs CISC & Fixed-Length Instructions — Architecture Notes",
+      "markdown": "## RISC vs CISC & Fixed-Length Instructions\n\nLoad-store architectures with uniform instruction width vs variable-length memory-to-memory CISC.\n\n### Design Principles\n- RISC limits memory access to explicit LOAD/STORE instructions.\n- Fixed 32-bit encoding simplifies fetch and parallel decode.\n\n### Hardware Intuition\nSimpler uniform instructions enable tight pipelining and predictable CPI."
+    },
+    {
+      "concept": "coa-control-unit",
+      "title": "Hardwired vs Microprogrammed Control — Architecture Notes",
+      "markdown": "## Hardwired vs Microprogrammed Control\n\nCombinational FSM control signals vs control-memory microinstructions.\n\n### Design Principles\n- Hardwired control is faster and favoured in RISC.\n- Horizontal microinstructions offer wide parallel control fields without decoders.\n\n### Hardware Intuition\nHardwired uses raw gate speed; microprogrammed stores control sequences like mini firmware."
+    },
+    {
+      "concept": "coa-fetch-execute",
+      "title": "Instruction Cycle & Registers (PC, IR, MAR, MDR) — Architecture Notes",
+      "markdown": "## Instruction Cycle & Registers (PC, IR, MAR, MDR)\n\nRole of PC, MAR, MDR, and IR across fetch, decode, and execute phases.\n\n### Design Principles\n- MAR holds the target memory address; MDR buffers transferred data.\n- PC increments to next instruction during fetch.\n\n### Hardware Intuition\nSpecial-purpose registers choreograph memory reads without overwriting working operands."
+    },
+    {
+      "concept": "coa-pipeline-basics",
+      "title": "5-Stage Pipeline & Speedup — Architecture Notes",
+      "markdown": "## 5-Stage Pipeline & Speedup\n\nOverlapping IF, ID, EX, MEM, WB stages to approach CPI = 1 and k-fold throughput speedup.\n\n### Design Principles\n- Pipeline clock period is constrained by the slowest stage + latch delay.\n- Ideal speedup for n instructions across k stages approaches k as n grows.\n\n### Hardware Intuition\nLike an assembly line, latency per item stays similar while completion throughput multiplies."
+    },
+    {
+      "concept": "coa-pipeline-hazards",
+      "title": "Data, Structural & Control Hazards — Architecture Notes",
+      "markdown": "## Data, Structural & Control Hazards\n\nRAW dependencies, forwarding/bypassing, load-use stalls, and branch prediction.\n\n### Design Principles\n- Forwarding feeds EX/MEM outputs directly back into EX ALU inputs.\n- Load-use hazard still requires 1 stall bubble even with forwarding.\n\n### Hardware Intuition\nHazards happen when an instruction needs an operand or branch target before an earlier stage produces it."
+    },
+    {
+      "concept": "coa-cache-mapping",
+      "title": "Direct, Associative & Set-Associative Mapping — Architecture Notes",
+      "markdown": "## Direct, Associative & Set-Associative Mapping\n\nSplitting physical addresses into Tag, Set/Index, and Block Offset bits.\n\n### Design Principles\n- Direct-mapped sets = cache lines; k-way set-associative divides lines into sets of size k.\n- Increasing associativity cuts conflict misses while widening tag comparators.\n\n### Hardware Intuition\nSet-associative caches balance low hardware cost with flexible slot sharing."
+    },
+    {
+      "concept": "coa-amat-write",
+      "title": "AMAT & Write Policies — Architecture Notes",
+      "markdown": "## AMAT & Write Policies\n\nAverage Memory Access Time and Write-Through vs Write-Back with dirty bits.\n\n### Design Principles\n- AMAT = Hit Time + Miss Rate * Miss Penalty.\n- Write-back defers main memory writes until dirty cache line eviction.\n\n### Hardware Intuition\nEven a tiny miss rate dominates AMAT when main memory penalty is 100x slower than L1."
+    },
+    {
+      "concept": "coa-virtual-tlb",
+      "title": "TLB & Virtual-to-Physical Translation — Architecture Notes",
+      "markdown": "## TLB & Virtual-to-Physical Translation\n\nTranslation Lookaside Buffer hits avoiding extra page-table memory reads.\n\n### Design Principles\n- TLB caches recent VPN -> PFN mappings in associative hardware.\n- A TLB miss costs an extra page-table walk before reading data.\n\n### Hardware Intuition\nTLB acts as an ultra-fast address directory sitting right beside L1 cache."
+    },
+    {
+      "concept": "coa-io-dma",
+      "title": "Programmed I/O, Interrupts & DMA — Architecture Notes",
+      "markdown": "## Programmed I/O, Interrupts & DMA\n\nOffloading bulk block transfers from CPU to DMA controller via cycle stealing.\n\n### Design Principles\n- DMA transfers memory blocks directly and interrupts CPU only on completion.\n- Cycle stealing pauses CPU bus access briefly during memory bus transfer.\n\n### Hardware Intuition\nDMA frees the CPU from babysitting every byte moving off disk or network."
+    },
+    {
+      "concept": "coa-superscalar-amdahl",
+      "title": "Amdahl's Law & Superscalar Issue — Architecture Notes",
+      "markdown": "## Amdahl's Law & Superscalar Issue\n\nSpeedup ceiling imposed by sequential fractions and multi-issue execution.\n\n### Design Principles\n- Amdahl's Law: Speedup = 1 / ((1 - f) + f/s).\n- Unenhanced serial code strictly bounds infinite-core speedup to 1/(1-f).\n\n### Hardware Intuition\nSpeeding up one bottleneck shifts total runtime limits to whatever remains unaccelerated."
+    }
+  ],
+  "links": [
+    {
+      "concept": "coa-pipeline-basics",
+      "title": "RISC-V Reference & Architecture",
+      "url": "https://riscv.org/technical/specifications/"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "coa-twos-complement",
+      "cardType": "conceptual",
+      "front": "Explain Two's Complement & Overflow in CPU/Memory architecture.",
+      "back": "Representing signed n-bit integers in [-2^(n-1), 2^(n-1)-1] with unified addition/subtraction. — Modular arithmetic wraps negative numbers seamlessly so one adder handles both signs."
+    },
+    {
+      "concept": "coa-ieee754",
+      "cardType": "conceptual",
+      "front": "Explain IEEE-754 Single Precision in CPU/Memory architecture.",
+      "back": "1 sign bit, 8-bit biased-127 exponent, and 23-bit fraction with implicit leading 1. — Biased exponents let floating-point magnitudes compare almost like unsigned integers."
+    },
+    {
+      "concept": "coa-booths-algo",
+      "cardType": "conceptual",
+      "front": "Explain Booth's Signed Multiplication in CPU/Memory architecture.",
+      "back": "Skipping runs of consecutive 1s using Q0 and Q_-1 bit-pair transitions. — Replacing long blocks of 1s with one subtraction and one addition slashes ALU additions."
+    },
+    {
+      "concept": "coa-boolean-alu",
+      "cardType": "conceptual",
+      "front": "Explain Carry-Lookahead & Adder Circuits in CPU/Memory architecture.",
+      "back": "Eliminating ripple-carry propagation delay using generate G_i and propagate P_i signals. — Precomputing whether a stage creates or passes a carry removes linear gate wait."
+    },
+    {
+      "concept": "coa-addressing-modes",
+      "cardType": "conceptual",
+      "front": "Explain Addressing Modes & Effective Address in CPU/Memory architecture.",
+      "back": "Immediate, direct, indirect, register, indexed, and PC-relative operand addressing. — Addressing modes bridge high-level pointers/arrays to raw memory offsets."
+    },
+    {
+      "concept": "coa-risc-cisc",
+      "cardType": "conceptual",
+      "front": "Explain RISC vs CISC & Fixed-Length Instructions in CPU/Memory architecture.",
+      "back": "Load-store architectures with uniform instruction width vs variable-length memory-to-memory CISC. — Simpler uniform instructions enable tight pipelining and predictable CPI."
+    },
+    {
+      "concept": "coa-control-unit",
+      "cardType": "conceptual",
+      "front": "Explain Hardwired vs Microprogrammed Control in CPU/Memory architecture.",
+      "back": "Combinational FSM control signals vs control-memory microinstructions. — Hardwired uses raw gate speed; microprogrammed stores control sequences like mini firmware."
+    },
+    {
+      "concept": "coa-fetch-execute",
+      "cardType": "conceptual",
+      "front": "Explain Instruction Cycle & Registers (PC, IR, MAR, MDR) in CPU/Memory architecture.",
+      "back": "Role of PC, MAR, MDR, and IR across fetch, decode, and execute phases. — Special-purpose registers choreograph memory reads without overwriting working operands."
+    },
+    {
+      "concept": "coa-pipeline-basics",
+      "cardType": "conceptual",
+      "front": "Explain 5-Stage Pipeline & Speedup in CPU/Memory architecture.",
+      "back": "Overlapping IF, ID, EX, MEM, WB stages to approach CPI = 1 and k-fold throughput speedup. — Like an assembly line, latency per item stays similar while completion throughput multiplies."
+    },
+    {
+      "concept": "coa-pipeline-hazards",
+      "cardType": "conceptual",
+      "front": "Explain Data, Structural & Control Hazards in CPU/Memory architecture.",
+      "back": "RAW dependencies, forwarding/bypassing, load-use stalls, and branch prediction. — Hazards happen when an instruction needs an operand or branch target before an earlier stage produces it."
+    }
+  ],
+  "misconceptions": [],
+  "questions": [
+    {
+      "code": "COA-Q01",
+      "concept": "coa-twos-complement",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify 8-bit two's complement range",
+      "prompt": "What is the minimum representable integer in 8-bit two's complement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "-127"
+        },
+        {
+          "id": "B",
+          "text": "-128"
+        },
+        {
+          "id": "C",
+          "text": "-255"
+        },
+        {
+          "id": "D",
+          "text": "-256"
+        }
+      ],
+      "answer": "B",
+      "explanation": "An n-bit two's complement range is [-2^(n-1), 2^(n-1)-1], giving -128 to +127 for n=8.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q02",
+      "concept": "coa-twos-complement",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Detect signed overflow",
+      "prompt": "Signed two's complement addition overflow occurs when:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both operands have opposite signs"
+        },
+        {
+          "id": "B",
+          "text": "Carry out of MSB is 1"
+        },
+        {
+          "id": "C",
+          "text": "Carry-in to MSB differs from carry-out of MSB"
+        },
+        {
+          "id": "D",
+          "text": "Result is zero"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Adding two positives yielding a negative (or two negatives yielding positive) corresponds to Cin_MSB != Cout_MSB.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q03",
+      "concept": "coa-ieee754",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Apply IEEE-754 exponent bias",
+      "prompt": "In IEEE-754 single precision, if the stored 8-bit biased exponent is 131, what is the unbiased power of 2?",
+      "answer": "4",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "Unbiased exponent = E - 127 = 131 - 127 = 4.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q04",
+      "concept": "coa-booths-algo",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Trace Booth's recoding rules",
+      "prompt": "During Booth's multiplication, when (Q0, Q_-1) = (1, 0), the ALU performs:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A <- A + M"
+        },
+        {
+          "id": "B",
+          "text": "A <- A - M"
+        },
+        {
+          "id": "C",
+          "text": "No arithmetic operation, shift only"
+        },
+        {
+          "id": "D",
+          "text": "Clear accumulator A"
+        }
+      ],
+      "answer": "B",
+      "explanation": "10 signals the start of a block of 1s, requiring subtraction A <- A - M before arithmetic right shift.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "COA-Q05",
+      "concept": "coa-boolean-alu",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Analyze Carry-Lookahead signals",
+      "prompt": "In a Carry-Lookahead Adder, the carry-generate signal G_i equals:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A_i XOR B_i"
+        },
+        {
+          "id": "B",
+          "text": "A_i AND B_i"
+        },
+        {
+          "id": "C",
+          "text": "A_i OR B_i"
+        },
+        {
+          "id": "D",
+          "text": "NOT A_i"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Stage i generates a carry regardless of C_i iff both A_i and B_i are 1 (G_i = A_i AND B_i).",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q06",
+      "concept": "coa-addressing-modes",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Select zero-memory operand mode",
+      "prompt": "In which addressing mode is the operand encoded directly inside the instruction bits?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Direct addressing"
+        },
+        {
+          "id": "B",
+          "text": "Immediate addressing"
+        },
+        {
+          "id": "C",
+          "text": "Register indirect"
+        },
+        {
+          "id": "D",
+          "text": "Indexed addressing"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Immediate mode embeds the constant directly in the instruction word.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q07",
+      "concept": "coa-risc-cisc",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Calculate CPU execution time",
+      "prompt": "A program runs 2,000,000 instructions at CPI = 1.5 on a 3 GHz CPU. How many milliseconds does it take?",
+      "answer": "1",
+      "tol": 0.05,
+      "unit": "ms",
+      "explanation": "Time = (2e6 * 1.5) / 3e9 = 0.001 s = 1 ms.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q08",
+      "concept": "coa-control-unit",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Compare control unit styles",
+      "prompt": "Which statement accurately compares hardwired vs microprogrammed control?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Hardwired is easier to patch for new instructions"
+        },
+        {
+          "id": "B",
+          "text": "Microprogrammed control stores signals in a control memory ROM/RAM"
+        },
+        {
+          "id": "C",
+          "text": "Hardwired control is slower than microprogrammed"
+        },
+        {
+          "id": "D",
+          "text": "RISC prefers horizontal microcode over hardwired"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Microprogrammed control sequences microinstructions from control store memory; hardwired uses direct combinational logic for speed.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q09",
+      "concept": "coa-fetch-execute",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify memory interface registers",
+      "prompt": "Which CPU register holds the memory address during a read or write bus cycle?",
+      "options": [
+        {
+          "id": "A",
+          "text": "IR"
+        },
+        {
+          "id": "B",
+          "text": "MAR"
+        },
+        {
+          "id": "C",
+          "text": "MDR"
+        },
+        {
+          "id": "D",
+          "text": "PSW"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Memory Address Register (MAR) drives the address bus; MDR holds data.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q10",
+      "concept": "coa-pipeline-basics",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute pipeline clock period",
+      "prompt": "A 5-stage pipeline has stage delays 4, 6, 5, 8, 5 ns and 1 ns inter-stage latch overhead. What is the minimum clock period (ns)?",
+      "answer": "9",
+      "tol": 0.01,
+      "unit": "ns",
+      "explanation": "Clock period = max stage delay + latch delay = 8 + 1 = 9 ns.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q11",
+      "concept": "coa-pipeline-hazards",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Identify unavoidable load-use stall",
+      "prompt": "In a standard 5-stage RISC pipeline WITH full forwarding, a dependent ALU instruction immediately after LW requires:",
+      "options": [
+        {
+          "id": "A",
+          "text": "0 stall cycles"
+        },
+        {
+          "id": "B",
+          "text": "1 stall cycle"
+        },
+        {
+          "id": "C",
+          "text": "3 stall cycles"
+        },
+        {
+          "id": "D",
+          "text": "4 stall cycles"
+        }
+      ],
+      "answer": "B",
+      "explanation": "LW produces data at the end of MEM, while the next instruction needs it at the start of EX, forcing 1 bubble.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "COA-Q12",
+      "concept": "coa-cache-mapping",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Partition cache address bits",
+      "prompt": "A 32-bit byte-addressable CPU uses a 16 KB direct-mapped cache with 64-byte blocks. How many Tag bits are in each address?",
+      "answer": "18",
+      "tol": 0.01,
+      "unit": "bits",
+      "explanation": "Offset = log2(64) = 6; Lines = 16KB/64B = 256 -> Index = 8; Tag = 32 - 8 - 6 = 18 bits.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q13",
+      "concept": "coa-cache-mapping",
+      "d": 3,
+      "type": "numerical",
+      "obj": "Compute set-associative index bits",
+      "prompt": "If a 32 KB cache with 64-byte blocks is 4-way set-associative, how many Index (set) bits are required?",
+      "answer": "7",
+      "tol": 0.01,
+      "unit": "bits",
+      "explanation": "Total blocks = 32KB/64B = 512. Sets = 512/4 = 128 = 2^7, so 7 index bits.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "COA-Q14",
+      "concept": "coa-amat-write",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute Average Memory Access Time",
+      "prompt": "L1 cache has 1 ns hit time, 5% miss rate, and 80 ns miss penalty. What is AMAT in ns?",
+      "answer": "5",
+      "tol": 0.05,
+      "unit": "ns",
+      "explanation": "AMAT = 1 + 0.05 * 80 = 1 + 4 = 5 ns.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q15",
+      "concept": "coa-amat-write",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Contrast cache write policies",
+      "prompt": "A Write-Back cache updates main memory:",
+      "options": [
+        {
+          "id": "A",
+          "text": "On every store instruction"
+        },
+        {
+          "id": "B",
+          "text": "Only when a dirty cache line is replaced"
+        },
+        {
+          "id": "C",
+          "text": "Never"
+        },
+        {
+          "id": "D",
+          "text": "Before updating L1"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Write-back marks modified blocks dirty and writes them back to memory only upon eviction.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q16",
+      "concept": "coa-virtual-tlb",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Explain TLB purpose",
+      "prompt": "What does a TLB miss trigger before accessing cached data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CPU reset"
+        },
+        {
+          "id": "B",
+          "text": "Page-table lookup/walk in memory"
+        },
+        {
+          "id": "C",
+          "text": "DMA interrupt"
+        },
+        {
+          "id": "D",
+          "text": "Cache flush"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A TLB miss requires resolving the Virtual Page Number via the page table.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "COA-Q17",
+      "concept": "coa-io-dma",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Contrast DMA vs Programmed I/O",
+      "prompt": "Why does DMA improve CPU utilization during large disk reads?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It disables interrupts permanently"
+        },
+        {
+          "id": "B",
+          "text": "It moves blocks directly between I/O and RAM without CPU instruction loops per word"
+        },
+        {
+          "id": "C",
+          "text": "It replaces L1 cache"
+        },
+        {
+          "id": "D",
+          "text": "It increases clock speed"
+        }
+      ],
+      "answer": "B",
+      "explanation": "DMA controller transfers full blocks directly, interrupting CPU once upon completion.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q18",
+      "concept": "coa-superscalar-amdahl",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Apply Amdahl's Law",
+      "prompt": "If 60% of a workload is sped up by a factor of 3, what is the maximum overall speedup?",
+      "answer": "1.67",
+      "tol": 0.03,
+      "unit": "x",
+      "explanation": "S = 1 / ((1 - 0.6) + 0.6/3) = 1 / (0.4 + 0.2) = 1 / 0.6 = 1.67x.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q19",
+      "concept": "coa-pipeline-hazards",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Recognize control hazard",
+      "prompt": "Control hazards in a pipelined processor are caused by:",
+      "options": [
+        {
+          "id": "A",
+          "text": "ALU structural contention"
+        },
+        {
+          "id": "B",
+          "text": "Branch and jump instructions altering PC"
+        },
+        {
+          "id": "C",
+          "text": "Register file read/write conflicts"
+        },
+        {
+          "id": "D",
+          "text": "Cache write-through"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Branches determine the next PC late in decode/execute, causing control hazards.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q20",
+      "concept": "coa-addressing-modes",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Compute PC-relative target",
+      "prompt": "Which addressing mode naturally enables position-independent branch targets?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Absolute direct"
+        },
+        {
+          "id": "B",
+          "text": "Immediate"
+        },
+        {
+          "id": "C",
+          "text": "PC-relative"
+        },
+        {
+          "id": "D",
+          "text": "Register direct"
+        }
+      ],
+      "answer": "C",
+      "explanation": "PC-relative encodes offsets from the current PC, invariant under relocation.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q21",
+      "concept": "coa-pipeline-basics",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute non-ideal speedup",
+      "prompt": "A 4-stage pipeline runs 12 independent instructions. Compared to 4 cycles/instruction non-pipelined, what is the speedup?",
+      "answer": "3.2",
+      "tol": 0.05,
+      "unit": "x",
+      "explanation": "Non-pipelined = 48 cycles; pipelined = 4 + 11 = 15 cycles; speedup = 48 / 15 = 3.2x.",
+      "hints": [
+        "Substitute the exact formula values and verify arithmetic precision."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q22",
+      "concept": "coa-boolean-alu",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify full adder outputs",
+      "prompt": "A 1-bit Full Adder takes A, B, Cin and produces:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sum and Borrow"
+        },
+        {
+          "id": "B",
+          "text": "Sum and Cout"
+        },
+        {
+          "id": "C",
+          "text": "Product and Carry"
+        },
+        {
+          "id": "D",
+          "text": "Difference only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A Full Adder outputs Sum = A XOR B XOR Cin and Cout = AB + Cin(A XOR B).",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q23",
+      "concept": "coa-ieee754",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify IEEE-754 special encoding",
+      "prompt": "In IEEE-754 single precision, an exponent of 255 (all 1s) with zero fraction represents:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Zero"
+        },
+        {
+          "id": "B",
+          "text": "Subnormal number"
+        },
+        {
+          "id": "C",
+          "text": "Infinity (+/-Inf)"
+        },
+        {
+          "id": "D",
+          "text": "NaN"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Exponent 255 with fraction 0 denotes +/-Infinity; nonzero fraction denotes NaN.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q24",
+      "concept": "coa-cache-mapping",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify spatial locality benefit",
+      "prompt": "Increasing cache block size primarily exploits:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Temporal locality"
+        },
+        {
+          "id": "B",
+          "text": "Spatial locality"
+        },
+        {
+          "id": "C",
+          "text": "Instruction reordering"
+        },
+        {
+          "id": "D",
+          "text": "Branch prediction"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Larger blocks prefetch adjacent addresses, exploiting spatial locality.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "COA-Q25",
+      "concept": "coa-io-dma",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Define cycle stealing",
+      "prompt": "Cycle stealing in DMA refers to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Clock frequency throttling"
+        },
+        {
+          "id": "B",
+          "text": "DMA controller temporarily taking memory bus cycles from CPU"
+        },
+        {
+          "id": "C",
+          "text": "Cache line invalidation"
+        },
+        {
+          "id": "D",
+          "text": "Interrupt priority inversion"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The DMA controller briefly borrows memory bus cycles to transfer words directly.",
+      "hints": [
+        "Check the core definition and verify units or edge conditions."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    }
+  ],
+  "exam": {
+    "title": "Computer Architecture Mock Examination",
+    "durationMinutes": 45,
+    "questionCount": 12,
+    "distribution": {
+      "1": 0.25,
+      "2": 0.5,
+      "3": 0.25,
+      "4": 0
+    },
+    "negativeMarking": 0.25,
+    "partialMarking": false
+  }
+}
