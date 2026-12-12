@@ -1,0 +1,1447 @@
+{
+  "format": 1,
+  "id": "control-systems-btech",
+  "version": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "reviewStatus": "official",
+  "name": "Control Systems",
+  "description": "Feedback transfer functions, block-diagram algebra, 2nd-order step response, Routh-Hurwitz stability, root locus, PID, and state-space models.",
+  "audience": {
+    "level": "university",
+    "programme": "B.Tech",
+    "branch": "ECE / EE / ME",
+    "semester": "Semester 4-5",
+    "language": "en"
+  },
+  "author": "mentiq Curriculum Team",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "sourceType": "original",
+    "curriculum": "Generic B.Tech Control Systems",
+    "notes": "Original notes, control problems, and worked solutions."
+  },
+  "subject": {
+    "slug": "control-systems",
+    "name": "Control Systems",
+    "curriculum": "B.Tech Control Systems",
+    "description": "Classical feedback stability, frequency margins, and state-space control."
+  },
+  "chapters": [
+    {
+      "slug": "cs-u1",
+      "name": "Unit 1: Feedback & Block Diagrams",
+      "description": "Open vs closed-loop sensitivity, signal-flow graphs, and Mason's gain formula.",
+      "examWeightage": 18,
+      "estimatedMinutes": 90
+    },
+    {
+      "slug": "cs-u2",
+      "name": "Unit 2: Time-Domain & Steady-State Error",
+      "description": "1st/2nd-order step response, damping ratio, overshoot, and static error constants.",
+      "examWeightage": 22,
+      "estimatedMinutes": 110
+    },
+    {
+      "slug": "cs-u3",
+      "name": "Unit 3: Routh-Hurwitz & Root Locus",
+      "description": "Routh array stability, marginal oscillation frequency, and root-locus rules.",
+      "examWeightage": 22,
+      "estimatedMinutes": 110
+    },
+    {
+      "slug": "cs-u4",
+      "name": "Unit 4: Frequency Response & Margins",
+      "description": "Bode/Nyquist stability, gain margin, and phase margin.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "cs-u5",
+      "name": "Unit 5: PID Controllers & State-Space",
+      "description": "P/I/D action, state transition matrix, controllability, and observability.",
+      "examWeightage": 18,
+      "estimatedMinutes": 95
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "cs-feedback-sensitivity",
+      "chapter": "cs-u1",
+      "topic": "Feedback Basics",
+      "name": "Closed-Loop Feedback & Sensitivity",
+      "d": 1,
+      "summary": "Negative feedback reduces parameter sensitivity by factor (1 + GH) while trading excess open-loop gain for robustness.",
+      "ideas": [
+        "Closed-loop transfer T(s) = G(s) / (1 + G(s)H(s)).",
+        "Negative feedback widens bandwidth and rejects disturbances."
+      ],
+      "formulas": [
+        "$T(s) = \\frac{G(s)}{1 + G(s)H(s)}$"
+      ],
+      "intuition": "Comparing actual output to target continuously corrects plant drift.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "sensitivity",
+        "closed-loop"
+      ],
+      "kw": [
+        "feedback",
+        "transfer-function"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Compute closed-loop transfer functions and sensitivity reduction."
+      ]
+    },
+    {
+      "slug": "cs-mason-gain",
+      "chapter": "cs-u1",
+      "topic": "Signal Flow Graphs",
+      "name": "Block Reduction & Mason's Gain Formula",
+      "d": 2,
+      "summary": "Computing overall transmittance via forward paths P_k and non-touching loop determinant Delta.",
+      "ideas": [
+        "Delta = 1 - sum(loops) + sum(pairs of non-touching loops) - ...",
+        "Delta_k drops loops touching path k."
+      ],
+      "formulas": [
+        "$T = \\frac{1}{\\Delta}\\sum_k P_k \\Delta_k$"
+      ],
+      "intuition": "Signal-flow graphs systematically resolve nested feedback loops without algebraic errors.",
+      "prereq": [
+        "cs-feedback-sensitivity"
+      ],
+      "related": [],
+      "subs": [
+        "mason",
+        "loops"
+      ],
+      "kw": [
+        "mason",
+        "block-diagram"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Apply Mason's gain formula to multi-loop graphs."
+      ]
+    },
+    {
+      "slug": "cs-step-second-order",
+      "chapter": "cs-u2",
+      "topic": "Transient Response",
+      "name": "2nd-Order Step Response & Damping Ratio",
+      "d": 2,
+      "summary": "Natural frequency wn and damping zeta governing underdamped overshoot, peak time, and 2% settling time.",
+      "ideas": [
+        "Overshoot depends solely on damping ratio zeta.",
+        "Settling time T_s = 4 / (zeta * wn) shrinks as real pole part -zeta*wn moves left."
+      ],
+      "formulas": [
+        "$M_p = e^{-\\pi\\zeta / \\sqrt{1-\\zeta^2}}$",
+        "$T_s = \\frac{4}{\\zeta\\omega_n}$"
+      ],
+      "intuition": "Low damping rings quickly past target; high damping approaches smoothly without overshoot.",
+      "prereq": [
+        "cs-feedback-sensitivity"
+      ],
+      "related": [
+        "cs-routh-stability"
+      ],
+      "subs": [
+        "overshoot",
+        "damping"
+      ],
+      "kw": [
+        "step",
+        "damping",
+        "overshoot"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Calculate Mp, Tp, and Ts from standard 2nd-order denominator."
+      ]
+    },
+    {
+      "slug": "cs-steady-state-error",
+      "chapter": "cs-u2",
+      "topic": "Accuracy",
+      "name": "System Type & Static Error Constants",
+      "d": 2,
+      "summary": "Number of open-loop integrators at s = 0 determining zero steady-state error to step, ramp, or parabolic inputs.",
+      "ideas": [
+        "Type 1 unity-feedback system tracks step inputs with zero steady-state error and ramps with finite error 1/Kv.",
+        "Adding an integrator lowers steady-state error at the cost of reduced phase margin."
+      ],
+      "formulas": [
+        "$e_{ss,\\text{step}} = \\frac{1}{1 + K_p}$",
+        "$e_{ss,\\text{ramp}} = \\frac{1}{K_v}$"
+      ],
+      "intuition": "Pure integrators remember accumulated error until steady offset reaches zero.",
+      "prereq": [
+        "cs-step-second-order"
+      ],
+      "related": [],
+      "subs": [
+        "kp",
+        "kv",
+        "ka"
+      ],
+      "kw": [
+        "steady-state-error",
+        "type"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Determine Kp, Kv, Ka and steady-state tracking errors."
+      ]
+    },
+    {
+      "slug": "cs-routh-stability",
+      "chapter": "cs-u3",
+      "topic": "Algebraic Stability",
+      "name": "Routh-Hurwitz Stability Criterion",
+      "d": 2,
+      "summary": "Counting right-half-plane (RHP) poles from first-column sign changes without factoring polynomials.",
+      "ideas": [
+        "All coefficients must share the same sign and be nonzero as a necessary condition.",
+        "Sign changes in column 1 equal exact RHP root count."
+      ],
+      "formulas": [],
+      "intuition": "Routh tests stability algebraically in O(n^2) operations directly from polynomial coefficients.",
+      "prereq": [
+        "cs-step-second-order"
+      ],
+      "related": [
+        "cs-root-locus"
+      ],
+      "subs": [
+        "routh",
+        "rhp-poles"
+      ],
+      "kw": [
+        "routh",
+        "stability"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Construct Routh arrays and determine stable gain ranges K."
+      ]
+    },
+    {
+      "slug": "cs-routh-special",
+      "chapter": "cs-u3",
+      "topic": "Marginal Cases",
+      "name": "Routh Zero-Row & Auxiliary Polynomial",
+      "d": 3,
+      "summary": "Handling an entire row of zeros via derivative of the previous even auxiliary polynomial A(s).",
+      "ideas": [
+        "All-zero row indicates symmetric roots (often on the jw axis).",
+        "Roots of A(s) = 0 give exact sustained oscillation frequency w."
+      ],
+      "formulas": [],
+      "intuition": "Even-power auxiliary equations capture pure +/- jw conjugate pairs.",
+      "prereq": [
+        "cs-routh-stability"
+      ],
+      "related": [],
+      "subs": [
+        "auxiliary",
+        "oscillation"
+      ],
+      "kw": [
+        "routh",
+        "marginal"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Find crossover frequency using the Routh auxiliary equation."
+      ]
+    },
+    {
+      "slug": "cs-root-locus",
+      "chapter": "cs-u3",
+      "topic": "Pole Trajectories",
+      "name": "Root Locus Construction Rules",
+      "d": 2,
+      "summary": "Tracing closed-loop poles from open-loop poles (K=0) to open-loop zeros (K=inf).",
+      "ideas": [
+        "Real-axis segment lies on locus if odd number of poles+zeros sit to its right.",
+        "Centroid of asymptotes = (sum poles - sum zeros) / (P - Z)."
+      ],
+      "formulas": [
+        "$\\sigma_a = \\frac{\\sum p_i - \\sum z_j}{P - Z}$"
+      ],
+      "intuition": "Root locus maps how feedback gain K pulls system poles toward instability or damping.",
+      "prereq": [
+        "cs-routh-stability"
+      ],
+      "related": [],
+      "subs": [
+        "asymptotes",
+        "breakaway"
+      ],
+      "kw": [
+        "root-locus",
+        "poles"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute asymptote angles, centroid, and real-axis locus intervals."
+      ]
+    },
+    {
+      "slug": "cs-bode-margins",
+      "chapter": "cs-u4",
+      "topic": "Frequency Stability",
+      "name": "Gain Margin & Phase Margin",
+      "d": 2,
+      "summary": "Measuring how much extra gain or phase lag pushes a stable closed-loop system onto -1 + j0.",
+      "ideas": [
+        "Gain Margin = 1 / |GH(j w_pc)| at phase -180 deg.",
+        "Phase Margin = 180 deg + angle GH(j w_gc) at |GH| = 1 (0 dB)."
+      ],
+      "formulas": [
+        "$\\text{PM} = 180^{\\circ} + \\angle GH(j\\omega_{gc})$"
+      ],
+      "intuition": "Positive gain and phase margins quantify safety distance from oscillatory instability.",
+      "prereq": [
+        "cs-routh-stability"
+      ],
+      "related": [
+        "cs-nyquist"
+      ],
+      "subs": [
+        "gain-margin",
+        "phase-margin"
+      ],
+      "kw": [
+        "bode",
+        "margin",
+        "stability"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Read Gain and Phase Margins from Bode plots."
+      ]
+    },
+    {
+      "slug": "cs-nyquist",
+      "chapter": "cs-u4",
+      "topic": "Complex Plane Stability",
+      "name": "Nyquist Encirclement Criterion",
+      "d": 3,
+      "summary": "Relating Z = N + P where N counts clockwise encirclements of (-1, 0) and P counts open-loop RHP poles.",
+      "ideas": [
+        "For stable open-loop plant (P = 0), closed loop is stable iff (-1, 0) is not encircled.",
+        "Nyquist cleanly handles time delays e^(-sT) without rational approximations."
+      ],
+      "formulas": [
+        "$Z = N + P$"
+      ],
+      "intuition": "Cauchy's argument principle wraps RHP pole counts into loop windings around -1.",
+      "prereq": [
+        "cs-bode-margins"
+      ],
+      "related": [],
+      "subs": [
+        "nyquist",
+        "encirclement"
+      ],
+      "kw": [
+        "nyquist",
+        "stability"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        "Apply Z = N + P to assess closed-loop stability."
+      ]
+    },
+    {
+      "slug": "cs-pid-control",
+      "chapter": "cs-u5",
+      "topic": "Compensators",
+      "name": "PID Control & Lead/Lag Compensation",
+      "d": 2,
+      "summary": "Proportional speeds response, Integral kills steady-state error, Derivative adds phase lead damping.",
+      "ideas": [
+        "PD / Lead compensator adds phase margin and speeds up transient response.",
+        "PI / Lag compensator boosts low-frequency gain to trim steady-state error."
+      ],
+      "formulas": [
+        "$G_c(s) = K_p + \\frac{K_i}{s} + K_d s$"
+      ],
+      "intuition": "P reacts to present error, I to accumulated past error, and D anticipates future error slope.",
+      "prereq": [
+        "cs-steady-state-error",
+        "cs-bode-margins"
+      ],
+      "related": [],
+      "subs": [
+        "pid",
+        "lead-lag"
+      ],
+      "kw": [
+        "pid",
+        "compensator"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Select P, I, D terms to meet transient and steady-state specs."
+      ]
+    },
+    {
+      "slug": "cs-state-space",
+      "chapter": "cs-u5",
+      "topic": "Modern Control",
+      "name": "State-Space Representation & Eigenvalues",
+      "d": 2,
+      "summary": "x_dot = Ax + Bu, y = Cx + Du where eigenvalues of A equal system poles.",
+      "ideas": [
+        "State models handle MIMO and nonzero initial conditions natively.",
+        "Transfer matrix G(s) = C(sI - A)^-1 B + D."
+      ],
+      "formulas": [
+        "$\\dot{x} = Ax + Bu$",
+        "$\\det(sI - A) = 0$"
+      ],
+      "intuition": "State vectors store minimal internal system memory needed to predict future trajectories.",
+      "prereq": [
+        "cs-feedback-sensitivity"
+      ],
+      "related": [
+        "cs-controllability"
+      ],
+      "subs": [
+        "state-matrix",
+        "poles"
+      ],
+      "kw": [
+        "state-space",
+        "eigenvalues"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Convert ODEs to state-space and find system poles via det(sI - A)."
+      ]
+    },
+    {
+      "slug": "cs-controllability",
+      "chapter": "cs-u5",
+      "topic": "Modern Control",
+      "name": "Controllability & Observability (Kalman)",
+      "d": 3,
+      "summary": "Full rank of Q_c = [B, AB, ..., A^(n-1)B] and Q_o = [C; CA; ...; CA^(n-1)].",
+      "ideas": [
+        "Controllability allows placing all closed-loop poles arbitrarily via state feedback u = -Kx.",
+        "Observability enables reconstructing full state x_hat from output y."
+      ],
+      "formulas": [
+        "$Q_c = [B \\;\\; AB \\;\\; \\dots \\;\\; A^{n-1}B]$"
+      ],
+      "intuition": "Full rank guarantees actuators reach every dynamic mode and sensors see every mode.",
+      "prereq": [
+        "cs-state-space"
+      ],
+      "related": [],
+      "subs": [
+        "kalman-rank",
+        "pole-placement"
+      ],
+      "kw": [
+        "controllability",
+        "observability"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Test Kalman controllability and observability ranks."
+      ]
+    },
+    {
+      "slug": "cs-dominant-poles",
+      "chapter": "cs-u2",
+      "topic": "Approximation",
+      "name": "Dominant Poles & Pole-Zero Cancellation",
+      "d": 2,
+      "summary": "Fast far-left poles decay rapidly, leaving poles closest to jw axis to dominate transient shape.",
+      "ideas": [
+        "A pole >= 5x further left than dominant pair contributes minimal transient duration.",
+        "Never cancel unstable RHP poles with zeros; tiny plant mismatch leaves RHP pole active."
+      ],
+      "formulas": [],
+      "intuition": "Slowest exponential decay sets how long the transient lingers.",
+      "prereq": [
+        "cs-step-second-order"
+      ],
+      "related": [],
+      "subs": [
+        "dominant-pole",
+        "order-reduction"
+      ],
+      "kw": [
+        "dominant",
+        "poles"
+      ],
+      "estimatedMinutes": 25,
+      "learningObjectives": [
+        "Approximate higher-order systems by dominant poles."
+      ]
+    },
+    {
+      "slug": "cs-lag-delay",
+      "chapter": "cs-u4",
+      "topic": "Non-Minimum Phase",
+      "name": "Transportation Lag & Non-Minimum Phase Zeros",
+      "d": 3,
+      "summary": "Dead-time e^(-sT) adds linear phase lag -wT reducing phase margin without altering |G(jw)|.",
+      "ideas": [
+        "RHP zeros cause initial inverse undershoot and add negative phase.",
+        "Pure delay reduces phase margin proportionally to crossover frequency w_gc * T."
+      ],
+      "formulas": [
+        "$\\angle e^{-j\\omega T} = -\\omega T\\text{ rad}$"
+      ],
+      "intuition": "Waiting for delayed measurements makes controllers overcorrect before feedback arrives.",
+      "prereq": [
+        "cs-bode-margins"
+      ],
+      "related": [],
+      "subs": [
+        "dead-time",
+        "phase-lag"
+      ],
+      "kw": [
+        "delay",
+        "non-minimum-phase"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Quantify phase-margin loss from transport delay."
+      ]
+    },
+    {
+      "slug": "cs-tachometer-fb",
+      "chapter": "cs-u1",
+      "topic": "Velocity Feedback",
+      "name": "Tachometer (Derivative) Inner-Loop Damping",
+      "d": 2,
+      "summary": "Adding velocity feedback K_t s increases effective damping zeta without changing steady-state gain.",
+      "ideas": [
+        "Velocity feedback raises damping term 2*zeta*wn while leaving wn unchanged.",
+        "Reduces overshoot cleanly without differentiating noisy command reference."
+      ],
+      "formulas": [],
+      "intuition": "Damping opposes velocity directly, calming oscillations smoothly.",
+      "prereq": [
+        "cs-step-second-order"
+      ],
+      "related": [],
+      "subs": [
+        "velocity-feedback",
+        "damping"
+      ],
+      "kw": [
+        "tachometer",
+        "damping"
+      ],
+      "estimatedMinutes": 25,
+      "learningObjectives": [
+        "Compute closed-loop damping boost from inner velocity feedback."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "concept": "cs-feedback-sensitivity",
+      "title": "Closed-Loop Feedback & Sensitivity — Study Notes",
+      "markdown": "## Closed-Loop Feedback & Sensitivity\n\nNegative feedback reduces parameter sensitivity by factor (1 + GH) while trading excess open-loop gain for robustness.\n\n### Design Rules\n- Closed-loop transfer T(s) = G(s) / (1 + G(s)H(s)).\n- Negative feedback widens bandwidth and rejects disturbances.\n\n### Physical Intuition\nComparing actual output to target continuously corrects plant drift."
+    },
+    {
+      "concept": "cs-mason-gain",
+      "title": "Block Reduction & Mason's Gain Formula — Study Notes",
+      "markdown": "## Block Reduction & Mason's Gain Formula\n\nComputing overall transmittance via forward paths P_k and non-touching loop determinant Delta.\n\n### Design Rules\n- Delta = 1 - sum(loops) + sum(pairs of non-touching loops) - ...\n- Delta_k drops loops touching path k.\n\n### Physical Intuition\nSignal-flow graphs systematically resolve nested feedback loops without algebraic errors."
+    },
+    {
+      "concept": "cs-step-second-order",
+      "title": "2nd-Order Step Response & Damping Ratio — Study Notes",
+      "markdown": "## 2nd-Order Step Response & Damping Ratio\n\nNatural frequency wn and damping zeta governing underdamped overshoot, peak time, and 2% settling time.\n\n### Design Rules\n- Overshoot depends solely on damping ratio zeta.\n- Settling time T_s = 4 / (zeta * wn) shrinks as real pole part -zeta*wn moves left.\n\n### Physical Intuition\nLow damping rings quickly past target; high damping approaches smoothly without overshoot."
+    },
+    {
+      "concept": "cs-steady-state-error",
+      "title": "System Type & Static Error Constants — Study Notes",
+      "markdown": "## System Type & Static Error Constants\n\nNumber of open-loop integrators at s = 0 determining zero steady-state error to step, ramp, or parabolic inputs.\n\n### Design Rules\n- Type 1 unity-feedback system tracks step inputs with zero steady-state error and ramps with finite error 1/Kv.\n- Adding an integrator lowers steady-state error at the cost of reduced phase margin.\n\n### Physical Intuition\nPure integrators remember accumulated error until steady offset reaches zero."
+    },
+    {
+      "concept": "cs-routh-stability",
+      "title": "Routh-Hurwitz Stability Criterion — Study Notes",
+      "markdown": "## Routh-Hurwitz Stability Criterion\n\nCounting right-half-plane (RHP) poles from first-column sign changes without factoring polynomials.\n\n### Design Rules\n- All coefficients must share the same sign and be nonzero as a necessary condition.\n- Sign changes in column 1 equal exact RHP root count.\n\n### Physical Intuition\nRouth tests stability algebraically in O(n^2) operations directly from polynomial coefficients."
+    },
+    {
+      "concept": "cs-routh-special",
+      "title": "Routh Zero-Row & Auxiliary Polynomial — Study Notes",
+      "markdown": "## Routh Zero-Row & Auxiliary Polynomial\n\nHandling an entire row of zeros via derivative of the previous even auxiliary polynomial A(s).\n\n### Design Rules\n- All-zero row indicates symmetric roots (often on the jw axis).\n- Roots of A(s) = 0 give exact sustained oscillation frequency w.\n\n### Physical Intuition\nEven-power auxiliary equations capture pure +/- jw conjugate pairs."
+    },
+    {
+      "concept": "cs-root-locus",
+      "title": "Root Locus Construction Rules — Study Notes",
+      "markdown": "## Root Locus Construction Rules\n\nTracing closed-loop poles from open-loop poles (K=0) to open-loop zeros (K=inf).\n\n### Design Rules\n- Real-axis segment lies on locus if odd number of poles+zeros sit to its right.\n- Centroid of asymptotes = (sum poles - sum zeros) / (P - Z).\n\n### Physical Intuition\nRoot locus maps how feedback gain K pulls system poles toward instability or damping."
+    },
+    {
+      "concept": "cs-bode-margins",
+      "title": "Gain Margin & Phase Margin — Study Notes",
+      "markdown": "## Gain Margin & Phase Margin\n\nMeasuring how much extra gain or phase lag pushes a stable closed-loop system onto -1 + j0.\n\n### Design Rules\n- Gain Margin = 1 / |GH(j w_pc)| at phase -180 deg.\n- Phase Margin = 180 deg + angle GH(j w_gc) at |GH| = 1 (0 dB).\n\n### Physical Intuition\nPositive gain and phase margins quantify safety distance from oscillatory instability."
+    },
+    {
+      "concept": "cs-nyquist",
+      "title": "Nyquist Encirclement Criterion — Study Notes",
+      "markdown": "## Nyquist Encirclement Criterion\n\nRelating Z = N + P where N counts clockwise encirclements of (-1, 0) and P counts open-loop RHP poles.\n\n### Design Rules\n- For stable open-loop plant (P = 0), closed loop is stable iff (-1, 0) is not encircled.\n- Nyquist cleanly handles time delays e^(-sT) without rational approximations.\n\n### Physical Intuition\nCauchy's argument principle wraps RHP pole counts into loop windings around -1."
+    },
+    {
+      "concept": "cs-pid-control",
+      "title": "PID Control & Lead/Lag Compensation — Study Notes",
+      "markdown": "## PID Control & Lead/Lag Compensation\n\nProportional speeds response, Integral kills steady-state error, Derivative adds phase lead damping.\n\n### Design Rules\n- PD / Lead compensator adds phase margin and speeds up transient response.\n- PI / Lag compensator boosts low-frequency gain to trim steady-state error.\n\n### Physical Intuition\nP reacts to present error, I to accumulated past error, and D anticipates future error slope."
+    },
+    {
+      "concept": "cs-state-space",
+      "title": "State-Space Representation & Eigenvalues — Study Notes",
+      "markdown": "## State-Space Representation & Eigenvalues\n\nx_dot = Ax + Bu, y = Cx + Du where eigenvalues of A equal system poles.\n\n### Design Rules\n- State models handle MIMO and nonzero initial conditions natively.\n- Transfer matrix G(s) = C(sI - A)^-1 B + D.\n\n### Physical Intuition\nState vectors store minimal internal system memory needed to predict future trajectories."
+    },
+    {
+      "concept": "cs-controllability",
+      "title": "Controllability & Observability (Kalman) — Study Notes",
+      "markdown": "## Controllability & Observability (Kalman)\n\nFull rank of Q_c = [B, AB, ..., A^(n-1)B] and Q_o = [C; CA; ...; CA^(n-1)].\n\n### Design Rules\n- Controllability allows placing all closed-loop poles arbitrarily via state feedback u = -Kx.\n- Observability enables reconstructing full state x_hat from output y.\n\n### Physical Intuition\nFull rank guarantees actuators reach every dynamic mode and sensors see every mode."
+    },
+    {
+      "concept": "cs-dominant-poles",
+      "title": "Dominant Poles & Pole-Zero Cancellation — Study Notes",
+      "markdown": "## Dominant Poles & Pole-Zero Cancellation\n\nFast far-left poles decay rapidly, leaving poles closest to jw axis to dominate transient shape.\n\n### Design Rules\n- A pole >= 5x further left than dominant pair contributes minimal transient duration.\n- Never cancel unstable RHP poles with zeros; tiny plant mismatch leaves RHP pole active.\n\n### Physical Intuition\nSlowest exponential decay sets how long the transient lingers."
+    },
+    {
+      "concept": "cs-lag-delay",
+      "title": "Transportation Lag & Non-Minimum Phase Zeros — Study Notes",
+      "markdown": "## Transportation Lag & Non-Minimum Phase Zeros\n\nDead-time e^(-sT) adds linear phase lag -wT reducing phase margin without altering |G(jw)|.\n\n### Design Rules\n- RHP zeros cause initial inverse undershoot and add negative phase.\n- Pure delay reduces phase margin proportionally to crossover frequency w_gc * T.\n\n### Physical Intuition\nWaiting for delayed measurements makes controllers overcorrect before feedback arrives."
+    },
+    {
+      "concept": "cs-tachometer-fb",
+      "title": "Tachometer (Derivative) Inner-Loop Damping — Study Notes",
+      "markdown": "## Tachometer (Derivative) Inner-Loop Damping\n\nAdding velocity feedback K_t s increases effective damping zeta without changing steady-state gain.\n\n### Design Rules\n- Velocity feedback raises damping term 2*zeta*wn while leaving wn unchanged.\n- Reduces overshoot cleanly without differentiating noisy command reference.\n\n### Physical Intuition\nDamping opposes velocity directly, calming oscillations smoothly."
+    }
+  ],
+  "links": [
+    {
+      "concept": "cs-routh-stability",
+      "title": "MIT OCW Feedback Control Systems",
+      "url": "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "cs-feedback-sensitivity",
+      "cardType": "conceptual",
+      "front": "Core stability/design rule for Closed-Loop Feedback & Sensitivity?",
+      "back": "Negative feedback reduces parameter sensitivity by factor (1 + GH) while trading excess open-loop gain for robustness. — Comparing actual output to target continuously corrects plant drift."
+    },
+    {
+      "concept": "cs-mason-gain",
+      "cardType": "conceptual",
+      "front": "Core stability/design rule for Block Reduction & Mason's Gain Formula?",
+      "back": "Computing overall transmittance via forward paths P_k and non-touching loop determinant Delta. — Signal-flow graphs systematically resolve nested feedback loops without algebraic errors."
+    },
+    {
+      "concept": "cs-step-second-order",
+      "cardType": "conceptual",
+      "front": "Core stability/design rule for 2nd-Order Step Response & Damping Ratio?",
+      "back": "Natural frequency wn and damping zeta governing underdamped overshoot, peak time, and 2% settling time. — Low damping rings quickly past target; high damping approaches smoothly without overshoot."
+    },
+    {
+      "concept": "cs-steady-state-error",
+      "cardType": "conceptual",
+      "front": "Core stability/design rule for System Type & Static Error Constants?",
+      "back": "Number of open-loop integrators at s = 0 determining zero steady-state error to step, ramp, or parabolic inputs. — Pure integrators remember accumulated error until steady offset reaches zero."
+    },
+    {
+      "concept": "cs-routh-stability",
+      "cardType": "conceptual",
+      "front": "Core stability/design rule for Routh-Hurwitz Stability Criterion?",
+      "back": "Counting right-half-plane (RHP) poles from first-column sign changes without factoring polynomials. — Routh tests stability algebraically in O(n^2) operations directly from polynomial coefficients."
+    },
+    {
+      "concept": "cs-routh-special",
+      "cardType": "conceptual",
+      "front": "Core stability/design rule for Routh Zero-Row & Auxiliary Polynomial?",
+      "back": "Handling an entire row of zeros via derivative of the previous even auxiliary polynomial A(s). — Even-power auxiliary equations capture pure +/- jw conjugate pairs."
+    },
+    {
+      "concept": "cs-root-locus",
+      "cardType": "conceptual",
+      "front": "Core stability/design rule for Root Locus Construction Rules?",
+      "back": "Tracing closed-loop poles from open-loop poles (K=0) to open-loop zeros (K=inf). — Root locus maps how feedback gain K pulls system poles toward instability or damping."
+    },
+    {
+      "concept": "cs-bode-margins",
+      "cardType": "conceptual",
+      "front": "Core stability/design rule for Gain Margin & Phase Margin?",
+      "back": "Measuring how much extra gain or phase lag pushes a stable closed-loop system onto -1 + j0. — Positive gain and phase margins quantify safety distance from oscillatory instability."
+    },
+    {
+      "concept": "cs-nyquist",
+      "cardType": "conceptual",
+      "front": "Core stability/design rule for Nyquist Encirclement Criterion?",
+      "back": "Relating Z = N + P where N counts clockwise encirclements of (-1, 0) and P counts open-loop RHP poles. — Cauchy's argument principle wraps RHP pole counts into loop windings around -1."
+    },
+    {
+      "concept": "cs-pid-control",
+      "cardType": "conceptual",
+      "front": "Core stability/design rule for PID Control & Lead/Lag Compensation?",
+      "back": "Proportional speeds response, Integral kills steady-state error, Derivative adds phase lead damping. — P reacts to present error, I to accumulated past error, and D anticipates future error slope."
+    }
+  ],
+  "misconceptions": [],
+  "questions": [
+    {
+      "code": "CS-Q01",
+      "concept": "cs-feedback-sensitivity",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Compute closed-loop transfer",
+      "prompt": "For forward path G(s) and negative feedback H(s), the closed-loop transfer function Y(s)/R(s) is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "G(s) + H(s)"
+        },
+        {
+          "id": "B",
+          "text": "G(s) / (1 - G(s)H(s))"
+        },
+        {
+          "id": "C",
+          "text": "G(s) / (1 + G(s)H(s))"
+        },
+        {
+          "id": "D",
+          "text": "1 / (G(s)H(s))"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Negative feedback yields G / (1 + GH).",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q02",
+      "concept": "cs-mason-gain",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Apply Mason's graph determinant",
+      "prompt": "In Mason's gain formula, Delta_k equals:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sum of all loop gains"
+        },
+        {
+          "id": "B",
+          "text": "1 minus loops that do NOT touch forward path k (plus non-touching pairs...)"
+        },
+        {
+          "id": "C",
+          "text": "Product of forward paths"
+        },
+        {
+          "id": "D",
+          "text": "Number of feedback nodes"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Delta_k evaluates the graph determinant after removing all loops touching path k.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q03",
+      "concept": "cs-step-second-order",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Extract wn and zeta from transfer function",
+      "prompt": "A unity-feedback 2nd-order system has characteristic equation s^2 + 6s + 25 = 0. What is its damping ratio zeta?",
+      "answer": "0.6",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "wn = sqrt(25) = 5; 2*zeta*wn = 6 -> zeta = 6 / 10 = 0.6.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q04",
+      "concept": "cs-step-second-order",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute 2% settling time",
+      "prompt": "For wn = 4 rad/s and zeta = 0.5, what is the approximate 2% settling time T_s = 4/(zeta*wn) in seconds?",
+      "answer": "2",
+      "tol": 0.05,
+      "unit": "s",
+      "explanation": "T_s = 4 / (0.5 * 4) = 2 s.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q05",
+      "concept": "cs-steady-state-error",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute Type 0 step error",
+      "prompt": "A unity-feedback Type 0 system has DC loop gain Kp = 9. What is its steady-state error to a unit step input?",
+      "answer": "0.1",
+      "tol": 0.005,
+      "unit": "",
+      "explanation": "e_ss = 1 / (1 + Kp) = 1 / 10 = 0.1.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q06",
+      "concept": "cs-steady-state-error",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Determine Type 1 ramp tracking",
+      "prompt": "A stable Type 1 unity-feedback system subjected to a unit ramp input exhibits:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Zero steady-state error"
+        },
+        {
+          "id": "B",
+          "text": "Finite constant steady-state error 1 / Kv"
+        },
+        {
+          "id": "C",
+          "text": "Infinite steady-state error"
+        },
+        {
+          "id": "D",
+          "text": "Unbounded oscillation"
+        }
+      ],
+      "answer": "B",
+      "explanation": "One integrator tracks steps with zero error and ramps with finite offset 1/Kv.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q07",
+      "concept": "cs-routh-stability",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Count RHP poles from Routh first column",
+      "prompt": "If the first column of a Routh array has entries [+1, +3, -2, +5], how many closed-loop poles lie in the right-half s-plane?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Signs go + -> + -> - -> +, which has 2 sign changes -> 2 RHP poles.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q08",
+      "concept": "cs-routh-stability",
+      "d": 3,
+      "type": "numerical",
+      "obj": "Find critical K via Routh",
+      "prompt": "For s^3 + 3s^2 + 2s + K = 0 (K > 0), what maximum value of K keeps the system stable?",
+      "answer": "6",
+      "tol": 0.05,
+      "unit": "",
+      "explanation": "s^1 row entry is (3*2 - 1*K)/3 > 0 -> K < 6.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "CS-Q09",
+      "concept": "cs-routh-special",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Interpret all-zero Routh row",
+      "prompt": "An entire row of zeros in a Routh array indicates:",
+      "options": [
+        {
+          "id": "A",
+          "text": "All poles at origin"
+        },
+        {
+          "id": "B",
+          "text": "Symmetric roots about the origin (often jw-axis conjugate pairs)"
+        },
+        {
+          "id": "C",
+          "text": "Strictly stable real poles"
+        },
+        {
+          "id": "D",
+          "text": "Infinite gain margin"
+        }
+      ],
+      "answer": "B",
+      "explanation": "An all-zero row signifies an even auxiliary polynomial whose roots are symmetric about s = 0.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "CS-Q10",
+      "concept": "cs-root-locus",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute root locus centroid",
+      "prompt": "An open-loop transfer function has poles at 0, -2, -4 and one zero at -3. What is the real-axis asymptote centroid?",
+      "answer": "-1.5",
+      "tol": 0.05,
+      "unit": "",
+      "explanation": "sigma_a = ((0 - 2 - 4) - (-3)) / (3 - 1) = (-6 + 3) / 2 = -1.5.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q11",
+      "concept": "cs-bode-margins",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Calculate Phase Margin",
+      "prompt": "At gain crossover frequency (|GH| = 1), the open-loop phase angle is -135 degrees. What is the Phase Margin in degrees?",
+      "answer": "45",
+      "tol": 0.5,
+      "unit": "deg",
+      "explanation": "PM = 180 + (-135) = 45 degrees.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q12",
+      "concept": "cs-nyquist",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Apply Nyquist stability theorem",
+      "prompt": "An open-loop plant has P = 1 pole in the RHP. For closed-loop stability (Z = 0), the Nyquist plot of GH(s) must:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Not encircle (-1, 0)"
+        },
+        {
+          "id": "B",
+          "text": "Encircle (-1, 0) once counter-clockwise (N = -1)"
+        },
+        {
+          "id": "C",
+          "text": "Encircle (-1, 0) once clockwise (N = +1)"
+        },
+        {
+          "id": "D",
+          "text": "Pass through (-1, 0)"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Z = N + P = 0 requires N = -P = -1 (one counter-clockwise encirclement).",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "CS-Q13",
+      "concept": "cs-pid-control",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify PID derivative action",
+      "prompt": "Adding Derivative (D) control or a Phase-Lead compensator primarily:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Eliminates step error"
+        },
+        {
+          "id": "B",
+          "text": "Adds damping / phase lead to reduce overshoot and speed up settling"
+        },
+        {
+          "id": "C",
+          "text": "Lowers crossover frequency"
+        },
+        {
+          "id": "D",
+          "text": "Increases steady-state offset"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Derivative control anticipates error rate, improving damping and phase margin.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q14",
+      "concept": "cs-state-space",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Link state matrix to system poles",
+      "prompt": "The poles of a linear state-space system x_dot = Ax + Bu coincide with:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Row sums of B"
+        },
+        {
+          "id": "B",
+          "text": "Eigenvalues of state matrix A (det(sI - A) = 0)"
+        },
+        {
+          "id": "C",
+          "text": "Diagonal entries of D"
+        },
+        {
+          "id": "D",
+          "text": "Trace of C"
+        }
+      ],
+      "answer": "B",
+      "explanation": "det(sI - A) forms the system characteristic polynomial.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q15",
+      "concept": "cs-controllability",
+      "d": 3,
+      "type": "mcq",
+      "obj": "Apply Kalman controllability test",
+      "prompt": "A 2-state LTI system (A, B) is completely state controllable if and only if:",
+      "options": [
+        {
+          "id": "A",
+          "text": "det(A) = 0"
+        },
+        {
+          "id": "B",
+          "text": "Matrix [B  AB] has full rank 2"
+        },
+        {
+          "id": "C",
+          "text": "B is zero"
+        },
+        {
+          "id": "D",
+          "text": "C has rank 1"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Kalman's test requires rank([B, AB, ..., A^(n-1)B]) = n.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "CS-Q16",
+      "concept": "cs-dominant-poles",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Apply dominant-pole order reduction",
+      "prompt": "Why should an engineer avoid canceling an unstable RHP pole with a controller RHP zero?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It violates linearity"
+        },
+        {
+          "id": "B",
+          "text": "Tiny model uncertainty leaves the unstable RHP pole uncanceled internally"
+        },
+        {
+          "id": "C",
+          "text": "It reduces steady-state gain to zero"
+        },
+        {
+          "id": "D",
+          "text": "It doubles overshoot"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Imperfect cancellation yields an unobservable/uncontrollable unstable internal mode.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q17",
+      "concept": "cs-lag-delay",
+      "d": 3,
+      "type": "numerical",
+      "obj": "Compute phase lag from transport delay",
+      "prompt": "A plant has pure time delay T = 0.1 s. At w = 5 rad/s, how much phase lag (in radians) does e^(-j w T) add?",
+      "answer": "0.5",
+      "tol": 0.01,
+      "unit": "rad",
+      "explanation": "Phase lag magnitude = w * T = 5 * 0.1 = 0.5 rad.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "CS-Q18",
+      "concept": "cs-tachometer-fb",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Evaluate velocity feedback effect",
+      "prompt": "Inner-loop tachometer (velocity) feedback in a position servo primarily increases:",
+      "options": [
+        {
+          "id": "A",
+          "text": "System type"
+        },
+        {
+          "id": "B",
+          "text": "Damping ratio zeta"
+        },
+        {
+          "id": "C",
+          "text": "Steady-state ramp error reduction"
+        },
+        {
+          "id": "D",
+          "text": "Time delay"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Feedback proportional to s adds to the 2*zeta*wn velocity term, raising damping.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q19",
+      "concept": "cs-step-second-order",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify critical damping value",
+      "prompt": "Which damping ratio zeta gives the fastest step response WITHOUT any overshoot?",
+      "options": [
+        {
+          "id": "A",
+          "text": "zeta = 0"
+        },
+        {
+          "id": "B",
+          "text": "zeta = 0.5"
+        },
+        {
+          "id": "C",
+          "text": "zeta = 1"
+        },
+        {
+          "id": "D",
+          "text": "zeta = 2"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Critically damped systems (zeta = 1) reach steady state fastest with zero overshoot.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q20",
+      "concept": "cs-root-locus",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Find root locus real-axis segments",
+      "prompt": "A point on the real axis lies on the root locus (K > 0) if the total count of finite open-loop poles and zeros to its RIGHT is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Zero"
+        },
+        {
+          "id": "B",
+          "text": "Even"
+        },
+        {
+          "id": "C",
+          "text": "Odd"
+        },
+        {
+          "id": "D",
+          "text": "Equal to P - Z"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Angle condition +/- 180 deg holds on real-axis segments with an odd number of poles+zeros to the right.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q21",
+      "concept": "cs-bode-margins",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Recognize unstable Bode margin sign",
+      "prompt": "A minimum-phase closed-loop system is unstable if its Gain Margin and Phase Margin are:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both positive"
+        },
+        {
+          "id": "B",
+          "text": "Negative (in dB / degrees)"
+        },
+        {
+          "id": "C",
+          "text": "Zero and +45 deg"
+        },
+        {
+          "id": "D",
+          "text": "+10 dB and +60 deg"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Negative GM (|GH| > 1 at -180 deg) and negative PM indicate encirclement of -1.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q22",
+      "concept": "cs-pid-control",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Identify Integral control benefit",
+      "prompt": "Which PID term raises system Type by 1 to drive step steady-state error to zero?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Proportional (P)"
+        },
+        {
+          "id": "B",
+          "text": "Integral (I)"
+        },
+        {
+          "id": "C",
+          "text": "Derivative (D)"
+        },
+        {
+          "id": "D",
+          "text": "Feedforward bias"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Integral action K_i / s places a pole at s = 0, eliminating step steady-state offset.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q23",
+      "concept": "cs-mason-gain",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute simple loop transmittance",
+      "prompt": "If G = 8 and negative feedback H = 0.25, what is the closed-loop DC gain G / (1 + GH)?",
+      "answer": "2.67",
+      "tol": 0.05,
+      "unit": "",
+      "explanation": "8 / (1 + 8*0.25) = 8 / 3 = 2.67.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q24",
+      "concept": "cs-state-space",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify MIMO advantage of state space",
+      "prompt": "Compared to scalar transfer functions, state-space models naturally handle:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Single-input zero-initial-condition linear plants only"
+        },
+        {
+          "id": "B",
+          "text": "Multiple-input multiple-output (MIMO) and nonzero initial states"
+        },
+        {
+          "id": "C",
+          "text": "Only discrete systems"
+        },
+        {
+          "id": "D",
+          "text": "Zero-order holds only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "State matrices (A, B, C, D) directly represent MIMO couplings and x(0) != 0.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "CS-Q25",
+      "concept": "cs-routh-stability",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Check necessary stability coefficient condition",
+      "prompt": "In s^3 + 4s^2 + 5s + 2 = 0, are all coefficients positive (1 for Yes, 0 for No)?",
+      "answer": "1",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "All coefficients (1, 4, 5, 2) are strictly positive.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    }
+  ],
+  "exam": {
+    "title": "Control Systems Mock Examination",
+    "durationMinutes": 45,
+    "questionCount": 12,
+    "distribution": {
+      "1": 0.25,
+      "2": 0.5,
+      "3": 0.25,
+      "4": 0
+    },
+    "negativeMarking": 0.25,
+    "partialMarking": false
+  }
+}

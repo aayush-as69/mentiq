@@ -54,6 +54,31 @@
       }
     },
     {
+      "id": "class12-mathematics",
+      "version": "1.0.0",
+      "name": "Class 12 Mathematics (CBSE / NCERT)",
+      "description": "Matrices & determinants, continuity & derivatives, integrals & differential equations, vectors & 3D geometry, LPP, and probability.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "school",
+        "board": "CBSE",
+        "grade": 12,
+        "language": "en"
+      },
+      "author": "mentiq Curriculum Team",
+      "licence": "CC-BY-4.0",
+      "file": "class12-mathematics.json",
+      "sha256": "e25f11f9e713f28227f758a1efc9de5dbd90ffd6b2e6ba3781cb15a6b0686322",
+      "bytes": 46046,
+      "counts": {
+        "chapters": 5,
+        "concepts": 15,
+        "questions": 25,
+        "notes": 15,
+        "flashcards": 10
+      }
+    },
+    {
       "id": "class12-physics",
       "version": "1.0.0",
       "name": "Class 12 Physics (CBSE / NCERT)",
@@ -162,6 +187,32 @@
         "chapters": 5,
         "concepts": 15,
         "questions": 24,
+        "notes": 15,
+        "flashcards": 10
+      }
+    },
+    {
+      "id": "control-systems-btech",
+      "version": "1.0.0",
+      "name": "Control Systems",
+      "description": "Feedback transfer functions, block-diagram algebra, 2nd-order step response, Routh-Hurwitz stability, root locus, PID, and state-space models.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "university",
+        "programme": "B.Tech",
+        "branch": "ECE / EE / ME",
+        "semester": "Semester 4-5",
+        "language": "en"
+      },
+      "author": "mentiq Curriculum Team",
+      "licence": "CC-BY-4.0",
+      "file": "control-systems-btech.json",
+      "sha256": "b692977d3fc78220a175ad608e9086efb220a2b92cd7c6636cab5e3a7dad31cf",
+      "bytes": 49999,
+      "counts": {
+        "chapters": 5,
+        "concepts": 15,
+        "questions": 25,
         "notes": 15,
         "flashcards": 10
       }

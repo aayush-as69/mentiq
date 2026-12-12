@@ -144,6 +144,30 @@
       "keyId": null,
       "timestamp": "2026-12-12T16:43:43.230Z",
       "entryHash": "abbc0485a1d9edf61b6f214d3c4c63040cb1c3b6ab0d32a48bcec52529df8996"
+    },
+    {
+      "index": 12,
+      "prevHash": "abbc0485a1d9edf61b6f214d3c4c63040cb1c3b6ab0d32a48bcec52529df8996",
+      "packId": "class12-mathematics",
+      "version": "1.0.0",
+      "sha256": "e25f11f9e713f28227f758a1efc9de5dbd90ffd6b2e6ba3781cb15a6b0686322",
+      "reviewStatus": "official",
+      "author": "mentiq Curriculum Team",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:54:51.844Z",
+      "entryHash": "3b55fd48d1f00005072b700d9ed0e60a6290ce6086d1f5ebb5b014562f36fd14"
+    },
+    {
+      "index": 13,
+      "prevHash": "3b55fd48d1f00005072b700d9ed0e60a6290ce6086d1f5ebb5b014562f36fd14",
+      "packId": "control-systems-btech",
+      "version": "1.0.0",
+      "sha256": "b692977d3fc78220a175ad608e9086efb220a2b92cd7c6636cab5e3a7dad31cf",
+      "reviewStatus": "official",
+      "author": "mentiq Curriculum Team",
+      "keyId": null,
+      "timestamp": "2026-12-12T16:54:51.846Z",
+      "entryHash": "ad3f2e090d5284269e325ea66c1e38fe8877018379d2b61eb8bbadaca089e2bf"
     }
   ]
 }

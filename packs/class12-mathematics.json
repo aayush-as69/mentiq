@@ -1,0 +1,1369 @@
+{
+  "format": 1,
+  "id": "class12-mathematics",
+  "version": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "reviewStatus": "official",
+  "name": "Class 12 Mathematics (CBSE / NCERT)",
+  "description": "Matrices & determinants, continuity & derivatives, integrals & differential equations, vectors & 3D geometry, LPP, and probability.",
+  "audience": {
+    "level": "school",
+    "board": "CBSE",
+    "grade": 12,
+    "language": "en"
+  },
+  "author": "mentiq Curriculum Team",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "sourceType": "original",
+    "curriculum": "CBSE / NCERT Class 12 Mathematics",
+    "notes": "Original notes, worked examples, and practice questions."
+  },
+  "subject": {
+    "slug": "class12-mathematics",
+    "name": "Class 12 Mathematics",
+    "grade": 12,
+    "curriculum": "CBSE / NCERT Class 12 Mathematics",
+    "description": "Calculus, linear algebra, vector 3D geometry, and probability."
+  },
+  "chapters": [
+    {
+      "slug": "m12-u1",
+      "name": "Unit 1: Relations, Matrices & Determinants",
+      "description": "Equivalence relations, inverse trig, adjoint, and invertible matrices.",
+      "examWeightage": 20,
+      "estimatedMinutes": 100
+    },
+    {
+      "slug": "m12-u2",
+      "name": "Unit 2: Continuity & Applications of Derivatives",
+      "description": "Chain rule, implicit differentiation, increasing/decreasing functions, and maxima/minima.",
+      "examWeightage": 22,
+      "estimatedMinutes": 110
+    },
+    {
+      "slug": "m12-u3",
+      "name": "Unit 3: Integrals & Differential Equations",
+      "description": "Substitution, by-parts, King's property, area under curves, and linear ODEs.",
+      "examWeightage": 24,
+      "estimatedMinutes": 120
+    },
+    {
+      "slug": "m12-u4",
+      "name": "Unit 4: Vectors & 3D Geometry",
+      "description": "Dot & cross products, direction cosines, shortest distance between skew lines.",
+      "examWeightage": 18,
+      "estimatedMinutes": 95
+    },
+    {
+      "slug": "m12-u5",
+      "name": "Unit 5: LPP & Probability",
+      "description": "Feasible corner-point theorem, conditional probability, and Bayes' theorem.",
+      "examWeightage": 16,
+      "estimatedMinutes": 85
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "m12-equivalence-rel",
+      "chapter": "m12-u1",
+      "topic": "Relations",
+      "name": "Reflexive, Symmetric & Transitive Relations",
+      "d": 1,
+      "summary": "Equivalence relations partition a set into disjoint equivalence classes.",
+      "ideas": [
+        "Bijective functions are both one-one (injective) and onto (surjective).",
+        "Only bijective functions possess unique inverses."
+      ],
+      "formulas": [],
+      "intuition": "Equivalence generalizes equality; bijection pairs elements 1-to-1 with no leftovers.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "equivalence",
+        "bijection"
+      ],
+      "kw": [
+        "relation",
+        "function"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Verify equivalence relations and bijections."
+      ]
+    },
+    {
+      "slug": "m12-inverse-trig",
+      "chapter": "m12-u1",
+      "topic": "Trigonometry",
+      "name": "Principal Value Branches of Inverse Trig",
+      "d": 1,
+      "summary": "Restricting domains to [-pi/2, pi/2] for sin^-1 and [0, pi] for cos^-1.",
+      "ideas": [
+        "sin^-1(-x) = -sin^-1(x); cos^-1(-x) = pi - cos^-1(x).",
+        "tan^-1 x + cot^-1 x = pi/2."
+      ],
+      "formulas": [
+        "$\\sin^{-1} x + \\cos^{-1} x = \\frac{\\pi}{2}$"
+      ],
+      "intuition": "Principal branches keep inverse trig functions single-valued.",
+      "prereq": [
+        "m12-equivalence-rel"
+      ],
+      "related": [],
+      "subs": [
+        "principal-value"
+      ],
+      "kw": [
+        "inverse-trig"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Evaluate principal inverse trig expressions."
+      ]
+    },
+    {
+      "slug": "m12-matrices-det",
+      "chapter": "m12-u1",
+      "topic": "Linear Algebra",
+      "name": "Determinants, Adjoint & Matrix Inverse",
+      "d": 2,
+      "summary": "A * adj(A) = |A| I and A^-1 = adj(A) / |A| for nonsingular |A| != 0.",
+      "ideas": [
+        "|kA| = k^n |A| for an n x n matrix.",
+        "|adj(A)| = |A|^(n-1)."
+      ],
+      "formulas": [
+        "$A^{-1} = \\frac{\\text{adj}(A)}{|A|}$",
+        "$|kA| = k^n |A|$"
+      ],
+      "intuition": "Scaling every row of an n x n box by k multiplies n-dimensional volume by k^n.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "adjoint",
+        "determinant"
+      ],
+      "kw": [
+        "matrix",
+        "determinant"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Use determinant scaling and adjoint identities."
+      ]
+    },
+    {
+      "slug": "m12-continuity-diff",
+      "chapter": "m12-u2",
+      "topic": "Calculus",
+      "name": "Continuity & Differentiability",
+      "d": 2,
+      "summary": "LHL = RHL = f(c) for continuity; matching left and right derivative limits for differentiability.",
+      "ideas": [
+        "Every differentiable function is continuous, but corners like |x| are continuous without being differentiable.",
+        "Chain rule differentiates compositions f(g(x))."
+      ],
+      "formulas": [
+        "$\\frac{d}{dx}f(g(x)) = f'(g(x))g'(x)$"
+      ],
+      "intuition": "Smooth curves look locally straight when zoomed in; sharp corners do not.",
+      "prereq": [],
+      "related": [
+        "m12-maxima-minima"
+      ],
+      "subs": [
+        "continuity",
+        "chain-rule"
+      ],
+      "kw": [
+        "derivative",
+        "continuity"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Check continuity and apply chain/logarithmic differentiation."
+      ]
+    },
+    {
+      "slug": "m12-maxima-minima",
+      "chapter": "m12-u2",
+      "topic": "Applications of Derivatives",
+      "name": "Monotonicity & Second Derivative Test",
+      "d": 2,
+      "summary": "f'(x) > 0 implies strictly increasing; at f'(c) = 0, f''(c) < 0 gives local maximum.",
+      "ideas": [
+        "Critical points occur where f'(x) = 0 or f'(x) is undefined.",
+        "Check closed interval endpoints alongside interior critical points for absolute extrema."
+      ],
+      "formulas": [],
+      "intuition": "Concave-down curvature (f'' < 0) sits atop a hill (local maximum).",
+      "prereq": [
+        "m12-continuity-diff"
+      ],
+      "related": [],
+      "subs": [
+        "critical-point",
+        "second-derivative"
+      ],
+      "kw": [
+        "maxima",
+        "minima",
+        "derivative"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Find intervals of increase and local/absolute extrema."
+      ]
+    },
+    {
+      "slug": "m12-indefinite-integrals",
+      "chapter": "m12-u3",
+      "topic": "Integration",
+      "name": "Substitution, Partial Fractions & By-Parts",
+      "d": 2,
+      "summary": "ILATE by-parts rule and standard quadratic/rational decompositions.",
+      "ideas": [
+        "integral e^x [f(x) + f'(x)] dx = e^x f(x) + C.",
+        "By-parts: integral u dv = uv - integral v du."
+      ],
+      "formulas": [
+        "$\\int e^x[f(x) + f'(x)]dx = e^x f(x) + C$"
+      ],
+      "intuition": "Integration reverses differentiation rules systematically.",
+      "prereq": [
+        "m12-continuity-diff"
+      ],
+      "related": [
+        "m12-definite-kings"
+      ],
+      "subs": [
+        "ilate",
+        "substitution"
+      ],
+      "kw": [
+        "integral",
+        "by-parts"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Evaluate indefinite integrals using substitution and by-parts."
+      ]
+    },
+    {
+      "slug": "m12-definite-kings",
+      "chapter": "m12-u3",
+      "topic": "Definite Integrals",
+      "name": "King's Property & Odd/Even Symmetry",
+      "d": 3,
+      "summary": "integral_a^b f(x)dx = integral_a^b f(a+b-x)dx and zeroing odd integrands on [-a, a].",
+      "ideas": [
+        "Odd functions integrate to 0 over symmetric [-a, a].",
+        "Adding I + I after King's substitution often simplifies trig integrals to constants."
+      ],
+      "formulas": [
+        "$\\int_0^a f(x)dx = \\int_0^a f(a-x)dx$"
+      ],
+      "intuition": "Reversing the x-axis across the midpoint preserves signed area completely.",
+      "prereq": [
+        "m12-indefinite-integrals"
+      ],
+      "related": [],
+      "subs": [
+        "kings-property",
+        "symmetry"
+      ],
+      "kw": [
+        "integral",
+        "definite"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Apply symmetry and King's property to evaluate definite integrals."
+      ]
+    },
+    {
+      "slug": "m12-area-ode",
+      "chapter": "m12-u3",
+      "topic": "Area & Differential Equations",
+      "name": "Area Between Curves & Linear First-Order ODE",
+      "d": 2,
+      "summary": "Integrating |f(x) - g(x)| and solving dy/dx + Py = Q via integrating factor.",
+      "ideas": [
+        "Split integrals at intersection points where curves cross.",
+        "Order is highest derivative; degree is highest power after clearing radicals/fractions in derivatives."
+      ],
+      "formulas": [
+        "$y \\cdot \\text{IF} = \\int Q \\cdot \\text{IF}\\,dx + C$"
+      ],
+      "intuition": "Summing thin vertical/horizontal strips yields exact bounded region area.",
+      "prereq": [
+        "m12-definite-kings"
+      ],
+      "related": [],
+      "subs": [
+        "area",
+        "ode"
+      ],
+      "kw": [
+        "area",
+        "differential-equation"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Compute bounded areas and solve linear ODEs."
+      ]
+    },
+    {
+      "slug": "m12-vectors-products",
+      "chapter": "m12-u4",
+      "topic": "Vector Algebra",
+      "name": "Dot & Cross Products of Vectors",
+      "d": 1,
+      "summary": "Scalar projection a.b = |a||b|cos theta and perpendicular vector area |a x b| = |a||b|sin theta.",
+      "ideas": [
+        "a . b = 0 iff perpendicular (nonzero vectors).",
+        "Parallelogram area = |a x b|; triangle area = 1/2 |a x b|."
+      ],
+      "formulas": [
+        "$\\vec{a}\\cdot\\vec{b} = |a||b|\\cos\\theta$",
+        "$|\\vec{a}\\times\\vec{b}| = |a||b|\\sin\\theta$"
+      ],
+      "intuition": "Dot product measures alignment; cross product measures spanned parallelogram area.",
+      "prereq": [],
+      "related": [
+        "m12-3d-lines"
+      ],
+      "subs": [
+        "dot-product",
+        "cross-product"
+      ],
+      "kw": [
+        "vector",
+        "dot",
+        "cross"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Compute projections, angles, and vector areas."
+      ]
+    },
+    {
+      "slug": "m12-3d-lines",
+      "chapter": "m12-u4",
+      "topic": "3D Geometry",
+      "name": "Direction Cosines & Shortest Distance Between Skew Lines",
+      "d": 2,
+      "summary": "l^2 + m^2 + n^2 = 1 and projection |(a2 - a1).(b1 x b2)| / |b1 x b2|.",
+      "ideas": [
+        "Skew lines are non-parallel and non-intersecting in 3D space.",
+        "Coplanar lines have shortest distance 0."
+      ],
+      "formulas": [
+        "$l^2 + m^2 + n^2 = 1$",
+        "$d = \\frac{|(\\vec{a}_2 - \\vec{a}_1)\\cdot(\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}$"
+      ],
+      "intuition": "Distance between skew lines projects their separation onto the unique mutual normal.",
+      "prereq": [
+        "m12-vectors-products"
+      ],
+      "related": [],
+      "subs": [
+        "skew-lines",
+        "direction-cosines"
+      ],
+      "kw": [
+        "3d",
+        "skew-lines"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        "Find direction cosines and shortest skew-line distance."
+      ]
+    },
+    {
+      "slug": "m12-lpp",
+      "chapter": "m12-u5",
+      "topic": "Optimization",
+      "name": "Linear Programming & Corner Point Theorem",
+      "d": 1,
+      "summary": "Linear objective Z = ax + by attains bounded optimal values at vertices of the convex feasible polygon.",
+      "ideas": [
+        "For unbounded feasible regions, verify open half-plane ax + by > M does not overlap feasible set.",
+        "All linear inequality constraints intersect as half-planes."
+      ],
+      "formulas": [],
+      "intuition": "A flat tilted plane over a polygon always reaches highest/lowest height at a sharp corner.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "feasible-region",
+        "corner-point"
+      ],
+      "kw": [
+        "lpp",
+        "optimization"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Solve 2-variable LPP graphically via corner points."
+      ]
+    },
+    {
+      "slug": "m12-bayes-prob",
+      "chapter": "m12-u5",
+      "topic": "Probability",
+      "name": "Independent Events & Bayes' Theorem",
+      "d": 2,
+      "summary": "P(A and B) = P(A)P(B) for independent events and posterior probability inversion.",
+      "ideas": [
+        "Independent events differ from mutually exclusive events (for nonzero probabilities).",
+        "Total probability sums over partition E_i."
+      ],
+      "formulas": [
+        "$P(A|B) = \\frac{P(A\\cap B)}{P(B)}$"
+      ],
+      "intuition": "Independence means knowing B occurred leaves A's odds untouched.",
+      "prereq": [],
+      "related": [],
+      "subs": [
+        "bayes",
+        "independence"
+      ],
+      "kw": [
+        "probability",
+        "bayes"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Distinguish independent vs disjoint events and compute Bayes posteriors."
+      ]
+    },
+    {
+      "slug": "m12-parametric-diff",
+      "chapter": "m12-u2",
+      "topic": "Calculus",
+      "name": "Parametric & Implicit Differentiation",
+      "d": 2,
+      "summary": "dy/dx = (dy/dt) / (dx/dt) and differentiating implicit curves without isolating y.",
+      "ideas": [
+        "Second derivative d^2y/dx^2 = (d/dt(dy/dx)) / (dx/dt).",
+        "Never forget the extra 1 / (dx/dt) factor in second derivatives."
+      ],
+      "formulas": [
+        "$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$"
+      ],
+      "intuition": "Parametric velocity slopes divide vertical speed by horizontal speed.",
+      "prereq": [
+        "m12-continuity-diff"
+      ],
+      "related": [],
+      "subs": [
+        "parametric",
+        "implicit"
+      ],
+      "kw": [
+        "parametric",
+        "derivative"
+      ],
+      "estimatedMinutes": 30,
+      "learningObjectives": [
+        "Compute first and second parametric derivatives accurately."
+      ]
+    },
+    {
+      "slug": "m12-newton-approx",
+      "chapter": "m12-u2",
+      "topic": "Numerical Calculus",
+      "name": "Tangent Approximation & Error Bounds",
+      "d": 2,
+      "summary": "Linear approximation Delta y ~ f'(x) Delta x and percentage error estimation.",
+      "ideas": [
+        "Linear tangent approximation matches the first two Taylor terms.",
+        "Root-finding Newton iteration uses the exact tangent intercept."
+      ],
+      "formulas": [
+        "$\\Delta y \\approx f'(x)\\,\\Delta x$"
+      ],
+      "intuition": "Over tiny steps, any smooth curve behaves like its tangent line.",
+      "prereq": [
+        "m12-continuity-diff"
+      ],
+      "related": [],
+      "subs": [
+        "approximation",
+        "root"
+      ],
+      "kw": [
+        "newton",
+        "approximation"
+      ],
+      "estimatedMinutes": 25,
+      "learningObjectives": [
+        "Estimate small changes and tangent intercepts via derivatives."
+      ]
+    },
+    {
+      "slug": "m12-matrix-systems",
+      "chapter": "m12-u1",
+      "topic": "Linear Systems",
+      "name": "Solving Systems via Matrix Method (X = A^-1 B)",
+      "d": 2,
+      "summary": "Unique solution X = A^-1 B when |A| != 0; classifying singular cases via (adj A)B.",
+      "ideas": [
+        "If |A| = 0 and (adj A)B != 0, system is inconsistent (no solution).",
+        "If |A| = 0 and (adj A)B = 0, system is either infinitely many solutions or inconsistent."
+      ],
+      "formulas": [
+        "$X = A^{-1}B$"
+      ],
+      "intuition": "Inverting A undoes the linear transformation to recover X cleanly.",
+      "prereq": [
+        "m12-matrices-det"
+      ],
+      "related": [],
+      "subs": [
+        "linear-system",
+        "inverse"
+      ],
+      "kw": [
+        "matrix",
+        "system"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        "Solve 3x3 linear systems with matrix inversion."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "concept": "m12-equivalence-rel",
+      "title": "Reflexive, Symmetric & Transitive Relations — Revision Notes",
+      "markdown": "## Reflexive, Symmetric & Transitive Relations\n\nEquivalence relations partition a set into disjoint equivalence classes.\n\n### Core Properties\n- Bijective functions are both one-one (injective) and onto (surjective).\n- Only bijective functions possess unique inverses.\n\n### Intuition\nEquivalence generalizes equality; bijection pairs elements 1-to-1 with no leftovers."
+    },
+    {
+      "concept": "m12-inverse-trig",
+      "title": "Principal Value Branches of Inverse Trig — Revision Notes",
+      "markdown": "## Principal Value Branches of Inverse Trig\n\nRestricting domains to [-pi/2, pi/2] for sin^-1 and [0, pi] for cos^-1.\n\n### Core Properties\n- sin^-1(-x) = -sin^-1(x); cos^-1(-x) = pi - cos^-1(x).\n- tan^-1 x + cot^-1 x = pi/2.\n\n### Intuition\nPrincipal branches keep inverse trig functions single-valued."
+    },
+    {
+      "concept": "m12-matrices-det",
+      "title": "Determinants, Adjoint & Matrix Inverse — Revision Notes",
+      "markdown": "## Determinants, Adjoint & Matrix Inverse\n\nA * adj(A) = |A| I and A^-1 = adj(A) / |A| for nonsingular |A| != 0.\n\n### Core Properties\n- |kA| = k^n |A| for an n x n matrix.\n- |adj(A)| = |A|^(n-1).\n\n### Intuition\nScaling every row of an n x n box by k multiplies n-dimensional volume by k^n."
+    },
+    {
+      "concept": "m12-continuity-diff",
+      "title": "Continuity & Differentiability — Revision Notes",
+      "markdown": "## Continuity & Differentiability\n\nLHL = RHL = f(c) for continuity; matching left and right derivative limits for differentiability.\n\n### Core Properties\n- Every differentiable function is continuous, but corners like |x| are continuous without being differentiable.\n- Chain rule differentiates compositions f(g(x)).\n\n### Intuition\nSmooth curves look locally straight when zoomed in; sharp corners do not."
+    },
+    {
+      "concept": "m12-maxima-minima",
+      "title": "Monotonicity & Second Derivative Test — Revision Notes",
+      "markdown": "## Monotonicity & Second Derivative Test\n\nf'(x) > 0 implies strictly increasing; at f'(c) = 0, f''(c) < 0 gives local maximum.\n\n### Core Properties\n- Critical points occur where f'(x) = 0 or f'(x) is undefined.\n- Check closed interval endpoints alongside interior critical points for absolute extrema.\n\n### Intuition\nConcave-down curvature (f'' < 0) sits atop a hill (local maximum)."
+    },
+    {
+      "concept": "m12-indefinite-integrals",
+      "title": "Substitution, Partial Fractions & By-Parts — Revision Notes",
+      "markdown": "## Substitution, Partial Fractions & By-Parts\n\nILATE by-parts rule and standard quadratic/rational decompositions.\n\n### Core Properties\n- integral e^x [f(x) + f'(x)] dx = e^x f(x) + C.\n- By-parts: integral u dv = uv - integral v du.\n\n### Intuition\nIntegration reverses differentiation rules systematically."
+    },
+    {
+      "concept": "m12-definite-kings",
+      "title": "King's Property & Odd/Even Symmetry — Revision Notes",
+      "markdown": "## King's Property & Odd/Even Symmetry\n\nintegral_a^b f(x)dx = integral_a^b f(a+b-x)dx and zeroing odd integrands on [-a, a].\n\n### Core Properties\n- Odd functions integrate to 0 over symmetric [-a, a].\n- Adding I + I after King's substitution often simplifies trig integrals to constants.\n\n### Intuition\nReversing the x-axis across the midpoint preserves signed area completely."
+    },
+    {
+      "concept": "m12-area-ode",
+      "title": "Area Between Curves & Linear First-Order ODE — Revision Notes",
+      "markdown": "## Area Between Curves & Linear First-Order ODE\n\nIntegrating |f(x) - g(x)| and solving dy/dx + Py = Q via integrating factor.\n\n### Core Properties\n- Split integrals at intersection points where curves cross.\n- Order is highest derivative; degree is highest power after clearing radicals/fractions in derivatives.\n\n### Intuition\nSumming thin vertical/horizontal strips yields exact bounded region area."
+    },
+    {
+      "concept": "m12-vectors-products",
+      "title": "Dot & Cross Products of Vectors — Revision Notes",
+      "markdown": "## Dot & Cross Products of Vectors\n\nScalar projection a.b = |a||b|cos theta and perpendicular vector area |a x b| = |a||b|sin theta.\n\n### Core Properties\n- a . b = 0 iff perpendicular (nonzero vectors).\n- Parallelogram area = |a x b|; triangle area = 1/2 |a x b|.\n\n### Intuition\nDot product measures alignment; cross product measures spanned parallelogram area."
+    },
+    {
+      "concept": "m12-3d-lines",
+      "title": "Direction Cosines & Shortest Distance Between Skew Lines — Revision Notes",
+      "markdown": "## Direction Cosines & Shortest Distance Between Skew Lines\n\nl^2 + m^2 + n^2 = 1 and projection |(a2 - a1).(b1 x b2)| / |b1 x b2|.\n\n### Core Properties\n- Skew lines are non-parallel and non-intersecting in 3D space.\n- Coplanar lines have shortest distance 0.\n\n### Intuition\nDistance between skew lines projects their separation onto the unique mutual normal."
+    },
+    {
+      "concept": "m12-lpp",
+      "title": "Linear Programming & Corner Point Theorem — Revision Notes",
+      "markdown": "## Linear Programming & Corner Point Theorem\n\nLinear objective Z = ax + by attains bounded optimal values at vertices of the convex feasible polygon.\n\n### Core Properties\n- For unbounded feasible regions, verify open half-plane ax + by > M does not overlap feasible set.\n- All linear inequality constraints intersect as half-planes.\n\n### Intuition\nA flat tilted plane over a polygon always reaches highest/lowest height at a sharp corner."
+    },
+    {
+      "concept": "m12-bayes-prob",
+      "title": "Independent Events & Bayes' Theorem — Revision Notes",
+      "markdown": "## Independent Events & Bayes' Theorem\n\nP(A and B) = P(A)P(B) for independent events and posterior probability inversion.\n\n### Core Properties\n- Independent events differ from mutually exclusive events (for nonzero probabilities).\n- Total probability sums over partition E_i.\n\n### Intuition\nIndependence means knowing B occurred leaves A's odds untouched."
+    },
+    {
+      "concept": "m12-parametric-diff",
+      "title": "Parametric & Implicit Differentiation — Revision Notes",
+      "markdown": "## Parametric & Implicit Differentiation\n\ndy/dx = (dy/dt) / (dx/dt) and differentiating implicit curves without isolating y.\n\n### Core Properties\n- Second derivative d^2y/dx^2 = (d/dt(dy/dx)) / (dx/dt).\n- Never forget the extra 1 / (dx/dt) factor in second derivatives.\n\n### Intuition\nParametric velocity slopes divide vertical speed by horizontal speed."
+    },
+    {
+      "concept": "m12-newton-approx",
+      "title": "Tangent Approximation & Error Bounds — Revision Notes",
+      "markdown": "## Tangent Approximation & Error Bounds\n\nLinear approximation Delta y ~ f'(x) Delta x and percentage error estimation.\n\n### Core Properties\n- Linear tangent approximation matches the first two Taylor terms.\n- Root-finding Newton iteration uses the exact tangent intercept.\n\n### Intuition\nOver tiny steps, any smooth curve behaves like its tangent line."
+    },
+    {
+      "concept": "m12-matrix-systems",
+      "title": "Solving Systems via Matrix Method (X = A^-1 B) — Revision Notes",
+      "markdown": "## Solving Systems via Matrix Method (X = A^-1 B)\n\nUnique solution X = A^-1 B when |A| != 0; classifying singular cases via (adj A)B.\n\n### Core Properties\n- If |A| = 0 and (adj A)B != 0, system is inconsistent (no solution).\n- If |A| = 0 and (adj A)B = 0, system is either infinitely many solutions or inconsistent.\n\n### Intuition\nInverting A undoes the linear transformation to recover X cleanly."
+    }
+  ],
+  "links": [
+    {
+      "concept": "m12-definite-kings",
+      "title": "NCERT Class 12 Mathematics Textbooks",
+      "url": "https://ncert.nic.in/textbook.php"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "m12-equivalence-rel",
+      "cardType": "formula",
+      "front": "State the key identity & rule for Reflexive, Symmetric & Transitive Relations.",
+      "back": "Equivalence relations partition a set into disjoint equivalence classes. — Equivalence generalizes equality; bijection pairs elements 1-to-1 with no leftovers."
+    },
+    {
+      "concept": "m12-inverse-trig",
+      "cardType": "formula",
+      "front": "State the key identity & rule for Principal Value Branches of Inverse Trig.",
+      "back": "Restricting domains to [-pi/2, pi/2] for sin^-1 and [0, pi] for cos^-1. — Principal branches keep inverse trig functions single-valued."
+    },
+    {
+      "concept": "m12-matrices-det",
+      "cardType": "formula",
+      "front": "State the key identity & rule for Determinants, Adjoint & Matrix Inverse.",
+      "back": "A * adj(A) = |A| I and A^-1 = adj(A) / |A| for nonsingular |A| != 0. — Scaling every row of an n x n box by k multiplies n-dimensional volume by k^n."
+    },
+    {
+      "concept": "m12-continuity-diff",
+      "cardType": "formula",
+      "front": "State the key identity & rule for Continuity & Differentiability.",
+      "back": "LHL = RHL = f(c) for continuity; matching left and right derivative limits for differentiability. — Smooth curves look locally straight when zoomed in; sharp corners do not."
+    },
+    {
+      "concept": "m12-maxima-minima",
+      "cardType": "formula",
+      "front": "State the key identity & rule for Monotonicity & Second Derivative Test.",
+      "back": "f'(x) > 0 implies strictly increasing; at f'(c) = 0, f''(c) < 0 gives local maximum. — Concave-down curvature (f'' < 0) sits atop a hill (local maximum)."
+    },
+    {
+      "concept": "m12-indefinite-integrals",
+      "cardType": "formula",
+      "front": "State the key identity & rule for Substitution, Partial Fractions & By-Parts.",
+      "back": "ILATE by-parts rule and standard quadratic/rational decompositions. — Integration reverses differentiation rules systematically."
+    },
+    {
+      "concept": "m12-definite-kings",
+      "cardType": "formula",
+      "front": "State the key identity & rule for King's Property & Odd/Even Symmetry.",
+      "back": "integral_a^b f(x)dx = integral_a^b f(a+b-x)dx and zeroing odd integrands on [-a, a]. — Reversing the x-axis across the midpoint preserves signed area completely."
+    },
+    {
+      "concept": "m12-area-ode",
+      "cardType": "formula",
+      "front": "State the key identity & rule for Area Between Curves & Linear First-Order ODE.",
+      "back": "Integrating |f(x) - g(x)| and solving dy/dx + Py = Q via integrating factor. — Summing thin vertical/horizontal strips yields exact bounded region area."
+    },
+    {
+      "concept": "m12-vectors-products",
+      "cardType": "formula",
+      "front": "State the key identity & rule for Dot & Cross Products of Vectors.",
+      "back": "Scalar projection a.b = |a||b|cos theta and perpendicular vector area |a x b| = |a||b|sin theta. — Dot product measures alignment; cross product measures spanned parallelogram area."
+    },
+    {
+      "concept": "m12-3d-lines",
+      "cardType": "formula",
+      "front": "State the key identity & rule for Direction Cosines & Shortest Distance Between Skew Lines.",
+      "back": "l^2 + m^2 + n^2 = 1 and projection |(a2 - a1).(b1 x b2)| / |b1 x b2|. — Distance between skew lines projects their separation onto the unique mutual normal."
+    }
+  ],
+  "misconceptions": [],
+  "questions": [
+    {
+      "code": "M12-Q01",
+      "concept": "m12-equivalence-rel",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Check bijection condition",
+      "prompt": "A function f: A -> B has a well-defined inverse f^-1 if and only if f is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only reflexive"
+        },
+        {
+          "id": "B",
+          "text": "One-one (injective) only"
+        },
+        {
+          "id": "C",
+          "text": "Onto (surjective) only"
+        },
+        {
+          "id": "D",
+          "text": "Both one-one and onto (bijective)"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Bijectivity guarantees every b in B has a unique pre-image in A.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q02",
+      "concept": "m12-inverse-trig",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Evaluate principal inverse trig",
+      "prompt": "What is the principal value of cos^-1(-1/2)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "pi / 3"
+        },
+        {
+          "id": "B",
+          "text": "-pi / 3"
+        },
+        {
+          "id": "C",
+          "text": "2 pi / 3"
+        },
+        {
+          "id": "D",
+          "text": "5 pi / 6"
+        }
+      ],
+      "answer": "C",
+      "explanation": "cos^-1(-x) = pi - cos^-1(x) = pi - pi/3 = 2 pi / 3 in [0, pi].",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q03",
+      "concept": "m12-matrices-det",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Apply determinant scalar rule",
+      "prompt": "If A is a 3x3 matrix with |A| = 5, what is the determinant |2A|?",
+      "answer": "40",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "|kA| = k^n |A| = 2^3 * 5 = 8 * 5 = 40.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q04",
+      "concept": "m12-matrices-det",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute |adj(A)|",
+      "prompt": "A 3x3 nonsingular matrix A has |A| = 4. What is |adj(A)|?",
+      "answer": "16",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "|adj(A)| = |A|^(n-1) = 4^(3-1) = 16.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q05",
+      "concept": "m12-continuity-diff",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Contrast continuity and differentiability",
+      "prompt": "At x = 0, the function f(x) = |x| is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Discontinuous and non-differentiable"
+        },
+        {
+          "id": "B",
+          "text": "Continuous everywhere but not differentiable at x = 0"
+        },
+        {
+          "id": "C",
+          "text": "Differentiable at x = 0 with derivative 1"
+        },
+        {
+          "id": "D",
+          "text": "Neither continuous nor bounded"
+        }
+      ],
+      "answer": "B",
+      "explanation": "LHL = RHL = 0 (continuous), while LHD = -1 != RHD = +1.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q06",
+      "concept": "m12-maxima-minima",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Find local minimum value",
+      "prompt": "Find the minimum value of f(x) = x^2 - 6x + 14 over all real x.",
+      "answer": "5",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "f'(x) = 2x - 6 = 0 -> x = 3; f''(3) = 2 > 0; f(3) = 9 - 18 + 14 = 5.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q07",
+      "concept": "m12-indefinite-integrals",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Apply e^x[f+f'] identity",
+      "prompt": "What is integral e^x (sin x + cos x) dx?",
+      "options": [
+        {
+          "id": "A",
+          "text": "e^x cos x + C"
+        },
+        {
+          "id": "B",
+          "text": "e^x sin x + C"
+        },
+        {
+          "id": "C",
+          "text": "-e^x sin x + C"
+        },
+        {
+          "id": "D",
+          "text": "e^x tan x + C"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Let f(x) = sin x, then f'(x) = cos x, so integral = e^x sin x + C.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q08",
+      "concept": "m12-definite-kings",
+      "d": 3,
+      "type": "numerical",
+      "obj": "Evaluate odd-symmetric definite integral",
+      "prompt": "Evaluate integral from -pi/2 to +pi/2 of (x^3 + x cos x + sin^5 x) dx.",
+      "answer": "0",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "All three terms are odd functions f(-x) = -f(x), so integral over [-a, a] is 0.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "M12-Q09",
+      "concept": "m12-definite-kings",
+      "d": 3,
+      "type": "numerical",
+      "obj": "Apply King's property",
+      "prompt": "Evaluate integral from 0 to pi/2 of (sin^2 x) / (sin^2 x + cos^2 x) dx (to 3 decimals).",
+      "answer": "1.571",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "Since sin^2 x + cos^2 x = 1, the integrand is 1, giving pi/2 = 1.571.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 2
+    },
+    {
+      "code": "M12-Q10",
+      "concept": "m12-area-ode",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Find order and degree of ODE",
+      "prompt": "What are the order and degree of (d^2y/dx^2)^3 + (dy/dx)^4 + y = 0?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Order 2, Degree 4"
+        },
+        {
+          "id": "B",
+          "text": "Order 2, Degree 3"
+        },
+        {
+          "id": "C",
+          "text": "Order 3, Degree 2"
+        },
+        {
+          "id": "D",
+          "text": "Order 4, Degree 2"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Highest derivative is 2nd order, and its exponent is 3.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q11",
+      "concept": "m12-vectors-products",
+      "d": 1,
+      "type": "numerical",
+      "obj": "Compute dot product",
+      "prompt": "If a = (2, -1, 3) and b = (4, 5, -1), what is a . b?",
+      "answer": "0",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "a . b = 2*4 + (-1)*5 + 3*(-1) = 8 - 5 - 3 = 0 (orthogonal).",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q12",
+      "concept": "m12-3d-lines",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Verify direction cosines identity",
+      "prompt": "If a line makes equal angles alpha with all three coordinate axes, then cos^2 alpha equals:",
+      "options": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "1/2"
+        },
+        {
+          "id": "C",
+          "text": "1/3"
+        },
+        {
+          "id": "D",
+          "text": "1/4"
+        }
+      ],
+      "answer": "C",
+      "explanation": "l^2 + m^2 + n^2 = 3 cos^2 alpha = 1 -> cos^2 alpha = 1/3.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q13",
+      "concept": "m12-lpp",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Locate optimal LPP points",
+      "prompt": "Under a bounded convex feasible region, the optimal value of a linear objective Z = ax + by occurs at:",
+      "options": [
+        {
+          "id": "A",
+          "text": "The centroid only"
+        },
+        {
+          "id": "B",
+          "text": "At least one corner point (vertex) of the feasible region"
+        },
+        {
+          "id": "C",
+          "text": "Only interior lattice points"
+        },
+        {
+          "id": "D",
+          "text": "Only on the y-axis"
+        }
+      ],
+      "answer": "B",
+      "explanation": "By the Corner Point Theorem, extrema of linear objectives occur at vertices.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q14",
+      "concept": "m12-bayes-prob",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Apply independence probability rule",
+      "prompt": "Events A and B are independent with P(A) = 0.4 and P(B) = 0.5. What is P(A or B)?",
+      "answer": "0.7",
+      "tol": 0.005,
+      "unit": "",
+      "explanation": "P(A and B) = 0.4*0.5 = 0.2; P(A or B) = 0.4 + 0.5 - 0.2 = 0.7.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q15",
+      "concept": "m12-parametric-diff",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute parametric slope",
+      "prompt": "If x = a t^2 and y = 2 a t, what is dy/dx at t = 2?",
+      "answer": "0.5",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "dy/dx = (2a) / (2at) = 1/t = 1/2 = 0.5.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q16",
+      "concept": "m12-newton-approx",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Estimate delta via tangent",
+      "prompt": "Using differential approximation for f(x) = x^3 at x = 2 with dx = 0.01, estimate dy.",
+      "answer": "0.12",
+      "tol": 0.005,
+      "unit": "",
+      "explanation": "f'(2) = 3 * 2^2 = 12; dy ~ 12 * 0.01 = 0.12.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q17",
+      "concept": "m12-matrix-systems",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Classify singular matrix inconsistency",
+      "prompt": "If |A| = 0 and (adj A)B != 0 for system AX = B, then the system has:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Unique solution"
+        },
+        {
+          "id": "B",
+          "text": "Infinitely many solutions"
+        },
+        {
+          "id": "C",
+          "text": "No solution (inconsistent)"
+        },
+        {
+          "id": "D",
+          "text": "Zero trivial solution only"
+        }
+      ],
+      "answer": "C",
+      "explanation": "When |A|=0 and (adj A)B != 0, equations are inconsistent.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q18",
+      "concept": "m12-vectors-products",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute triangle area via cross product",
+      "prompt": "Two adjacent sides of a triangle are vectors a and b with |a x b| = 18. What is the area of the triangle?",
+      "answer": "9",
+      "tol": 0.01,
+      "unit": "sq units",
+      "explanation": "Triangle area = 0.5 * |a x b| = 9.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q19",
+      "concept": "m12-area-ode",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute area under parabola",
+      "prompt": "Find the area bounded by y = x^2, x-axis, x = 0, and x = 3.",
+      "answer": "9",
+      "tol": 0.05,
+      "unit": "sq units",
+      "explanation": "integral_0^3 x^2 dx = [x^3/3]_0^3 = 27/3 = 9.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q20",
+      "concept": "m12-maxima-minima",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify point of inflection condition",
+      "prompt": "If f'(c) = 0 and f'(x) does NOT change sign as x crosses c, then x = c is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A local maximum"
+        },
+        {
+          "id": "B",
+          "text": "A local minimum"
+        },
+        {
+          "id": "C",
+          "text": "A point of inflection"
+        },
+        {
+          "id": "D",
+          "text": "A vertical asymptote"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Zero slope without sign change in f' marks an inflection point (e.g., x^3 at 0).",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q21",
+      "concept": "m12-inverse-trig",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Recall complementary inverse identity",
+      "prompt": "For x in [-1, 1], sin^-1(x) + cos^-1(x) equals:",
+      "options": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "pi / 4"
+        },
+        {
+          "id": "C",
+          "text": "pi / 2"
+        },
+        {
+          "id": "D",
+          "text": "pi"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Complementary inverse ratios always sum to pi/2.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q22",
+      "concept": "m12-bayes-prob",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Compute conditional probability",
+      "prompt": "If P(A) = 0.5, P(B) = 0.4, and P(A and B) = 0.2, what is P(B | A)?",
+      "answer": "0.4",
+      "tol": 0.005,
+      "unit": "",
+      "explanation": "P(B|A) = 0.2 / 0.5 = 0.4.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q23",
+      "concept": "m12-3d-lines",
+      "d": 2,
+      "type": "mcq",
+      "obj": "Identify coplanarity of lines",
+      "prompt": "Two lines in 3D space are coplanar if the shortest distance between them equals:",
+      "options": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "Infinity"
+        },
+        {
+          "id": "D",
+          "text": "-1"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Coplanar lines either intersect or run parallel, so skew separation is 0.",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q24",
+      "concept": "m12-indefinite-integrals",
+      "d": 1,
+      "type": "mcq",
+      "obj": "Choose ILATE first u-choice",
+      "prompt": "Using ILATE in integral x ln(x) dx, which factor is chosen as u (differentiated)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "x"
+        },
+        {
+          "id": "B",
+          "text": "ln(x)"
+        },
+        {
+          "id": "C",
+          "text": "e^x"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Logarithmic (L) precedes Algebraic (A) in ILATE, so u = ln(x).",
+      "hints": [
+        "Check governing equations, pole locations, or derivatives carefully."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    },
+    {
+      "code": "M12-Q25",
+      "concept": "m12-lpp",
+      "d": 2,
+      "type": "numerical",
+      "obj": "Evaluate LPP corner optimum",
+      "prompt": "Maximize Z = 3x + 4y over corner points (0,0), (4,0), (2,3), (0,4). What is max Z?",
+      "answer": "18",
+      "tol": 0.01,
+      "unit": "",
+      "explanation": "At (2,3): 6+12=18; at (0,4): 16; max Z = 18.",
+      "hints": [
+        "Plug exact parameter values into the formula and check signs."
+      ],
+      "mis": [],
+      "dm": {},
+      "wp": [],
+      "marks": 1
+    }
+  ],
+  "exam": {
+    "title": "Class 12 Mathematics Mock Examination",
+    "durationMinutes": 45,
+    "questionCount": 12,
+    "distribution": {
+      "1": 0.25,
+      "2": 0.5,
+      "3": 0.25,
+      "4": 0
+    },
+    "negativeMarking": 0,
+    "partialMarking": false
+  }
+}

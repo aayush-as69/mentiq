@@ -1,6 +1,6 @@
 {
   "name": "mentiq",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "main": "electron/main.cjs",
   "description": "Local study app: install study packs for your course, keep your own notes and files, and practise with an adaptive tutor. No login.",
   "license": "MIT",

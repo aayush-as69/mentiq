@@ -309,6 +309,8 @@ test("Complete 20-journey Academic OS verification across onboarding, Concept At
   await expect(page.locator("main").getByRole("link", { name: "Class 12 Physics (CBSE / NCERT)" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Signals & Systems" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Class 12 Chemistry (CBSE / NCERT)" }).first()).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Control Systems" }).first()).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Class 12 Mathematics (CBSE / NCERT)" }).first()).toBeVisible();
   await expect(page.getByText(/Transparency Log Verified/i)).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "library.png"), fullPage: false });
 
@@ -350,6 +352,12 @@ test("Complete 20-journey Academic OS verification across onboarding, Concept At
   await page.getByRole("button", { name: "2nd-Order RLC Resonant" }).click();
   await expect(page.getByText(/-40 dB\/decade/i)).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "signals-bode.png"), fullPage: false });
+
+  await page.goto(`${BASE_URL}/toolkit?module=stem`);
+  await expect(page.getByRole("heading", { name: /2nd-Order Step Response & Routh-Hurwitz Stability/i })).toBeVisible();
+  await expect(page.getByText("4 Fe + 3 O2 -> 2 Fe2O3")).toBeVisible();
+  await expect(page.getByText(/98\.07 g\/mol/)).toBeVisible();
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, "stem-lab.png"), fullPage: false });
 
   // Journey 16: Full process restart persistence check
   await stopServer();

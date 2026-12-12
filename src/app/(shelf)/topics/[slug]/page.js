@@ -236,6 +236,13 @@ export default async function TopicPage({ params }) {
       if (slug.includes("ipv4") || slug.includes("cidr") || slug.includes("nat") || slug.includes("rout")) return "network";
       return null;
     }
+    if (subj.includes("control-systems") || slug.startsWith("cs-")) {
+      if (slug.includes("routh") || slug.includes("step") || slug.includes("pid") || slug.includes("stabil")) return "stem";
+      return null;
+    }
+    if (subj.includes("class12-chemistry") || slug.startsWith("c12-")) {
+      return "stem";
+    }
     if (subj.includes("signals-systems") || slug.startsWith("ss-")) {
       if (slug.includes("fourier") || slug.includes("dft") || slug.includes("bode") || slug.includes("sampl") || slug.includes("filter")) return "signals";
       return null;
