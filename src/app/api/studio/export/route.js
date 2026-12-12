@@ -9,7 +9,8 @@ export async function GET(request) {
   const params = new URL(request.url).searchParams;
   const id = Number(params.get("id"));
   const format = params.get("format") === "json" ? "json" : "mentiqpack";
-  const out = await exportStudioPack(user.id, id, format);
+  const signed = params.get("signed") === "1";
+  const out = await exportStudioPack(user.id, id, format, { signed });
   return new NextResponse(out.bytes, {
     headers: {
       "Content-Type": out.mime,

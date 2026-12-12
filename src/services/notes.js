@@ -333,7 +333,7 @@ export async function deleteAnnotation(userId, itemId, annotationId) {
   return row;
 }
 
-export async function applyItemOcr(userId, itemId, { text = null, mode = "client" } = {}) {
+export async function applyItemOcr(userId, itemId, { text = null, mode = "client", lang = "eng" } = {}) {
   const item = await getItem(userId, itemId);
   if (item.kind !== "file") {
     throw new ApiError(400, "OCR applies only to uploaded PDFs and image files.");
@@ -346,7 +346,7 @@ export async function applyItemOcr(userId, itemId, { text = null, mode = "client
     }
     const { bytes } = await readItemFile(userId, itemId);
     const { recognizeImageBuffer } = await import("@/lib/ocr");
-    resolvedText = await recognizeImageBuffer(bytes);
+    resolvedText = await recognizeImageBuffer(bytes, { lang });
   }
 
   const normalized = resolvedText.slice(0, 250_000);

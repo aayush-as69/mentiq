@@ -3,7 +3,7 @@ import path from "node:path";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
 
-export const APP_VERSION = "2.0.0";
+export const APP_VERSION = "3.0.0";
 
 function loadJsonSchema(fileName) {
   const cwdPath = path.join(/*turbopackIgnore: true*/ process.cwd(), "src", "packs", "schemas", fileName);

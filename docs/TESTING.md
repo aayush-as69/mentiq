@@ -14,13 +14,13 @@ npm test
 
 *(Executes `node --test test/*.test.js` with `@/*` ESM loader registration via `test/register-aliases.mjs`.)*
 
-### Suite Inventory (`16` test files, `50` tests total)
+### Suite Inventory (`18` test files, `60` tests total)
 
 | Category | Files | Coverage Highlights |
 |---|---|---|
-| **Pure Engine & Unit** | `grading.test.js`, `grading-extended.test.js`, `learning-engine.test.js`, `markdown.test.js`, `packs.test.js`, `pack-engine.test.js`, `release2-upgrades.test.js` | Numeric/unit/fraction/comma/keyword grading; `multiple_select`, `true_false`, `fill_blank`, `matching`, `ordering`, `code_tracing`, `algorithm_analysis`, rubric flag; Elo mastery bounds & hint penalties; SM-2 & FSRS-4.5 interval math; Quine-McCluskey Boolean K-Map solver; extended Markdown; Ajv v1/v2 schemas & prerequisite cycle detection; `.mentiqpack` zip builder & safe extractor |
-| **Database & Integration** | `integration-foundation.test.js`, `knowledge-search.test.js`, `learning-intelligence.test.js`, `exam-planner-focus.test.js`, `tutor-toolkit.test.js`, `studio-overlays.test.js`, `backup-security.test.js`, `release2-upgrades.test.js` | Fresh PGlite migrations (`0000`–`0003`); strict subject isolation across `learner_models`, `study_plans`, `tutor_messages`, `exam_attempts`; pack updates, rollbacks & retain-progress; co-installation of all 5 packs (`class10-physics`, `data-structures-btech`, `dbms-btech`, `operating-systems-btech`, `discrete-mathematics-btech`); DOCX/PPTX XML extraction, offline Tesseract WASM OCR + FTS indexing; isolated in-memory SQL Sandbox; Mistake Notebook & FSRS Anki TSV export; Blueprint Exam negative/partial marking; Planner `.ics`; Grounded Level 1 Tutor; Pack Studio forking & overlays; workspace `.zip` backup & restore round-trip |
-| **Security & Hardening** | `storage-security.test.js`, `security-hardening.test.js`, `backup-security.test.js`, `release2-upgrades.test.js` | `safeJoin()` traversal rejection; `.mentiqpack` symlink & checksum tampering; Ed25519 signature verification & tampered signature rejection; Host DNS-rebinding & cross-origin CSRF refusal; Markdown XSS blocking; AI prompt-injection neutralization & `<UNTRUSTED_STUDY_DATA>` isolation; Offline Mode blocking Cloud AI; `.secrets.json` redaction & exclusion from backups; Electron navigation URL firewall (`javascript:` / `file:` / untrusted external origin rejection) |
+| **Pure Engine & Unit** | `grading.test.js`, `grading-extended.test.js`, `learning-engine.test.js`, `markdown.test.js`, `packs.test.js`, `pack-engine.test.js`, `release2-upgrades.test.js`, `release3-upgrades.test.js` | Numeric/unit/fraction/comma/keyword grading; `multiple_select`, `true_false`, `fill_blank`, `matching`, `ordering`, `code_tracing`, `algorithm_analysis`, rubric flag; Elo mastery bounds & hint penalties; SM-2 & FSRS-4.5 interval math; Quine-McCluskey Boolean K-Map solver; OS CPU Scheduling (FCFS/SJF/SRTF/RR) & Page Replacement (FIFO/LRU/OPT); IPv4 CIDR / VLSM / Bellman-Ford tracer; Safe recursive-descent Numerical Methods solver; extended Markdown; Ajv v1/v2 schemas & prerequisite cycle detection; `.mentiqpack` zip builder & safe extractor |
+| **Database & Integration** | `integration-foundation.test.js`, `knowledge-search.test.js`, `learning-intelligence.test.js`, `exam-planner-focus.test.js`, `tutor-toolkit.test.js`, `studio-overlays.test.js`, `backup-security.test.js`, `release2-upgrades.test.js`, `release3-upgrades.test.js` | Fresh PGlite migrations (`0000`–`0003`); strict subject isolation across `learner_models`, `study_plans`, `tutor_messages`, `exam_attempts`; pack updates, rollbacks & retain-progress; co-installation of all 7 official packs (`class10-physics`, `data-structures-btech`, `dbms-btech`, `operating-systems-btech`, `discrete-mathematics-btech`, `computer-networks-btech`, `compiler-design-btech`); DOCX/PPTX XML extraction, multi-language offline Tesseract WASM OCR + custom `.traineddata.gz` registry + FTS indexing; isolated in-memory SQL Sandbox; Mistake Notebook & FSRS Anki TSV export; Blueprint Exam negative/partial marking; Planner `.ics`; Grounded Level 1 Tutor; Pack Studio forking, keypair generation, signed exports & overlays; workspace `.zip` backup & restore round-trip |
+| **Security & Hardening** | `storage-security.test.js`, `security-hardening.test.js`, `backup-security.test.js`, `landing.test.js`, `release2-upgrades.test.js`, `release3-upgrades.test.js` | `safeJoin()` traversal rejection; `.mentiqpack` symlink & checksum tampering; AES-256-GCM host/user sealed `.secrets.json` envelope; Ed25519 signature verification, strict `requireSignedPacks` enforcement, & tampered signature rejection; Host DNS-rebinding, cross-origin CSRF & non-local host static info gate; Markdown XSS & math-parser JS injection blocking; AI prompt-injection neutralization & `<UNTRUSTED_STUDY_DATA>` isolation; Offline Mode blocking Cloud AI; `.secrets.json` redaction & exclusion from backups; Electron navigation URL firewall (`javascript:` / `file:` / untrusted external origin rejection) |
 
 ### Standalone Pack & HTTP Checks
 
@@ -37,24 +37,24 @@ npx playwright test
 ```
 
 `test/e2e/academic-os.spec.js` launches a fresh isolated Next.js production server (`MENTIQ_DATA_DIR` temp directory, `MENTIQ_SAMPLE_CLASS=false`) on `127.0.0.1:3109` and drives Chromium across all core workflows:
-- Onboarding & multi-pack Library browse/filter/install (all 5 official packs)
+- Onboarding & multi-pack Library browse/filter/install (all 7 official packs)
 - Subject switching & strict progress isolation
 - Diagnostic completion -> Interactive Concept Atlas (+ accessible list view toggle) -> Topic workspace + split-screen notes
-- Engineering Toolkit: DSA Sorting Visualizer, Isolated PostgreSQL Query Sandbox execution, and Boolean Algebra / Quine-McCluskey K-Map preset solver
+- Engineering Toolkit: DSA Sorting Visualizer, OS CPU & Page Replacement Timelines, Isolated PostgreSQL Query Sandbox, Boolean K-Map + Interactive Combinational Logic Circuits, IPv4 CIDR / Bellman-Ford Lab, and Numerical Root & Integral Plotter
 - Adaptive Practice -> Mistake Notebook capture -> Revision Studio FSRS cards
 - Timed Mock Exam + mid-exam reload crash recovery -> results analysis
 - Academic Planner deadline scheduling
 - Personal Markdown notes + searchable `.txt` import + Universal `/search`
-- Pack Studio creation -> `.mentiqpack` export -> Library re-import
+- Pack Studio creation -> sealed Ed25519 author keypair generation -> `.mentiqpack` export -> Library re-import
 - Workspace `.zip` backup -> post-backup mutation -> restore preview & full workspace rollback
 - Strict Offline Mode toggle -> Level 1 Offline Tutor -> full process restart persistence verification (`pageErrors == []`).
 
 ---
 
-## 2. Recorded Baseline & Release 2 Verification Scope
+## 2. Recorded Baseline & Release 3 Verification Scope
 
 *Verified locally on Windows 11, Node.js `v26.13.0`, Chromium via `@playwright/test` (`playwright.config.mjs`).*
 
 - Zero `.ts` / `.tsx` files across `src/`, `scripts/`, `test/`, and `electron/`.
-- All 5 official study packs (`class10-physics`, `data-structures-btech`, `dbms-btech`, `operating-systems-btech`, `discrete-mathematics-btech`) pass Ajv schema validation, DAG acyclicity checks, catalogue SHA-256 digest checks (`npm run packs -- --check`), and standalone `.mentiqpack` validation (`node scripts/validate-pack.mjs packs`).
-- All 50 automated tests (`npm test`), `41` HTTP smoke assertions (`scripts/smoke.mjs`), `npm run lint`, `npm run typecheck`, `npm run build`, and Chromium Playwright end-to-end verification pass after final code and doc edits.
+- All 7 official study packs (`class10-physics`, `data-structures-btech`, `dbms-btech`, `operating-systems-btech`, `discrete-mathematics-btech`, `computer-networks-btech`, `compiler-design-btech`) pass Ajv schema validation, DAG acyclicity checks, catalogue SHA-256 digest checks (`npm run packs -- --check`), and standalone `.mentiqpack` validation (`node scripts/validate-pack.mjs packs`).
+- All 60 automated tests (`npm test`), `41` HTTP smoke assertions (`scripts/smoke.mjs`), `npm run lint`, `npm run typecheck`, `npm run build`, and Chromium Playwright end-to-end verification pass after final code and doc edits.

@@ -2,9 +2,11 @@ import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import * as t from "@/db/schema";
 import { ApiError } from "@/lib/http";
+import { getAuthorSigningKey, writeSecrets } from "@/lib/settings";
 import { buildMentiqArchive } from "@/packs/archive";
 import { installPack, readBundledPack } from "@/packs/install";
 import { applyCurriculumOverlay } from "@/packs/overlays";
+import { generateSigningKeyPair } from "@/packs/signing";
 import { validatePackReport } from "@/packs/schema";
 
 const slugify = (s) =>
@@ -302,7 +304,19 @@ export async function installStudioPack(userId, id) {
   return installPack(personalContent, { source: "studio", format: personalContent.format || 2, allowUpdate: true });
 }
 
-export async function exportStudioPack(userId, id, format = "mentiqpack") {
+export function getPublicAuthorSigningInfo() {
+  const existing = getAuthorSigningKey();
+  if (!existing) return { configured: false, keyId: null, publicKey: null };
+  return { configured: true, keyId: existing.keyId, publicKey: existing.publicKey };
+}
+
+export function generateAuthorSigningIdentity() {
+  const kp = generateSigningKeyPair();
+  writeSecrets({ authorSigningKey: kp });
+  return { configured: true, keyId: kp.keyId, publicKey: kp.publicKey };
+}
+
+export async function exportStudioPack(userId, id, format = "mentiqpack", { signed = false } = {}) {
   const current = await getStudioPack(userId, id);
   const report = validatePackReport(current.content);
   if (!report.valid) {
@@ -315,10 +329,17 @@ export async function exportStudioPack(userId, id, format = "mentiqpack") {
       mime: "application/json",
     };
   }
-  const zipBytes = await buildMentiqArchive(current.content);
+  let signingKey = null;
+  if (signed) {
+    signingKey = getAuthorSigningKey();
+    if (!signingKey?.privateKey) {
+      throw new ApiError(400, "Generate an Ed25519 author signing keypair in Pack Studio before exporting a signed archive.");
+    }
+  }
+  const zipBytes = await buildMentiqArchive(current.content, { signingKey });
   return {
     bytes: zipBytes,
-    fileName: `${current.packId}-v${current.version}.mentiqpack`,
+    fileName: `${current.packId}-v${current.version}${signed ? "-signed" : ""}.mentiqpack`,
     mime: "application/zip",
   };
 }

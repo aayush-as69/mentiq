@@ -26,8 +26,9 @@ const slugify = (s) =>
     .replace(/^-+|-+$/g, "")
     .slice(0, 48) || `id-${Date.now()}`;
 
-export function PackStudioEditor({ initialProjects, sourceCatalog = [], overlays = [] }) {
+export function PackStudioEditor({ initialProjects, sourceCatalog = [], overlays = [], initialSigningInfo = null }) {
   const [projects, setProjects] = useState(initialProjects);
+  const [signingInfo, setSigningInfo] = useState(initialSigningInfo ?? { configured: false, keyId: null, publicKey: null });
   const [selectedId, setSelectedId] = useState(initialProjects[0]?.id ?? null);
   const [draft, setDraft] = useState(() => (initialProjects[0] ? structuredClone(initialProjects[0].content) : null));
   const [report, setReport] = useState(() => initialProjects[0]?.validationReport ?? { valid: true, errors: [], warnings: [] });
@@ -941,12 +942,51 @@ export function PackStudioEditor({ initialProjects, sourceCatalog = [], overlays
                   <a href={`/api/studio/export?id=${selectedId}&format=mentiqpack`} download className="font-semibold text-[var(--accent-forest)] underline">
                     Download `.mentiqpack` archive
                   </a>
+                  {signingInfo?.configured && (
+                    <a href={`/api/studio/export?id=${selectedId}&format=mentiqpack&signed=1`} download className="font-semibold text-[var(--accent-ochre)] underline">
+                      Download signed `.mentiqpack`
+                    </a>
+                  )}
                   <a href={`/api/studio/export?id=${selectedId}&format=json`} download className="font-semibold text-[var(--text-secondary)] underline">
                     Download `.json` pack
                   </a>
                   <button type="button" onClick={removeProject} className="text-[var(--accent-crimson)] hover:underline">
                     Delete Studio draft
                   </button>
+                </div>
+
+                <div className="mt-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-paper)] p-3 text-xs space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-[var(--text-primary)]">
+                      Ed25519 Author Signing {signingInfo?.keyId ? `(Key ${signingInfo.keyId})` : "(Not configured)"}
+                    </span>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      disabled={busy}
+                      className="py-1 text-xs"
+                      onClick={async () => {
+                        setBusy(true);
+                        setErr("");
+                        try {
+                          const kp = await api("/api/studio", { method: "POST", body: { action: "generate_key" } });
+                          setSigningInfo(kp);
+                          setMsg(`Generated sealed Ed25519 signing identity (${kp.keyId}).`);
+                        } catch (e) {
+                          setErr(e.message);
+                        } finally {
+                          setBusy(false);
+                        }
+                      }}
+                    >
+                      {signingInfo?.configured ? "Rotate author keypair" : "Generate author keypair"}
+                    </Button>
+                  </div>
+                  {signingInfo?.publicKey && (
+                    <pre className="max-h-24 overflow-auto rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 font-mono text-[10px] text-[var(--text-secondary)]">
+                      {signingInfo.publicKey}
+                    </pre>
+                  )}
                 </div>
               </Card>
 

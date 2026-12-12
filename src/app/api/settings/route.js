@@ -1,13 +1,19 @@
 import { z } from "zod";
 import { route } from "@/lib/http";
 import { getStorageUsage } from "@/lib/storage";
-import { hasCloudApiKey, readSettings, writeSecrets, writeSettings } from "@/lib/settings";
+import { getAuthorSigningKey, hasCloudApiKey, readSettings, writeSecrets, writeSettings } from "@/lib/settings";
+import { getSecretProtectionSummary } from "@/lib/keychain";
 
 const schema = z.object({
   offlineMode: z.boolean().optional(),
   theme: z.enum(["light", "dark"]).optional(),
   fontScale: z.enum(["sm", "md", "lg"]).optional(),
   reducedMotion: z.boolean().optional(),
+  security: z
+    .object({
+      requireSignedPacks: z.boolean().optional(),
+    })
+    .optional(),
   storage: z
     .object({
       maxFileMb: z.coerce.number().int().min(1).max(100).optional(),
@@ -44,9 +50,12 @@ const schema = z.object({
 export const GET = route(async () => {
   const settings = readSettings();
   const usage = getStorageUsage();
+  const signingKey = getAuthorSigningKey();
   return {
     settings,
     hasCloudApiKey: hasCloudApiKey(),
+    secretProtection: getSecretProtectionSummary(),
+    authorKeyId: signingKey?.keyId ?? null,
     storage: usage,
   };
 });

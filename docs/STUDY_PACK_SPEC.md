@@ -44,7 +44,7 @@ Every imported or installed pack is checked sequentially before any write reache
    - **Reference integrity:** Ensures every concept maps to a declared chapter, every prerequisite/related slug exists, every question/note/flashcard/misconception resolves to an existing concept/code, and every question points to valid misconception codes.
    - **Cycle detection (`detectPrerequisiteCycles()`):** DFS traversal over `prereq` edges rejects cyclic dependencies (e.g., `a -> b -> a`) with readable cycle traces.
    - **Grading & Exam Blueprint Checks:** Validates supported `type` enums, MCQ/multiple-select options match `answer`, and exam `difficulty` distributions/counts remain consistent.
-   - **App Compatibility:** Checks `minAppVersion` against `APP_VERSION` (`2.0.0`).
+   - **App Compatibility:** Checks `minAppVersion` against `APP_VERSION` (`3.0.0`).
    - **Archive Asset Verification:** When loading a `.mentiqpack`, confirms declared assets exist in the ZIP archive.
 
 ---
@@ -109,3 +109,4 @@ Optional cryptographic signatures allow institutions and trusted authors to sign
   - `signed_author`: Valid Ed25519 signature matching the embedded author key (`keyId` shown in Library).
   - `unsigned`: Unverified unsigned pack / local personal draft.
   - `invalid`: Corrupted or forged signature — **strictly rejected** before installation or unpack (`validate-pack.mjs`, `archive.js`, `install.js`).
+- **Signing Workflows:** Generate a sealed author keypair in Pack Studio (`/studio` -> Validate & Export) to download `&signed=1` `.mentiqpack` bundles, or sign via CLI (`node scripts/sign-pack.mjs <pack.json>`). Enable `security.requireSignedPacks` in Settings (`/settings`) to reject unsigned external packs.

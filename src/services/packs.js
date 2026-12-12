@@ -2,6 +2,7 @@ import { asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import * as t from "@/db/schema";
 import {
+  PackError,
   exportPackAsArchive,
   fetchOnlineCatalog,
   installBundledPack,
@@ -15,6 +16,7 @@ import {
   updatePack,
 } from "@/packs/install";
 import { audienceFit, audienceLabel } from "@/packs/audience";
+import { requiresSignedPacks } from "@/lib/settings";
 import { invalidateSyllabus } from "@/services/syllabus";
 import { enrol, loadProfile } from "@/services/students";
 
@@ -113,12 +115,18 @@ export async function addCataloguePack(userId, packId) {
 
 export async function addPackFromFile(userId, bytes) {
   const parsed = await packFromBytes(bytes);
+  if (requiresSignedPacks() && parsed.signature?.status !== "verified_trusted") {
+    throw new PackError(403, "Strict Signature Policy is active in Settings: imported packs must carry a trusted Ed25519 signature.");
+  }
   const res = await afterInstall(userId, await installPack(parsed.pack, { source: "file", format: parsed.format, checksum: parsed.checksum }));
   return { ...res, signature: parsed.signature ?? null };
 }
 
 export async function upgradePackFromFile(userId, packId, bytes) {
   const parsed = await packFromBytes(bytes);
+  if (requiresSignedPacks() && parsed.signature?.status !== "verified_trusted") {
+    throw new PackError(403, "Strict Signature Policy is active in Settings: pack updates must carry a trusted Ed25519 signature.");
+  }
   const res = await updatePack(packId, parsed.pack, { source: "file", format: parsed.format, checksum: parsed.checksum });
   invalidateSyllabus();
   return { ...res, signature: parsed.signature ?? null };

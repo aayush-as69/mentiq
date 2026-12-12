@@ -1,5 +1,6 @@
 import { SettingsWorkspace } from "@/components/settings/SettingsWorkspace";
 import { PageHeader } from "@/components/ui/primitives";
+import { getSecretProtectionSummary } from "@/lib/keychain";
 import { getLocalUser } from "@/lib/localUser";
 import { hasCloudApiKey, readSettings } from "@/lib/settings";
 import { getStorageUsage } from "@/lib/storage";
@@ -19,11 +20,12 @@ export default async function SettingsPage() {
       <PageHeader
         eyebrow="Settings, Privacy & Local Data"
         title="Your local workspace & backups"
-        description="Manage strict Offline Mode, local storage directories, appearance, optional AI providers, and verified workspace backups."
+        description="Manage strict Offline Mode, Ed25519 signature enforcement, sealed local secrets, appearance, optional AI providers, and verified workspace backups."
       />
       <SettingsWorkspace
         initialSettings={settings}
         hasCloudApiKey={hasCloudApiKey()}
+        secretProtection={getSecretProtectionSummary()}
         storage={storage}
         profile={profile}
         userName={user.name}

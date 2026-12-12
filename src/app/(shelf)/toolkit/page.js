@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { BooleanKmapVisualizer } from "@/components/toolkit/BooleanKmapVisualizer";
 import { DsaVisualizers } from "@/components/toolkit/DsaVisualizers";
+import { NumericalPlotter } from "@/components/toolkit/NumericalPlotter";
+import { OsTimelineVisualizer } from "@/components/toolkit/OsTimelineVisualizer";
 import { SqlSandbox } from "@/components/toolkit/SqlSandbox";
+import { SubnetRoutingLab } from "@/components/toolkit/SubnetRoutingLab";
 import { ButtonLink, PageHeader } from "@/components/ui/primitives";
 import { cn } from "@/lib/format";
 
@@ -9,31 +12,37 @@ export const metadata = { title: "Engineering Toolkit & Interactive Labs" };
 
 const LABS = [
   { id: "dsa", label: "Data Structures & Algorithms", desc: "Arrays, Trees, Heaps, Graphs, Sorting, Searching & Hashing" },
+  { id: "os", label: "OS Timelines & Paging", desc: "FCFS, SJF, SRTF, Round Robin Gantt charts & Page Replacement" },
   { id: "sql", label: "SQL Query Sandbox", desc: "Isolated in-memory PostgreSQL workspace for JOINs, GROUP BY & subqueries" },
-  { id: "boolean", label: "Boolean Algebra & K-Maps", desc: "Quine-McCluskey minimization, Truth Tables & Logic Gate lab" },
+  { id: "boolean", label: "Boolean K-Maps & Circuits", desc: "Quine-McCluskey minimization, Truth Tables & Combinational SVG Circuits" },
+  { id: "network", label: "IPv4 CIDR & Routing Lab", desc: "Subnet mask slicing, VLSM host blocks & Bellman-Ford relaxation" },
+  { id: "numerical", label: "Numerical Methods Plotter", desc: "Safe formula parser, Bisection, Newton-Raphson & Simpson quadrature" },
 ];
+
+const LAB_TITLES = {
+  os: "Operating Systems Scheduling & Memory Lab",
+  sql: "SQL Query Practice Sandbox",
+  boolean: "Boolean Algebra, K-Map & Logic Circuit Lab",
+  network: "IPv4 Subnetting & Distance-Vector Routing Lab",
+  numerical: "Numerical Methods Root & Integral Plotter",
+  dsa: "Data Structures & Algorithms Interactive Lab",
+};
 
 export default async function ToolkitPage({ searchParams }) {
   const params = await searchParams;
   const mod = typeof params.module === "string" ? params.module : "array";
-  const activeLab = mod === "sql" ? "sql" : mod === "boolean" ? "boolean" : "dsa";
+  const activeLab = LABS.some((l) => l.id === mod) ? mod : "dsa";
 
   return (
     <div className="space-y-6">
       <PageHeader
         eyebrow="Engineering Toolkit"
-        title={
-          activeLab === "sql"
-            ? "SQL Query Practice Sandbox"
-            : activeLab === "boolean"
-              ? "Boolean Algebra & Karnaugh Map Lab"
-              : "Data Structures & Algorithms Interactive Lab"
-        }
+        title={LAB_TITLES[activeLab]}
         description="Modular interactive computer science and engineering tools running locally offline."
         actions={<ButtonLink href="/practice" variant="secondary">Practise related questions →</ButtonLink>}
       />
 
-      <nav aria-label="Toolkit modules" className="grid gap-2.5 sm:grid-cols-3">
+      <nav aria-label="Toolkit modules" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         {LABS.map((lab) => (
           <Link
             key={lab.id}
@@ -53,10 +62,16 @@ export default async function ToolkitPage({ searchParams }) {
         ))}
       </nav>
 
-      {activeLab === "sql" ? (
+      {activeLab === "os" ? (
+        <OsTimelineVisualizer />
+      ) : activeLab === "sql" ? (
         <SqlSandbox />
       ) : activeLab === "boolean" ? (
         <BooleanKmapVisualizer />
+      ) : activeLab === "network" ? (
+        <SubnetRoutingLab />
+      ) : activeLab === "numerical" ? (
+        <NumericalPlotter />
       ) : (
         <DsaVisualizers initialModule={mod} />
       )}

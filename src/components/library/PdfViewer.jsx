@@ -17,6 +17,16 @@ export function PdfViewer({ itemId, fileName, initialPage = 1, initialAnnotation
   const [ocrBusy, setOcrBusy] = useState(false);
   const [ocrProgress, setOcrProgress] = useState("");
   const [ocrDone, setOcrDone] = useState(false);
+  const [ocrLang, setOcrLang] = useState("eng");
+  const [ocrLangs, setOcrLangs] = useState([{ code: "eng", label: "English" }]);
+
+  useEffect(() => {
+    api("/api/notes/ocr/lang")
+      .then((res) => {
+        if (res?.languages?.length) setOcrLangs(res.languages);
+      })
+      .catch(() => {});
+  }, []);
   const [pageText, setPageText] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [searchMatches, setSearchMatches] = useState([]);
@@ -124,14 +134,14 @@ export function PdfViewer({ itemId, fileName, initialPage = 1, initialAnnotation
     if (!pdfRef.current || ocrBusy) return;
     setOcrBusy(true);
     setError("");
-    setOcrProgress("Starting offline OCR engine…");
+    setOcrProgress(`Starting offline OCR engine (${ocrLang})…`);
     let worker = null;
     try {
       const { createWorker } = await import("tesseract.js");
-      worker = await createWorker("eng", 1, {
+      worker = await createWorker(ocrLang, 1, {
         workerPath: "/ocr/worker.min.js",
         corePath: "/ocr",
-        langPath: "/ocr",
+        langPath: "/api/notes/ocr/lang",
         cacheMethod: "none",
         gzip: true,
         logger: () => {},
@@ -156,7 +166,7 @@ export function PdfViewer({ itemId, fileName, initialPage = 1, initialAnnotation
         setOcrProgress("");
       } else {
         setOcrProgress("Indexing extracted text…");
-        await api(`/api/notes/${itemId}/ocr`, { method: "POST", body: { text: joined, mode: "client" } });
+        await api(`/api/notes/${itemId}/ocr`, { method: "POST", body: { text: joined, mode: "client", lang: ocrLang } });
         setPageText(joined.slice(0, 3000));
         setOcrDone(true);
         setOcrProgress(`Indexed ${joined.length} characters across ${limit} page${limit === 1 ? "" : "s"}.`);
@@ -210,9 +220,23 @@ export function PdfViewer({ itemId, fileName, initialPage = 1, initialAnnotation
               {fullScreen ? "Exit fullscreen" : "Fullscreen"}
             </Button>
             {(ocrRequired || !ocrDone) && (
-              <Button type="button" variant="secondary" className="px-2.5 py-1 text-xs" disabled={ocrBusy || !numPages} onClick={runOfflinePdfOcr}>
-                {ocrBusy ? "Running OCR…" : "Run offline OCR"}
-              </Button>
+              <div className="flex items-center gap-1">
+                <select
+                  value={ocrLang}
+                  onChange={(e) => setOcrLang(e.target.value)}
+                  aria-label="PDF OCR language"
+                  className="rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-1.5 py-1 text-[11px]"
+                >
+                  {ocrLangs.map((l) => (
+                    <option key={l.code} value={l.code}>
+                      {l.code}
+                    </option>
+                  ))}
+                </select>
+                <Button type="button" variant="secondary" className="px-2.5 py-1 text-xs" disabled={ocrBusy || !numPages} onClick={runOfflinePdfOcr}>
+                  {ocrBusy ? "Running OCR…" : "Run offline OCR"}
+                </Button>
+              </div>
             )}
             <a href={`/api/notes/${itemId}/file?download=1`} className="font-medium text-[var(--accent-forest)] hover:underline">
               Download

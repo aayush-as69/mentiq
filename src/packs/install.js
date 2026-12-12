@@ -11,7 +11,7 @@ import { MAX_PACK_BYTES, estimateSeconds, parsePack } from "./schema.js";
 import { buildMentiqArchive, cleanStagingDir, isZipMagic, unpackMentiqArchive } from "./archive.js";
 import { verifyPackSignature } from "./signing.js";
 import { ensureDataStructure } from "../lib/storage.js";
-import { isOfflineMode, readSettings, writeSettings } from "../lib/settings.js";
+import { isOfflineMode, readSettings, requiresSignedPacks, writeSettings } from "../lib/settings.js";
 import { SAMPLE_CLASS_PACK, sampleClassEnabled, seedSampleClass } from "../db/seed/index.js";
 
 export const bundledDir = path.join(/*turbopackIgnore: true*/ process.cwd(), "packs");
@@ -980,6 +980,9 @@ export async function installFromCatalog(packId) {
   }
   try {
     const parsed = await packFromBytes(bytes, entry.sha256);
+    if (requiresSignedPacks() && parsed.signature?.status !== "verified_trusted") {
+      throw new PackError(403, "Strict Signature Policy requires external downloads to carry a pinned trusted Ed25519 signature.");
+    }
     const res = await installPack(parsed.pack, { source: "catalogue", format: parsed.format, checksum: parsed.checksum });
     rmSync(downloadTarget, { force: true });
     return res;

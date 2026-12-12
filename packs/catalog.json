@@ -29,6 +29,68 @@
       }
     },
     {
+      "id": "compiler-design-btech",
+      "version": "1.0.0",
+      "name": "Compiler Design",
+      "description": "B.Tech CSE Compiler Design: front-end & back-end phases, lexical NFAs/DFAs, context-free grammars & left-recursion removal, FIRST/FOLLOW, LL(1) & LR/SLR/LALR parsers, syntax-directed translation, three-address code, SSA, liveness data-flow, and register allocation.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "college",
+        "board": null,
+        "university": null,
+        "grade": null,
+        "course": "B.Tech",
+        "programme": "B.Tech",
+        "branch": "CSE",
+        "year": 3,
+        "semester": "6",
+        "language": "English"
+      },
+      "author": "Mentiq contributors",
+      "licence": "MIT",
+      "file": "compiler-design-btech.json",
+      "sha256": "45c340696c9f802c632cd3831fa1104f2ae2da16d1e3b16742535cf2049490e6",
+      "bytes": 56496,
+      "counts": {
+        "chapters": 5,
+        "concepts": 14,
+        "questions": 22,
+        "notes": 14,
+        "flashcards": 10
+      }
+    },
+    {
+      "id": "computer-networks-btech",
+      "version": "1.0.0",
+      "name": "Computer Networks",
+      "description": "B.Tech CSE Computer Networks: OSI/TCP-IP protocol stack, transmission & propagation delay, framing & CRC, Go-Back-N/Selective Repeat, CSMA/CD, IPv4 CIDR subnetting, NAT, Dijkstra/Bellman-Ford routing, TCP handshake & congestion control, DNS, HTTP, and TLS.",
+      "reviewStatus": "official",
+      "audience": {
+        "level": "college",
+        "board": null,
+        "university": null,
+        "grade": null,
+        "course": "B.Tech",
+        "programme": "B.Tech",
+        "branch": "CSE",
+        "year": 3,
+        "semester": "5",
+        "language": "English"
+      },
+      "author": "Mentiq contributors",
+      "licence": "MIT",
+      "file": "computer-networks-btech.json",
+      "sha256": "c3e2d5a0db8dcb79acdf1346c8333134ef92e0522c36ae4a8034c7a48b1cb690",
+      "bytes": 58975,
+      "counts": {
+        "chapters": 5,
+        "concepts": 15,
+        "questions": 24,
+        "notes": 15,
+        "flashcards": 10
+      }
+    },
+    {
       "id": "data-structures-btech",
       "version": "1.0.0",
       "name": "Data Structures",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { CombinationalCircuitLab } from "@/components/toolkit/CombinationalCircuitLab";
 import { Badge, Button, Card } from "@/components/ui/primitives";
 import { GRAY_2, GRAY_4, evalLogicGate, evaluateSopToTruthTable, simplifyKmap } from "@/engine/booleanKmap";
 import { cn } from "@/lib/format";
@@ -285,6 +286,7 @@ export function BooleanKmapVisualizer() {
           </Card>
         </aside>
       </div>
+      <CombinationalCircuitLab />
     </div>
   );
 }

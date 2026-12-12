@@ -1,0 +1,1611 @@
+{
+  "format": 1,
+  "schemaVersion": "1.0.0",
+  "id": "computer-networks-btech",
+  "version": "1.0.0",
+  "name": "Computer Networks",
+  "description": "B.Tech CSE Computer Networks: OSI/TCP-IP protocol stack, transmission & propagation delay, framing & CRC, Go-Back-N/Selective Repeat, CSMA/CD, IPv4 CIDR subnetting, NAT, Dijkstra/Bellman-Ford routing, TCP handshake & congestion control, DNS, HTTP, and TLS.",
+  "reviewStatus": "official",
+  "provenance": {
+    "sourceType": "original-curated",
+    "curriculum": "Generic B.Tech CSE Computer Networks Syllabus",
+    "verifiedBy": "mentiq engineering"
+  },
+  "audience": {
+    "level": "college",
+    "board": null,
+    "university": null,
+    "grade": null,
+    "course": "B.Tech",
+    "programme": "B.Tech",
+    "branch": "CSE",
+    "year": 3,
+    "semester": "5",
+    "language": "English"
+  },
+  "author": "Mentiq contributors",
+  "licence": "MIT",
+  "subject": {
+    "slug": "computer-networks",
+    "name": "Computer Networks",
+    "grade": null,
+    "curriculum": "B.Tech CSE · Computer Networks",
+    "description": "Link layer, CIDR subnetting, routing algorithms, TCP reliability & congestion control, DNS, HTTP, and TLS."
+  },
+  "chapters": [
+    {
+      "slug": "cn-unit-1",
+      "name": "Unit 1 · Protocol Stacks, Delay & Error Detection",
+      "description": "OSI vs TCP/IP encapsulation, bandwidth-delay product, framing, Hamming distance & CRC.",
+      "examWeightage": 20,
+      "estimatedMinutes": 160
+    },
+    {
+      "slug": "cn-unit-2",
+      "name": "Unit 2 · Sliding Windows & MAC Sublayer",
+      "description": "Stop-and-Wait, Go-Back-N, Selective Repeat, Ethernet CSMA/CD, learning switches & ARP.",
+      "examWeightage": 20,
+      "estimatedMinutes": 170
+    },
+    {
+      "slug": "cn-unit-3",
+      "name": "Unit 3 · Network Layer, IPv4 CIDR & NAT",
+      "description": "Classless subnetting, longest prefix match, IP fragmentation, NAT & IPv6.",
+      "examWeightage": 25,
+      "estimatedMinutes": 190
+    },
+    {
+      "slug": "cn-unit-4",
+      "name": "Unit 4 · Routing Protocols & Transport Layer",
+      "description": "Dijkstra vs Bellman-Ford routing, UDP, TCP headers, 3-way handshake & reliability.",
+      "examWeightage": 20,
+      "estimatedMinutes": 180
+    },
+    {
+      "slug": "cn-unit-5",
+      "name": "Unit 5 · Congestion Control, Application Protocols & Security",
+      "description": "TCP AIMD/Slow Start, DNS caching, HTTP/2/3 & TLS.",
+      "examWeightage": 15,
+      "estimatedMinutes": 160
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "cn-osi-tcpip",
+      "chapter": "cn-unit-1",
+      "topic": "Architecture",
+      "name": "OSI vs TCP/IP Layers & Encapsulation",
+      "d": 1,
+      "prereq": [],
+      "related": [
+        "cn-switches-arp"
+      ],
+      "summary": "Protocol stacks decompose communication cleanly into Application, Transport (segment), Network (datagram/packet), Data Link (frame), and Physical (bits) layers.",
+      "ideas": [
+        "Encapsulation prepends headers descending the sender stack: Data -> Segment -> Packet -> Frame.",
+        "Routers inspect Layer-3 IP headers; classic switches inspect Layer-2 MAC headers.",
+        "UDP adds minimal 8-byte transport demultiplexing; TCP adds reliability, ordering, and flow/congestion control."
+      ],
+      "formulas": [
+        "PDU names: Transport=Segment, Network=Packet, Link=Frame"
+      ],
+      "intuition": "Like nested sealed envelopes: your letter carries a floor number (port), street address (IP), and building courier route (MAC).",
+      "subs": [
+        "7-layer OSI vs 5-layer Internet model",
+        "Encapsulation/decapsulation",
+        "Layer 2 vs Layer 3 forwarding"
+      ],
+      "kw": [
+        "osi",
+        "tcp/ip",
+        "encapsulation",
+        "frame",
+        "packet",
+        "segment"
+      ],
+      "estimatedMinutes": 40
+    },
+    {
+      "slug": "cn-switching-delay",
+      "chapter": "cn-unit-1",
+      "topic": "Delay & Throughput",
+      "name": "Transmission Delay, Propagation & BDP",
+      "d": 2,
+      "prereq": [
+        "cn-osi-tcpip"
+      ],
+      "related": [
+        "cn-stop-wait-arq"
+      ],
+      "summary": "Total nodal delay separates Transmission Delay (L/R, packet size over link rate) from Propagation Delay (d/v, wire distance over signal speed).",
+      "ideas": [
+        "Transmission delay L/R depends strictly on frame size L and link bandwidth R — independent of wire length.",
+        "Propagation delay d/s depends strictly on physical distance d and medium velocity s — independent of bandwidth R.",
+        "Bandwidth-Delay Product (R * T_prop) counts how many bits fit simultaneously inside the physical pipe."
+      ],
+      "formulas": [
+        "T_trans = L / R",
+        "T_prop = d / v",
+        "BDP = R * T_prop"
+      ],
+      "intuition": "Transmission rate is how fast trucks roll out onto a highway; propagation speed is the highway speed limit.",
+      "subs": [
+        "L/R vs d/v",
+        "Packet vs circuit switching",
+        "Bandwidth-delay utilization"
+      ],
+      "kw": [
+        "transmission delay",
+        "propagation delay",
+        "bandwidth delay product",
+        "latency"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "slug": "cn-framing-crc",
+      "chapter": "cn-unit-1",
+      "topic": "Error Detection",
+      "name": "Framing, Hamming Distance & CRC",
+      "d": 2,
+      "prereq": [
+        "cn-osi-tcpip"
+      ],
+      "related": [
+        "cn-stop-wait-arq"
+      ],
+      "summary": "Data Link layers delimit frames via byte/bit stuffing and verify integrity via Hamming distance bounds or polynomial Cyclic Redundancy Checks (CRC).",
+      "ideas": [
+        "To detect up to d single-bit errors reliably, a block code needs minimum Hamming distance d_min >= d + 1.",
+        "To correct up to t errors reliably, a code requires d_min >= 2t + 1.",
+        "CRC appends r zero bits (degree of generator G(x)) and transmits the XOR modulo-2 remainder."
+      ],
+      "formulas": [
+        "Detect <= d errors: d_min >= d + 1",
+        "Correct <= t errors: d_min >= 2t + 1"
+      ],
+      "intuition": "Treating bitstrings as GF(2) polynomials makes XOR addition/subtraction identical and detects burst errors effortlessly.",
+      "subs": [
+        "Bit stuffing (01111110)",
+        "Hamming bounds",
+        "Polynomial CRC division"
+      ],
+      "kw": [
+        "crc",
+        "hamming distance",
+        "bit stuffing",
+        "error detection",
+        "modulo-2"
+      ],
+      "estimatedMinutes": 60
+    },
+    {
+      "slug": "cn-stop-wait-arq",
+      "chapter": "cn-unit-2",
+      "topic": "Flow & Error Control",
+      "name": "Sliding Windows (Stop-and-Wait, GBN, SR)",
+      "d": 3,
+      "prereq": [
+        "cn-switching-delay",
+        "cn-framing-crc"
+      ],
+      "related": [
+        "cn-mac-ethernet"
+      ],
+      "summary": "Pipelined ARQ keeps frames in flight up to window size W, optimizing link efficiency = (W * T_trans) / (T_trans + 2 * T_prop).",
+      "ideas": [
+        "Stop-and-Wait achieves efficiency 1 / (1 + 2a) where a = T_prop / T_trans.",
+        "Go-Back-N with k-bit sequence numbers restricts sender window W_s <= 2^k - 1 (receiver window = 1).",
+        "Selective Repeat shares sequence space between sender and receiver windows: W_s = W_r <= 2^(k-1) to avoid wraparound ambiguity."
+      ],
+      "formulas": [
+        "Efficiency U <= min(1, W / (1 + 2a))",
+        "GBN max W = 2^k - 1",
+        "SR max W = 2^(k-1)"
+      ],
+      "intuition": "If Selective Repeat opened both windows beyond half the clock face, old ACK losses would look identical to brand-new packets.",
+      "subs": [
+        "Parameter a = T_prop / T_trans",
+        "Go-Back-N retransmission",
+        "Selective Repeat wraparound"
+      ],
+      "kw": [
+        "sliding window",
+        "go-back-n",
+        "selective repeat",
+        "stop and wait",
+        "utilization"
+      ],
+      "estimatedMinutes": 70
+    },
+    {
+      "slug": "cn-mac-ethernet",
+      "chapter": "cn-unit-2",
+      "topic": "Random Access",
+      "name": "ALOHA, CSMA/CD & Minimum Frame Size",
+      "d": 3,
+      "prereq": [
+        "cn-stop-wait-arq"
+      ],
+      "related": [
+        "cn-switches-arp"
+      ],
+      "summary": "Shared half-duplex channels detect collisions before transmission completes ONLY if frame duration T_trans >= 2 * T_prop (round-trip propagation).",
+      "ideas": [
+        "Pure ALOHA max throughput = 1/(2e) (~18.4%); Slotted ALOHA doubles vulnerable time efficiency to 1/e (~36.8%).",
+        "CSMA/CD requires L >= 2 * T_prop * R bits so sender still owns the wire when far-end collision waves return.",
+        "After c collisions (up to 10), Binary Exponential Backoff picks random slot wait from {0, 1, ..., 2^c - 1}."
+      ],
+      "formulas": [
+        "CSMA/CD constraint: L_min = 2 * R * (d / v)",
+        "Slotted ALOHA max S = 1/e ≈ 36.8%"
+      ],
+      "intuition": "Don't hang up the phone before your echo has time to travel to the furthest neighbor and bounce back!",
+      "subs": [
+        "Pure vs Slotted ALOHA",
+        "CSMA/CD L >= 2*BDP",
+        "Binary exponential backoff"
+      ],
+      "kw": [
+        "csma/cd",
+        "aloha",
+        "ethernet",
+        "minimum frame size",
+        "backoff"
+      ],
+      "estimatedMinutes": 65
+    },
+    {
+      "slug": "cn-switches-arp",
+      "chapter": "cn-unit-2",
+      "topic": "LAN Switching",
+      "name": "Learning Switches, Collision Domains & ARP",
+      "d": 2,
+      "prereq": [
+        "cn-osi-tcpip"
+      ],
+      "related": [
+        "cn-ipv4-cidr"
+      ],
+      "summary": "Switches break collision domains per port while preserving a single broadcast domain; routers isolate both collision and broadcast domains. ARP maps known IP -> MAC on-link.",
+      "ideas": [
+        "Every port on an L2 switch is an isolated collision domain; switches learn source MAC -> port bindings on arrival.",
+        "Routers terminate L2 broadcast frames cleanly, separating LAN broadcast domains.",
+        "ARP broadcasts an IP query across the local LAN (FF:FF:FF:FF:FF:FF) and receives a unicast MAC reply."
+      ],
+      "formulas": [
+        "Switch: N ports -> N collision domains, 1 broadcast domain (without VLANs)"
+      ],
+      "intuition": "Switches isolate simultaneous point-to-point conversations cleanly without slicing IP subnets.",
+      "subs": [
+        "MAC table self-learning",
+        "Broadcast vs collision domains",
+        "ARP request/reply scope"
+      ],
+      "kw": [
+        "switch",
+        "arp",
+        "collision domain",
+        "broadcast domain",
+        "mac learning"
+      ],
+      "estimatedMinutes": 50
+    },
+    {
+      "slug": "cn-ipv4-cidr",
+      "chapter": "cn-unit-3",
+      "topic": "IP Addressing",
+      "name": "IPv4 CIDR Subnetting & Longest Prefix Match",
+      "d": 2,
+      "prereq": [
+        "cn-switches-arp"
+      ],
+      "related": [
+        "cn-nat-icmp"
+      ],
+      "summary": "CIDR prefix `a.b.c.d/n` allocates n network bits and (32 - n) host bits, providing 2^(32 - n) - 2 usable host addresses per subnet.",
+      "ideas": [
+        "All-zeros host bits give Network ID; all-ones host bits give Directed Broadcast IP.",
+        "Every /30 point-to-point link provides 2^2 - 2 = 2 usable host IPs.",
+        "Routers resolve overlapping forwarding table entries using Longest Prefix Match (most specific `/n`)."
+      ],
+      "formulas": [
+        "Usable hosts in /n = 2^(32 - n) - 2 (for n <= 30)",
+        "Subnet Mask = n leading 1s followed by (32-n) 0s"
+      ],
+      "intuition": "Use the Subnetting Lab under Toolkit to toggle prefix lengths `/n` interactively and watch bitmasks update cleanly.",
+      "subs": [
+        "CIDR /n prefixes",
+        "Network vs broadcast bounds",
+        "VLSM & Longest Prefix Match"
+      ],
+      "kw": [
+        "cidr",
+        "subnetting",
+        "ipv4",
+        "subnet mask",
+        "longest prefix match"
+      ],
+      "estimatedMinutes": 75
+    },
+    {
+      "slug": "cn-nat-icmp",
+      "chapter": "cn-unit-3",
+      "topic": "IPv4 Protocols",
+      "name": "NAT, IP Fragmentation & ICMP",
+      "d": 2,
+      "prereq": [
+        "cn-ipv4-cidr"
+      ],
+      "related": [
+        "cn-ipv6-sdn"
+      ],
+      "summary": "NAPT multiplexes private RFC 1918 LAN addresses behind one public IP using transport ports; IPv4 routers fragment oversized packets into 8-byte aligned offsets.",
+      "ideas": [
+        "Private IPv4 blocks: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
+        "IPv4 Fragment Offset specifies payload start strictly in multiples of 8 bytes.",
+        "ICMP handles control errors (Time Exceeded driving `traceroute`, Destination Unreachable, Echo Reply `ping`)."
+      ],
+      "formulas": [
+        "Max IPv4 fragment payload <= floor((MTU - 20) / 8) * 8"
+      ],
+      "intuition": "NAPT acts like a company front-desk receptionist assigning unique extension numbers (ports) to outbound staff.",
+      "subs": [
+        "Private RFC 1918 scopes",
+        "Fragment Offset (x8 bytes) & MF flag",
+        "ICMP ping & traceroute TTL"
+      ],
+      "kw": [
+        "nat",
+        "icmp",
+        "fragmentation",
+        "mtu",
+        "traceroute"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "slug": "cn-ipv6-sdn",
+      "chapter": "cn-unit-3",
+      "topic": "Modern Network Layer",
+      "name": "IPv6 & Control/Data Plane Separation",
+      "d": 2,
+      "prereq": [
+        "cn-nat-icmp"
+      ],
+      "related": [
+        "cn-routing-algos"
+      ],
+      "summary": "IPv6 expands addresses to 128 bits with fixed 40-byte headers, dropping router fragmentation and IP header checksums for faster hardware forwarding.",
+      "ideas": [
+        "IPv6 eliminates router-side fragmentation completely (relying on Path MTU Discovery by end hosts).",
+        "IPv6 removes header checksums because Data Link CRC and L4 TCP/UDP checksums already guard integrity.",
+        "SDN separates centralized Control Plane path computation from fast local Data Plane match-action forwarding."
+      ],
+      "formulas": [
+        "IPv6 address space = 2^128; fixed base header = 40 bytes"
+      ],
+      "intuition": "Dropping router fragmentation and hop-by-hop header checksum recalculations lets core routers switch packets at terabit speeds.",
+      "subs": [
+        "40-byte fixed IPv6 header",
+        "SDN control vs data plane"
+      ],
+      "kw": [
+        "ipv6",
+        "sdn",
+        "path mtu",
+        "control plane",
+        "data plane"
+      ],
+      "estimatedMinutes": 45
+    },
+    {
+      "slug": "cn-routing-algos",
+      "chapter": "cn-unit-4",
+      "topic": "Routing",
+      "name": "Dijkstra Link-State vs Bellman-Ford Distance Vector",
+      "d": 3,
+      "prereq": [
+        "cn-ipv4-cidr"
+      ],
+      "related": [
+        "cn-udp-tcp-handshake"
+      ],
+      "summary": "Link-State routing (OSPF) floods full topology to run Dijkstra locally; Distance-Vector routing (RIP) exchanges neighbor cost vectors via Bellman-Ford and risks count-to-infinity.",
+      "ideas": [
+        "Bellman-Ford updates distance iteratively via D_x(y) = min_v { c(x,v) + D_v(y) } using neighbor tables only.",
+        "Bad-news link failures in naive Distance Vector bounce endlessly ('Count-to-Infinity'), mitigated only partially by Split Horizon / Poison Reverse.",
+        "Intra-AS protocols include OSPF (Link-State) and RIP (DV); Inter-AS global policy routing uses BGP Path-Vector."
+      ],
+      "formulas": [
+        "Bellman-Ford: D_x(y) = min_v { c(x,v) + D_v(y) }"
+      ],
+      "intuition": "Link-State gives every driver the whole city map cleanly; Distance-Vector plays whisper-down-the-lane with neighbors.",
+      "subs": [
+        "OSPF vs RIP vs BGP",
+        "Count-to-infinity hazard",
+        "Split horizon / Poison reverse"
+      ],
+      "kw": [
+        "dijkstra",
+        "bellman-ford",
+        "count to infinity",
+        "ospf",
+        "bgp",
+        "routing"
+      ],
+      "estimatedMinutes": 65
+    },
+    {
+      "slug": "cn-udp-tcp-handshake",
+      "chapter": "cn-unit-4",
+      "topic": "Transport Basics",
+      "name": "UDP vs TCP & Three-Way Handshake",
+      "d": 2,
+      "prereq": [
+        "cn-routing-algos"
+      ],
+      "related": [
+        "cn-flow-reliability"
+      ],
+      "summary": "TCP establishes stateful full-duplex streams via SYN -> SYN-ACK -> ACK consuming sequence space on SYN/FIN flags while UDP sends stateless datagrams.",
+      "ideas": [
+        "Every TCP connection 4-tuple `(srcIP, srcPort, dstIP, dstPort)` uniquely demultiplexes sockets.",
+        "ISNs (Initial Sequence Numbers) advance by +1 across SYN and FIN control flags even with 0 payload bytes.",
+        "UDP requires 1 RTT less than TCP at startup and carries zero head-of-line blocking recovery."
+      ],
+      "formulas": [
+        "TCP 4-tuple socket ID = (srcIP, srcPort, dstIP, dstPort)"
+      ],
+      "intuition": "3-Way Handshake avoids half-open phantom connections left over by delayed duplicate network packets.",
+      "subs": [
+        "TCP 20-byte base header",
+        "SYN / SYN-ACK / ACK sequence numbers",
+        "UDP 8-byte header"
+      ],
+      "kw": [
+        "tcp",
+        "udp",
+        "three-way handshake",
+        "sequence number",
+        "syn"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "slug": "cn-flow-reliability",
+      "chapter": "cn-unit-4",
+      "topic": "TCP Reliability",
+      "name": "TCP Flow Control, RTT & TIME_WAIT",
+      "d": 3,
+      "prereq": [
+        "cn-udp-tcp-handshake"
+      ],
+      "related": [
+        "cn-congestion-aimd"
+      ],
+      "summary": "TCP guarantees Flow Control via receiver-advertised `rwnd` (matching free buffer) and clean teardown holding `TIME_WAIT` for 2*MSL to drain delayed segments.",
+      "ideas": [
+        "Flow Control protects slow RECEIVERS (`rwnd`); Congestion Control protects shared NETWORK routers (`cwnd`).",
+        "TCP active-closer stays in TIME_WAIT (2 * Maximum Segment Lifetime) so final ACK retries cleanly and stray segments expire before reusing ports.",
+        "Jacobson's RTT smoothing mixes EstimatedRTT and DevRTT to set adaptive RTO cleanly."
+      ],
+      "formulas": [
+        "In-flight unacked bytes <= min(cwnd, rwnd)"
+      ],
+      "intuition": "If the closer vanished immediately after sending its last ACK, a lost ACK would leave the peer stuck retrying FIN forever.",
+      "subs": [
+        "rwnd vs cwnd",
+        "EWMA RTT & DevRTT",
+        "4-way FIN & TIME_WAIT"
+      ],
+      "kw": [
+        "flow control",
+        "rwnd",
+        "time wait",
+        "msl",
+        "rto"
+      ],
+      "estimatedMinutes": 60
+    },
+    {
+      "slug": "cn-congestion-aimd",
+      "chapter": "cn-unit-5",
+      "topic": "Congestion Control",
+      "name": "TCP Slow Start, AIMD & Fast Retransmit",
+      "d": 3,
+      "prereq": [
+        "cn-flow-reliability"
+      ],
+      "related": [],
+      "summary": "TCP probes link bottleneck capacity cleanly: Slow Start doubles `cwnd` per RTT up to `ssthresh`, Congestion Avoidance increments linearly (+1 MSS/RTT), and 3-dup-ACK halves `cwnd` cleanly.",
+      "ideas": [
+        "Slow Start grows EXPONENTIALLY (`cwnd += 1 MSS` per ACK) despite its name!",
+        "Triple duplicate ACKs trigger Fast Retransmit + Fast Recovery (`ssthresh = cwnd/2`, `cwnd = ssthresh` in TCP Reno) without collapsing back to 1 MSS.",
+        "Full RTO timeout treats loss severely: `ssthresh = cwnd/2` and resets `cwnd = 1 MSS`."
+      ],
+      "formulas": [
+        "Slow Start: doubles per RTT",
+        "Timeout: ssthresh = cwnd/2, cwnd = 1 MSS"
+      ],
+      "intuition": "3 duplicate ACKs mean downstream packets are STILL flowing through the pipe (mild loss); an RTO silence means total congestion jam.",
+      "subs": [
+        "Slow Start exponential growth",
+        "AIMD sawtooth fairness",
+        "Tahoe vs Reno 3-dup-ACK"
+      ],
+      "kw": [
+        "congestion control",
+        "slow start",
+        "aimd",
+        "ssthresh",
+        "fast retransmit"
+      ],
+      "estimatedMinutes": 65
+    },
+    {
+      "slug": "cn-dns-http",
+      "chapter": "cn-unit-5",
+      "topic": "Application Layer",
+      "name": "DNS Resolution & HTTP/1.1 vs HTTP/2/3",
+      "d": 2,
+      "prereq": [
+        "cn-udp-tcp-handshake"
+      ],
+      "related": [
+        "cn-tls-security"
+      ],
+      "summary": "DNS caches hierarchical Root -> TLD -> Authoritative mappings over UDP/53 (DoH/DoT over TLS); HTTP evolves from persistent serial pipelining to multiplexed QUIC streams.",
+      "ideas": [
+        "Clients usually query local DNS resolver RECURSIVELY; resolver walks Root -> TLD -> Authoritative ITERATIVELY.",
+        "HTTP/1.1 suffers application-level head-of-line blocking; HTTP/2 fixes application HOL via binary frame multiplexing yet hits TCP HOL.",
+        "HTTP/3 runs over UDP-based QUIC so loss on one stream pauses ONLY that stream cleanly."
+      ],
+      "formulas": [
+        "QUIC combines Transport + TLS 1.3 cleanly over UDP eliminating TCP handshake RTTs"
+      ],
+      "intuition": "HTTP/2 puts multiple fast couriers onto one narrow train track (TCP); QUIC lets independent lanes pass stalled streams cleanly.",
+      "subs": [
+        "Iterative vs recursive DNS",
+        "A / AAAA / CNAME / MX records",
+        "HTTP/1.1 vs HTTP/2 vs HTTP/3 (QUIC)"
+      ],
+      "kw": [
+        "dns",
+        "http/2",
+        "http/3",
+        "quic",
+        "recursive resolver"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "slug": "cn-tls-security",
+      "chapter": "cn-unit-5",
+      "topic": "Network Security",
+      "name": "TLS Handshake, Certificates & Diffie-Hellman",
+      "d": 3,
+      "prereq": [
+        "cn-dns-http"
+      ],
+      "related": [],
+      "summary": "TLS authenticates server identity using X.509 CA certificate chains and negotiates forward-secret symmetric session keys cleanly via ECDHE in 1 RTT (TLS 1.3).",
+      "ideas": [
+        "TLS uses asymmetric crypto (ECDHE / ECDSA signatures) ONLY during handshake setup, switching to fast symmetric AEAD (AES-GCM / ChaCha20) for bulk payload.",
+        "Ephemeral Diffie-Hellman (ECDHE) enforces Forward Secrecy: stealing the long-term server private key later cannot decrypt past captured sessions.",
+        "CA certificates sign domain + public key pairs using the CA's own trusted private signing key."
+      ],
+      "formulas": [
+        "TLS 1.3 handshake = 1 RTT using ECDHE key_share inside ClientHello"
+      ],
+      "intuition": "Certificates prove who owns the lock before mixing ephemeral secret paint (ECDHE) for single-session symmetric speed.",
+      "subs": [
+        "Symmetric vs Asymmetric roles",
+        "Forward Secrecy (ECDHE)",
+        "X.509 certificate chains"
+      ],
+      "kw": [
+        "tls",
+        "https",
+        "forward secrecy",
+        "ecdhe",
+        "certificate",
+        "public key"
+      ],
+      "estimatedMinutes": 60
+    }
+  ],
+  "questions": [
+    {
+      "code": "CN-U1-01",
+      "concept": "cn-osi-tcpip",
+      "d": 1,
+      "type": "mcq",
+      "prompt": "As data moves DOWN the sender protocol stack from Transport -> Network -> Data Link, what process occurs?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Encapsulation (each layer prepends its own header around the upper PDU)"
+        },
+        {
+          "id": "B",
+          "text": "Encryption only"
+        },
+        {
+          "id": "C",
+          "text": "Strip-off routing lookup"
+        },
+        {
+          "id": "D",
+          "text": "Frame collision splitting"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Descending layers wrap the upper payload inside new headers: Segment -> Packet -> Frame.",
+      "hints": [
+        "Top-down sender wraps; bottom-up receiver unwraps."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Descending layers wrap the upper payload inside new headers: Segment -> Packet -> Frame.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U1-02",
+      "concept": "cn-osi-tcpip",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which hardware device forwards packets based strictly on Layer-3 IP destinations rather than Layer-2 MAC addresses?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ethernet Hub"
+        },
+        {
+          "id": "B",
+          "text": "Router"
+        },
+        {
+          "id": "C",
+          "text": "Uncontrolled Repeater"
+        },
+        {
+          "id": "D",
+          "text": "Patch Cable"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Classic IP routers forward at Layer 3 (Network), stripping and rewriting Layer-2 frame headers per hop.",
+      "hints": [
+        "Switches use MAC (L2); routers route IP (L3)."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Classic IP routers forward at Layer 3 (Network), stripping and rewriting Layer-2 frame headers per hop.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U1-03",
+      "concept": "cn-switching-delay",
+      "d": 2,
+      "type": "numerical",
+      "prompt": "A `1500-byte` (`12,000-bit`) packet transmits across a `10 Mbps` link of length `2000 km` (propagation speed `2 * 10^8 m/s`). What is the PROPAGATION delay alone (in ms)?",
+      "answer": "10",
+      "tol": 0.01,
+      "unit": "ms",
+      "explanation": "T_prop = d / v = (2,000,000 m) / (2 * 10^8 m/s) = 0.01 s = 10 ms. (Notice L and R do not enter propagation delay at all!)",
+      "hints": [
+        "Convert 2000 km to meters: 2 * 10^6 m.",
+        "Ignore link bandwidth R for pure propagation time."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "provenance": "original-exam-style",
+      "obj": "T_prop = d / v = (2,000,000 m) / (2 * 10^8 m/s) = 0.01 s = 10 ms. (Notice L and R do not enter propagation delay at all!)"
+    },
+    {
+      "code": "CN-U1-04",
+      "concept": "cn-switching-delay",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "For the link above (`R = 10 Mbps`, `T_prop = 10 ms`), what is the Bandwidth-Delay Product (in **kilobits**, i.e., `bits / 1000`)?",
+      "answer": "100",
+      "tol": 0.1,
+      "unit": "kb",
+      "explanation": "BDP = (10 * 10^6 bits/s) * 0.01 s = 100,000 bits = 100 kb (100 kilobits).",
+      "hints": [
+        "Multiply rate in bps by propagation delay in seconds."
+      ],
+      "mis": [],
+      "dm": {},
+      "provenance": "original-exam-style",
+      "obj": "BDP = (10 * 10^6 bits/s) * 0.01 s = 100,000 bits = 100 kb (100 kilobits)."
+    },
+    {
+      "code": "CN-U1-05",
+      "concept": "cn-framing-crc",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "A block code has minimum Hamming distance `d_min = 5`. Up to how many single-bit errors can it GUARANTEE to CORRECT (and detect)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Correct 5, detect 5"
+        },
+        {
+          "id": "B",
+          "text": "Correct 2 (since 2t + 1 <= 5), detect 4 (since d + 1 <= 5)"
+        },
+        {
+          "id": "C",
+          "text": "Correct 1, detect 2"
+        },
+        {
+          "id": "D",
+          "text": "Correct 4, detect 5"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Detection needs d + 1 <= d_min -> d = 4; correction needs 2t + 1 <= d_min -> t = 2.",
+      "hints": [
+        "Use d_min >= d+1 and d_min >= 2t+1 cleanly."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Detection needs d + 1 <= d_min -> d = 4; correction needs 2t + 1 <= d_min -> t = 2.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U1-06",
+      "concept": "cn-framing-crc",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Given CRC generator polynomial `G(x) = x^3 + x + 1` (`1011`), how many zero bits are padded to the message before performing modulo-2 division?",
+      "options": [
+        {
+          "id": "A",
+          "text": "2 zeros"
+        },
+        {
+          "id": "B",
+          "text": "3 zeros (equal to degree of G(x))"
+        },
+        {
+          "id": "C",
+          "text": "4 zeros"
+        },
+        {
+          "id": "D",
+          "text": "8 zeros"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A degree-r generator appends exactly r zero bits (`3` for x^3 + x + 1), producing an r-bit FCS checksum.",
+      "hints": [
+        "Degree of generator polynomial determines remainder bit width."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "A degree-r generator appends exactly r zero bits (`3` for x^3 + x + 1), producing an r-bit FCS checksum.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U2-01",
+      "concept": "cn-stop-wait-arq",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "A sliding-window link uses **4-bit sequence numbers** (`0..15`). What is the MAXIMUM valid sender window size for **Selective Repeat** without risking wraparound ambiguity?",
+      "answer": "8",
+      "tol": 0,
+      "explanation": "Selective Repeat restricts W_s = W_r <= 2^(k - 1) = 2^(4 - 1) = 8.",
+      "hints": [
+        "Split sequence space 2^4 = 16 evenly between sender and receiver."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "provenance": "original-exam-style",
+      "obj": "Selective Repeat restricts W_s = W_r <= 2^(k - 1) = 2^(4 - 1) = 8."
+    },
+    {
+      "code": "CN-U2-02",
+      "concept": "cn-stop-wait-arq",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What is the maximum sender window size for Go-Back-N with 3-bit sequence numbers (`0..7`)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "7 (2^3 - 1)"
+        },
+        {
+          "id": "C",
+          "text": "8 (2^3)"
+        },
+        {
+          "id": "D",
+          "text": "16"
+        }
+      ],
+      "answer": "B",
+      "explanation": "With k bits, Go-Back-N permits W_s <= 2^k - 1 = 7 so 8 unacked packets cannot alias seq 0.",
+      "hints": [
+        "GBN limit is 2^k - 1; SR limit is 2^(k-1)."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "With k bits, Go-Back-N permits W_s <= 2^k - 1 = 7 so 8 unacked packets cannot alias seq 0.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U2-03",
+      "concept": "cn-mac-ethernet",
+      "d": 3,
+      "type": "numerical",
+      "prompt": "A `10 Mbps` CSMA/CD bus spans `2500 m` with propagation velocity `2 * 10^8 m/s`. Neglecting repeaters, what MINIMUM frame size (in **bits**) is needed to reliably detect all collisions (`L = 2 * R * T_prop`)?",
+      "answer": "250",
+      "tol": 0,
+      "unit": "bits",
+      "explanation": "T_prop = 2500 / (2 * 10^8) = 12.5 microseconds. Round-trip 2*T_prop = 25 microseconds. L_min = 10^7 bps * 25e-6 s = 250 bits.",
+      "hints": [
+        "First compute one-way T_prop = d / v, then multiply by 2 * R."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "provenance": "original-exam-style",
+      "obj": "T_prop = 2500 / (2 * 10^8) = 12.5 microseconds. Round-trip 2*T_prop = 25 microseconds. L_min = 10^7 bps * 25e-6 s = 250 bits."
+    },
+    {
+      "code": "CN-U2-04",
+      "concept": "cn-mac-ethernet",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What is the theoretical peak channel throughput of Slotted ALOHA compared to Pure ALOHA?",
+      "options": [
+        {
+          "id": "A",
+          "text": "75% vs 50%"
+        },
+        {
+          "id": "B",
+          "text": "36.8% (1/e) vs 18.4% (1/(2e))"
+        },
+        {
+          "id": "C",
+          "text": "100% vs 50%"
+        },
+        {
+          "id": "D",
+          "text": "12.5% vs 6.25%"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Synchronizing transmissions cleanly to slot boundaries halves the vulnerable collision window from 2*T to T, doubling S_max from 1/(2e) to 1/e.",
+      "hints": [
+        "Remember 1/e ≈ 0.368."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Synchronizing transmissions cleanly to slot boundaries halves the vulnerable collision window from 2*T to T, doubling S_max from 1/(2e) to 1",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U2-05",
+      "concept": "cn-switches-arp",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "An 8-port Layer-2 Ethernet switch (no VLANs) connects 8 workstations directly. How many Collision Domains and Broadcast Domains exist?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1 collision domain, 8 broadcast domains"
+        },
+        {
+          "id": "B",
+          "text": "8 collision domains (1 per switch port), 1 shared broadcast domain"
+        },
+        {
+          "id": "C",
+          "text": "8 collision domains, 8 broadcast domains"
+        },
+        {
+          "id": "D",
+          "text": "1 collision domain, 1 broadcast domain"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Every switch port terminates collisions individually while forwarding L2 broadcast frames across all ports in the LAN.",
+      "hints": [
+        "Switches isolate collision domains; routers isolate broadcast domains."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Every switch port terminates collisions individually while forwarding L2 broadcast frames across all ports in the LAN.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U2-06",
+      "concept": "cn-switches-arp",
+      "d": 1,
+      "type": "mcq",
+      "prompt": "Which protocol resolves an on-link destination IPv4 address into its 48-bit Ethernet MAC address?",
+      "options": [
+        {
+          "id": "A",
+          "text": "DNS"
+        },
+        {
+          "id": "B",
+          "text": "ARP"
+        },
+        {
+          "id": "C",
+          "text": "ICMP"
+        },
+        {
+          "id": "D",
+          "text": "TCP"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Address Resolution Protocol (ARP) broadcasts on-link requests and caches IP -> MAC bindings locally.",
+      "hints": [
+        "Bridges L3 IP to L2 MAC locally."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Address Resolution Protocol (ARP) broadcasts on-link requests and caches IP -> MAC bindings locally.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U3-01",
+      "concept": "cn-ipv4-cidr",
+      "d": 2,
+      "type": "numerical",
+      "prompt": "How many **usable host IPv4 addresses** exist inside a `/26` subnet (`255.255.255.192`)?",
+      "answer": "62",
+      "tol": 0,
+      "explanation": "Host bits = 32 - 26 = 6 bits. Total IPs = 2^6 = 64. Subtract network and broadcast addresses: 64 - 2 = 62 usable hosts.",
+      "hints": [
+        "Compute 2^(32 - 26) - 2."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "provenance": "original-exam-style",
+      "obj": "Host bits = 32 - 26 = 6 bits. Total IPs = 2^6 = 64. Subtract network and broadcast addresses: 64 - 2 = 62 usable hosts."
+    },
+    {
+      "code": "CN-U3-02",
+      "concept": "cn-ipv4-cidr",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Host `192.168.10.75/28` belongs to which exact subnet Network ID?",
+      "options": [
+        {
+          "id": "A",
+          "text": "192.168.10.0/28"
+        },
+        {
+          "id": "B",
+          "text": "192.168.10.64/28"
+        },
+        {
+          "id": "C",
+          "text": "192.168.10.72/28"
+        },
+        {
+          "id": "D",
+          "text": "192.168.10.80/28"
+        }
+      ],
+      "answer": "B",
+      "explanation": "/28 block size in the 4th octet = 2^(32-28) = 16. Multiples of 16: 0, 16, 32, 48, 64, 80... Since 64 <= 75 < 80, network is 192.168.10.64/28.",
+      "hints": [
+        "Zero out the bottom 4 host bits of octet 75 (01001011 -> 01000000 = 64)."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "/28 block size in the 4th octet = 2^(32-28) = 16. Multiples of 16: 0, 16, 32, 48, 64, 80... Since 64 <= 75 < 80, network is 192.168.10.64/28",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U3-03",
+      "concept": "cn-nat-icmp",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "If an IPv4 datagram must fragment across a router link whose MTU payload is 500 bytes, what rule restricts intermediate fragment payload sizes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Each intermediate fragment payload length MUST be a multiple of 8 bytes (since Fragment Offset counts 8-byte blocks)"
+        },
+        {
+          "id": "B",
+          "text": "Fragments must equal powers of 2"
+        },
+        {
+          "id": "C",
+          "text": "Final fragment is always padded to 1500 bytes"
+        },
+        {
+          "id": "D",
+          "text": "Fragment Offset is measured in kilobytes"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The 13-bit Fragment Offset field expresses byte offset divided by 8, so non-final fragments must align payload lengths to multiples of 8.",
+      "hints": [
+        "Offset unit in IPv4 = 8 octets."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "The 13-bit Fragment Offset field expresses byte offset divided by 8, so non-final fragments must align payload lengths to multiples of 8.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U3-04",
+      "concept": "cn-ipv6-sdn",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Why did IPv6 intentionally remove the IP Header Checksum field present in IPv4?",
+      "options": [
+        {
+          "id": "A",
+          "text": "IPv6 runs solely over fiber optic cables without errors"
+        },
+        {
+          "id": "B",
+          "text": "Every router decrementing TTL/Hop Limit no longer recalculates a header checksum since L2 CRC and L4 checksums already protect frames/payload"
+        },
+        {
+          "id": "C",
+          "text": "IPv6 restricts headers to 4 bytes"
+        },
+        {
+          "id": "D",
+          "text": "Routers cannot do arithmetic"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Dropping per-hop IP header checksum recalculation speeds up router ASIC packet pipelines safely.",
+      "hints": [
+        "Think about TTL changes at every router hop."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Dropping per-hop IP header checksum recalculation speeds up router ASIC packet pipelines safely.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U4-01",
+      "concept": "cn-routing-algos",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Which failure mode affects Distance-Vector routing (like RIP) when link costs suddenly increase or disconnect?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Dijkstra infinite edge flooding"
+        },
+        {
+          "id": "B",
+          "text": "Count-to-Infinity convergence slowdown among mutually dependent neighbor vectors"
+        },
+        {
+          "id": "C",
+          "text": "MAC address exhaustion"
+        },
+        {
+          "id": "D",
+          "text": "ARP poisoning loop"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Without full topology maps, routers exchange stale good-news hop metrics back and forth until hitting max hop limit (16).",
+      "hints": [
+        "Split Horizon and Poison Reverse mitigate but don't cure 3-node loops."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Without full topology maps, routers exchange stale good-news hop metrics back and forth until hitting max hop limit (16).",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U4-02",
+      "concept": "cn-routing-algos",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What algorithm powers intra-domain OSPF Link-State routing to compute shortest paths from the flooded LSDB?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Bellman-Ford Distance Vector"
+        },
+        {
+          "id": "B",
+          "text": "Dijkstra's Shortest Path First (SPF)"
+        },
+        {
+          "id": "C",
+          "text": "Bubble Sort"
+        },
+        {
+          "id": "D",
+          "text": "Slotted ALOHA"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Each OSPF router builds the full area link-state graph and computes shortest-path trees locally via Dijkstra.",
+      "hints": [
+        "Full link-state graph + SPF."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Each OSPF router builds the full area link-state graph and computes shortest-path trees locally via Dijkstra.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U4-03",
+      "concept": "cn-udp-tcp-handshake",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Client sends `SYN (seq=1000)`. Server replies `SYN-ACK (seq=5000, ack=?)`. What exact ACK number does the server send?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1000"
+        },
+        {
+          "id": "B",
+          "text": "1001"
+        },
+        {
+          "id": "C",
+          "text": "5001"
+        },
+        {
+          "id": "D",
+          "text": "1008"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The SYN flag consumes 1 byte of logical sequence space, so server acknowledges expected next byte `1000 + 1 = 1001`.",
+      "hints": [
+        "SYN and FIN each consume 1 logical sequence number."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "The SYN flag consumes 1 byte of logical sequence space, so server acknowledges expected next byte `1000 + 1 = 1001`.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U4-04",
+      "concept": "cn-flow-reliability",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Why does the host initiating TCP teardown hold its socket in `TIME_WAIT` (`2 * MSL`) after sending its final `ACK`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To retransmit its final ACK if lost AND ensure delayed packets from the old connection expire before reusing the 4-tuple port"
+        },
+        {
+          "id": "B",
+          "text": "To double congestion window"
+        },
+        {
+          "id": "C",
+          "text": "To clear ARP caches"
+        },
+        {
+          "id": "D",
+          "text": "Only for UDP sockets"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Without 2*MSL TIME_WAIT, delayed old segments could corrupt a newly opened connection on identical ports.",
+      "hints": [
+        "Final ACK loss recovery + network drain period."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Without 2*MSL TIME_WAIT, delayed old segments could corrupt a newly opened connection on identical ports.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U5-01",
+      "concept": "cn-congestion-aimd",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "During TCP Slow Start with initial `cwnd = 1 MSS` and `ssthresh = 16 MSS`, how many RTTs does it take `cwnd` to reach `16 MSS` cleanly without loss?",
+      "options": [
+        {
+          "id": "A",
+          "text": "16 RTTs"
+        },
+        {
+          "id": "B",
+          "text": "4 RTTs (1 -> 2 -> 4 -> 8 -> 16)"
+        },
+        {
+          "id": "C",
+          "text": "8 RTTs"
+        },
+        {
+          "id": "D",
+          "text": "15 RTTs"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Slow Start doubles `cwnd` each clean RTT: RTT1->2, RTT2->4, RTT3->8, RTT4->16 MSS.",
+      "hints": [
+        "Slow Start grows exponentially: 2^k MSS after k RTTs."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Slow Start doubles `cwnd` each clean RTT: RTT1->2, RTT2->4, RTT3->8, RTT4->16 MSS.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U5-02",
+      "concept": "cn-congestion-aimd",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "How does TCP Reno react to **3 Duplicate ACKs** (Fast Retransmit) versus an **RTO Timeout** when `cwnd = 20 MSS`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both reset cwnd = 1 MSS identically"
+        },
+        {
+          "id": "B",
+          "text": "3-dup-ACK sets ssthresh = 10 and cwnd = 10 (halved), whereas Timeout drops ssthresh = 10 and resets cwnd = 1 MSS"
+        },
+        {
+          "id": "C",
+          "text": "3-dup-ACK doubles cwnd to 40"
+        },
+        {
+          "id": "D",
+          "text": "Timeout ignores packet loss cleanly"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Duplicate ACKs signal later segments still reached the receiver (mild loss -> cut cwnd by half); timeout signals complete stall (reset cwnd = 1 MSS).",
+      "hints": [
+        "Fast Recovery keeps pipeline half full instead of dropping to 1."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Duplicate ACKs signal later segments still reached the receiver (mild loss -> cut cwnd by half); timeout signals complete stall (reset cwnd ",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U5-03",
+      "concept": "cn-dns-http",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What key bottleneck in HTTP/2 does HTTP/3 eliminate by switching from TCP to QUIC (over UDP)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Text header formatting"
+        },
+        {
+          "id": "B",
+          "text": "TCP Head-of-Line (HoL) blocking: a single lost packet over TCP stalls ALL independent multiplexed HTTP/2 streams at once"
+        },
+        {
+          "id": "C",
+          "text": "DNS lookup caching"
+        },
+        {
+          "id": "D",
+          "text": "X.509 certificates"
+        }
+      ],
+      "answer": "B",
+      "explanation": "QUIC delivers multiplexed streams independently over UDP so losing one stream's packet never pauses sibling streams.",
+      "hints": [
+        "Transport-level HoL blocking across multiplexed streams."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "QUIC delivers multiplexed streams independently over UDP so losing one stream's packet never pauses sibling streams.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CN-U5-04",
+      "concept": "cn-tls-security",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "What security guarantee does Ephemeral Diffie-Hellman (ECDHE) provide in TLS 1.3?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Compresses images automatically"
+        },
+        {
+          "id": "B",
+          "text": "Forward Secrecy: even if the server's long-term identity private key leaks years later, previously captured traffic stays undecryptable"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for DNS"
+        },
+        {
+          "id": "D",
+          "text": "Hides IP addresses at routers"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Per-session ephemeral Diffie-Hellman shares are discarded cleanly after key derivation so past traffic cannot be retroactively decrypted.",
+      "hints": [
+        "Long-term server signing key is NOT used directly to encrypt session keys."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Per-session ephemeral Diffie-Hellman shares are discarded cleanly after key derivation so past traffic cannot be retroactively decrypted.",
+      "provenance": "original-exam-style"
+    }
+  ],
+  "misconceptions": [
+    {
+      "code": "M-CN-DELAY-MIX",
+      "concept": "cn-switching-delay",
+      "name": "Confusing Transmission Delay (L/R) with Propagation Delay (d/v)",
+      "description": "Assuming faster bandwidth (higher Mbps) lowers wire propagation latency.",
+      "triggers": [
+        "bandwidth.*propagation",
+        "higher rate.*propagation"
+      ],
+      "severity": 2,
+      "base": 0.85,
+      "correct": "Higher bit rate R lowers Transmission Delay (L/R) cleanly, while Propagation Delay (d/v) depends strictly on physical distance and medium wave velocity.",
+      "steps": [
+        "Separate packet length L and bit rate R (L/R) from wire distance d and medium speed v (d/v)."
+      ],
+      "related": [
+        "CN-U1-03"
+      ]
+    },
+    {
+      "code": "M-CN-SLOWSTART",
+      "concept": "cn-congestion-aimd",
+      "name": "Assuming TCP Slow Start grows linearly because of its name",
+      "description": "Confusing Slow Start's exponential doubling per RTT with Congestion Avoidance's linear +1/RTT growth.",
+      "triggers": [
+        "slow start.*linear",
+        "\\+1 per rtt in slow"
+      ],
+      "severity": 2,
+      "base": 0.85,
+      "correct": "Slow Start grows EXPONENTIALLY (doubling `cwnd` every RTT) from 1 MSS up to `ssthresh`; it only means starting slowly at 1 MSS rather than blasting full link rate.",
+      "steps": [
+        "Increment `cwnd += 1 MSS` on every ACK => total ACKs = `cwnd`, so `cwnd` doubles after 1 full RTT."
+      ],
+      "related": [
+        "CN-U5-01"
+      ]
+    }
+  ],
+  "exam": {
+    "title": "Computer Networks Mock Exam",
+    "durationMinutes": 45,
+    "questionCount": 20,
+    "distribution": {
+      "1": 0.15,
+      "2": 0.45,
+      "3": 0.4,
+      "4": 0
+    },
+    "negativeMarking": 0.25,
+    "partialMarking": true
+  },
+  "notes": [
+    {
+      "concept": "cn-osi-tcpip",
+      "title": "Unit 1 · OSI vs TCP/IP Encapsulation",
+      "markdown": "# Protocol Layering\n\n- **Application** (Data) $\\to$ **Transport** (Segment) $\\to$ **Network** (Packet) $\\to$ **Data Link** (Frame) $\\to$ **Physical** (Bits).\n- **Switches** forward Layer-2 MAC frames; **Routers** forward Layer-3 IP packets."
+    },
+    {
+      "concept": "cn-switching-delay",
+      "title": "Unit 1 · Nodal Delays & Bandwidth-Delay Product",
+      "markdown": "# Transmission vs Propagation\n\n$$T_{\\text{trans}} = \\frac{L}{R},\\quad T_{\\text{prop}} = \\frac{d}{v},\\quad \\text{BDP} = R \\cdot T_{\\text{prop}}$$\nIncreasing bit rate $R$ shrinks $T_{\\text{trans}}$ only; wire speed $v$ fixes $T_{\\text{prop}}$."
+    },
+    {
+      "concept": "cn-framing-crc",
+      "title": "Unit 1 · Hamming Bounds & CRC Checksums",
+      "markdown": "# Error Detection & Correction\n\n- Detect $d$ errors: $d_{\\min} \\ge d + 1$.\n- Correct $t$ errors: $d_{\\min} \\ge 2t + 1$.\n- **CRC:** Append $r = \\deg(G)$ zero bits and divide mod-2 (XOR) by $G(x)$."
+    },
+    {
+      "concept": "cn-stop-wait-arq",
+      "title": "Unit 2 · Sliding Window Protocols (GBN vs SR)",
+      "markdown": "# Window Limits ($k$-bit Sequence Numbers)\n\n- **Go-Back-N:** $W_s \\le 2^k - 1,\\ W_r = 1$.\n- **Selective Repeat:** $W_s = W_r \\le 2^{k-1}$.\n- **Link Efficiency:** $U = \\min\\left(1, \\frac{W}{1 + 2a}\\right)$ where $a = T_{\\text{prop}}/T_{\\text{trans}}$."
+    },
+    {
+      "concept": "cn-mac-ethernet",
+      "title": "Unit 2 · ALOHA & CSMA/CD Minimum Frame Constraint",
+      "markdown": "# CSMA/CD Invariant\n\n$$L_{\\min} \\ge 2 \\cdot R \\cdot T_{\\text{prop}}$$\nA sender must stay transmitting long enough for a worst-case far-end collision pulse to return before finishing the frame."
+    },
+    {
+      "concept": "cn-switches-arp",
+      "title": "Unit 2 · LAN Switches vs Routers & ARP",
+      "markdown": "# Broadcast vs Collision Domains\n\n- **L2 Switch:** Isolates collision domains per port; preserves broadcast domain.\n- **Router:** Separates both collision and broadcast domains.\n- **ARP:** Resolves on-link IPv4 $\\to$ 48-bit MAC via local broadcast."
+    },
+    {
+      "concept": "cn-ipv4-cidr",
+      "title": "Unit 3 · CIDR Subnetting & Prefix Bounds",
+      "markdown": "# CIDR Arithmetic\n\n- Prefix `/n` reserves $(32 - n)$ host bits $\\implies 2^{32-n} - 2$ usable host IPs ($n \\le 30$).\n- Launch **Toolkit -> Subnet & Routing Lab** to slice CIDR blocks and verify masks interactively."
+    },
+    {
+      "concept": "cn-nat-icmp",
+      "title": "Unit 3 · NAPT, Fragmentation & ICMP",
+      "markdown": "# NAT & Fragmentation\n\n- Fragment payload offsets count in multiples of **8 bytes**.\n- **ICMP:** Powers `ping` (Echo) and `traceroute` (expired Hop TTL Time Exceeded)."
+    },
+    {
+      "concept": "cn-ipv6-sdn",
+      "title": "Unit 3 · IPv6 Simplifications & SDN",
+      "markdown": "# Fixed-Header Pipeline\n\nIPv6 fixes header length at **40 bytes**, delegates fragmentation to endpoints, and omits L3 header checksums so core routers stay fast."
+    },
+    {
+      "concept": "cn-routing-algos",
+      "title": "Unit 4 · Link-State vs Distance-Vector Routing",
+      "markdown": "# Dijkstra vs Bellman-Ford\n\n- **OSPF (Link-State):** Floods graph, runs local Dijkstra ($O(E \\log V)$).\n- **RIP (Distance-Vector):** Shares neighbor tables cleanly, susceptible to **Count-to-Infinity**.\n- **BGP:** Inter-AS Path-Vector enforcing policy."
+    },
+    {
+      "concept": "cn-udp-tcp-handshake",
+      "title": "Unit 4 · TCP 3-Way Handshake Sequence Accounting",
+      "markdown": "# Connection Establishment\n\n1. Client sends `SYN(seq = x)`\n2. Server sends `SYN(seq = y), ACK(x + 1)`\n3. Client replies `ACK(y + 1)`\nBoth `SYN` and `FIN` advance sequence space by `+1` byte cleanly."
+    },
+    {
+      "concept": "cn-flow-reliability",
+      "title": "Unit 4 · Flow Control vs Congestion & TIME_WAIT",
+      "markdown": "# Receiver Buffer Protection & Teardown\n\n- In-flight bytes $\\le \\min(\\text{rwnd}, \\text{cwnd})$.\n- Active closer waits **$2 \\times \\text{MSL}$** in `TIME_WAIT` to recover lost final ACKs and drain stray segments."
+    },
+    {
+      "concept": "cn-congestion-aimd",
+      "title": "Unit 5 · Slow Start, AIMD & Fast Recovery",
+      "markdown": "# TCP Congestion Control\n\n- **Slow Start (`cwnd < ssthresh`):** Exponential doubling every RTT.\n- **Congestion Avoidance:** Linear `+1 MSS / RTT` (`AIMD`).\n- **3-Dup-ACK:** Halve cleanly (`ssthresh = cwnd/2`); **Timeout:** Reset `cwnd = 1 MSS`."
+    },
+    {
+      "concept": "cn-dns-http",
+      "title": "Unit 5 · DNS Hierarchy & QUIC / HTTP/3",
+      "markdown": "# Modern Web Protocols\n\nDNS resolves via iterative Root $\\to$ TLD $\\to$ Authoritative walks; HTTP/3 moves multiplexing atop **QUIC/UDP**, eliminating TCP stream HoL blocking."
+    },
+    {
+      "concept": "cn-tls-security",
+      "title": "Unit 5 · TLS 1.3 & Ephemeral Forward Secrecy",
+      "markdown": "# Authenticated Encrypted Channels\n\n- **CA Certificate:** Authenticates public identity key.\n- **ECDHE:** Derives single-use Forward-Secret session keys.\n- **AEAD (`AES-GCM` / `ChaCha20`):** Bulk confidentiality + integrity."
+    }
+  ],
+  "links": [
+    {
+      "concept": "cn-udp-tcp-handshake",
+      "title": "IETF RFC 9293 — Transmission Control Protocol (TCP)",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9293"
+    },
+    {
+      "concept": "cn-ipv4-cidr",
+      "title": "IETF RFC 4632 — Classless Inter-domain Routing (CIDR)",
+      "url": "https://datatracker.ietf.org/doc/html/rfc4632"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "cn-switching-delay",
+      "cardType": "formula",
+      "front": "Transmission vs Propagation Delay",
+      "back": "T_trans = L / R (depends on packet bits and bit rate); T_prop = d / v (depends on wire length and medium speed).",
+      "hint": "Bandwidth doesn't change d/v"
+    },
+    {
+      "concept": "cn-stop-wait-arq",
+      "cardType": "formula",
+      "front": "Max Window Size: GBN vs Selective Repeat (k-bit seq)",
+      "back": "Go-Back-N: 2^k - 1; Selective Repeat: 2^(k - 1).",
+      "hint": "Split half space in SR"
+    },
+    {
+      "concept": "cn-mac-ethernet",
+      "cardType": "formula",
+      "front": "CSMA/CD Minimum Frame Length L_min",
+      "back": "L_min >= 2 * R * T_prop = 2 * R * (d / v).",
+      "hint": "Round-trip propagation bounds"
+    },
+    {
+      "concept": "cn-switches-arp",
+      "cardType": "conceptual",
+      "front": "L2 Switch vs Router Domain Boundaries",
+      "back": "Each Switch port is its own collision domain (shared broadcast domain); Router isolates both collision and broadcast domains.",
+      "hint": "Who blocks broadcasts?"
+    },
+    {
+      "concept": "cn-ipv4-cidr",
+      "cardType": "formula",
+      "front": "Usable Host IPs inside IPv4 /n CIDR Subnet",
+      "back": "2^(32 - n) - 2 usable hosts (subtracting Network ID and Directed Broadcast).",
+      "hint": "Host bits = 32 - n"
+    },
+    {
+      "concept": "cn-routing-algos",
+      "cardType": "viva",
+      "front": "Why does OSPF resist Count-to-Infinity unlike RIP?",
+      "back": "OSPF routers flood the full link-state topology map globally and compute exact paths locally with Dijkstra rather than sharing blind distance summaries.",
+      "hint": "Global graph vs neighbor gossip"
+    },
+    {
+      "concept": "cn-flow-reliability",
+      "cardType": "viva",
+      "front": "Why does TCP TIME_WAIT wait 2 * MSL?",
+      "back": "To catch retransmitted FINs if the final ACK drops, and let stray delayed segments expire before reusing the socket 4-tuple.",
+      "hint": "Two round-trips across network"
+    },
+    {
+      "concept": "cn-congestion-aimd",
+      "cardType": "conceptual",
+      "front": "3-Duplicate-ACK vs RTO Timeout reaction in TCP Reno",
+      "back": "3-Dup-ACK halves cwnd to ssthresh without falling to 1; RTO Timeout resets cwnd all the way back to 1 MSS.",
+      "hint": "Packets still arriving vs silent link"
+    },
+    {
+      "concept": "cn-dns-http",
+      "cardType": "conceptual",
+      "front": "How does HTTP/3 (QUIC) fix HTTP/2 Head-of-Line blocking?",
+      "back": "QUIC multiplexes independent streams atop UDP so dropping a packet stalls only its own stream rather than all streams.",
+      "hint": "TCP stalls every stream together"
+    },
+    {
+      "concept": "cn-tls-security",
+      "cardType": "definition",
+      "front": "What is Forward Secrecy (ECDHE) in TLS?",
+      "back": "Ephemeral session Diffie-Hellman parameters ensure compromising the long-term server key later cannot decrypt past captured sessions.",
+      "hint": "Zero reuse of session key material"
+    }
+  ]
+}

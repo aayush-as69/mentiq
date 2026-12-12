@@ -252,7 +252,12 @@ test("Complete 20-journey Academic OS verification across onboarding, Concept At
   await expect(page.getByText(/Algorithms Lab/i).first()).toBeVisible({ timeout: 15_000 });
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "studio.png"), fullPage: false });
 
-  // Download exported .mentiqpack via Playwright download event and re-import as shared archive (or upload tweaked pack)
+  // Generate sealed Ed25519 signing identity in Pack Studio -> Download signed .mentiqpack
+  await page.getByRole("tab", { name: /7\. Validate & Export/i }).click();
+  await page.getByRole("button", { name: /Generate author keypair/i }).click();
+  await expect(page.getByRole("link", { name: /Download signed/i })).toBeVisible({ timeout: 10_000 });
+
+  // Download exported .mentiqpack via Playwright download event and re-import as shared archive
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("link", { name: "Export .mentiqpack" }).click();
   const download = await downloadPromise;
@@ -292,11 +297,13 @@ test("Complete 20-journey Academic OS verification across onboarding, Concept At
   await page.getByRole("button", { name: "Send" }).click();
   await expect(page.getByText(/Offline Core/i).first()).toBeVisible({ timeout: 15_000 });
 
-  // Release 2 / v0.2 Journeys: Multi-facet Library filter + 5 official packs + SQL Sandbox + Boolean K-Map lab
+  // Release 2 / v0.2 & Release 3 / v0.3 Journeys: 7 official packs + SQL + Boolean Circuits + OS Timelines + CIDR/Routing + Numerical Plotter
   await page.goto(`${BASE_URL}/library`);
   await expect(page.locator("main").getByRole("link", { name: "Database Management Systems" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Operating Systems" }).first()).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Discrete Mathematics" }).first()).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Computer Networks" }).first()).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Compiler Design" }).first()).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "library.png"), fullPage: false });
 
   await page.goto(`${BASE_URL}/toolkit?module=sql`);
@@ -306,10 +313,30 @@ test("Complete 20-journey Academic OS verification across onboarding, Concept At
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "sql-sandbox.png"), fullPage: false });
 
   await page.goto(`${BASE_URL}/toolkit?module=boolean`);
-  await expect(page.getByRole("heading", { name: /Boolean Algebra & Karnaugh Map Lab/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Boolean Algebra, K-Map & Logic Circuit Lab/i })).toBeVisible();
   await page.getByRole("button", { name: "3-Var Majority" }).click();
   await expect(page.getByText(/F\(A, B, C\)/)).toBeVisible();
+  await page.getByRole("button", { name: "Full Adder" }).click();
+  await page.getByRole("button", { name: "B = 0" }).last().click();
+  await expect(page.locator("svg[aria-label*='Full Adder']")).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "boolean-kmap.png"), fullPage: false });
+
+  await page.goto(`${BASE_URL}/toolkit?module=os`);
+  await expect(page.getByRole("heading", { name: /CPU Scheduling & Gantt Timeline/i })).toBeVisible();
+  await page.getByRole("button", { name: "Round Robin" }).click();
+  await expect(page.getByText(/Avg WT:/i)).toBeVisible();
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, "os-timelines.png"), fullPage: false });
+
+  await page.goto(`${BASE_URL}/toolkit?module=network`);
+  await expect(page.getByRole("heading", { name: /IPv4 CIDR Subnetting/i })).toBeVisible();
+  await expect(page.getByText("192.168.10.64/26").first()).toBeVisible();
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, "subnet-lab.png"), fullPage: false });
+
+  await page.goto(`${BASE_URL}/toolkit?module=numerical`);
+  await expect(page.getByRole("heading", { name: /Numerical Root Finding/i })).toBeVisible();
+  await page.getByRole("button", { name: "Newton-Raphson" }).click();
+  await expect(page.getByText(/Root ≈/i).first()).toBeVisible();
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, "numerical-plotter.png"), fullPage: false });
 
   // Journey 16: Full process restart persistence check
   await stopServer();

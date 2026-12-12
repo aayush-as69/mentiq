@@ -228,6 +228,18 @@ export default async function TopicPage({ params }) {
   function detectToolkitModule(conceptSlug, subjectSlug) {
     const slug = String(conceptSlug || "").toLowerCase();
     const subj = String(subjectSlug || "").toLowerCase();
+    if (subj.includes("operating-systems") || slug.startsWith("os-")) {
+      if (slug.includes("sched") || slug.includes("cpu") || slug.includes("page") || slug.includes("virtual")) return "os";
+      return null;
+    }
+    if (subj.includes("computer-networks") || slug.startsWith("cn-")) {
+      if (slug.includes("ipv4") || slug.includes("cidr") || slug.includes("nat") || slug.includes("rout")) return "network";
+      return null;
+    }
+    if (subj.includes("numerical") || slug.startsWith("nm-")) {
+      if (slug.includes("root") || slug.includes("bisect") || slug.includes("newton") || slug.includes("integr")) return "numerical";
+      return null;
+    }
     if (subj.includes("dbms") || slug.startsWith("dbms-")) {
       if (slug.includes("sql") || slug.includes("nested") || slug.includes("relational")) return "sql";
       return null;

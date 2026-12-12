@@ -42,6 +42,7 @@ export function getStoragePaths(root = resolveDataDir()) {
     exports: path.join(root, "exports"),
     backups: path.join(root, "backups"),
     logs: path.join(root, "logs"),
+    ocr: path.join(root, "ocr"),
     settingsFile: path.join(root, "settings.json"),
     secretsFile: path.join(root, ".secrets.json"),
     lockFile: path.join(root, "mentiq.lock"),
@@ -63,6 +64,7 @@ export function ensureDataStructure(root = resolveDataDir()) {
     paths.exports,
     paths.backups,
     paths.logs,
+    paths.ocr,
   ];
   for (const dir of dirs) {
     mkdirSync(dir, { recursive: true });

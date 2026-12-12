@@ -3,13 +3,14 @@ import { PageHeader } from "@/components/ui/primitives";
 import { getLocalUser } from "@/lib/localUser";
 import { readBundledCatalog } from "@/packs/install";
 import { PRESET_OVERLAYS } from "@/packs/overlays";
-import { listStudioPacks } from "@/services/studio";
+import { listStudioPacks, getPublicAuthorSigningInfo } from "@/services/studio";
 
 export const metadata = { title: "Pack Studio" };
 
 export default async function StudioPage() {
   const user = await getLocalUser();
   const [projects, catalog] = await Promise.all([listStudioPacks(user.id), Promise.resolve(readBundledCatalog())]);
+  const signingInfo = getPublicAuthorSigningInfo();
 
   const serialized = projects.map((p) => ({
     ...p,
@@ -28,6 +29,7 @@ export default async function StudioPage() {
         initialProjects={serialized}
         sourceCatalog={(catalog.packs ?? []).map((p) => ({ id: p.id, name: p.name }))}
         overlays={PRESET_OVERLAYS}
+        initialSigningInfo={signingInfo}
       />
     </>
   );

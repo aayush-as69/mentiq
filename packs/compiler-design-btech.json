@@ -1,0 +1,1566 @@
+{
+  "format": 1,
+  "schemaVersion": "1.0.0",
+  "id": "compiler-design-btech",
+  "version": "1.0.0",
+  "name": "Compiler Design",
+  "description": "B.Tech CSE Compiler Design: front-end & back-end phases, lexical NFAs/DFAs, context-free grammars & left-recursion removal, FIRST/FOLLOW, LL(1) & LR/SLR/LALR parsers, syntax-directed translation, three-address code, SSA, liveness data-flow, and register allocation.",
+  "reviewStatus": "official",
+  "provenance": {
+    "sourceType": "original-curated",
+    "curriculum": "Generic B.Tech CSE Compiler Design Syllabus",
+    "verifiedBy": "mentiq engineering"
+  },
+  "audience": {
+    "level": "college",
+    "board": null,
+    "university": null,
+    "grade": null,
+    "course": "B.Tech",
+    "programme": "B.Tech",
+    "branch": "CSE",
+    "year": 3,
+    "semester": "6",
+    "language": "English"
+  },
+  "author": "Mentiq contributors",
+  "licence": "MIT",
+  "subject": {
+    "slug": "compiler-design",
+    "name": "Compiler Design",
+    "grade": null,
+    "curriculum": "B.Tech CSE · Compiler Design",
+    "description": "Lexing, LL/LR parsing, syntax-directed translation, intermediate IR, data-flow analysis & code optimization."
+  },
+  "chapters": [
+    {
+      "slug": "cd-unit-1",
+      "name": "Unit 1 · Compiler Architecture & Lexical Analysis",
+      "description": "Compilation phases, symbol tables, regex -> Thompson NFA -> minimized DFA.",
+      "examWeightage": 20,
+      "estimatedMinutes": 150
+    },
+    {
+      "slug": "cd-unit-2",
+      "name": "Unit 2 · Context-Free Grammars & Top-Down Parsing",
+      "description": "Ambiguity, left-recursion removal, FIRST/FOLLOW, and predictive LL(1) tables.",
+      "examWeightage": 25,
+      "estimatedMinutes": 180
+    },
+    {
+      "slug": "cd-unit-3",
+      "name": "Unit 3 · Bottom-Up Parsing & Syntax-Directed Translation",
+      "description": "Shift-reduce handles, LR(0)/SLR(1)/LALR(1)/CLR(1), S/L-attributed evaluation.",
+      "examWeightage": 25,
+      "estimatedMinutes": 190
+    },
+    {
+      "slug": "cd-unit-4",
+      "name": "Unit 4 · Intermediate IR & Runtime Environments",
+      "description": "Three-address code, DAG subexpression sharing, backpatching & activation records.",
+      "examWeightage": 15,
+      "estimatedMinutes": 140
+    },
+    {
+      "slug": "cd-unit-5",
+      "name": "Unit 5 · Data-Flow Analysis & Optimization",
+      "description": "Basic blocks, SSA, live variables, graph-coloring register allocation & loops.",
+      "examWeightage": 15,
+      "estimatedMinutes": 150
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "cd-compiler-phases",
+      "chapter": "cd-unit-1",
+      "topic": "Architecture",
+      "name": "Compiler Phases & Bootstrapping",
+      "d": 1,
+      "prereq": [],
+      "related": [
+        "cd-lexical-dfa"
+      ],
+      "summary": "Compilers separate language-dependent Front-End analysis (Lexing, Parsing, Semantics, IR) from target-dependent Back-End synthesis (Optimization, Code Generation).",
+      "ideas": [
+        "Machine-independent IR lets N front-ends + M targets build N + M modules instead of N * M compilers.",
+        "Symbol Table persists across nearly every phase mapping identifiers to types, scopes, and offsets.",
+        "Bootstrapping compiles an improved version of a compiler in its own language using an older binary stage."
+      ],
+      "formulas": [
+        "Modular design effort = N + M (with shared IR) vs N * M"
+      ],
+      "intuition": "Sharing IR (like LLVM IR) lets Rust, Swift, and Clang reuse the exact x86/ARM optimization pipeline cleanly.",
+      "subs": [
+        "Analysis vs synthesis",
+        "Symbol table & error handler",
+        "T-diagrams & bootstrapping"
+      ],
+      "kw": [
+        "compiler phases",
+        "front end",
+        "back end",
+        "ir",
+        "symbol table",
+        "bootstrapping"
+      ],
+      "estimatedMinutes": 40
+    },
+    {
+      "slug": "cd-lexical-dfa",
+      "chapter": "cd-unit-1",
+      "topic": "Lexical Analysis",
+      "name": "Lexers, Thompson NFA & Minimal DFA",
+      "d": 2,
+      "prereq": [
+        "cd-compiler-phases"
+      ],
+      "related": [
+        "cd-cfg-ambiguity"
+      ],
+      "summary": "Scanners convert regex specifications into Thompson NFAs, determinize via Subset Construction into DFAs, and disambiguate tokens via maximal munch + rule priority.",
+      "ideas": [
+        "Longest match (maximal munch) reads `<=` as one operator rather than `<` followed by `=`.",
+        "Minimal DFA states are unique up to isomorphism via Myhill-Nerode / Hopcroft partition refinement.",
+        "Regular grammars/DFAs CANNOT match arbitrary nested balanced parentheses `(^n )^n` cleanly."
+      ],
+      "formulas": [
+        "NFA states n -> worst-case subset DFA states <= 2^n"
+      ],
+      "intuition": "Each scanner transition needs O(1) deterministic lookup without backtracking, while maximal munch greedily reads longest keywords/identifiers.",
+      "subs": [
+        "Maximal munch & priority",
+        "Thompson regex->NFA",
+        "Subset construction",
+        "Myhill-Nerode minimization"
+      ],
+      "kw": [
+        "lexer",
+        "dfa",
+        "nfa",
+        "maximal munch",
+        "regular expression",
+        "subset construction"
+      ],
+      "estimatedMinutes": 60
+    },
+    {
+      "slug": "cd-cfg-ambiguity",
+      "chapter": "cd-unit-2",
+      "topic": "Grammars",
+      "name": "CFGs, Ambiguity & Left Recursion Removal",
+      "d": 2,
+      "prereq": [
+        "cd-lexical-dfa"
+      ],
+      "related": [
+        "cd-first-follow"
+      ],
+      "summary": "Top-down parsers loop infinitely on left recursion `A -> A a | b` and break on ambiguous trees (`if-else` dangling else), requiring left recursion elimination and factoring.",
+      "ideas": [
+        "Immediate left recursion `A -> A alpha | beta` transforms cleanly to right-recursive `A -> beta A'`, `A' -> alpha A' | eps`.",
+        "Left factoring pulls common prefixes `A -> alpha beta1 | alpha beta2` into `A -> alpha A'` so 1-token lookahead works.",
+        "Every ambiguous grammar CANNOT be LL(1) or LR(k) without explicit disambiguation rules."
+      ],
+      "formulas": [
+        "A -> A a | b  ==>  A -> b A',  A' -> a A' | eps"
+      ],
+      "intuition": "Replacing immediate left recursion flips left-leaning stack loops into safe right-leaning tail chains.",
+      "subs": [
+        "Parse tree vs AST",
+        "Leftmost/rightmost ambiguity",
+        "Eliminating indirect left recursion",
+        "Left factoring"
+      ],
+      "kw": [
+        "cfg",
+        "ambiguous grammar",
+        "left recursion",
+        "left factoring",
+        "dangling else"
+      ],
+      "estimatedMinutes": 60
+    },
+    {
+      "slug": "cd-first-follow",
+      "chapter": "cd-unit-2",
+      "topic": "LL Analysis",
+      "name": "FIRST and FOLLOW Sets",
+      "d": 3,
+      "prereq": [
+        "cd-cfg-ambiguity"
+      ],
+      "related": [
+        "cd-ll1-parsing"
+      ],
+      "summary": "FIRST(X) gathers leading terminals derivable from X (plus epsilon if nullable); FOLLOW(A) gathers terminals appearing immediately after non-terminal A (including `$`).",
+      "ideas": [
+        "`FIRST` can contain `epsilon`; `FOLLOW` NEVER contains `epsilon` (instead includes end-of-input `$`).",
+        "If `A -> alpha B beta`, everything in `FIRST(beta) \\ {eps}` enters `FOLLOW(B)`, AND if `beta =>* eps`, `FOLLOW(A)` enters `FOLLOW(B)`."
+      ],
+      "formulas": [
+        "$ is ALWAYS placed in FOLLOW(Start_Symbol)"
+      ],
+      "intuition": "FIRST checks what opens an expression; FOLLOW checks what valid tokens can stop or succeed right after an expression ends cleanly.",
+      "subs": [
+        "Nullable non-terminals",
+        "FIRST fixed-point iteration",
+        "FOLLOW propagation"
+      ],
+      "kw": [
+        "first set",
+        "follow set",
+        "nullable",
+        "epsilon"
+      ],
+      "estimatedMinutes": 65
+    },
+    {
+      "slug": "cd-ll1-parsing",
+      "chapter": "cd-unit-2",
+      "topic": "Predictive Parsing",
+      "name": "LL(1) Parsing Tables & Conflict Rules",
+      "d": 3,
+      "prereq": [
+        "cd-first-follow"
+      ],
+      "related": [
+        "cd-lr-parsing"
+      ],
+      "summary": "Grammar G is LL(1) iff every parsing table slot M[A, a] contains AT MOST ONE production — no First/First or First/Follow overlaps exist.",
+      "ideas": [
+        "Production `A -> alpha` goes into M[A, a] for each `a in FIRST(alpha)`, and into `M[A, b]` for `b in FOLLOW(A)` ONLY when `eps in FIRST(alpha)`.",
+        "LL stands for Left-to-right scan producing Leftmost derivation using 1 lookahead token."
+      ],
+      "formulas": [
+        "No LL(1) conflict <=> FIRST(a) n FIRST(b) = ∅ AND (if a =>* eps then FIRST(b) n FOLLOW(A) = ∅)"
+      ],
+      "intuition": "With strictly disjoint next-token cues in M[A, tok], a top-down recursive descent parser never needs to backtrack!",
+      "subs": [
+        "Table-driven LL(1)",
+        "Recursive descent mapping",
+        "LL(1) conflict tests"
+      ],
+      "kw": [
+        "ll(1)",
+        "predictive parser",
+        "recursive descent",
+        "parsing table"
+      ],
+      "estimatedMinutes": 65
+    },
+    {
+      "slug": "cd-lr-parsing",
+      "chapter": "cd-unit-3",
+      "topic": "Bottom-Up Parsing",
+      "name": "Shift-Reduce Parsing & Handles",
+      "d": 2,
+      "prereq": [
+        "cd-ll1-parsing"
+      ],
+      "related": [
+        "cd-slr-lalr"
+      ],
+      "summary": "Bottom-up LR parsers scan Left-to-right constructing a Rightmost derivation in reverse by identifying handles on stack prefixes and reducing them cleanly.",
+      "ideas": [
+        "Every stack configuration before reduction represents a viable prefix ending at a handle.",
+        "Four deterministic stack actions: Shift terminal, Reduce by rule `A -> beta`, Accept `$`, Error.",
+        "Shift-Reduce conflicts occur when either shifting a terminal OR reducing a top stack phrase looks valid; Reduce-Reduce when two rules match."
+      ],
+      "formulas": [
+        "Bottom-up reduces reverse rightmost derivation"
+      ],
+      "intuition": "Stack pushes tokens cleanly until a right-hand production pattern sits exposed at top-of-stack (a handle), then folds it cleanly.",
+      "subs": [
+        "Viable prefixes",
+        "Handles",
+        "Shift/Reduce & Reduce/Reduce conflicts"
+      ],
+      "kw": [
+        "shift reduce",
+        "handle",
+        "viable prefix",
+        "lr parsing"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "slug": "cd-slr-lalr",
+      "chapter": "cd-unit-3",
+      "topic": "LR Parser Families",
+      "name": "LR(0), SLR(1), LALR(1) & CLR(1) Hierarchy",
+      "d": 3,
+      "prereq": [
+        "cd-lr-parsing"
+      ],
+      "related": [
+        "cd-sdt-attributes"
+      ],
+      "summary": "Grammars nest strictly as LL(1) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1) in recognition power. LALR collapses identical CLR cores keeping CLR lookaheads cleanly.",
+      "ideas": [
+        "SLR(1) places reductions `A -> alpha .` ONLY under columns in `FOLLOW(A)`.",
+        "CLR(1) carries exact per-item lookahead `[A -> alpha . beta, a]`, splitting states extensively.",
+        "LALR(1) merges CLR(1) states sharing identical core LR(0) items, sharing tiny table sizes like SLR with near-CLR precision (though Reduce-Reduce conflicts can appear)."
+      ],
+      "formulas": [
+        "Power hierarchy: LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1)"
+      ],
+      "intuition": "LALR(1) powers classics like Yacc/Bison by packing full lookahead accuracy into compact SLR-sized parser tables.",
+      "subs": [
+        "LR(0) vs LR(1) items",
+        "LALR state merging",
+        "LALR S-R vs R-R trade-offs"
+      ],
+      "kw": [
+        "slr(1)",
+        "lalr(1)",
+        "clr(1)",
+        "lr(0)",
+        "yacc",
+        "lookahead"
+      ],
+      "estimatedMinutes": 70
+    },
+    {
+      "slug": "cd-sdt-attributes",
+      "chapter": "cd-unit-3",
+      "topic": "Semantic Analysis",
+      "name": "Syntax-Directed Translation (S vs L Attributed)",
+      "d": 3,
+      "prereq": [
+        "cd-slr-lalr"
+      ],
+      "related": [
+        "cd-three-address-code"
+      ],
+      "summary": "Synthesized attributes compute values strictly bottom-up from children; Inherited attributes pass values down/across from parent or left siblings.",
+      "ideas": [
+        "S-Attributed SDTs use ONLY synthesized attributes and evaluate cleanly in a single bottom-up LR parse.",
+        "L-Attributed SDTs allow synthesized + inherited attributes strictly from parents or LEFT siblings — evaluable in one left-to-right DFS pass."
+      ],
+      "formulas": [
+        "S-Attributed subseteq L-Attributed (left-to-right DFS)"
+      ],
+      "intuition": "Passing down symbol-table scope offsets strictly left-to-right works single-pass (L-attributed) because future right-siblings aren't needed yet.",
+      "subs": [
+        "Synthesized vs inherited attributes",
+        "S-attributed bottom-up evaluation",
+        "L-attributed top-down"
+      ],
+      "kw": [
+        "sdt",
+        "s-attributed",
+        "l-attributed",
+        "synthesized attribute",
+        "inherited attribute"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "slug": "cd-three-address-code",
+      "chapter": "cd-unit-4",
+      "topic": "Intermediate Code",
+      "name": "DAGs, Three-Address Code & Backpatching",
+      "d": 2,
+      "prereq": [
+        "cd-sdt-attributes"
+      ],
+      "related": [
+        "cd-basic-blocks-ssa"
+      ],
+      "summary": "Compilers translate expressions into flat 3-address triples/quadruples (`t1 = a + b`) and expression DAGs detecting identical subcomputations cleanly.",
+      "ideas": [
+        "Expression DAGs share identical sub-expression nodes, naturally spotting Common Subexpression Elimination.",
+        "Backpatching links forward boolean `goto` lists (`truelist`, `falselist`) in a single pass cleanly once target labels are assigned."
+      ],
+      "formulas": [
+        "3AC form: x = y op z (at most 1 operator + <= 3 addresses)"
+      ],
+      "intuition": "Backpatching leaves blank jump slots on a list and stamps the target line number into all of them once known cleanly.",
+      "subs": [
+        "Quadruples vs Triples",
+        "Expression DAG value numbering",
+        "Single-pass Backpatching"
+      ],
+      "kw": [
+        "three address code",
+        "quadruple",
+        "backpatching",
+        "expression dag"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "slug": "cd-runtime-activation",
+      "chapter": "cd-unit-4",
+      "topic": "Runtime Storage",
+      "name": "Activation Records, Access Links & Calling Conventions",
+      "d": 2,
+      "prereq": [
+        "cd-compiler-phases"
+      ],
+      "related": [],
+      "summary": "Stack frames hold parameters, return addresses, saved registers, dynamic control links (caller frame), and static access links (lexically enclosing frame).",
+      "ideas": [
+        "Control Link points to caller's runtime stack frame (stack unwinding); Access Link points to lexically enclosing static scope.",
+        "Lexical (static) scoping resolves non-local variables by climbing `nesting_depth_diff` static access links cleanly."
+      ],
+      "formulas": [
+        "Static hops = enclosing depth(caller) - depth(target)"
+      ],
+      "intuition": "Calling `f()` recursively tracks who called whom (dynamic link), while nested functions resolve variables by where code was written (access link).",
+      "subs": [
+        "Call stack frame layout",
+        "Control vs Access links",
+        "Static vs dynamic scoping"
+      ],
+      "kw": [
+        "activation record",
+        "stack frame",
+        "access link",
+        "control link",
+        "static scoping"
+      ],
+      "estimatedMinutes": 50
+    },
+    {
+      "slug": "cd-basic-blocks-ssa",
+      "chapter": "cd-unit-5",
+      "topic": "Control Flow & SSA",
+      "name": "Basic Blocks, Dominators & SSA Form",
+      "d": 3,
+      "prereq": [
+        "cd-three-address-code"
+      ],
+      "related": [
+        "cd-dataflow-liveness"
+      ],
+      "summary": "Basic blocks execute straight-line code with 1 entry leader and 1 exit branch. SSA assigns every variable version at most once inserting `phi` merges at dominance frontiers.",
+      "ideas": [
+        "Leaders begin basic blocks cleanly: first instruction, any jump target, and any instruction right AFTER a jump.",
+        "Node d dominates n iff every path from Entry to n passes through d cleanly.",
+        "Static Single Assignment (`x1 = ...; x2 = phi(x1, x0)`) simplifies constant propagation and dead-code elimination."
+      ],
+      "formulas": [
+        "SSA: Every variable has exactly 1 static definition site cleanly"
+      ],
+      "intuition": "Numbering variables uniquely at every write (`x1`, `x2`) removes guessing which past branch wrote `x`.",
+      "subs": [
+        "Identifying CFG leaders",
+        "Dominance trees & loops",
+        "Phi functions in SSA"
+      ],
+      "kw": [
+        "basic block",
+        "leader",
+        "cfg",
+        "ssa",
+        "dominator",
+        "phi function"
+      ],
+      "estimatedMinutes": 60
+    },
+    {
+      "slug": "cd-dataflow-liveness",
+      "chapter": "cd-unit-5",
+      "topic": "Data Flow",
+      "name": "Live-Variable & Reaching-Definitions Analysis",
+      "d": 3,
+      "prereq": [
+        "cd-basic-blocks-ssa"
+      ],
+      "related": [
+        "cd-register-allocation"
+      ],
+      "summary": "Iterative data-flow equations propagate backward liveness (`IN[B] = use[B] u (OUT[B] - def[B])`) and forward reaching definitions over Control-Flow Graphs.",
+      "ideas": [
+        "Liveness runs BACKWARD over CFG edges (`OUT[B] = Union IN[succ]`); Dead Code turns redundant writes to dead variables safe to delete.",
+        "Reaching Definitions runs FORWARD (`IN[B] = Union OUT[pred]`), feeding constant folding and loop optimization."
+      ],
+      "formulas": [
+        "Backward Liveness: in[B] = use[B] u (out[B] - def[B])",
+        "Forward Reaching: out[B] = gen[B] u (in[B] - kill[B])"
+      ],
+      "intuition": "A variable is 'live' at a line iff someone downstream might actually read that exact value before overwriting it!",
+      "subs": [
+        "Forward vs backward dataflow",
+        "use/def & gen/kill equations",
+        "Dead-code elimination"
+      ],
+      "kw": [
+        "liveness",
+        "dataflow",
+        "reaching definitions",
+        "dead code",
+        "peephole"
+      ],
+      "estimatedMinutes": 65
+    },
+    {
+      "slug": "cd-register-allocation",
+      "chapter": "cd-unit-5",
+      "topic": "Code Generation",
+      "name": "Graph Coloring Register Allocation",
+      "d": 3,
+      "prereq": [
+        "cd-dataflow-liveness"
+      ],
+      "related": [
+        "cd-loop-opt"
+      ],
+      "summary": "Two live temporaries share an Interference Graph edge if both are live simultaneously; assigning k physical hardware registers reduces cleanly to k-coloring the graph.",
+      "ideas": [
+        "Chaitin's heuristic greedily pops nodes with degree < k onto a stack since a valid color always remains after neighbors are colored.",
+        "When all remaining nodes have degree >= k, a candidate is flagged cleanly for spill to stack memory."
+      ],
+      "formulas": [
+        "Simultaneously live temporaries u, v => edge (u, v) in Interference Graph"
+      ],
+      "intuition": "Just like classroom exam scheduling: classes with overlapping students need distinct rooms (registers).",
+      "subs": [
+        "Interference graphs",
+        "Chaitin simplify-select",
+        "Register spilling"
+      ],
+      "kw": [
+        "register allocation",
+        "graph coloring",
+        "interference graph",
+        "chaitin"
+      ],
+      "estimatedMinutes": 55
+    },
+    {
+      "slug": "cd-loop-opt",
+      "chapter": "cd-unit-5",
+      "topic": "Loop Optimizations",
+      "name": "Code Motion, Induction Variables & Strength Reduction",
+      "d": 2,
+      "prereq": [
+        "cd-dataflow-liveness"
+      ],
+      "related": [],
+      "summary": "Hot loop transformations hoist loop-invariant computations out to loop preheaders and turn expensive loop-index multiplications into cheap additions cleanly.",
+      "ideas": [
+        "Loop-Invariant Code Motion moves calculations whose operands don't change inside the loop cleanly outside into the preheader.",
+        "Strength Reduction replaces multiplications (`t = 4 * i`) driven by linear induction variables (`i++`) with incremental additions (`t += 4`)."
+      ],
+      "formulas": [
+        "Strength Reduction example: i += 1; t = 4*i  ==>  t += 4 per step cleanly"
+      ],
+      "intuition": "Optimizing a 10% loop body inside 1,000,000 iterations outperforms micro-tweaks outside loops by orders of magnitude.",
+      "subs": [
+        "Code motion safety conditions",
+        "Strength reduction",
+        "Loop unrolling"
+      ],
+      "kw": [
+        "loop invariant",
+        "code motion",
+        "strength reduction",
+        "induction variable"
+      ],
+      "estimatedMinutes": 50
+    }
+  ],
+  "questions": [
+    {
+      "code": "CD-U1-01",
+      "concept": "cd-compiler-phases",
+      "d": 1,
+      "type": "mcq",
+      "prompt": "Why do modern compilers (such as GCC and LLVM) compile source code through a common target-independent Intermediate Representation (IR)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "So M front-end languages and N target CPUs require only M + N modules instead of M * N separate compilers"
+        },
+        {
+          "id": "B",
+          "text": "To avoid needing a symbol table"
+        },
+        {
+          "id": "C",
+          "text": "Because DFAs cannot scan source text cleanly"
+        },
+        {
+          "id": "D",
+          "text": "To convert static typing into runtime exceptions"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Separating Front-End (source->IR) from Back-End (IR->machine) turns quadratic cross-compilers into linear reuse.",
+      "hints": [
+        "Think about adding Rust or RISC-V to LLVM."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Separating Front-End (source->IR) from Back-End (IR->machine) turns quadratic cross-compilers into linear reuse.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U1-02",
+      "concept": "cd-compiler-phases",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which compiler phase constructs and queries scoped type/offset mappings inside the Symbol Table across compilation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only Lexical Analysis reads it"
+        },
+        {
+          "id": "B",
+          "text": "Lexical, Syntactic, Semantic, IR generation, and Optimization share Symbol Table attributes throughout compilation"
+        },
+        {
+          "id": "C",
+          "text": "Only CPU hardware caches read it"
+        },
+        {
+          "id": "D",
+          "text": "Only bootloaders use symbol tables"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Lexing enters identifiers, semantic checks attach types, and code generation resolves memory offsets using the symbol table.",
+      "hints": [
+        "Shared data structure alongside error handler."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Lexing enters identifiers, semantic checks attach types, and code generation resolves memory offsets using the symbol table.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U1-03",
+      "concept": "cd-lexical-dfa",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "If input starts with `while1 = 5`, why does a compiler lexer treat `while1` as ONE Identifier rather than keyword `while` + `1`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Because keywords only trigger in uppercase"
+        },
+        {
+          "id": "B",
+          "text": "Maximal Munch (longest match) consumes the longest valid identifier token before matching shorter patterns"
+        },
+        {
+          "id": "C",
+          "text": "Because `1` is ignored cleanly"
+        },
+        {
+          "id": "D",
+          "text": "Because LL(1) parsers drop digits"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Standard lexers pick the longest matching prefix (`while1`), applying rule priority only when two rules match equal longest lengths.",
+      "hints": [
+        "Longest match beats shorter keyword prefix."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Standard lexers pick the longest matching prefix (`while1`), applying rule priority only when two rules match equal longest lengths.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U1-04",
+      "concept": "cd-lexical-dfa",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Given an arbitrary NFA with `N` states converted to an equivalent DFA via Subset Construction, what is the tight worst-case DFA state count?",
+      "options": [
+        {
+          "id": "A",
+          "text": "N^2 states"
+        },
+        {
+          "id": "B",
+          "text": "2^N states"
+        },
+        {
+          "id": "C",
+          "text": "N + 1 states"
+        },
+        {
+          "id": "D",
+          "text": "log2(N) states"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Each DFA state corresponds to a subset of NFA states cleanly, bounding reachable subsets by 2^N.",
+      "hints": [
+        "Power set of NFA states."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Each DFA state corresponds to a subset of NFA states cleanly, bounding reachable subsets by 2^N.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U2-01",
+      "concept": "cd-cfg-ambiguity",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Why must immediate left recursion `E -> E + T | T` be eliminated before writing a predictive recursive-descent (LL) parser?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Left recursion produces infinite recursive self-calls without consuming input tokens cleanly"
+        },
+        {
+          "id": "B",
+          "text": "Because `+` isn't ASCII"
+        },
+        {
+          "id": "C",
+          "text": "Left recursion doubles AST height"
+        },
+        {
+          "id": "D",
+          "text": "Bottom-up parsers forbid right recursion"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Expanding `E -> E + T` top-down calls `parseE()` immediately before matching any lookahead token, spinning indefinitely.",
+      "hints": [
+        "Top-down leftmost expansion hits `E` again on step 0."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Expanding `E -> E + T` top-down calls `parseE()` immediately before matching any lookahead token, spinning indefinitely.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U2-02",
+      "concept": "cd-cfg-ambiguity",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Eliminating immediate left recursion cleanly from `S -> S a | b` yields:",
+      "options": [
+        {
+          "id": "A",
+          "text": "S -> b S', S' -> a S' | eps"
+        },
+        {
+          "id": "B",
+          "text": "S -> a S | b"
+        },
+        {
+          "id": "C",
+          "text": "S -> S' b, S' -> a"
+        },
+        {
+          "id": "D",
+          "text": "S -> a b"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Standard replacement `A -> A alpha | beta` becomes `A -> beta A'`, `A' -> alpha A' | eps`.",
+      "hints": [
+        "Emit beta once then zero or more alphas tail-recursively."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Standard replacement `A -> A alpha | beta` becomes `A -> beta A'`, `A' -> alpha A' | eps`.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U2-03",
+      "concept": "cd-first-follow",
+      "d": 3,
+      "type": "multiple_select",
+      "prompt": "Given grammar `S -> A a | b`, `A -> c | eps`. Which symbols MUST belong in `FIRST(S)`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "c"
+        },
+        {
+          "id": "B",
+          "text": "a (because A can derive eps cleanly exposing `a`)"
+        },
+        {
+          "id": "C",
+          "text": "b"
+        },
+        {
+          "id": "D",
+          "text": "eps"
+        }
+      ],
+      "answer": "A,B,C",
+      "explanation": "A derives `c` and `eps`; exposing `a` after empty A puts `{c, a}` from `A a`, plus `b` -> `FIRST(S) = {a, b, c}` (neither A a nor b can vanish completely, so no `eps`).",
+      "hints": [
+        "Check if BOTH symbols in `A a` are nullable before adding eps."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "provenance": "original-exam-style",
+      "obj": "A derives `c` and `eps`; exposing `a` after empty A puts `{c, a}` from `A a`, plus `b` -> `FIRST(S) = {a, b, c}` (neither A a nor b can vani"
+    },
+    {
+      "code": "CD-U2-04",
+      "concept": "cd-first-follow",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Which token can NEVER legitimately appear inside `FOLLOW(A)` for any non-terminal `A`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "$ (end-of-input marker)"
+        },
+        {
+          "id": "B",
+          "text": "epsilon (empty string)"
+        },
+        {
+          "id": "C",
+          "text": "Semicolon `;`"
+        },
+        {
+          "id": "D",
+          "text": "Closing parenthesis `)`"
+        }
+      ],
+      "answer": "B",
+      "explanation": "FOLLOW sets gather lookahead terminals (plus `$`), whereas epsilon only tracks nullability inside `FIRST` sets.",
+      "hints": [
+        "Epsilon is never a lookahead character read from the input stream."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "FOLLOW sets gather lookahead terminals (plus `$`), whereas epsilon only tracks nullability inside `FIRST` sets.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U2-05",
+      "concept": "cd-ll1-parsing",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "When is a grammar NOT LL(1) under predictive table construction?",
+      "options": [
+        {
+          "id": "A",
+          "text": "When two productions of A yield overlapping lookahead sets or when FIRST(alpha) intersects FOLLOW(A) for nullable productions"
+        },
+        {
+          "id": "B",
+          "text": "Whenever it has right recursion"
+        },
+        {
+          "id": "C",
+          "text": "Whenever any rule derives a terminal cleanly"
+        },
+        {
+          "id": "D",
+          "text": "When start symbol uses `$`"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Every table entry `M[A, tok]` can allow at most 1 production cleanly.",
+      "hints": [
+        "Look for First/First or First/Follow cell collisions."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Every table entry `M[A, tok]` can allow at most 1 production cleanly.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U2-06",
+      "concept": "cd-ll1-parsing",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Can an AMBIGUOUS context-free grammar EVER be LL(1) or LR(1)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Yes, LR(1) handles any ambiguity"
+        },
+        {
+          "id": "B",
+          "text": "No — deterministic parsers pick one unique parse tree per valid string, so strictly ambiguous grammars are neither LL nor LR"
+        },
+        {
+          "id": "C",
+          "text": "Yes if left factored"
+        },
+        {
+          "id": "D",
+          "text": "Only without epsilon"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Deterministic single-tree LL(k)/LR(k) classes strictly forbid ambiguous grammars (unless priority/associativity directives disambiguate them externally).",
+      "hints": [
+        "Ambiguity means >= 2 distinct trees -> deterministic table conflict."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Deterministic single-tree LL(k)/LR(k) classes strictly forbid ambiguous grammars (unless priority/associativity directives disambiguate them",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U3-01",
+      "concept": "cd-lr-parsing",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "In bottom-up shift-reduce parsing, what exact sequence of derivations does an LR parser trace in reverse?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Leftmost derivation in reverse"
+        },
+        {
+          "id": "B",
+          "text": "Rightmost derivation in reverse"
+        },
+        {
+          "id": "C",
+          "text": "Lexical DFA minimization"
+        },
+        {
+          "id": "D",
+          "text": "Random preorder AST dump"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Reducing the rightmost handle step-by-step constructs the reverse of a rightmost derivation (`LR` = Left scan, Reverse Rightmost derivation).",
+      "hints": [
+        "LR second letter 'R' means Rightmost derivation."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Reducing the rightmost handle step-by-step constructs the reverse of a rightmost derivation (`LR` = Left scan, Reverse Rightmost derivation)",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U3-02",
+      "concept": "cd-lr-parsing",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "What is a 'handle' during shift-reduce bottom-up parsing?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Any terminal token at lookahead"
+        },
+        {
+          "id": "B",
+          "text": "A substring matching the RHS of a production whose reduction represents one exact step back along the reverse rightmost derivation"
+        },
+        {
+          "id": "C",
+          "text": "The end-of-file `$` sentinel"
+        },
+        {
+          "id": "D",
+          "text": "A symbol table hash bucket"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Not every RHS match on the stack is valid — only the true handle on top of a viable prefix reduces cleanly to the goal.",
+      "hints": [
+        "Think: reducing the right subphrase at the right step."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Not every RHS match on the stack is valid — only the true handle on top of a viable prefix reduces cleanly to the goal.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U3-03",
+      "concept": "cd-slr-lalr",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "Arrange these four bottom-up parser families in STRICT increasing order of recognized deterministic grammar classes:",
+      "options": [
+        {
+          "id": "A",
+          "text": "CLR(1) < LALR(1) < SLR(1) < LR(0)"
+        },
+        {
+          "id": "B",
+          "text": "LR(0) < SLR(1) < LALR(1) < CLR(1)"
+        },
+        {
+          "id": "C",
+          "text": "SLR(1) < LR(0) < CLR(1) < LALR(1)"
+        },
+        {
+          "id": "D",
+          "text": "LALR(1) < SLR(1) < CLR(1) < LR(0)"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Canonical hierarchy: LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1) (note LL(1) sits inside SLR(1) only sometimes, though every SLR(1) != LL(1); wait LL(1) isn't even strictly inside SLR(1), whereas LR(0)<SLR(1)<LALR(1)<CLR(1) holds strictly!).",
+      "hints": [
+        "More lookahead precision = strictly more expressiveness."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Canonical hierarchy: LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1) (note LL(1) sits inside SLR(1) only sometimes, though every SLR(1) != LL(1); wait LL(",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U3-04",
+      "concept": "cd-slr-lalr",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "When merging two CLR(1) states sharing identical LR(0) cores to form an LALR(1) state, which NEW conflict CAN arise even if neither CLR state conflicted?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Shift-Reduce conflict"
+        },
+        {
+          "id": "B",
+          "text": "Reduce-Reduce conflict (never a new Shift-Reduce conflict!)"
+        },
+        {
+          "id": "C",
+          "text": "Lexical timeout"
+        },
+        {
+          "id": "D",
+          "text": "Left-recursion stack overflow"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Because lookahead merges union two reductions cleanly onto shared lookaheads while shifts stay untouched, merging can create new Reduce-Reduce conflicts ONLY, never Shift-Reduce!",
+      "hints": [
+        "Famous LR compiler theorem: merging cores can introduce R-R, NEVER S-R."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Because lookahead merges union two reductions cleanly onto shared lookaheads while shifts stay untouched, merging can create new Reduce-Redu",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U3-05",
+      "concept": "cd-sdt-attributes",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Why does every S-Attributed Syntax-Directed Definition evaluate cleanly on bottom-up LR parsers?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Every attribute depends solely on synthesized child attributes already reduced cleanly onto the semantic stack"
+        },
+        {
+          "id": "B",
+          "text": "It evaluates right-siblings first"
+        },
+        {
+          "id": "C",
+          "text": "It requires two AST passes cleanly"
+        },
+        {
+          "id": "D",
+          "text": "Inherited attributes dominate"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Synthesized child values sit cleanly atop the LR value stack at the moment a handle reduces.",
+      "hints": [
+        "Bottom-up stack holds child synthesized values cleanly."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Synthesized child values sit cleanly atop the LR value stack at the moment a handle reduces.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U4-01",
+      "concept": "cd-three-address-code",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Evaluating `(a + b) * (a + b + c)` as an Expression DAG vs a plain AST automatically uncovers:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Common Subexpression `(a + b)` shared once instead of computed twice"
+        },
+        {
+          "id": "B",
+          "text": "Unused registers"
+        },
+        {
+          "id": "C",
+          "text": "Ambiguous shift-reduce handles"
+        },
+        {
+          "id": "D",
+          "text": "Dynamic access links"
+        }
+      ],
+      "answer": "A",
+      "explanation": "DAG value numbering merges structurally equivalent operator+operand triples cleanly, avoiding redundant computation.",
+      "hints": [
+        "AST repeats `(a+b)` subtree; DAG points both parents at one `(a+b)` node."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "DAG value numbering merges structurally equivalent operator+operand triples cleanly, avoiding redundant computation.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U4-02",
+      "concept": "cd-three-address-code",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "What compiler technique avoids two-pass branch label resolution for boolean expressions by tracking unresolved jump addresses in `truelist` and `falselist`?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Thompson subset construction"
+        },
+        {
+          "id": "B",
+          "text": "Backpatching"
+        },
+        {
+          "id": "C",
+          "text": "Hopcroft minimization"
+        },
+        {
+          "id": "D",
+          "text": "Chaitin coloring"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Backpatching emits placeholder `goto _`, appending indices to lists and filling real label numbers once destinations become known.",
+      "hints": [
+        "Patching target labels backward into emitted jump lists cleanly."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": false,
+      "secs": 60,
+      "obj": "Backpatching emits placeholder `goto _`, appending indices to lists and filling real label numbers once destinations become known.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U4-03",
+      "concept": "cd-runtime-activation",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Inside nested functions with lexical (static) scoping (e.g., Pascal/ML/closures), which frame link locates variables belonging to an enclosing textual block?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Control (Dynamic) Link"
+        },
+        {
+          "id": "B",
+          "text": "Access (Static) Link"
+        },
+        {
+          "id": "C",
+          "text": "Program Counter only"
+        },
+        {
+          "id": "D",
+          "text": "Heap Garbage Table"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Access links point directly to the most recent activation record of the lexically enclosing function.",
+      "hints": [
+        "Dynamic = caller; Static = lexical parent."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Access links point directly to the most recent activation record of the lexically enclosing function.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U5-01",
+      "concept": "cd-basic-blocks-ssa",
+      "d": 2,
+      "type": "multiple_select",
+      "prompt": "Which instructions in Three-Address Code are ALWAYS designated as **Leaders** starting a Basic Block?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The very first instruction of a function/program"
+        },
+        {
+          "id": "B",
+          "text": "Any instruction that is the target of a conditional or unconditional jump"
+        },
+        {
+          "id": "C",
+          "text": "Any instruction immediately following a conditional or unconditional jump"
+        },
+        {
+          "id": "D",
+          "text": "Every arithmetic assignment `t1 = a + b`"
+        }
+      ],
+      "answer": "A,B,C",
+      "explanation": "Dragon Book Leader Rule: first statement, jump targets, and fall-through statements right after any jump split code cleanly into straight-line Basic Blocks.",
+      "hints": [
+        "Only entry points or post-branch spots break straight-line execution cleanly."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "provenance": "original-exam-style",
+      "obj": "Dragon Book Leader Rule: first statement, jump targets, and fall-through statements right after any jump split code cleanly into straight-li"
+    },
+    {
+      "code": "CD-U5-02",
+      "concept": "cd-dataflow-liveness",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "In Live-Variable Analysis, which direction do data-flow sets propagate across the Control-Flow Graph?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Forward from Entry to Exit"
+        },
+        {
+          "id": "B",
+          "text": "Backward from future uses (`OUT[B]`) back toward earlier definitions (`IN[B] = use[B] u (OUT[B] - def[B])`)"
+        },
+        {
+          "id": "C",
+          "text": "Alphabetically by variable name"
+        },
+        {
+          "id": "D",
+          "text": "Preorder AST only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Because liveness asks whether a value computed NOW will be read LATER, evidence propagates backward against control edges.",
+      "hints": [
+        "Liveness checks future readers -> backward flow!"
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Because liveness asks whether a value computed NOW will be read LATER, evidence propagates backward against control edges.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U5-03",
+      "concept": "cd-register-allocation",
+      "d": 3,
+      "type": "mcq",
+      "prompt": "In Graph-Coloring Register Allocation (Chaitin's algorithm), when do two temporaries `u` and `v` share an edge in the Interference Graph?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Whenever they have different data types"
+        },
+        {
+          "id": "B",
+          "text": "Whenever `u` and `v` are simultaneously LIVE at some program point and therefore cannot occupy the same physical register"
+        },
+        {
+          "id": "C",
+          "text": "Only when inside loops"
+        },
+        {
+          "id": "D",
+          "text": "Only when both equal zero"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Overlapping liveness forbids sharing a physical register without clobbering one variable.",
+      "hints": [
+        "Simultaneous liveness => conflict edge."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Overlapping liveness forbids sharing a physical register without clobbering one variable.",
+      "provenance": "original-exam-style"
+    },
+    {
+      "code": "CD-U5-04",
+      "concept": "cd-loop-opt",
+      "d": 2,
+      "type": "mcq",
+      "prompt": "Replacing `t = 8 * i` inside `for (i = 0; i < n; i++)` with initializing `t = 0` before the loop and `t += 8` per iteration illustrates:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Dead-Code Elimination"
+        },
+        {
+          "id": "B",
+          "text": "Strength Reduction over an Induction Variable"
+        },
+        {
+          "id": "C",
+          "text": "Syntax-Directed Translation"
+        },
+        {
+          "id": "D",
+          "text": "Register Spilling"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Strength Reduction converts repeated expensive integer multiplies cleanly into cheap additions.",
+      "hints": [
+        "Replacing `*` inside loops with cheaper `+` step updates."
+      ],
+      "mis": [],
+      "dm": {},
+      "diag": true,
+      "secs": 60,
+      "obj": "Strength Reduction converts repeated expensive integer multiplies cleanly into cheap additions.",
+      "provenance": "original-exam-style"
+    }
+  ],
+  "misconceptions": [
+    {
+      "code": "M-CD-FIRST-EPS",
+      "concept": "cd-first-follow",
+      "name": "Including epsilon inside FOLLOW sets",
+      "description": "Propagating epsilon from nullable RHS prefixes into FOLLOW sets.",
+      "triggers": [
+        "epsilon in follow",
+        "follow.*epsilon"
+      ],
+      "severity": 2,
+      "base": 0.85,
+      "correct": "FOLLOW sets contain ONLY lookahead terminal characters plus `$`. Never place epsilon inside FOLLOW!",
+      "steps": [
+        "When beta is nullable (`eps in FIRST(beta)`), copy `FIRST(beta) - {eps}` AND `FOLLOW(A)` into `FOLLOW(B)` cleanly."
+      ],
+      "related": [
+        "CD-U2-04"
+      ]
+    },
+    {
+      "code": "M-CD-LALR-MERGE",
+      "concept": "cd-slr-lalr",
+      "name": "Thinking LALR core merging introduces Shift-Reduce conflicts",
+      "description": "Assuming merging CLR states can spawn new Shift-Reduce ambiguities.",
+      "triggers": [
+        "lalr.*shift-reduce",
+        "merging creates sr"
+      ],
+      "severity": 2,
+      "base": 0.85,
+      "correct": "Merging identical CLR(0) cores preserves shift targets cleanly; ONLY new Reduce-Reduce conflicts can appear.",
+      "steps": [
+        "Shift actions depend strictly on core `. tok` items, which are identical in merged CLR cores!"
+      ],
+      "related": [
+        "CD-U3-04"
+      ]
+    }
+  ],
+  "exam": {
+    "title": "Compiler Design Mock Exam",
+    "durationMinutes": 45,
+    "questionCount": 20,
+    "distribution": {
+      "1": 0.1,
+      "2": 0.5,
+      "3": 0.4,
+      "4": 0
+    },
+    "negativeMarking": 0.25,
+    "partialMarking": true
+  },
+  "notes": [
+    {
+      "concept": "cd-compiler-phases",
+      "title": "Unit 1 · Front-End, Back-End & Symbol Tables",
+      "markdown": "# Modular Compiler Structure\n\nSharing a clean IR reduces $M \\times N$ compilers down to $M$ front-ends (Lexing, Parsing, Semantics) $+ N$ back-ends (Optimization, Register Allocation, Codegen)."
+    },
+    {
+      "concept": "cd-lexical-dfa",
+      "title": "Unit 1 · Maximal Munch, NFAs & Minimal DFAs",
+      "markdown": "# Lexical Recognition\n\n- **Maximal Munch:** Always consume the longest valid token prefix (`<=` beats `<`).\n- Subset construction determinizes $N$-state NFAs into $\\le 2^N$-state DFAs cleanly."
+    },
+    {
+      "concept": "cd-cfg-ambiguity",
+      "title": "Unit 2 · Left Recursion Removal & Factoring",
+      "markdown": "# Preparing Grammars for LL(1)\n\n$$A \\to A\\alpha \\mid \\beta \\quad\\Longrightarrow\\quad A \\to \\beta A',\\quad A' \\to \\alpha A' \\mid \\varepsilon$$\nNever leave direct/indirect left recursion before building recursive-descent parsers."
+    },
+    {
+      "concept": "cd-first-follow",
+      "title": "Unit 2 · Exact Rules for FIRST & FOLLOW",
+      "markdown": "# FIRST vs FOLLOW Invariants\n\n- `FIRST(X)` may contain $\\varepsilon$.\n- `FOLLOW(A)` **never** contains $\\varepsilon$ (`$` belongs to `FOLLOW(S)` cleanly)."
+    },
+    {
+      "concept": "cd-ll1-parsing",
+      "title": "Unit 2 · Predictive LL(1) Conditions",
+      "markdown": "# LL(1) Disjointness\n\nEvery slot $M[A, a]$ contains at most **one** production cleanly without backtracking."
+    },
+    {
+      "concept": "cd-lr-parsing",
+      "title": "Unit 3 · Shift-Reduce Parsing & Handles",
+      "markdown": "# Bottom-Up Intuition\n\nScans Left-to-right tracing a **Rightmost derivation in reverse** by reducing valid handles atop viable stack prefixes."
+    },
+    {
+      "concept": "cd-slr-lalr",
+      "title": "Unit 3 · LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1)",
+      "markdown": "# LR Parser Families\n\n- **SLR(1):** Reduces on `FOLLOW(A)`.\n- **LALR(1):** Merges identical CLR cores safely — zero new Shift-Reduce conflicts, though new Reduce-Reduce conflicts can appear."
+    },
+    {
+      "concept": "cd-sdt-attributes",
+      "title": "Unit 3 · S-Attributed vs L-Attributed SDTs",
+      "markdown": "# Attribute Evaluation\n\n- **S-Attributed:** Synthesized only $\\to$ fits single-pass bottom-up LR.\n- **L-Attributed:** Dependencies flow strictly top-down or left-to-right across siblings."
+    },
+    {
+      "concept": "cd-three-address-code",
+      "title": "Unit 4 · 3-Address Code, DAGs & Backpatching",
+      "markdown": "# IR Generation\n\nExpression DAGs merge duplicate sub-expressions automatically; **Backpatching** patches unresolved boolean jump targets cleanly once emitted."
+    },
+    {
+      "concept": "cd-runtime-activation",
+      "title": "Unit 4 · Stack Frames: Control vs Access Links",
+      "markdown": "# Lexical Scoping Links\n\n- **Control Link:** Dynamic caller stack frame.\n- **Access Link:** Statically enclosing lexical frame (climbed by nesting depth difference)."
+    },
+    {
+      "concept": "cd-basic-blocks-ssa",
+      "title": "Unit 5 · CFG Leaders, Dominators & SSA Form",
+      "markdown": "# Static Single Assignment\n\nPartition straight-line code at **leaders** (entry, branch targets, post-branch statements). SSA places $\\phi$ merges at dominance frontiers cleanly."
+    },
+    {
+      "concept": "cd-dataflow-liveness",
+      "title": "Unit 5 · Backward Liveness Equations",
+      "markdown": "# Liveness Data Flow\n\n$$\\text{in}[B] = \\text{use}[B] \\cup (\\text{out}[B] - \\text{def}[B]),\\qquad \\text{out}[B] = \\bigcup_{S \\in \\text{succ}(B)} \\text{in}[S]$$"
+    },
+    {
+      "concept": "cd-register-allocation",
+      "title": "Unit 5 · Chaitin Graph Coloring",
+      "markdown": "# Register Assignment\n\nInterference edges connect variables live simultaneously. A valid $k$-coloring maps temporaries cleanly into $k$ physical CPU registers."
+    },
+    {
+      "concept": "cd-loop-opt",
+      "title": "Unit 5 · Loop-Invariant Motion & Strength Reduction",
+      "markdown": "# Hot Loop Speedups\n\nHoist constant expressions into preheaders and replace induction multiplies with incremental additions."
+    }
+  ],
+  "links": [
+    {
+      "concept": "cd-ll1-parsing",
+      "title": "Crafting Interpreters — Free Complete Compiler Implementation Book",
+      "url": "https://craftinginterpreters.com/"
+    },
+    {
+      "concept": "cd-basic-blocks-ssa",
+      "title": "LLVM Language Reference Manual (SSA Intermediate Representation)",
+      "url": "https://llvm.org/docs/LangRef.html"
+    }
+  ],
+  "flashcards": [
+    {
+      "concept": "cd-lexical-dfa",
+      "cardType": "definition",
+      "front": "What is Maximal Munch in Lexical Analysis?",
+      "back": "Matching the longest valid prefix token rule cleanly before breaking ties via declared rule priority.",
+      "hint": "'while1' vs 'while'"
+    },
+    {
+      "concept": "cd-cfg-ambiguity",
+      "cardType": "formula",
+      "front": "Immediate Left Recursion elimination rule",
+      "back": "A -> A*alpha | beta converts to A -> beta*A' and A' -> alpha*A' | eps.",
+      "hint": "Tail-recursive A'"
+    },
+    {
+      "concept": "cd-first-follow",
+      "cardType": "conceptual",
+      "front": "Can epsilon EVER belong in FOLLOW(A)?",
+      "back": "No! FOLLOW stores terminal lookahead symbols and $ only; epsilon belongs strictly to FIRST.",
+      "hint": "End-of-stream is $"
+    },
+    {
+      "concept": "cd-slr-lalr",
+      "cardType": "formula",
+      "front": "LR Grammar Recognition Hierarchy",
+      "back": "LR(0) subseteq SLR(1) subseteq LALR(1) subseteq CLR(1).",
+      "hint": "More lookahead context = larger class"
+    },
+    {
+      "concept": "cd-slr-lalr",
+      "cardType": "viva",
+      "front": "Can merging CLR states into LALR introduce Shift-Reduce conflicts?",
+      "back": "Never! Merging identical cores keeps shift actions disjoint; only new Reduce-Reduce conflicts may appear.",
+      "hint": "Only lookaheads on reductions merge"
+    },
+    {
+      "concept": "cd-sdt-attributes",
+      "cardType": "definition",
+      "front": "S-Attributed vs L-Attributed SDT",
+      "back": "S-Attributed uses synthesized attributes only (LR friendly); L-Attributed also allows inherited attributes strictly from parents or left siblings.",
+      "hint": "No right-to-left dependency"
+    },
+    {
+      "concept": "cd-runtime-activation",
+      "cardType": "definition",
+      "front": "Dynamic Control Link vs Static Access Link",
+      "back": "Control Link points to caller frame; Access Link points to lexically enclosing static function frame.",
+      "hint": "Call trace vs nested scope trace"
+    },
+    {
+      "concept": "cd-dataflow-liveness",
+      "cardType": "formula",
+      "front": "Backward Liveness Data-Flow Equation",
+      "back": "in[B] = use[B] u (out[B] - def[B]); out[B] = Union of successors in[S].",
+      "hint": "Backward flow from future reads"
+    },
+    {
+      "concept": "cd-register-allocation",
+      "cardType": "conceptual",
+      "front": "When do two variables connect in an Interference Graph?",
+      "back": "Whenever both are simultaneously live at some point cleanly (cannot share 1 register).",
+      "hint": "Liveness overlap"
+    },
+    {
+      "concept": "cd-loop-opt",
+      "cardType": "definition",
+      "front": "What is Strength Reduction in loop optimization?",
+      "back": "Replacing costly arithmetic (e.g. multiplication by loop index) with equivalent cheaper operations (e.g. incremental addition).",
+      "hint": "4 * i -> += 4"
+    }
+  ]
+}

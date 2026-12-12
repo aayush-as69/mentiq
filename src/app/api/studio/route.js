@@ -5,6 +5,8 @@ import {
   bumpStudioPackVersion,
   createStudioPack,
   deleteStudioPack,
+  generateAuthorSigningIdentity,
+  getPublicAuthorSigningInfo,
   getStudioPack,
   installStudioPack,
   listStudioPacks,
@@ -14,7 +16,9 @@ import {
 export const dynamic = "force-dynamic";
 
 export const GET = route(async ({ request, user }) => {
-  const idParam = new URL(request.url).searchParams.get("id");
+  const sp = new URL(request.url).searchParams;
+  if (sp.get("signingKey") === "1") return getPublicAuthorSigningInfo();
+  const idParam = sp.get("id");
   if (idParam) return getStudioPack(user.id, Number(idParam));
   return listStudioPacks(user.id);
 });
@@ -50,6 +54,9 @@ const postSchema = z.discriminatedUnion("action", [
     action: z.literal("install"),
     id: z.number().int(),
   }),
+  z.object({
+    action: z.literal("generate_key"),
+  }),
 ]);
 
 export const POST = route(async ({ user, body }) => {
@@ -58,6 +65,7 @@ export const POST = route(async ({ user, body }) => {
   if (input.action === "save") return saveStudioPack(user.id, input.id, input.content, input.note);
   if (input.action === "bump") return bumpStudioPackVersion(user.id, input.id, input.part);
   if (input.action === "overlay") return applyOverlayToStudioPack(user.id, input.id, input.overlay);
+  if (input.action === "generate_key") return generateAuthorSigningIdentity();
   return installStudioPack(user.id, input.id);
 });
 

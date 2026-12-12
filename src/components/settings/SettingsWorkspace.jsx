@@ -21,6 +21,7 @@ const fmtBytes = (n) => {
 export function SettingsWorkspace({
   initialSettings,
   hasCloudApiKey: initialHasKey,
+  secretProtection = null,
   storage,
   profile: initialProfile,
   userName,
@@ -210,21 +211,38 @@ export function SettingsWorkspace({
               Zero accounts, zero telemetry, zero advertising. All study packs, notes, uploaded PDFs, and learner models stay on this machine.
             </p>
           </div>
-          <Button
-            type="button"
-            variant={settings.offlineMode ? "primary" : "secondary"}
-            disabled={busy}
-            onClick={() =>
-              saveSettings(
-                { offlineMode: !settings.offlineMode },
-                !settings.offlineMode
-                  ? "Strict Offline Mode enabled: external catalogue & cloud AI calls blocked."
-                  : "Offline Mode disabled: optional catalogue downloads or BYOK cloud AI allowed when requested.",
-              )
-            }
-          >
-            {settings.offlineMode ? "Strict Offline Mode: ON" : "Strict Offline Mode: OFF"}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              variant={settings.offlineMode ? "primary" : "secondary"}
+              disabled={busy}
+              onClick={() =>
+                saveSettings(
+                  { offlineMode: !settings.offlineMode },
+                  !settings.offlineMode
+                    ? "Strict Offline Mode enabled: external catalogue & cloud AI calls blocked."
+                    : "Offline Mode disabled: optional catalogue downloads or BYOK cloud AI allowed when requested.",
+                )
+              }
+            >
+              {settings.offlineMode ? "Strict Offline Mode: ON" : "Strict Offline Mode: OFF"}
+            </Button>
+            <Button
+              type="button"
+              variant={settings.security?.requireSignedPacks ? "primary" : "secondary"}
+              disabled={busy}
+              onClick={() =>
+                saveSettings(
+                  { security: { requireSignedPacks: !settings.security?.requireSignedPacks } },
+                  !settings.security?.requireSignedPacks
+                    ? "Strict Signature Policy enabled: external downloads/imports require a pinned Ed25519 publisher signature."
+                    : "Strict Signature Policy disabled: signed and unsigned personal packs allowed.",
+                )
+              }
+            >
+              {settings.security?.requireSignedPacks ? "Signed Packs Required: ON" : "Signed Packs Required: OFF"}
+            </Button>
+          </div>
         </div>
 
         <dl className="grid gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-paper)] p-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
@@ -247,6 +265,11 @@ export function SettingsWorkspace({
             <dd className="mt-0.5 font-semibold text-[var(--accent-forest)]">None (0 bytes sent)</dd>
           </div>
         </dl>
+        {secretProtection && (
+          <p className="text-xs text-[var(--text-muted)]">
+            Credential Vault: <span className="font-medium text-[var(--text-primary)]">{secretProtection.mechanism}</span> ({secretProtection.fileMode})
+          </p>
+        )}
 
         <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-5">
           {[
