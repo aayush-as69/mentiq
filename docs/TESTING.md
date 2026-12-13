@@ -1,6 +1,6 @@
 # mentiq — Automated Testing & Performance Benchmarks
 
-mentiq verifies correctness across four layers: unit/domain determinism, database & service integration, local security boundaries, HTTP API smoke flows, and full headless browser journeys.
+mentiq verifies correctness across five layers: unit/domain determinism, database & service integration, local security boundaries, HTTP API smoke flows, and full headless browser journeys.
 
 ---
 
@@ -27,14 +27,24 @@ npm test
 ```bash
 npm run packs -- --check          # Verify packs/ matches packs/catalog.json SHA-256 digests
 node scripts/validate-pack.mjs packs
-npm run smoke                     # 41 live HTTP integration assertions (against BASE URL)
+npm run smoke                     # 41 live HTTP integration checks (against BASE URL)
+```
+
+`npm run smoke` expects a running server with a fresh data folder:
+
+```bash
+npm run reset -- --yes && npm start   # terminal 1
+npm run smoke                         # terminal 2 (BASE=http://127.0.0.1:3000 by default)
 ```
 
 ### Browser End-to-End Suite (Playwright)
 
 ```bash
+npm run build        # the spec runs `next start`, so a production build must exist
 npx playwright test
 ```
+
+`playwright.config.mjs` launches Chrome from `C:\Program Files\Google\Chrome\Application\chrome.exe` unless `PLAYWRIGHT_EXECUTABLE_PATH` points at another Chrome/Chromium binary, so set that variable on macOS and Linux. The spec also writes the screenshots in `docs/screenshots/`.
 
 `test/e2e/academic-os.spec.js` launches a fresh isolated Next.js production server (`MENTIQ_DATA_DIR` temp directory, `MENTIQ_SAMPLE_CLASS=false`) on `127.0.0.1:3109` and drives Chromium across all core workflows:
 - Onboarding & multi-pack Library browse/filter/install (all 18 official packs + verified Release Transparency Log)
@@ -51,7 +61,18 @@ npx playwright test
 
 ---
 
-## 2. Recorded Baseline & Release 8 Verification Scope
+## 2. Continuous Integration
+
+GitHub Actions runs on pushes to `main` and on pull requests (Node 22):
+
+- `.github/workflows/ci.yml`: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run packs -- --check`, `node scripts/validate-pack.mjs packs`, `npm run build`.
+- `.github/workflows/verify-packs.yml`: `npm ci`, lint, typecheck, `npm run packs -- --check`, `node scripts/validate-pack.mjs packs`, `node scripts/verify-release-log.mjs`, `npm test`.
+
+The smoke script and Playwright suite are run locally, not in CI.
+
+---
+
+## 3. Recorded Baseline & Release 8 Verification Scope
 
 *Verified locally on Windows 11, Node.js `v26.13.0`, Chromium via `@playwright/test` (`playwright.config.mjs`).*
 

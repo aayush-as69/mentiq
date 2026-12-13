@@ -13,6 +13,7 @@ Thank you for contributing to **mentiq**!
    npm install
    npm run dev
    ```
+   (`npm start` also works: it installs, builds when needed and serves the production build.)
 2. Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
 3. All data writes go to `./data` (`MENTIQ_DATA_DIR` overrides this for isolated testing).
 
@@ -57,7 +58,9 @@ npm run packs -- --check
 node scripts/validate-pack.mjs packs
 npm test
 npm run build
-npx playwright test
+npx playwright test   # set PLAYWRIGHT_EXECUTABLE_PATH to Chrome/Chromium outside Windows
 ```
+
+CI (`.github/workflows/ci.yml`, `.github/workflows/verify-packs.yml`) runs everything above except Playwright, plus `node scripts/verify-release-log.mjs`.
 
 Ensure all tests verify real behavior (zero mocked fake passes for core persistence) and update relevant docs under `docs/` when changing schemas, migrations, or workflows.

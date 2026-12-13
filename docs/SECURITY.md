@@ -9,13 +9,13 @@ Because mentiq stores valuable personal notes, academic documents, and learning 
 - **Loopback Binding (`scripts/start.mjs`, `package.json`):** `npm start`, `npm run dev`, and `npm run serve` bind strictly to `127.0.0.1` unless explicitly overridden via `HOST`.
 - **Host & Origin Filtering (`src/proxy.js`, `src/lib/origin.js`):**
   - Runs across all non-static routes (`matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"]`).
-  - Refuses HTTP requests with non-local `Host` headers unless listed in `MENTIQ_ALLOWED_HOSTS`.
-  - Rejects state-changing (`POST`, `PATCH`, `PUT`, `DELETE`) requests if `Origin` or `Referer` comes from another host/port, preventing cross-site request forgery from unrelated browser tabs.
+  - Refuses requests with non-local `Host` headers unless listed in `MENTIQ_ALLOWED_HOSTS` (defeats DNS rebinding). The one exception is page `GET`/`HEAD` requests, which receive a static information page (`src/lib/landing.js`: no scripts, forms or app data, served with `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; ...`). API routes and writes on such hosts still return `403`.
+  - Rejects state-changing (`POST`, `PATCH`, `PUT`, `DELETE`) requests whose `Origin` names another host/port; when no `Origin` header is sent, falls back to `Sec-Fetch-Site` and accepts only `same-origin` / `none`. This prevents cross-site request forgery from unrelated browser tabs.
 - **HTTP Security Headers (`next.config.mjs`):**
   - Disables `X-Powered-By`.
   - Applies `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
   - Applies `Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`.
-  - Uploaded files served from `/api/notes/[id]/file` apply restrictive attachment/disposition headers (`src/app/api/notes/[id]/file/route.js`) to prevent stored HTML/SVG execution inside the app origin.
+  - Uploaded files served from `/api/notes/[id]/file` set `Content-Disposition` and their own sandboxed `Content-Security-Policy` (`sandbox; default-src 'none'`, with a narrower exception for inline PDFs) in `src/app/api/notes/[id]/file/route.js`, so stored HTML/SVG cannot run scripts inside the app origin.
 
 ---
 

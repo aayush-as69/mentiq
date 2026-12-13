@@ -17,10 +17,11 @@ Active whenever `settings.ai.mode === "offline"` (or no AI endpoint/key is confi
 
 Allows local LLM refinement while keeping every byte on your machine:
 1. Start a local inference server on loopback (e.g., `ollama serve` on `http://127.0.0.1:11434`, or `llama-server` on `http://127.0.0.1:8080/v1`).
-2. In **Settings (`/settings`)** or `.env`, set:
+2. In **Settings (`/settings`)**, set:
    - **AI Mode:** `local` (`Local LLM`)
    - **Local Endpoint:** `http://127.0.0.1:11434` (auto-detects `ollama` `/api/chat`, or `:8080`/`/v1` for OpenAI-compatible `llamacpp`)
    - **Local Model:** e.g., `llama3.2`, `qwen2.5:7b`
+   Local mode can only be selected in Settings; the environment variables only act as fallbacks for the endpoint (`AI_BASE_URL`) and model (`AI_MODEL`).
 3. Loopback local endpoints continue working even when **Offline Mode** is toggled on; non-loopback custom hosts are automatically blocked in Offline Mode.
 
 ---
@@ -35,7 +36,7 @@ Disabled by default (`cloudProvider: "none"`). Supports bring-your-own-key acces
 
 ### Configuration Precedence
 1. `settings.json` (`ai.mode`, `ai.cloudProvider`, `ai.cloudModel`, `ai.cloudBaseUrl`) + `<dataDir>/.secrets.json` (`cloudApiKey`, saved via Settings UI).
-2. Fallback environment variables in `.env`: `AI_PROVIDER`, `AI_API_KEY` (or `GEMINI_API_KEY` / `OPENAI_API_KEY`), `AI_MODEL`, `AI_BASE_URL`.
+2. Fallback environment variables in `.env`: `AI_PROVIDER` (`gemini`, `openai`, `anthropic` or `compatible`), `AI_API_KEY` (or `GEMINI_API_KEY` / `OPENAI_API_KEY`), `AI_MODEL`, `AI_BASE_URL`. Setting `AI_PROVIDER` without a saved `ai.mode` switches the tutor to cloud mode; a cloud provider is only used when an API key is present.
 
 Cloud AI is **immediately blocked** whenever `offlineMode` is enabled in Settings.
 
